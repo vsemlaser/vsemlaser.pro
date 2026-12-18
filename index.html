@@ -329,6 +329,17 @@
       background: #141413;
       overflow: hidden;
     }
+    .showcase-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+    .showcase-card:hover .showcase-img,
+    .project-card:hover .showcase-img {
+      transform: scale(1.03);
+    }
     .showcase-svg {
       width: 100%;
       height: 100%;
@@ -1340,6 +1351,7 @@
           id: "mopa-60",
           category: "markers",
           categoryLabel: "Маркеры",
+          image: "img/marker-mopa.jpg",
           tags: ["MOPA 60 Вт", "Цвет и отжиг"],
           title: "Волоконный лазерный маркер MOPA 60W",
           metric: "Скорость до 7000 мм/с · Чёрный отжиг и DataMatrix",
@@ -1353,66 +1365,71 @@
           id: "weld-3in1",
           category: "welding",
           categoryLabel: "Сварка",
-          tags: ["3-в-1", "2000 Вт"],
-          title: "Ручной аппарат лазерной сварки 3-в-1 2000W",
-          metric: "Сварка, чистка и резка до 6 мм в одном корпусе",
-          caption: "Поставлен с податчиком проволоки, комплектом сопел и обучением смены.",
-          power: "2000 Вт CW Fiber",
+          image: "img/welding-handheld.jpg",
+          tags: ["3-в-1", "1500/2000/3000 Вт"],
+          title: "Ручная лазерная сварка 3-в-1",
+          metric: "Сварка, резка и очистка · Провар до 6 мм",
+          caption: "Автоподача проволоки, комплект сопел и обучение смены.",
+          power: "1500 / 2000 / 3000 Вт CW Fiber",
           workArea: "Длина кабеля 10–15 м",
           leadTime: "В наличии / ПНР 1 день",
           accent: "#d94814"
         },
         {
-          id: "slm-280",
+          id: "slm-250",
           category: "printers",
           categoryLabel: "3D-принтеры",
+          image: "img/3d-printer-slm.jpg",
           tags: ["SLM / DMLS", "Металл"],
-          title: "3D лазерный принтер по металлу SLM-280",
-          metric: "Плотность деталей до 99,9% · Двойной лазер",
-          caption: "Селективное лазерное плавление нержавеющей стали, титана Ti6Al4V и AlSi10Mg.",
-          power: "2 × 500 Вт Fiber",
-          workArea: "280×280×350 мм",
+          title: "3D лазерный принтер по металлу SLM",
+          metric: "Иттербиевый лазер 500 Вт · Нержавейка, титан, алюминий, Inconel",
+          caption: "Селективное лазерное плавление металлических порошков с плотностью до 99,9%.",
+          power: "500 Вт Fiber",
+          workArea: "250×250×300 мм",
           leadTime: "Под заказ / ПНР под ключ",
           accent: "#34d399"
+        },
+        {
+          id: "robot-weld",
+          category: "welding",
+          categoryLabel: "Сварка",
+          image: "img/welding-robot.jpg",
+          tags: ["Робот 6 осей", "3–6 кВт"],
+          title: "Роботизированный сварочный комплекс",
+          metric: "Двухпозиционный кантователь · Защитная кабина",
+          caption: "Волоконный источник 3–6 кВт для серийной герметичной сварки корпусов и узлов.",
+          power: "3–6 кВт CW Fiber",
+          workArea: "Двухпозиционный стол",
+          leadTime: "Проект под ключ",
+          accent: "#60a5fa"
         },
         {
           id: "uv-5w",
           category: "markers",
           categoryLabel: "Маркеры",
+          image: "img/marker-uv.jpg",
           tags: ["УФ 355 нм", "Пластик / стекло"],
-          title: "УФ лазерный маркер для пластика и стекла",
-          metric: "Холодная маркировка без оплавления краёв",
-          caption: "Высокий контраст на медицинских изделиях, платах, кабелях и стеклянной таре.",
+          title: "Прецизионный УФ лазерный маркер",
+          metric: "«Холодная» маркировка стекла, пластика и электроники",
+          caption: "Высокий контраст без оплавления краёв, поворотная ось в комплекте.",
           power: "5 Вт UV (355 нм)",
           workArea: "110×110 мм / 150×150 мм",
           leadTime: "7–10 рабочих дней",
           accent: "#a78bfa"
         },
         {
-          id: "station-desktop",
+          id: "co2-marker",
           category: "markers",
           categoryLabel: "Маркеры",
-          tags: ["Настольный", "Защитная кабина"],
-          title: "Настольная станция лазерной маркировки",
-          metric: "Закрытый корпус класса 1 + поворотная ось",
-          caption: "Компактное решение для лаборатории или цеха с встроенной фильтрацией дыма.",
-          power: "30 / 50 Вт Fiber",
-          workArea: "175×175 мм, ось Z с приводом",
-          leadTime: "В наличии",
+          image: "img/marker-co2.jpg",
+          tags: ["CO2 10.6 мкм", "Неметаллы"],
+          title: "Промышленный CO2 лазерный маркер",
+          metric: "Акрил, дерево, кожа, упаковка · Система вытяжки",
+          caption: "Скоростная маркировка и гравировка неметаллов для цехов и упаковочных линий.",
+          power: "30 / 60 Вт CO2",
+          workArea: "150×150 мм / 300×300 мм",
+          leadTime: "В наличии / 5–7 дней",
           accent: "#fbbf24"
-        },
-        {
-          id: "robot-weld",
-          category: "welding",
-          categoryLabel: "Сварка",
-          tags: ["Робот 6 осей", "Автоматизация"],
-          title: "Роботизированная сварочная ячейка",
-          metric: "Повторяемость шва ±0,05 мм в режиме 24/7",
-          caption: "Комплекс с позиционером, системой технического зрения и защитным ограждением.",
-          power: "3000 Вт CW Fiber",
-          workArea: "Радиус робота 1800 мм",
-          leadTime: "Проект под ключ",
-          accent: "#60a5fa"
         }
       ];
 
@@ -1425,16 +1442,17 @@
         },
         {
           company: "НПК «ЭлектроПрибор»",
-          year: "2025",
-          summary: "Внедрение волоконного MOPA-маркера 60 Вт и УФ-маркера для корпусов.",
-          letter: "Ребята бесплатно протестировали оба типа лазеров на наших пластиковых и металлических образцах. Поставили точно в срок, настроили шаблоны DataMatrix и обучили сотрудников."
-        },
-        {
-          company: "АэроТех-Прототип",
-          year: "2026",
-          summary: "Поставка и пусконаладка SLM 3D-принтера для печати металлических узлов.",
-          letter: "Получили комплекс под ключ вместе с системой подачи порошка и фильтрацией. Инженеры «Всем Лазер» выполнили ПНР, тестовую печать и передали полную документацию."
-        }
+      function renderEquipmentMedia(item) {
+        const fallbackSvg = encodeURIComponent(`
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400">
+            <rect width="640" height="400" fill="#141413"/>
+            <rect x="40" y="40" width="560" height="320" rx="12" fill="none" stroke="${item.accent}" stroke-opacity="0.45" stroke-width="2"/>
+            <text x="320" y="190" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="22" font-weight="600">${item.title}</text>
+            <text x="320" y="226" text-anchor="middle" fill="#a8a8a2" font-family="JetBrains Mono, monospace" font-size="13">${item.image}</text>
+          </svg>
+        `.trim());
+        return `<img class="showcase-img" src="${item.image}" alt="${item.title}" loading="lazy" onerror="this.onerror=null;this.src='data:image/svg+xml;charset=utf-8,${fallbackSvg}';" />`;
+      }
       ];
 
       function renderSvgDiagram(item) {
@@ -1512,7 +1530,7 @@
       function renderSlide(i) {
         slideIdx = (i + EQUIPMENT_CASES.length) % EQUIPMENT_CASES.length;
         const p = EQUIPMENT_CASES[slideIdx];
-        stageEl.innerHTML = renderSvgDiagram(p);
+        stageEl.innerHTML = renderEquipmentMedia(p);
         tagsEl.innerHTML = p.tags.map((t) => `<span class="tag">${t}</span>`).join("");
         captionEl.textContent = p.caption;
         titleEl.textContent = p.title;
@@ -1536,7 +1554,7 @@
         const list = filter === "all" ? EQUIPMENT_CASES : EQUIPMENT_CASES.filter((p) => p.category === filter);
         projectsGrid.innerHTML = list.map((p) => `
           <article class="project-card">
-            <div class="project-media">${renderSvgDiagram(p)}</div>
+            <div class="project-media">${renderEquipmentMedia(p)}</div>
             <div class="project-body">
               <div class="project-cat">${p.categoryLabel}</div>
               <h3 class="project-title">${p.title}</h3>
@@ -1595,7 +1613,7 @@
 
       function openCaseModal(p) {
         openModal(p.title, `
-          ${renderSvgDiagram(p)}
+          <div class="showcase-stage" style="border-radius:12px;">${renderEquipmentMedia(p)}</div>
           <p style="margin:0;color:var(--ink-muted);">${p.caption} <strong>${p.metric}</strong>.</p>
           <div class="modal-specs">
             <div class="spec-box"><div class="spec-label">Мощность / источник</div><div class="spec-val">${p.power}</div></div>
