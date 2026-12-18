@@ -1,0 +1,1798 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Всем Лазер — Лазерные маркеры, лазерная сварка и 3D лазерные принтеры</title>
+  <meta name="description" content="Всем Лазер (vsemlaser.pro): продажа и поставка промышленных лазерных маркеров (Fiber, MOPA, УФ, CO2), аппаратов лазерной сварки 3-в-1 и 3D лазерных принтеров по металлу (SLM/DMLS) с ПНР, обучением и гарантией." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f7f7f5;
+      --surface: #ffffff;
+      --surface-2: #efefec;
+      --ink: #111111;
+      --ink-muted: #52524e;
+      --ink-soft: #787872;
+      --line: #e2e2dd;
+      --accent: #2c4c6e;
+      --accent-hover: #1d354f;
+      --laser: #d94814;
+      --radius: 12px;
+      --radius-lg: 18px;
+      --container: 1240px;
+      --shadow-sm: 0 1px 2px rgba(17, 17, 17, 0.04);
+      --shadow-md: 0 14px 36px rgba(17, 17, 17, 0.07);
+      --shadow-lg: 0 28px 70px rgba(17, 17, 17, 0.16);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea, select { font: inherit; color: inherit; }
+    button { cursor: pointer; background: none; border: 0; padding: 0; }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .skip-link {
+      position: fixed;
+      left: -9999px;
+      top: 12px;
+      z-index: 200;
+      background: var(--ink);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 8px;
+    }
+    .skip-link:focus { left: 12px; }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 80;
+      background: rgba(247, 247, 245, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      height: 76px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 1.08rem;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--ink);
+      display: grid;
+      place-items: center;
+      color: #fff;
+    }
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--laser);
+      display: inline-block;
+    }
+    .nav-list {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      font-size: 0.94rem;
+      color: var(--ink-muted);
+    }
+    .nav-list a {
+      position: relative;
+      padding: 6px 0;
+      transition: color 0.2s ease;
+    }
+    .nav-list a:hover,
+    .nav-list a.is-active { color: var(--ink); }
+    .nav-list a.is-active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1.5px;
+      background: var(--ink);
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      white-space: nowrap;
+    }
+    .header-contacts {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      line-height: 1.25;
+      font-size: 0.85rem;
+    }
+    .header-phone { font-weight: 600; color: var(--ink); }
+    .header-email { color: var(--ink-soft); font-size: 0.78rem; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 44px;
+      padding: 0 20px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: var(--ink);
+      color: #fff;
+    }
+    .btn-primary:hover { background: #262626; }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--line);
+    }
+    .btn-secondary:hover { background: var(--surface-2); }
+    .btn-ghost {
+      color: var(--ink);
+      padding: 0 8px;
+      height: 40px;
+    }
+    .btn-ghost:hover { color: var(--accent); }
+
+    .burger {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mobile-nav {
+      display: none;
+      border-top: 1px solid var(--line);
+      background: var(--surface);
+      padding: 18px 24px 24px;
+    }
+    .mobile-nav.is-open { display: block; }
+    .mobile-nav a {
+      display: block;
+      padding: 11px 0;
+      font-size: 1rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .mobile-nav-meta {
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+    }
+
+    /* Sections */
+    .section {
+      padding: 96px 0;
+      border-top: 1px solid var(--line);
+      background: var(--bg);
+    }
+    .section-alt { background: var(--surface); }
+    .section-kicker {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      margin-bottom: 14px;
+    }
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 32px;
+      margin-bottom: 44px;
+    }
+    .h2 {
+      margin: 0;
+      font-size: clamp(1.85rem, 3.2vw, 2.75rem);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      font-weight: 500;
+    }
+    .section-lead {
+      margin: 14px 0 0;
+      max-width: 640px;
+      color: var(--ink-muted);
+      font-size: 1.04rem;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 84px;
+      background: var(--bg);
+    }
+    .hero-eyebrow {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.8rem;
+      color: var(--ink-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 18px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.18fr);
+      gap: 44px;
+      align-items: start;
+    }
+    .hero-title {
+      margin: 0;
+      font-size: clamp(2.6rem, 5.2vw, 4.4rem);
+      line-height: 1.03;
+      letter-spacing: -0.035em;
+      font-weight: 500;
+    }
+    .hero-sub {
+      margin: 24px 0 30px;
+      font-size: 1.08rem;
+      color: var(--ink-muted);
+      max-width: 540px;
+    }
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+    .hero-note {
+      margin-top: 26px;
+      font-size: 0.86rem;
+      color: var(--ink-soft);
+    }
+
+    /* Showcase Carousel */
+    .showcase-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+    }
+    .showcase-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .showcase-tags {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .tag {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.72rem;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      color: var(--ink);
+    }
+    .showcase-stage {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      background: #141413;
+      overflow: hidden;
+    }
+    .showcase-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .showcase-body {
+      padding: 22px 24px;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .showcase-caption {
+      font-size: 0.88rem;
+      color: var(--ink-soft);
+    }
+    .showcase-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .showcase-title {
+      margin: 0;
+      font-size: 1.32rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    .showcase-metric {
+      margin: 4px 0 0;
+      color: var(--ink-muted);
+      font-size: 0.94rem;
+    }
+    .showcase-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 24px 20px;
+      background: var(--surface);
+      border-top: 1px solid var(--line);
+      gap: 16px;
+    }
+    .counter {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+    }
+    .dots {
+      display: flex;
+      gap: 7px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #d0d0ca;
+      transition: width 0.2s ease, background-color 0.2s ease;
+    }
+    .dot.is-active {
+      width: 24px;
+      background: var(--ink);
+    }
+    .arrow-group { display: flex; gap: 8px; }
+    .arrow-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      display: grid;
+      place-items: center;
+      background: var(--surface);
+      transition: background-color 0.2s ease;
+    }
+    .arrow-btn:hover { background: var(--surface-2); }
+
+    /* Trust strip */
+    .trust-strip {
+      margin-top: 56px;
+      padding-top: 32px;
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 28px;
+    }
+    .trust-num {
+      font-size: 1.9rem;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+    }
+    .trust-label {
+      font-size: 0.94rem;
+      font-weight: 500;
+      margin-top: 4px;
+    }
+    .trust-sub {
+      font-size: 0.85rem;
+      color: var(--ink-soft);
+      margin-top: 2px;
+    }
+
+    /* Equipment Catalog Grid */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .service-card {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 22px;
+      transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .service-card:hover {
+      border-color: #c2c2ba;
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+    .service-num {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.8rem;
+      color: var(--laser);
+      margin-bottom: 12px;
+    }
+    .service-title {
+      margin: 0 0 10px;
+      font-size: 1.2rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+    .service-desc {
+      margin: 0;
+      color: var(--ink-muted);
+      font-size: 0.95rem;
+    }
+    .service-link {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .service-link:hover { color: var(--accent); }
+
+    /* Filter bar */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+    .filter-btn {
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink-muted);
+      transition: all 0.18s ease;
+    }
+    .filter-btn:hover { color: var(--ink); border-color: #bcbcb4; }
+    .filter-btn.is-active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    /* Projects grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .project-card:hover {
+      border-color: #c2c2ba;
+      box-shadow: var(--shadow-md);
+    }
+    .project-media {
+      aspect-ratio: 16 / 10;
+      background: #141413;
+      overflow: hidden;
+    }
+    .project-body {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+    .project-cat {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.74rem;
+      color: var(--ink-soft);
+      text-transform: uppercase;
+    }
+    .project-title {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+    .project-summary {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+      flex: 1;
+    }
+    .project-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+    .section-footer-cta {
+      margin-top: 34px;
+      display: flex;
+      justify-content: center;
+    }
+
+    /* Approach */
+    .approach-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 20px 24px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      margin-bottom: 36px;
+    }
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .step-card {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+    .section:not(.section-alt) .step-card {
+      background: var(--surface);
+    }
+    .step-num {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.78rem;
+      color: var(--laser);
+      margin-bottom: 10px;
+    }
+    .step-title { margin: 0 0 8px; font-size: 1.02rem; font-weight: 600; }
+    .step-text { margin: 0; font-size: 0.89rem; color: var(--ink-muted); }
+
+    /* Reviews */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .review-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .review-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .review-company { font-weight: 600; font-size: 1.08rem; }
+    .review-year {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.8rem;
+      color: var(--ink-soft);
+    }
+    .review-text { margin: 0; color: var(--ink-muted); font-size: 0.94rem; }
+
+    /* Start / Contact */
+    .start-steps {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 44px;
+    }
+    .contact-panel {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 32px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      box-shadow: var(--shadow-sm);
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field-full { grid-column: 1 / -1; }
+    .field label { font-size: 0.86rem; font-weight: 500; color: var(--ink); }
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      font-size: 0.94rem;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--ink);
+      background: #fff;
+    }
+    .field-error { font-size: 0.8rem; color: #b91c1c; min-height: 18px; }
+    .form-status {
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      display: none;
+    }
+    .form-status.is-visible { display: block; }
+    .form-status.is-ok { background: #eef7f1; color: #166534; border: 1px solid #bbf7d0; }
+    .form-status.is-warn { background: #fef9ec; color: #854d0e; border: 1px solid #fde68a; }
+
+    .lead-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .lead-person { display: flex; flex-direction: column; gap: 2px; }
+    .lead-name { font-size: 1.12rem; font-weight: 600; }
+    .lead-role { font-size: 0.88rem; color: var(--ink-muted); }
+    .contact-rows { display: flex; flex-direction: column; gap: 12px; }
+    .contact-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      font-size: 0.92rem;
+    }
+    .copy-btn {
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 5px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+    }
+    .copy-btn:hover { background: var(--surface-2); }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--line);
+      background: var(--surface);
+      padding: 40px 0 32px;
+    }
+    .footer-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--line);
+    }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 22px; font-size: 0.92rem; color: var(--ink-muted); }
+    .footer-bottom {
+      padding-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 0.84rem;
+      color: var(--ink-soft);
+    }
+    .footer-legal { display: flex; flex-wrap: wrap; gap: 18px; }
+
+    /* Quick action bar */
+    .quick-bar {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 60;
+      display: flex;
+      gap: 8px;
+      background: rgba(17, 17, 17, 0.92);
+      color: #fff;
+      padding: 8px;
+      border-radius: 999px;
+      box-shadow: var(--shadow-lg);
+      backdrop-filter: blur(8px);
+    }
+    .quick-bar a, .quick-bar button {
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .quick-bar a:hover, .quick-bar button:hover { background: rgba(255, 255, 255, 0.14); }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 140;
+      background: rgba(17, 17, 17, 0.56);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop.is-open { display: flex; }
+    .modal-dialog {
+      width: 100%;
+      max-width: 680px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--line);
+    }
+    .modal-header {
+      position: sticky;
+      top: 0;
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 20px 26px;
+      border-bottom: 1px solid var(--line);
+    }
+    .modal-title { margin: 0; font-size: 1.24rem; font-weight: 600; }
+    .modal-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      display: grid;
+      place-items: center;
+      font-size: 1.15rem;
+    }
+    .modal-body { padding: 26px; display: flex; flex-direction: column; gap: 16px; }
+    .modal-specs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .spec-box {
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+    }
+    .spec-label { font-size: 0.76rem; color: var(--ink-soft); }
+    .spec-val { font-size: 0.94rem; font-weight: 600; margin-top: 2px; }
+
+    /* Cookie banner */
+    .cookie-banner {
+      position: fixed;
+      left: 20px;
+      bottom: 20px;
+      z-index: 95;
+      max-width: 440px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      padding: 20px;
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .cookie-banner.is-open { display: flex; }
+    .cookie-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 28px;
+      transform: translateX(-50%) translateY(16px);
+      z-index: 220;
+      background: var(--ink);
+      color: #fff;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .toast.is-visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 1080px) {
+      .nav-list, .header-contacts { display: none; }
+      .burger { display: inline-flex; }
+      .hero-grid, .contact-panel { grid-template-columns: 1fr; }
+      .steps-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .start-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .trust-strip { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 780px) {
+      .section { padding: 68px 0; }
+      .services-grid, .projects-grid, .reviews-grid { grid-template-columns: 1fr; }
+      .form-grid, .modal-specs { grid-template-columns: 1fr; }
+      .quick-bar { display: none; }
+      .cookie-banner { left: 12px; right: 12px; bottom: 12px; max-width: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Всем Лазер — на главную">
+        <span class="brand-mark" aria-hidden="true"><span class="brand-dot"></span></span>
+        <span>Всем Лазер</span>
+      </a>
+
+      <nav aria-label="Основная навигация">
+        <ul class="nav-list" id="navList">
+          <li><a href="#catalog" data-nav="catalog">Оборудование</a></li>
+          <li><a href="#projects" data-nav="projects">Проекты</a></li>
+          <li><a href="#approach" data-nav="approach">Подход</a></li>
+          <li><a href="#reviews" data-nav="reviews">Отзывы</a></li>
+          <li><a href="#contacts" data-nav="contacts">Контакты</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <div class="header-contacts">
+          <a class="header-phone" href="tel:+79260008018">+7 926 000-80-18</a>
+          <a class="header-email" href="mailto:vsemlaser@gmail.com">vsemlaser@gmail.com</a>
+        </div>
+        <button class="btn btn-primary" type="button" data-open-inquiry>Подобрать оборудование</button>
+        <button class="burger" id="burgerBtn" type="button" aria-label="Открыть меню" aria-expanded="false">☰</button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobileNav">
+      <a href="#catalog">Оборудование</a>
+      <a href="#projects">Проекты</a>
+      <a href="#approach">Подход</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#contacts">Контакты</a>
+      <div class="mobile-nav-meta">
+        <a href="tel:+79260008018">+7 926 000-80-18</a>
+        <a href="mailto:vsemlaser@gmail.com">vsemlaser@gmail.com</a>
+        <button class="btn btn-primary" type="button" data-open-inquiry>Подобрать оборудование</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-eyebrow">Оборудование «Всем Лазер» · vsemlaser.pro</div>
+        <div class="hero-grid">
+          <div>
+            <h1 class="hero-title">Подобрать.<br />Поставить.<br />Запустить.</h1>
+            <p class="hero-sub">
+              Поставляем промышленные лазерные маркеры (Fiber, MOPA, УФ, CO2), ручные и автоматизированные комплексы лазерной сварки, а также 3D лазерные принтеры по металлу (SLM/DMLS) по всей России с гарантией, пусконаладкой и обучением.
+            </p>
+            <div class="hero-cta">
+              <button class="btn btn-primary" type="button" data-open-inquiry>Подобрать оборудование ↗</button>
+              <a class="btn btn-secondary" href="#catalog">Каталог ↓</a>
+            </div>
+            <p class="hero-note">Проведём тест на вашем образце до покупки и подберём комплектацию под бюджет и задачи цеха.</p>
+          </div>
+
+          <!-- SHOWCASE CAROUSEL -->
+          <div class="showcase-card" aria-label="Витрина поставленного оборудования">
+            <div class="showcase-top">
+              <span>Поставленные комплексы Всем Лазер</span>
+              <div class="showcase-tags" id="showcaseTags"></div>
+            </div>
+            <div class="showcase-stage" id="showcaseStage"></div>
+            <div class="showcase-body">
+              <div class="showcase-caption" id="showcaseCaption"></div>
+              <div class="showcase-row">
+                <div>
+                  <h2 class="showcase-title" id="showcaseTitle"></h2>
+                  <p class="showcase-metric" id="showcaseMetric"></p>
+                </div>
+                <button class="btn btn-secondary" type="button" id="showcaseDetailsBtn">Подробнее ↗</button>
+              </div>
+            </div>
+            <div class="showcase-controls">
+              <span class="counter" id="showcaseCounter">01 / 06</span>
+              <div class="dots" id="showcaseDots" role="tablist" aria-label="Выбор модели"></div>
+              <div class="arrow-group">
+                <button class="arrow-btn" type="button" id="prevSlide" aria-label="Предыдущий комплекс">←</button>
+                <button class="arrow-btn" type="button" id="nextSlide" aria-label="Следующий комплекс">→</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="trust-strip">
+          <div>
+            <div class="trust-num">180+</div>
+            <div class="trust-label">поставленных станков</div>
+            <div class="trust-sub">маркеры, сварка, SLM 3D-принтеры</div>
+          </div>
+          <div>
+            <div class="trust-num">Под ключ</div>
+            <div class="trust-label">полный цикл поставки</div>
+            <div class="trust-sub">подбор, доставка, ПНР и обучение</div>
+          </div>
+          <div>
+            <div class="trust-num">Гарантия и сервис</div>
+            <div class="trust-label">поддержка после запуска</div>
+            <div class="trust-sub">склад запчастей и поддержка инженеров</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 / CATALOG -->
+    <section class="section section-alt" id="catalog">
+      <div class="container">
+        <div class="section-kicker">01 / Каталог</div>
+        <div class="section-head">
+          <div>
+            <h2 class="h2">Промышленное оборудование<br />под ваши задачи.</h2>
+            <p class="section-lead">Подбираем источники, оптику и оснастку с учётом материала, скорости цикла и требований к качеству поверхности или шва.</p>
+          </div>
+        </div>
+        <div class="services-grid" id="servicesGrid"></div>
+      </div>
+    </section>
+
+    <!-- 02 / DELIVERED SOLUTIONS -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-kicker">02 / Поставленные комплексы</div>
+        <div class="section-head">
+          <div>
+            <h2 class="h2">Реальные поставки —<br />готовые к работе участки.</h2>
+            <p class="section-lead">Лазерные маркеры, посты сварки 3-в-1, роботизированные ячейки и 3D-принтеры селективного лазерного плавления металлов.</p>
+          </div>
+        </div>
+
+        <div class="filter-bar" id="projectFilters" role="tablist" aria-label="Фильтр по категориям">
+          <button class="filter-btn is-active" data-filter="all" type="button">Все (6)</button>
+          <button class="filter-btn" data-filter="markers" type="button">Маркеры</button>
+          <button class="filter-btn" data-filter="welding" type="button">Сварка</button>
+          <button class="filter-btn" data-filter="printers" type="button">3D-принтеры</button>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid"></div>
+
+        <div class="section-footer-cta">
+          <button class="btn btn-secondary" type="button" data-open-inquiry="Запрос прайс-листа и наличия оборудования">Запросить прайс и наличие ↗</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 / APPROACH -->
+    <section class="section section-alt" id="approach">
+      <div class="container">
+        <div class="section-kicker">03 / Подход</div>
+        <div class="section-head">
+          <div>
+            <h2 class="h2">Протестировать на образце.<br />Запустить без простоев.</h2>
+            <p class="section-lead">Сначала проверяем технологию на ваших деталях, фиксируем реальные режимы и производительность — и только потом поставляем оборудование.</p>
+          </div>
+        </div>
+
+        <div class="approach-top">
+          <div>
+            <strong>Бесплатный тест-драйв оборудования на вашем образце</strong>
+            <div style="font-size:0.9rem;color:var(--ink-muted)">Присылаете деталь — мы снимаем видео процесса и отправляем готовый образец обратно</div>
+          </div>
+          <button class="btn btn-secondary" type="button" data-open-inquiry="Запрос тестовой маркировки / сварки / печати">Отправить образец на тест ↗</button>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card">
+            <div class="step-num">01</div>
+            <h3 class="step-title">Задача и образец</h3>
+            <p class="step-text">Уточняем материалы, габариты деталей, требуемую производительность и бюджет.</p>
+          </article>
+          <article class="step-card">
+            <div class="step-num">02</div>
+            <h3 class="step-title">Тестовая обработка</h3>
+            <p class="step-text">Проводим тестовую маркировку, сварку или 3D-печать на вашем материале.</p>
+          </article>
+          <article class="step-card">
+            <div class="step-num">03</div>
+            <h3 class="step-title">Подбор комплектации</h3>
+            <p class="step-text">Выбираем мощность источника, оптику, чиллер, вытяжку и оснастку.</p>
+          </article>
+          <article class="step-card">
+            <div class="step-num">04</div>
+            <h3 class="step-title">Поставка и ПНР</h3>
+            <p class="step-text">Доставляем, собираем, выполняем юстировку и запускаем станок в цехе.</p>
+          </article>
+          <article class="step-card">
+            <div class="step-num">05</div>
+            <h3 class="step-title">Обучение и сервис</h3>
+            <p class="step-text">Обучаем операторов, обеспечиваем гарантию, расходники и запчасти со склада.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 / REVIEWS -->
+    <section class="section" id="reviews">
+      <div class="container">
+        <div class="section-kicker">04 / Нам доверяют</div>
+        <div class="section-head">
+          <div>
+            <h2 class="h2">Отзывы заказчиков<br />по итогам запусков.</h2>
+            <p class="section-lead">Реальные внедрения маркеров, сварочных комплексов и SLM-принтеров на производственных предприятиях.</p>
+          </div>
+        </div>
+
+        <div class="reviews-grid" id="reviewsGrid"></div>
+      </div>
+    </section>
+
+    <!-- 05 / HOW WE WORK & CONTACTS -->
+    <section class="section section-alt" id="contacts">
+      <div class="container">
+        <div class="section-kicker">05 / Как мы работаем</div>
+        <div class="section-head">
+          <div>
+            <h2 class="h2">Начнём с подбора.</h2>
+            <p class="section-lead">Оставьте заявку или свяжитесь напрямую — подберём модель под вашу задачу, посчитаем окупаемость и вышлем КП.</p>
+          </div>
+        </div>
+
+        <div class="start-steps">
+          <div class="step-card">
+            <div class="step-num">01</div>
+            <h3 class="step-title">Заявка и ТЗ</h3>
+            <p class="step-text">Рассказываете, что нужно маркировать, сваривать или печатать.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">02</div>
+            <h3 class="step-title">Подбор и тест</h3>
+            <p class="step-text">Согласуем 2–3 конфигурации и при необходимости тестируем на образце.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">03</div>
+            <h3 class="step-title">Договор и доставка</h3>
+            <p class="step-text">Фиксируем комплектацию, сроки поставки и гарантийные условия.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">04</div>
+            <h3 class="step-title">Запуск в работу</h3>
+            <p class="step-text">Проводим ПНР, обучаем персонал и остаёмся на связи по сервису.</p>
+          </div>
+        </div>
+
+        <div class="contact-panel">
+          <div>
+            <h3 class="h2" style="font-size:1.75rem;margin-bottom:8px;">Запрос подбора оборудования</h3>
+            <p class="section-lead" style="margin-top:0;margin-bottom:24px;font-size:0.96rem;">
+              Форма готова к подключению Formspree (для автоматической отправки на GitHub Pages укажите ваш endpoint в атрибуте <code>data-formspree</code>).
+            </p>
+
+            <!-- Replace data-formspree with your real Formspree endpoint, e.g. https://formspree.io/f/xxxxxxx -->
+            <form id="inquiryForm" data-formspree="" novalidate>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="name">Имя и компания *</label>
+                  <input id="name" name="name" type="text" placeholder="Алексей, ООО «ПромДеталь»" required />
+                  <span class="field-error" id="err-name"></span>
+                </div>
+                <div class="field">
+                  <label for="contact">Телефон или email *</label>
+                  <input id="contact" name="contact" type="text" placeholder="+7 926 000-80-18 или почта" required />
+                  <span class="field-error" id="err-contact"></span>
+                </div>
+                <div class="field">
+                  <label for="category">Категория оборудования</label>
+                  <select id="category" name="category">
+                    <option value="Лазерный маркер">Лазерный маркер</option>
+                    <option value="Лазерная сварка">Лазерная сварка</option>
+                    <option value="3D лазерный принтер">3D лазерный принтер</option>
+                    <option value="Комплектующие и сервис">Комплектующие и сервис</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="material">Материал / объём задач</label>
+                  <input id="material" name="material" type="text" placeholder="Например: нержавейка 2 мм, титан, пластик" />
+                </div>
+                <div class="field field-full">
+                  <label for="message">Описание задачи *</label>
+                  <textarea id="message" name="message" rows="4" placeholder="Какие детали обрабатываете, нужна ли демонстрация, желаемый бюджет или сроки поставки..." required></textarea>
+                  <span class="field-error" id="err-message"></span>
+                </div>
+                <div class="field field-full">
+                  <label style="display:flex;align-items:flex-start;gap:10px;font-weight:400;color:var(--ink-muted);font-size:0.86rem;">
+                    <input id="consent" type="checkbox" required style="width:auto;margin-top:3px;" />
+                    <span>Согласен на обработку персональных данных в соответствии с политикой «Всем Лазер».</span>
+                  </label>
+                  <span class="field-error" id="err-consent"></span>
+                </div>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:10px;">
+                <button class="btn btn-primary" type="submit">Отправить заявку ↗</button>
+                <a class="btn btn-secondary" id="mailtoFallback" href="mailto:vsemlaser@gmail.com?subject=%D0%9F%D0%BE%D0%B4%D0%B1%D0%BE%D1%80%20%D0%BE%D0%B1%D0%BE%D1%80%D1%83%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%92%D1%81%D0%B5%D0%BC%20%D0%9B%D0%B0%D0%B7%D0%B5%D1%80">Написать на почту</a>
+              </div>
+              <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+
+          <aside class="lead-card" aria-label="Прямые контакты">
+            <div class="lead-person">
+              <div class="lead-name">Отдел продаж Всем Лазер</div>
+              <div class="lead-role">Подбор и поставка лазерного оборудования · vsemlaser.pro</div>
+            </div>
+            <div class="contact-rows">
+              <div class="contact-row">
+                <a href="tel:+79260008018" style="font-weight:600;">+7 926 000-80-18 ↗</a>
+                <button class="copy-btn" type="button" data-copy="+7 926 000-80-18">Копировать</button>
+              </div>
+              <div class="contact-row">
+                <a href="mailto:vsemlaser@gmail.com" style="font-weight:500;">vsemlaser@gmail.com</a>
+                <button class="copy-btn" type="button" data-copy="vsemlaser@gmail.com">Копировать</button>
+              </div>
+              <div class="contact-row">
+                <a href="https://t.me/vsemlaser" target="_blank" rel="noopener noreferrer">Telegram ↗</a>
+                <span style="font-size:0.8rem;color:var(--ink-soft);">@vsemlaser</span>
+              </div>
+            </div>
+            <div style="font-size:0.88rem;color:var(--ink-muted);">
+              Поставки по всей России · ПНР, обучение и склад запчастей
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <a class="brand" href="#top">
+          <span class="brand-mark" aria-hidden="true"><span class="brand-dot"></span></span>
+          <span>Всем Лазер</span>
+        </a>
+        <div class="footer-links">
+          <a href="#catalog">Оборудование</a>
+          <a href="#projects">Проекты</a>
+          <a href="#approach">Подход</a>
+          <a href="#reviews">Отзывы</a>
+          <a href="#contacts">Контакты</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© Всем Лазер, 2026 · vsemlaser.pro</div>
+        <div class="footer-legal">
+          <button type="button" data-doc="privacy">Политика обработки персональных данных</button>
+          <button type="button" data-doc="terms">Условия использования сайта</button>
+          <button type="button" id="openCookiePrefs">Настройки cookie</button>
+          <a href="#top">Наверх ↑</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Quick bar -->
+  <div class="quick-bar" aria-label="Быстрые действия">
+    <a href="tel:+79260008018">Позвонить</a>
+    <a href="mailto:vsemlaser@gmail.com">Почта</a>
+    <button type="button" data-open-inquiry>Подобрать</button>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modalTitle">Детали</h3>
+        <button class="modal-close" id="modalClose" type="button" aria-label="Закрыть">×</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Cookie banner -->
+  <div class="cookie-banner" id="cookieBanner" role="region" aria-label="Уведомление о cookie">
+    <div style="font-weight:600;font-size:0.95rem;">Cookies</div>
+    <p style="margin:0;font-size:0.86rem;color:var(--ink-muted);">
+      Используем cookie для корректной работы интерфейса и сохранения настроек на сайте vsemlaser.pro.
+    </p>
+    <div class="cookie-actions">
+      <button class="btn btn-primary" id="cookieAccept" type="button" style="height:36px;padding:0 14px;font-size:0.84rem;">Принять</button>
+      <button class="btn btn-secondary" id="cookieReject" type="button" style="height:36px;padding:0 14px;font-size:0.84rem;">Отклонить</button>
+      <button class="btn btn-ghost" id="cookiePrefsBtn" type="button" style="height:36px;padding:0 10px;font-size:0.84rem;">Настройки cookie</button>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const CATALOG = [
+        {
+          num: "01",
+          title: "Волоконные и MOPA маркеры",
+          desc: "Настольные и портативные станки 20–100 Вт для скоростной маркировки металлов, цветной гравировки и DataMatrix.",
+          details: "Оснащаются иттербиевыми источниками Raycus / JPT (включая MOPA с регулируемой длительностью импульса). Подходят для глубокой гравировки, чёрного отжига нержавейки, серийных номеров и шильдов.",
+          specs: "Мощность: 20 / 30 / 50 / 60 / 100 Вт · Поле: 110×110 — 300×300 мм",
+          categoryValue: "Лазерный маркер"
+        },
+        {
+          num: "02",
+          title: "УФ и CO2 маркеры",
+          desc: "Деликатная «холодная» маркировка пластика, стекла, электроники, упаковки, кожи и древесины.",
+          details: "УФ-маркеры (355 нм) не перегревают тонкие полимеры и стекло, а CO2-системы обеспечивают высокую скорость на органических материалах и упаковочных линиях.",
+          specs: "УФ: 3 / 5 / 10 / 15 Вт · CO2: 30 / 60 Вт · Воздушное или водяное охлаждение",
+          categoryValue: "Лазерный маркер"
+        },
+        {
+          num: "03",
+          title: "Ручная лазерная сварка 3-в-1",
+          desc: "Компактные аппараты 1500–3000 Вт: сварка, лазерная чистка и резка металла в одном пистолете.",
+          details: "В 3–5 раз быстрее TIG-сварки с минимальной зоной термического влияния и без деформаций. В комплекте податчик проволоки, чиллер, сопла и защитные очки.",
+          specs: "Мощность: 1500 / 2000 / 3000 Вт · Толщина сварки: до 8 мм",
+          categoryValue: "Лазерная сварка"
+        },
+        {
+          num: "04",
+          title: "Автоматизированные сварочные комплексы",
+          desc: "Роботизированные ячейки и портальные системы для серийной герметичной сварки корпусов и труб.",
+          details: "Интеграция с 6-осевыми роботами, поворотными столами и системами слежения за швом. Стабильное качество шва на крупных партиях без зависимости от квалификации сварщика.",
+          specs: "Точность позиционирования: ±0,05 мм · Непрерывный режим 24/7",
+          categoryValue: "Лазерная сварка"
+        },
+        {
+          num: "05",
+          title: "3D лазерные принтеры (SLM / металл)",
+          desc: "Аддитивные установки селективного лазерного плавления металлических порошков (SLM / DMLS).",
+          details: "Выращивание функциональных деталей сложной геометрии из титана, нержавеющей стали, алюминиевых и жаропрочных сплавов с плотностью до 99,9%.",
+          specs: "Камера: от Ø120 до 450×450 мм · 1–4 лазера · Слой: 20–60 мкм",
+          categoryValue: "3D лазерный принтер"
+        },
+        {
+          num: "06",
+          title: "Комплектующие, оптика и сервис",
+          desc: "F-Theta линзы, защитные стёкла, сопла, сварочные головы, чиллеры, вытяжки и выезд инженеров.",
+          details: "Держим востребованные расходники и узлы на складе в РФ. Выполняем диагностику, юстировку, замену оптики и плановое ТО поставленных станков.",
+          specs: "Склад в РФ · Гарантийное и постгарантийное обслуживание",
+          categoryValue: "Комплектующие и сервис"
+        }
+      ];
+
+      const EQUIPMENT_CASES = [
+        {
+          id: "mopa-60",
+          category: "markers",
+          categoryLabel: "Маркеры",
+          tags: ["MOPA 60 Вт", "Цвет и отжиг"],
+          title: "Волоконный лазерный маркер MOPA 60W",
+          metric: "Скорость до 7000 мм/с · Чёрный отжиг и DataMatrix",
+          caption: "Регулируемая длительность импульса для нержавейки, титана и анодированного алюминия.",
+          power: "60 Вт (JPT MOPA M7)",
+          workArea: "150×150 мм / 200×200 мм",
+          leadTime: "В наличии / 5–7 дней",
+          accent: "#38bdf8"
+        },
+        {
+          id: "weld-3in1",
+          category: "welding",
+          categoryLabel: "Сварка",
+          tags: ["3-в-1", "2000 Вт"],
+          title: "Ручной аппарат лазерной сварки 3-в-1 2000W",
+          metric: "Сварка, чистка и резка до 6 мм в одном корпусе",
+          caption: "Поставлен с податчиком проволоки, комплектом сопел и обучением смены.",
+          power: "2000 Вт CW Fiber",
+          workArea: "Длина кабеля 10–15 м",
+          leadTime: "В наличии / ПНР 1 день",
+          accent: "#d94814"
+        },
+        {
+          id: "slm-280",
+          category: "printers",
+          categoryLabel: "3D-принтеры",
+          tags: ["SLM / DMLS", "Металл"],
+          title: "3D лазерный принтер по металлу SLM-280",
+          metric: "Плотность деталей до 99,9% · Двойной лазер",
+          caption: "Селективное лазерное плавление нержавеющей стали, титана Ti6Al4V и AlSi10Mg.",
+          power: "2 × 500 Вт Fiber",
+          workArea: "280×280×350 мм",
+          leadTime: "Под заказ / ПНР под ключ",
+          accent: "#34d399"
+        },
+        {
+          id: "uv-5w",
+          category: "markers",
+          categoryLabel: "Маркеры",
+          tags: ["УФ 355 нм", "Пластик / стекло"],
+          title: "УФ лазерный маркер для пластика и стекла",
+          metric: "Холодная маркировка без оплавления краёв",
+          caption: "Высокий контраст на медицинских изделиях, платах, кабелях и стеклянной таре.",
+          power: "5 Вт UV (355 нм)",
+          workArea: "110×110 мм / 150×150 мм",
+          leadTime: "7–10 рабочих дней",
+          accent: "#a78bfa"
+        },
+        {
+          id: "station-desktop",
+          category: "markers",
+          categoryLabel: "Маркеры",
+          tags: ["Настольный", "Защитная кабина"],
+          title: "Настольная станция лазерной маркировки",
+          metric: "Закрытый корпус класса 1 + поворотная ось",
+          caption: "Компактное решение для лаборатории или цеха с встроенной фильтрацией дыма.",
+          power: "30 / 50 Вт Fiber",
+          workArea: "175×175 мм, ось Z с приводом",
+          leadTime: "В наличии",
+          accent: "#fbbf24"
+        },
+        {
+          id: "robot-weld",
+          category: "welding",
+          categoryLabel: "Сварка",
+          tags: ["Робот 6 осей", "Автоматизация"],
+          title: "Роботизированная сварочная ячейка",
+          metric: "Повторяемость шва ±0,05 мм в режиме 24/7",
+          caption: "Комплекс с позиционером, системой технического зрения и защитным ограждением.",
+          power: "3000 Вт CW Fiber",
+          workArea: "Радиус робота 1800 мм",
+          leadTime: "Проект под ключ",
+          accent: "#60a5fa"
+        }
+      ];
+
+      const REVIEWS = [
+        {
+          company: "ООО «ПромМет»",
+          year: "2025",
+          summary: "Поставка ручного сварочного комплекса 3-в-1 2000 Вт с обучением операторов.",
+          letter: "Перевели участок тонкостенной нержавейки с TIG на лазерную сварку от «Всем Лазер». Скорость сборки выросла втрое, пропали поводки и необходимость долгой зачистки швов."
+        },
+        {
+          company: "НПК «ЭлектроПрибор»",
+          year: "2025",
+          summary: "Внедрение волоконного MOPA-маркера 60 Вт и УФ-маркера для корпусов.",
+          letter: "Ребята бесплатно протестировали оба типа лазеров на наших пластиковых и металлических образцах. Поставили точно в срок, настроили шаблоны DataMatrix и обучили сотрудников."
+        },
+        {
+          company: "АэроТех-Прототип",
+          year: "2026",
+          summary: "Поставка и пусконаладка SLM 3D-принтера для печати металлических узлов.",
+          letter: "Получили комплекс под ключ вместе с системой подачи порошка и фильтрацией. Инженеры «Всем Лазер» выполнили ПНР, тестовую печать и передали полную документацию."
+        }
+      ];
+
+      function renderSvgDiagram(item) {
+        let graphic = "";
+        if (item.category === "markers") {
+          graphic = `
+            <rect x="260" y="76" width="120" height="44" rx="6" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.5"/>
+            <line x1="320" y1="120" x2="250" y2="258" stroke="${item.accent}" stroke-width="2" stroke-dasharray="6 4"/>
+            <line x1="320" y1="120" x2="390" y2="258" stroke="${item.accent}" stroke-width="2" stroke-dasharray="6 4"/>
+            <line x1="320" y1="120" x2="320" y2="262" stroke="${item.accent}" stroke-width="2.5"/>
+            <rect x="190" y="262" width="260" height="36" rx="6" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.22)"/>
+            <rect x="292" y="272" width="56" height="16" rx="2" fill="${item.accent}" fill-opacity="0.35" stroke="${item.accent}"/>
+          `;
+        } else if (item.category === "welding") {
+          graphic = `
+            <path d="M 140 265 L 300 265 L 300 245 L 140 245 Z" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.28)"/>
+            <path d="M 308 265 L 500 265 L 500 245 L 308 245 Z" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.28)"/>
+            <line x1="304" y1="108" x2="304" y2="252" stroke="${item.accent}" stroke-width="3"/>
+            <circle cx="304" cy="252" r="22" fill="${item.accent}" fill-opacity="0.22" stroke="${item.accent}" stroke-width="1.5"/>
+            <rect x="280" y="80" width="48" height="32" rx="6" fill="none" stroke="rgba(255,255,255,0.5)"/>
+          `;
+        } else {
+          graphic = `
+            <rect x="180" y="138" width="280" height="164" rx="8" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.5"/>
+            <path d="M 230 278 L 285 210 L 355 210 L 410 278 Z" fill="${item.accent}" fill-opacity="0.18" stroke="${item.accent}" stroke-width="2"/>
+            <line x1="180" y1="210" x2="460" y2="210" stroke="rgba(255,255,255,0.25)" stroke-dasharray="5 5"/>
+            <line x1="255" y1="88" x2="320" y2="210" stroke="${item.accent}" stroke-width="2"/>
+            <line x1="385" y1="88" x2="320" y2="210" stroke="${item.accent}" stroke-width="2"/>
+          `;
+        }
+        return `
+          <svg class="showcase-svg" viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${item.title}">
+            <defs>
+              <pattern id="grid-${item.id}" width="32" height="32" patternUnits="userSpaceOnUse">
+                <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+              </pattern>
+            </defs>
+            <rect width="640" height="400" fill="#141413"/>
+            <rect width="640" height="400" fill="url(#grid-${item.id})"/>
+            <rect x="44" y="44" width="552" height="312" rx="12" fill="rgba(255,255,255,0.015)" stroke="rgba(255,255,255,0.12)"/>
+            ${graphic}
+            <text x="68" y="80" fill="#a8a8a2" font-family="JetBrains Mono, monospace" font-size="12">VSEMLASER.PRO // ${item.categoryLabel.toUpperCase()}</text>
+            <text x="68" y="332" fill="#e5e5e0" font-family="JetBrains Mono, monospace" font-size="12">${item.power} · ${item.workArea}</text>
+          </svg>
+        `;
+      }
+
+      // Render Catalog
+      const servicesGrid = document.getElementById("servicesGrid");
+      servicesGrid.innerHTML = CATALOG.map((s, idx) => `
+        <article class="service-card">
+          <div>
+            <div class="service-num">${s.num}</div>
+            <h3 class="service-title">${s.title}</h3>
+            <p class="service-desc">${s.desc}</p>
+          </div>
+          <button class="service-link" type="button" data-service-idx="${idx}">Характеристики и подбор ↗</button>
+        </article>
+      `).join("");
+
+      // Carousel
+      let slideIdx = 0;
+      const stageEl = document.getElementById("showcaseStage");
+      const tagsEl = document.getElementById("showcaseTags");
+      const captionEl = document.getElementById("showcaseCaption");
+      const titleEl = document.getElementById("showcaseTitle");
+      const metricEl = document.getElementById("showcaseMetric");
+      const counterEl = document.getElementById("showcaseCounter");
+      const dotsEl = document.getElementById("showcaseDots");
+
+      dotsEl.innerHTML = EQUIPMENT_CASES.map((_, i) => `
+        <button class="dot ${i === 0 ? "is-active" : ""}" type="button" aria-label="Слайд ${i + 1}" data-slide="${i}"></button>
+      `).join("");
+
+      function renderSlide(i) {
+        slideIdx = (i + EQUIPMENT_CASES.length) % EQUIPMENT_CASES.length;
+        const p = EQUIPMENT_CASES[slideIdx];
+        stageEl.innerHTML = renderSvgDiagram(p);
+        tagsEl.innerHTML = p.tags.map((t) => `<span class="tag">${t}</span>`).join("");
+        captionEl.textContent = p.caption;
+        titleEl.textContent = p.title;
+        metricEl.textContent = p.metric;
+        counterEl.textContent = `${String(slideIdx + 1).padStart(2, "0")} / ${String(EQUIPMENT_CASES.length).padStart(2, "0")}`;
+        dotsEl.querySelectorAll(".dot").forEach((d, idx) => d.classList.toggle("is-active", idx === slideIdx));
+      }
+      renderSlide(0);
+
+      document.getElementById("prevSlide").addEventListener("click", () => renderSlide(slideIdx - 1));
+      document.getElementById("nextSlide").addEventListener("click", () => renderSlide(slideIdx + 1));
+      dotsEl.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-slide]");
+        if (btn) renderSlide(Number(btn.dataset.slide));
+      });
+      document.getElementById("showcaseDetailsBtn").addEventListener("click", () => openCaseModal(EQUIPMENT_CASES[slideIdx]));
+
+      // Delivered cases grid + filter
+      const projectsGrid = document.getElementById("projectsGrid");
+      function renderProjects(filter = "all") {
+        const list = filter === "all" ? EQUIPMENT_CASES : EQUIPMENT_CASES.filter((p) => p.category === filter);
+        projectsGrid.innerHTML = list.map((p) => `
+          <article class="project-card">
+            <div class="project-media">${renderSvgDiagram(p)}</div>
+            <div class="project-body">
+              <div class="project-cat">${p.categoryLabel}</div>
+              <h3 class="project-title">${p.title}</h3>
+              <p class="project-summary">${p.metric}. ${p.caption}</p>
+              <div class="project-actions">
+                <button type="button" data-project-id="${p.id}">Подробнее →</button>
+                <button type="button" data-open-inquiry="Запрос КП на: ${p.title}">Запросить КП ↗</button>
+              </div>
+            </div>
+          </article>
+        `).join("");
+      }
+      renderProjects("all");
+
+      document.getElementById("projectFilters").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-filter]");
+        if (!btn) return;
+        document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("is-active"));
+        btn.classList.add("is-active");
+        renderProjects(btn.dataset.filter);
+      });
+
+      // Reviews
+      const reviewsGrid = document.getElementById("reviewsGrid");
+      reviewsGrid.innerHTML = REVIEWS.map((r, i) => `
+        <article class="review-card">
+          <div>
+            <div class="review-meta">
+              <span class="review-company">${r.company}</span>
+              <span class="review-year">${r.year}</span>
+            </div>
+            <p class="review-text">${r.summary}</p>
+          </div>
+          <button class="service-link" type="button" data-review-idx="${i}">Читать отзыв ↗</button>
+        </article>
+      `).join("");
+
+      // Modal logic
+      const modalBackdrop = document.getElementById("modalBackdrop");
+      const modalTitle = document.getElementById("modalTitle");
+      const modalBody = document.getElementById("modalBody");
+
+      function openModal(title, html) {
+        modalTitle.textContent = title;
+        modalBody.innerHTML = html;
+        modalBackdrop.classList.add("is-open");
+        document.body.style.overflow = "hidden";
+      }
+      function closeModal() {
+        modalBackdrop.classList.remove("is-open");
+        document.body.style.overflow = "";
+      }
+      document.getElementById("modalClose").addEventListener("click", closeModal);
+      modalBackdrop.addEventListener("click", (e) => { if (e.target === modalBackdrop) closeModal(); });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModal(); });
+
+      function openCaseModal(p) {
+        openModal(p.title, `
+          ${renderSvgDiagram(p)}
+          <p style="margin:0;color:var(--ink-muted);">${p.caption} <strong>${p.metric}</strong>.</p>
+          <div class="modal-specs">
+            <div class="spec-box"><div class="spec-label">Мощность / источник</div><div class="spec-val">${p.power}</div></div>
+            <div class="spec-box"><div class="spec-label">Рабочая зона</div><div class="spec-val">${p.workArea}</div></div>
+            <div class="spec-box"><div class="spec-label">Срок поставки</div><div class="spec-val">${p.leadTime}</div></div>
+            <div class="spec-box"><div class="spec-label">Категория</div><div class="spec-val">${p.categoryLabel}</div></div>
+          </div>
+          <button class="btn btn-primary" type="button" data-open-inquiry="Запрос КП: ${p.title}">Запросить коммерческое предложение ↗</button>
+        `);
+      }
+
+      document.addEventListener("click", (e) => {
+        const svcBtn = e.target.closest("[data-service-idx]");
+        if (svcBtn) {
+          const s = CATALOG[Number(svcBtn.dataset.serviceIdx)];
+          openModal(s.title, `
+            <p style="margin:0;color:var(--ink-muted);">${s.details}</p>
+            <div class="spec-box"><div class="spec-label">Основные характеристики</div><div class="spec-val">${s.specs}</div></div>
+            <button class="btn btn-primary" type="button" data-open-inquiry="${s.title}" data-category-preset="${s.categoryValue}">Подобрать модель ↗</button>
+          `);
+          return;
+        }
+        const prjBtn = e.target.closest("[data-project-id]");
+        if (prjBtn) {
+          const p = EQUIPMENT_CASES.find((item) => item.id === prjBtn.dataset.projectId);
+          if (p) openCaseModal(p);
+          return;
+        }
+        const revBtn = e.target.closest("[data-review-idx]");
+        if (revBtn) {
+          const r = REVIEWS[Number(revBtn.dataset.reviewIdx)];
+          openModal(`${r.company} (${r.year})`, `
+            <p style="margin:0;color:var(--ink);font-size:1rem;">«${r.letter}»</p>
+            <div class="spec-box"><div class="spec-label">Поставка</div><div class="spec-val">${r.summary}</div></div>
+          `);
+          return;
+        }
+        const inqBtn = e.target.closest("[data-open-inquiry]");
+        if (inqBtn) {
+          closeModal();
+          const preset = inqBtn.getAttribute("data-open-inquiry");
+          const catPreset = inqBtn.getAttribute("data-category-preset");
+          const catSelect = document.getElementById("category");
+          if (catPreset && catSelect) catSelect.value = catPreset;
+          const msg = document.getElementById("message");
+          if (preset && msg && !msg.value) msg.value = preset + ". ";
+          document.getElementById("contacts").scrollIntoView({ behavior: "smooth" });
+          setTimeout(() => document.getElementById("name").focus(), 350);
+        }
+        const docBtn = e.target.closest("[data-doc]");
+        if (docBtn) {
+          const isPrivacy = docBtn.dataset.doc === "privacy";
+          openModal(
+            isPrivacy ? "Политика обработки персональных данных" : "Условия использования сайта",
+            isPrivacy
+              ? "<p style='margin:0;color:var(--ink-muted);'>Компания «Всем Лазер» (vsemlaser.pro) использует контактные данные из формы исключительно для подбора оборудования и обратной связи по заявке. По вопросам удаления данных пишите на vsemlaser@gmail.com.</p>"
+              : "<p style='margin:0;color:var(--ink-muted);'>Характеристики и описания оборудования на сайте vsemlaser.pro носят информационный характер; финальная комплектация, сроки поставки и гарантийные условия фиксируются в договоре.</p>"
+          );
+        }
+      });
+
+      // Copy buttons + toast
+      const toast = document.getElementById("toast");
+      let toastTimer;
+      function showToast(text) {
+        toast.textContent = text;
+        toast.classList.add("is-visible");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove("is-visible"), 2200);
+      }
+      document.querySelectorAll("[data-copy]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const val = btn.dataset.copy;
+          try {
+            await navigator.clipboard.writeText(val);
+          } catch (_) {
+            const ta = document.createElement("textarea");
+            ta.value = val;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            ta.remove();
+          }
+          showToast(`Скопировано: ${val}`);
+        });
+      });
+
+      // Mobile menu
+      const burgerBtn = document.getElementById("burgerBtn");
+      const mobileNav = document.getElementById("mobileNav");
+      burgerBtn.addEventListener("click", () => {
+        const open = mobileNav.classList.toggle("is-open");
+        burgerBtn.setAttribute("aria-expanded", String(open));
+      });
+      mobileNav.querySelectorAll("a, button").forEach((el) => {
+        el.addEventListener("click", () => {
+          mobileNav.classList.remove("is-open");
+          burgerBtn.setAttribute("aria-expanded", "false");
+        });
+      });
+
+      // Active nav highlight on scroll
+      const sections = document.querySelectorAll("main section[id]");
+      const navLinks = document.querySelectorAll("#navList a[data-nav]");
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const id = entry.target.id;
+            navLinks.forEach((a) => a.classList.toggle("is-active", a.dataset.nav === id));
+          }
+        });
+      }, { rootMargin: "-35% 0px -55% 0px" });
+      sections.forEach((sec) => observer.observe(sec));
+
+      // Inquiry form (Formspree-ready + validation + mailto fallback)
+      const form = document.getElementById("inquiryForm");
+      const statusEl = document.getElementById("formStatus");
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const name = document.getElementById("name").value.trim();
+        const contact = document.getElementById("contact").value.trim();
+        const message = document.getElementById("message").value.trim();
+        const consent = document.getElementById("consent").checked;
+
+        document.getElementById("err-name").textContent = name ? "" : "Укажите имя или компанию.";
+        document.getElementById("err-contact").textContent = contact ? "" : "Укажите телефон или email.";
+        document.getElementById("err-message").textContent = message ? "" : "Опишите задачу.";
+        document.getElementById("err-consent").textContent = consent ? "" : "Необходимо согласие на обработку данных.";
+
+        if (!name || !contact || !message || !consent) return;
+
+        const endpoint = (form.dataset.formspree || "").trim();
+        const payload = {
+          name,
+          contact,
+          category: document.getElementById("category").value,
+          material: document.getElementById("material").value.trim(),
+          message
+        };
+
+        if (endpoint) {
+          try {
+            const res = await fetch(endpoint, {
+              method: "POST",
+              headers: { "Content-Type": "application/json", "Accept": "application/json" },
+              body: JSON.stringify(payload)
+            });
+            if (!res.ok) throw new Error("Formspree error");
+            statusEl.className = "form-status is-visible is-ok";
+            statusEl.textContent = "Заявка отправлена. Свяжемся с вами для подбора оборудования.";
+            form.reset();
+            return;
+          } catch (_) {
+            statusEl.className = "form-status is-visible is-warn";
+            statusEl.textContent = "Не удалось отправить через Formspree. Используйте кнопку «Написать на почту» или позвоните +7 926 000-80-18.";
+            return;
+          }
+        }
+
+        const subject = encodeURIComponent(`Подбор оборудования Всем Лазер: ${payload.category}`);
+        const body = encodeURIComponent(
+          `Имя/компания: ${name}\nКонтакт: ${contact}\nКатегория: ${payload.category}\nМатериал/объём: ${payload.material || "не указано"}\n\nЗадача:\n${message}`
+        );
+        document.getElementById("mailtoFallback").href = `mailto:vsemlaser@gmail.com?subject=${subject}&body=${body}`;
+        statusEl.className = "form-status is-visible is-ok";
+        statusEl.textContent = "Заявка проверена и готова к отправке на vsemlaser@gmail.com (для автоматической доставки на GitHub Pages укажите endpoint Formspree в data-formspree).";
+        showToast("Заявка готова к отправке");
+      });
+
+      // Cookie banner & preferences
+      const cookieBanner = document.getElementById("cookieBanner");
+      const COOKIE_KEY = "vsemlaser_cookie_consent";
+      if (!localStorage.getItem(COOKIE_KEY)) {
+        cookieBanner.classList.add("is-open");
+      }
+      function setCookieConsent(val) {
+        localStorage.setItem(COOKIE_KEY, val);
+        cookieBanner.classList.remove("is-open");
+        showToast(val === "accepted" ? "Cookie приняты" : "Cookie отклонены");
+      }
+      document.getElementById("cookieAccept").addEventListener("click", () => setCookieConsent("accepted"));
+      document.getElementById("cookieReject").addEventListener("click", () => setCookieConsent("rejected"));
+      function openCookieModal() {
+        const current = localStorage.getItem(COOKIE_KEY) || "unset";
+        openModal("Настройки cookie", `
+          <p style="margin:0;color:var(--ink-muted);">Текущий статус: <strong>${current}</strong>. Вы можете изменить согласие в любое время.</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button class="btn btn-primary" type="button" id="modalCookieAccept">Принять все</button>
+            <button class="btn btn-secondary" type="button" id="modalCookieReject">Только необходимые</button>
+          </div>
+        `);
+        document.getElementById("modalCookieAccept").addEventListener("click", () => { setCookieConsent("accepted"); closeModal(); });
+        document.getElementById("modalCookieReject").addEventListener("click", () => { setCookieConsent("rejected"); closeModal(); });
+      }
+      document.getElementById("cookiePrefsBtn").addEventListener("click", openCookieModal);
+      document.getElementById("openCookiePrefs").addEventListener("click", openCookieModal);
+    })();
+  </script>
+</body>
+</html>
