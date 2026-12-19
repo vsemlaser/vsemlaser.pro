@@ -1434,26 +1434,28 @@
       ];
 
       const REVIEWS = [
-        {
-          company: "ООО «ПромМет»",
-          year: "2025",
-          summary: "Поставка ручного сварочного комплекса 3-в-1 2000 Вт с обучением операторов.",
-          letter: "Перевели участок тонкостенной нержавейки с TIG на лазерную сварку от «Всем Лазер». Скорость сборки выросла втрое, пропали поводки и необходимость долгой зачистки швов."
-        },
-        {
-          company: "НПК «ЭлектроПрибор»",
-      function renderEquipmentMedia(item) {
-        const fallbackSvg = encodeURIComponent(`
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400">
-            <rect width="640" height="400" fill="#141413"/>
-            <rect x="40" y="40" width="560" height="320" rx="12" fill="none" stroke="${item.accent}" stroke-opacity="0.45" stroke-width="2"/>
-            <text x="320" y="190" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="22" font-weight="600">${item.title}</text>
-            <text x="320" y="226" text-anchor="middle" fill="#a8a8a2" font-family="JetBrains Mono, monospace" font-size="13">${item.image}</text>
-          </svg>
-        `.trim());
-        return `<img class="showcase-img" src="${item.image}" alt="${item.title}" loading="lazy" onerror="this.onerror=null;this.src='data:image/svg+xml;charset=utf-8,${fallbackSvg}';" />`;
-      }
-      ];
+  {
+    company: "ООО «ПромМеть»",
+    year: "2025",
+    summary: "Поставка ручного сварочного комплекса 3-в-1 2000 Вт с обучением операторов.",
+    letter: "Перевели участок тонкостенной нержавейки с TIG на лазерную сварку от «Всем Лазер»."
+  },
+  {
+    company: "НПК «Электроприбор»",
+    year: "2025",
+    summary: "Поставка и пусконаладка волоконного маркера MOPA.",
+    letter: "Стабильная маркировка шильдов и корпусов без брака."
+  }
+];
+function renderEquipmentMedia(item) {
+  const fallbackSvg = encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480">` +
+    `<rect width="640" height="480" fill="#141413"/>` +
+    `<text x="320" y="235" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="20">${item.title || ""}</text>` +
+    `</svg>`
+  );
+  return `<img src="${item.image}" alt="${item.title || ""}" loading="lazy" onerror="this.onerror=null;this.src='data:image/svg+xml;charset=utf-8,${fallbackSvg}';">`;
+}
 
       function renderSvgDiagram(item) {
         let graphic = "";
