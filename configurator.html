@@ -1,0 +1,6216 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover">
+
+<title>ВСЕМ ЛАЗЕР — Мир лазерных технологий 4.2</title>
+
+<meta name="theme-color" content="#83ddff">
+
+<meta name="description"
+      content="ВСЕМ ЛАЗЕР — лазерное оборудование, робототехника, автоматизация и интерактивный конфигуратор станков.">
+
+<style>
+/* =========================================================
+   ВСЕМ ЛАЗЕР 4.2
+========================================================= */
+
+:root{
+    --ink:#103e50;
+    --accent:#00e5be;
+    --deep:#083b44;
+    --glass:rgba(255,255,255,.94);
+    --shadow:0 12px 30px #144d7130;
+}
+
+*{
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    margin:0;
+    font-family:Arial,Helvetica,sans-serif;
+    background:#88ddff;
+    color:var(--ink);
+    overflow-x:hidden;
+}
+
+button,input,textarea,select{
+    font:inherit;
+}
+
+button{
+    border:0;
+    cursor:pointer;
+    font-weight:700;
+    color:inherit;
+    transition:
+        transform .2s,
+        background .2s,
+        box-shadow .2s;
+}
+
+button:hover{
+    transform:translateY(-3px);
+}
+
+button:active{
+    transform:translateY(1px);
+}
+
+button:disabled{
+    opacity:.55;
+    cursor:default;
+    transform:none;
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+a:focus-visible{
+    outline:3px solid #008bb0;
+    outline-offset:4px;
+}
+
+[hidden]{
+    display:none!important;
+}
+
+a{
+    text-decoration:none;
+    color:inherit;
+}
+
+#land{
+    position:fixed;
+    inset:0;
+    width:100%;
+    height:100%;
+    z-index:0;
+    pointer-events:none;
+}
+
+header,main,footer{
+    position:relative;
+    z-index:1;
+}
+
+header{
+    width:min(1500px,94%);
+    margin:20px auto;
+    padding:17px 26px;
+    background:var(--glass);
+    border:2px solid #ffffffc0;
+    border-radius:27px;
+    box-shadow:var(--shadow);
+    backdrop-filter:blur(15px);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    font-size:24px;
+    font-weight:1000;
+    letter-spacing:-1px;
+    white-space:nowrap;
+}
+
+.diamond{
+    width:34px;
+    height:34px;
+    background:linear-gradient(135deg,#00f2d3,#009f96);
+    border-radius:9px;
+    transform:rotate(45deg);
+    box-shadow:3px 3px 0 #007e78;
+    display:grid;
+    place-items:center;
+}
+
+.diamond:after{
+    content:"";
+    width:13px;
+    height:13px;
+    border:3px solid white;
+    border-radius:3px;
+}
+
+nav{
+    display:flex;
+    gap:24px;
+    align-items:center;
+    font-weight:700;
+    font-size:14px;
+}
+
+nav a:hover{
+    color:#009d84;
+}
+
+.phone{
+    font-weight:900;
+    white-space:nowrap;
+}
+
+main{
+    width:min(1550px,96%);
+    margin:auto;
+}
+
+.hero{
+    text-align:center;
+    padding:12px 5px 0;
+}
+
+.badge{
+    display:inline-block;
+    padding:9px 17px;
+    border-radius:30px;
+    background:#ffffffc0;
+    font-size:11px;
+    font-weight:900;
+    letter-spacing:2px;
+}
+
+h1{
+    margin:16px 0 12px;
+    font-size:clamp(32px,4.7vw,77px);
+    font-weight:1000;
+    letter-spacing:-2px;
+    line-height:1;
+    color:#fff;
+    text-shadow:
+        0 5px 0 #1677a4,
+        0 9px 16px #00496a44;
+}
+
+.hero p{
+    margin:14px 0;
+    font-size:clamp(15px,1.45vw,23px);
+    font-weight:700;
+}
+
+.primary{
+    background:linear-gradient(#34f9d9,#00d7b4);
+    color:#063e39;
+    padding:16px 22px;
+    border-radius:17px;
+    box-shadow:0 5px 0 #009d84;
+    font-weight:900;
+}
+
+.primary:hover{
+    box-shadow:0 7px 0 #009d84,0 0 25px #00ffbc60;
+}
+
+.secondary{
+    background:white;
+    padding:14px 19px;
+    border-radius:16px;
+    box-shadow:0 4px 0 #245a6730;
+}
+
+/* =========================================================
+   КРУГОВАЯ ВИТРИНА
+========================================================= */
+
+.showcase{
+    width:100%;
+    max-width:1450px;
+    margin:auto;
+}
+
+#catalog{
+    --unit:clamp(260px,29vw,365px);
+
+    position:relative;
+    width:100%;
+    height:calc(var(--unit) * 1.8);
+    margin:auto;
+    overflow:clip;
+    isolation:isolate;
+    touch-action:pan-y;
+}
+
+#catalog:before{
+    content:"";
+    position:absolute;
+    width:73%;
+    height:48%;
+    left:13.5%;
+    top:29%;
+    border:3px dashed #e1fff0da;
+    border-radius:50%;
+    background:radial-gradient(
+        ellipse,
+        #b7ffdf15,
+        #00ffe12a
+    );
+    box-shadow:
+        0 0 20px #00ffde70,
+        inset 0 0 24px #00ffde50;
+    pointer-events:none;
+}
+
+#catalog:after{
+    content:"";
+    position:absolute;
+    left:19%;
+    width:62%;
+    top:34%;
+    height:38%;
+    border:2px solid #ffffff70;
+    border-radius:50%;
+    pointer-events:none;
+}
+
+.card{
+    position:absolute;
+    left:50%;
+    top:0;
+    margin-left:calc(var(--unit) * -.5);
+    width:var(--unit);
+    height:var(--unit);
+    transform-origin:center;
+    will-change:transform;
+    text-align:center;
+}
+
+.slot{
+    position:relative;
+    width:100%;
+    height:100%;
+    cursor:grab;
+    user-select:none;
+    touch-action:pan-y;
+}
+
+.slot:active{
+    cursor:grabbing;
+}
+
+.slot canvas{
+    display:block;
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+}
+
+.slot:before{
+    content:"";
+    position:absolute;
+    width:78%;
+    height:16%;
+    left:11%;
+    bottom:8%;
+    border-radius:50%;
+    background:radial-gradient(
+        ellipse,
+        #18442988,
+        transparent 70%
+    );
+}
+
+.slot:after{
+    content:"";
+    position:absolute;
+    width:72%;
+    height:13%;
+    left:14%;
+    bottom:11%;
+    border-radius:50%;
+    border:3px solid #bcfff8;
+    box-shadow:
+        0 0 15px #00ffea,
+        inset 0 0 18px #00ffde;
+    pointer-events:none;
+    z-index:-1;
+}
+
+.card.front .slot:after{
+    border-color:white;
+    box-shadow:
+        0 0 15px white,
+        0 0 35px #00fff2,
+        0 0 60px #00ffd580,
+        inset 0 0 24px #00ffcb;
+}
+
+.number{
+    position:absolute;
+    top:0;
+    left:50%;
+    transform:translateX(-50%);
+    background:#ffffffed;
+    border:2px solid white;
+    padding:7px 14px;
+    border-radius:16px;
+    box-shadow:0 4px 12px #144d7129;
+    font-size:14px;
+    font-weight:900;
+    z-index:2;
+    pointer-events:none;
+}
+
+.card.front .number{
+    background:#103e50;
+    color:white;
+    border-color:#00ffda;
+}
+
+.model-label{
+    position:absolute;
+    left:50%;
+    bottom:0;
+    transform:translateX(-50%);
+    width:max-content;
+    max-width:100%;
+    padding:11px 17px;
+    border-radius:17px;
+    background:#ffffffef;
+    border:2px solid white;
+    box-shadow:0 5px 0 #008b7a60;
+    font-size:15px;
+    font-weight:900;
+    z-index:3;
+}
+
+.model-label:hover{
+    transform:translateX(-50%) translateY(-3px);
+    background:#c0fff0;
+}
+
+.card.front .model-label{
+    background:#21f3cd;
+    box-shadow:0 5px 0 #008e78;
+}
+
+.orbit-panel{
+    width:min(650px,96%);
+    margin:8px auto 18px;
+    padding:21px;
+    background:var(--glass);
+    border:2px solid white;
+    border-radius:30px;
+    backdrop-filter:blur(15px);
+    box-shadow:0 8px 0 #397c5935,var(--shadow);
+    text-align:center;
+}
+
+.orbit-panel h2{
+    font-size:clamp(24px,2.6vw,39px);
+    margin:0 0 7px;
+    font-weight:1000;
+    letter-spacing:-1px;
+}
+
+.orbit-panel p{
+    color:#527681;
+    font-size:15px;
+    margin:0 0 17px;
+    font-weight:700;
+}
+
+.orbit-buttons{
+    display:flex;
+    gap:17px;
+    align-items:center;
+    justify-content:center;
+}
+
+.arrow{
+    width:55px;
+    height:55px;
+    flex-shrink:0;
+    border-radius:50%;
+    font-size:30px;
+    background:#e4f4f7;
+    box-shadow:0 5px 0 #99cdd3;
+}
+
+.arrow:hover{
+    background:#a7ffeb;
+}
+
+#chooseProduct{
+    min-width:240px;
+    font-size:18px;
+}
+
+#dots{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:11px;
+    margin:21px auto 13px;
+}
+
+.dot{
+    padding:0;
+    background:#c0d6dc;
+    width:13px;
+    height:13px;
+    border-radius:50%;
+}
+
+.dot.active{
+    width:36px;
+    border-radius:20px;
+    background:#00cfae;
+    box-shadow:0 0 11px #00ebc7;
+}
+
+#orbitToggle{
+    padding:10px 20px;
+    border-radius:20px;
+    background:#e4f3f5;
+    font-size:13px;
+}
+
+.tips{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:13px;
+    margin:22px auto;
+}
+
+.tips span{
+    background:#ffffffdf;
+    padding:13px 18px;
+    border-radius:22px;
+    font-size:14px;
+    font-weight:700;
+}
+
+/* =========================================================
+   КОНФИГУРАТОР
+========================================================= */
+
+#config{
+    width:min(1350px,100%);
+    margin:25px auto;
+}
+
+.configure{
+    display:grid;
+    grid-template-columns:minmax(0,1.15fr) minmax(350px,1fr);
+    gap:25px;
+    margin-top:20px;
+    align-items:start;
+}
+
+.preview{
+    text-align:center;
+    position:sticky;
+    top:10px;
+    min-width:0;
+}
+
+.preview h2{
+    color:white;
+    font-size:clamp(28px,3vw,49px);
+    margin:12px 0;
+    font-weight:1000;
+    text-shadow:0 4px 0 #156b93;
+}
+
+#large{
+    height:clamp(360px,57vh,680px);
+    touch-action:none;
+}
+
+.controls{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:9px;
+    margin:10px 0;
+}
+
+.controls button{
+    background:white;
+    padding:13px 17px;
+    box-shadow:0 4px 0 #1c695e40;
+    border-radius:16px;
+}
+
+#demo{
+    background:#29f1ce;
+}
+
+.hint{
+    display:inline-block;
+    padding:11px 17px;
+    background:#ffffffda;
+    border-radius:25px;
+    font-size:13px;
+    font-weight:bold;
+    margin:12px 0;
+}
+
+.panel{
+    padding:25px;
+    background:var(--glass);
+    border:2px solid white;
+    border-radius:30px;
+    box-shadow:var(--shadow);
+    backdrop-filter:blur(12px);
+}
+
+.panel h3{
+    margin:0 0 22px;
+    font-size:25px;
+    font-weight:900;
+}
+
+.option{
+    margin-bottom:23px;
+}
+
+.option-title{
+    font-size:15px;
+    font-weight:900;
+    margin-bottom:10px;
+}
+
+.choices{
+    display:flex;
+    gap:9px;
+    flex-wrap:wrap;
+}
+
+.choice{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    padding:12px 14px;
+    background:white;
+    border:2px solid #d7e5e9;
+    border-radius:15px;
+    cursor:pointer;
+    font-size:14px;
+    font-weight:700;
+}
+
+.choice.selected{
+    border-color:#00c9aa;
+    background:#d5fff5;
+    box-shadow:0 3px 0 #00b89a35;
+}
+
+.choice input{
+    width:17px;
+    height:17px;
+    margin:0;
+    accent-color:#00a88e;
+    flex-shrink:0;
+}
+
+.lenses{
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+}
+
+.lenses .choice{
+    justify-content:center;
+    font-size:13px;
+    padding:11px 4px;
+}
+
+.note{
+    font-size:13px;
+    color:#536e79;
+    line-height:1.55;
+    margin:12px 0;
+}
+
+.summary{
+    background:#e5f3f5;
+    border-radius:19px;
+    padding:18px;
+    margin-top:20px;
+}
+
+.summary h4{
+    margin:0 0 13px;
+    font-size:18px;
+}
+
+.row{
+    display:flex;
+    justify-content:space-between;
+    gap:12px;
+    font-size:14px;
+    padding:9px 0;
+    border-bottom:1px solid #b6d7dd;
+}
+
+.row b{
+    text-align:right;
+    overflow-wrap:anywhere;
+}
+
+#cost{
+    width:100%;
+    margin:18px 0 5px;
+    font-size:17px;
+}
+
+/* =========================================================
+   ПРОЕКТЫ И ОТЗЫВЫ
+========================================================= */
+
+.content-section{
+    width:min(1400px,96%);
+    margin:75px auto 45px;
+    padding:38px;
+    background:var(--glass);
+    border:2px solid white;
+    border-radius:38px;
+    box-shadow:0 16px 45px #13583635;
+    backdrop-filter:blur(15px);
+    scroll-margin-top:25px;
+}
+
+.section-heading{
+    text-align:center;
+    margin-bottom:32px;
+}
+
+.section-heading h2{
+    font-size:clamp(30px,4vw,55px);
+    font-weight:1000;
+    letter-spacing:-1.5px;
+    margin:13px 0;
+}
+
+.section-heading p{
+    color:#537582;
+    max-width:760px;
+    margin:8px auto;
+    font-size:17px;
+    line-height:1.5;
+}
+
+.section-badge{
+    display:inline-block;
+    padding:9px 17px;
+    border-radius:30px;
+    font-size:11px;
+    font-weight:900;
+    color:#007762;
+    letter-spacing:2px;
+    background:#d2fff4;
+}
+
+.projects-grid,
+.reviews-grid{
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:22px;
+}
+
+.project-card,
+.review-card{
+    background:white;
+    border:2px solid #deedf0;
+    box-shadow:0 8px 24px #15516713;
+    border-radius:25px;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    transition:transform .3s,box-shadow .3s;
+}
+
+.project-card:hover,
+.review-card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 15px 32px #008e7a30;
+}
+
+.project-photo{
+    width:100%;
+    aspect-ratio:4/3;
+    position:relative;
+    overflow:hidden;
+    padding:0;
+    display:grid;
+    place-items:center;
+    background:
+        radial-gradient(circle at 30% 20%,#23788b,transparent 65%),
+        linear-gradient(145deg,#164b65,#0b2638);
+}
+
+.project-photo:hover{
+    transform:none;
+}
+
+.project-photo:disabled{
+    opacity:1;
+}
+
+.project-photo img{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:transform .5s;
+}
+
+.project-photo:hover img{
+    transform:scale(1.08);
+}
+
+.placeholder{
+    color:#c0fff4;
+    text-align:center;
+    padding:25px;
+    font-size:15px;
+    line-height:1.5;
+}
+
+.placeholder b{
+    font-size:68px;
+    display:block;
+    margin-bottom:15px;
+}
+
+.photo-zoom{
+    position:absolute;
+    right:12px;
+    bottom:12px;
+    padding:10px 14px;
+    border-radius:15px;
+    background:#062b3acc;
+    color:white;
+    font-size:13px;
+}
+
+.project-info{
+    padding:23px;
+    display:flex;
+    flex-direction:column;
+    flex:1;
+    align-items:flex-start;
+}
+
+.project-info h3{
+    margin:13px 0;
+    font-size:23px;
+    font-weight:900;
+    line-height:1.2;
+}
+
+.project-info p{
+    font-size:15px;
+    line-height:1.65;
+    color:#557681;
+    margin:0 0 20px;
+    flex:1;
+}
+
+.project-tag{
+    background:#d9fff4;
+    color:#007861;
+    padding:7px 12px;
+    border-radius:18px;
+    font-size:11px;
+    font-weight:900;
+}
+
+.project-contact{
+    width:100%;
+    padding:14px;
+    background:#e7f6f6;
+    color:#006e61;
+    border-radius:16px;
+}
+
+.project-contact:hover{
+    background:#a9ffe9;
+}
+
+.review-card{
+    padding:24px;
+}
+
+.review-top{
+    display:flex;
+    gap:14px;
+    align-items:center;
+    margin-bottom:18px;
+}
+
+.company-logo{
+    width:60px;
+    height:60px;
+    flex-shrink:0;
+    background:#e3faf5;
+    display:grid;
+    place-items:center;
+    border-radius:16px;
+    color:#007968;
+    font-weight:900;
+    font-size:22px;
+    overflow:hidden;
+}
+
+.company-logo img{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+}
+
+.review-company{
+    font-size:19px;
+    font-weight:900;
+    margin:0;
+}
+
+.review-position{
+    margin-top:6px;
+    color:#6b8790;
+    font-size:13px;
+}
+
+.stars{
+    color:#ffb317;
+    font-size:23px;
+    letter-spacing:3px;
+}
+
+.review-text{
+    margin:17px 0;
+    color:#385d69;
+    font-size:16px;
+    line-height:1.7;
+    flex:1;
+    white-space:pre-line;
+}
+
+.review-author{
+    border-top:1px solid #dcebed;
+    padding-top:15px;
+    font-size:14px;
+    font-weight:700;
+}
+
+.review-empty{
+    grid-column:1/-1;
+    text-align:center;
+    border:2px dashed #94d7c8;
+    background:#f0f9f8;
+    border-radius:22px;
+    padding:30px;
+    color:#527a80;
+    line-height:1.7;
+}
+
+.review-request{
+    margin:30px auto 10px;
+    text-align:center;
+}
+
+/* Просмотр фотографий */
+
+#photoViewer{
+    position:fixed;
+    inset:0;
+    border:0;
+    padding:20px;
+    background:#031a26f2;
+    color:white;
+    width:100%;
+    height:100%;
+    max-width:none;
+    max-height:none;
+    margin:0;
+}
+
+#photoViewer[open]{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    gap:17px;
+}
+
+#photoViewer::backdrop{
+    background:#031a26ee;
+}
+
+#photoImage{
+    max-width:94vw;
+    max-height:80dvh;
+    border-radius:17px;
+    object-fit:contain;
+}
+
+#photoCaption{
+    text-align:center;
+    font-size:18px;
+    font-weight:bold;
+}
+
+#photoClose{
+    position:absolute;
+    top:20px;
+    right:20px;
+    width:50px;
+    height:50px;
+    border-radius:50%;
+    background:#ffffff25;
+    color:white;
+    font-size:30px;
+}
+
+/* =========================================================
+   КОНТАКТЫ
+========================================================= */
+
+.contacts{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:center;
+    gap:15px;
+}
+
+.contacts a{
+    border-radius:18px;
+    padding:17px 24px;
+    background:#d8fff4;
+    font-weight:900;
+}
+
+.contacts a:hover{
+    background:#9dffe4;
+}
+
+footer{
+    text-align:center;
+    font-size:13px;
+    font-weight:700;
+    padding:25px 90px 45px 15px;
+}
+
+footer span{
+    display:inline-block;
+    background:#ffffffde;
+    padding:10px 16px;
+    border-radius:16px;
+}
+
+/* =========================================================
+   ЧАТ
+========================================================= */
+
+#chatToggle{
+    position:fixed;
+    z-index:30;
+    right:23px;
+    bottom:23px;
+    height:66px;
+    min-width:66px;
+    border-radius:35px;
+    padding:0 23px;
+    color:#003e37;
+    font-size:17px;
+    background:linear-gradient(#39ffdf,#00d6b2);
+    box-shadow:0 6px 0 #008e7a,0 6px 35px #005d7040;
+}
+
+#unread{
+    position:absolute;
+    top:-5px;
+    right:-4px;
+    color:white;
+    background:#ff4848;
+    border-radius:20px;
+    padding:5px 9px;
+    font-size:12px;
+}
+
+#chat{
+    position:fixed;
+    z-index:40;
+    right:20px;
+    bottom:105px;
+    width:min(410px,calc(100% - 24px));
+    max-height:calc(100dvh - 120px);
+    overflow:auto;
+    background:#0b2431;
+    border:1px solid #ffffff33;
+    border-radius:25px;
+    color:white;
+    padding:18px;
+    box-shadow:0 20px 70px #001d3b60;
+}
+
+.chat-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:14px;
+    gap:10px;
+}
+
+.chat-head strong{
+    font-size:19px;
+}
+
+.chat-head small{
+    display:block;
+    margin-top:6px;
+    color:#6cf8dc;
+}
+
+#closeChat{
+    border-radius:12px;
+    font-size:22px;
+    color:white;
+    background:#ffffff15;
+    padding:7px 12px;
+}
+
+#chat input,
+#chat textarea{
+    width:100%;
+    background:#173543;
+    color:white;
+    border:1px solid #ffffff28;
+    border-radius:14px;
+    padding:13px;
+    margin:6px 0;
+    resize:vertical;
+}
+
+#chat textarea{
+    min-height:95px;
+}
+
+#chat input::placeholder,
+#chat textarea::placeholder{
+    color:#acc4ce;
+}
+
+#chat .primary{
+    width:100%;
+    margin:9px 0;
+}
+
+.chat-link{
+    background:none;
+    color:#90dace;
+    padding:10px;
+    width:100%;
+    font-size:13px;
+}
+
+#messages{
+    height:clamp(140px,32dvh,320px);
+    overflow:auto;
+    padding:5px;
+}
+
+.bubble{
+    width:fit-content;
+    max-width:90%;
+    background:#204253;
+    padding:11px 13px;
+    margin:8px 0;
+    border-radius:15px 15px 15px 3px;
+    font-size:14px;
+    white-space:pre-wrap;
+    overflow-wrap:anywhere;
+}
+
+.bubble.client{
+    margin-left:auto;
+    background:#37efd0;
+    color:#04382e;
+    border-radius:15px 15px 3px 15px;
+}
+
+.bubble small{
+    display:block;
+    font-size:11px;
+    margin-top:7px;
+    opacity:.75;
+}
+
+#status,
+#localNotice{
+    margin-top:10px;
+    font-size:12px;
+    line-height:1.5;
+    color:#9fdace;
+}
+
+#localNotice{
+    color:#ffd47a;
+}
+
+#warning{
+    position:relative;
+    z-index:5;
+    background:#fff0bf;
+    padding:15px;
+    text-align:center;
+}
+
+/* =========================================================
+   МОБИЛЬНАЯ ВЕРСИЯ
+========================================================= */
+
+@media(max-width:1100px){
+
+    nav{
+        gap:13px;
+        font-size:13px;
+    }
+
+    .logo{
+        font-size:21px;
+    }
+}
+
+@media(max-width:900px){
+
+    header{
+        flex-wrap:wrap;
+    }
+
+    nav{
+        width:100%;
+        order:3;
+        justify-content:center;
+        flex-wrap:wrap;
+    }
+
+    #catalog{
+        --unit:min(41vw,320px);
+    }
+
+    .configure{
+        grid-template-columns:1fr;
+    }
+
+    .preview{
+        position:relative;
+        top:auto;
+    }
+
+    #large{
+        height:420px;
+    }
+
+    .projects-grid,
+    .reviews-grid{
+        grid-template-columns:repeat(2,minmax(0,1fr));
+    }
+
+    .content-section{
+        padding:25px;
+    }
+}
+
+@media(max-width:600px){
+
+    header{
+        margin:12px auto;
+        padding:14px;
+        gap:14px;
+    }
+
+    .logo{
+        font-size:17px;
+        gap:10px;
+    }
+
+    .diamond{
+        width:25px;
+        height:25px;
+    }
+
+    .diamond:after{
+        width:8px;
+        height:8px;
+    }
+
+    .phone{
+        font-size:12px;
+    }
+
+    nav{
+        font-size:12px;
+        gap:12px;
+    }
+
+    .hero{
+        padding-top:8px;
+    }
+
+    h1{
+        font-size:35px;
+    }
+
+    #catalog{
+        --unit:53vw;
+    }
+
+    .number{
+        font-size:10px;
+        padding:5px 9px;
+    }
+
+    .model-label{
+        font-size:11px;
+        padding:8px 10px;
+    }
+
+    .orbit-panel{
+        padding:17px 12px;
+        border-radius:23px;
+    }
+
+    .orbit-buttons{
+        gap:10px;
+    }
+
+    .arrow{
+        width:44px;
+        height:44px;
+        font-size:24px;
+    }
+
+    #chooseProduct{
+        min-width:0;
+        font-size:15px;
+        padding:14px 15px;
+    }
+
+    .tips{
+        gap:7px;
+    }
+
+    .tips span{
+        padding:10px 12px;
+        font-size:12px;
+    }
+
+    .panel{
+        padding:18px;
+    }
+
+    .lenses{
+        grid-template-columns:repeat(2,minmax(0,1fr));
+    }
+
+    #large{
+        height:340px;
+    }
+
+    .controls button{
+        font-size:13px;
+        padding:12px;
+    }
+
+    .content-section{
+        margin:45px auto 25px;
+        padding:17px;
+        border-radius:25px;
+        width:98%;
+    }
+
+    .projects-grid,
+    .reviews-grid{
+        grid-template-columns:1fr;
+        gap:18px;
+    }
+
+    .section-heading h2{
+        font-size:31px;
+    }
+
+    .section-heading p{
+        font-size:14px;
+    }
+
+    .project-info{
+        padding:18px;
+    }
+
+    #chatToggle{
+        right:14px;
+        bottom:16px;
+        height:57px;
+        font-size:15px;
+    }
+
+    #chat{
+        right:12px;
+        bottom:88px;
+        max-height:calc(100dvh - 100px);
+    }
+}
+
+@media(max-width:390px){
+
+    .logo{
+        font-size:15px;
+    }
+
+    .phone{
+        font-size:11px;
+    }
+
+    nav{
+        gap:9px;
+        font-size:11px;
+    }
+
+    h1{
+        font-size:31px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce){
+
+    *{
+        animation:none!important;
+        transition:none!important;
+        scroll-behavior:auto!important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="land" aria-hidden="true"></canvas>
+
+<header>
+
+    <a href="#" class="logo" id="home">
+        <span class="diamond"></span>
+        ВСЕМ ЛАЗЕР
+    </a>
+
+    <nav>
+
+        <a href="#catalog" data-section="catalog">
+            Оборудование
+        </a>
+
+        <a href="#projects" data-section="projects">
+            Наши проекты
+        </a>
+
+        <a href="#reviews" data-section="reviews">
+            Отзывы
+        </a>
+
+        <a href="#contacts" data-section="contacts">
+            Контакты
+        </a>
+
+    </nav>
+
+    <a class="phone" href="tel:+79260008018">
+        +7 (926) 000-80-18
+    </a>
+
+</header>
+
+<div id="warning" hidden role="alert"></div>
+
+<main>
+
+<!-- ======================================================
+     ГЛАВНАЯ СТРАНИЦА
+======================================================= -->
+
+<section id="world">
+
+    <div class="hero">
+
+        <div class="badge">
+            ИНТЕРАКТИВНАЯ 3D-ВИТРИНА
+        </div>
+
+        <h1>СОЗДАЙ СВОЙ СТАНОК</h1>
+
+        <p>
+            Выберите оборудование и соберите
+            свою комплектацию
+        </p>
+
+    </div>
+
+    <div class="showcase">
+
+        <div id="catalog"></div>
+
+        <div class="orbit-panel">
+
+            <h2 id="orbitName">Лазерный маркер</h2>
+
+            <p id="orbitDescription">JPT MOPA M7 / UV</p>
+
+            <div class="orbit-buttons">
+
+                <button
+                    class="arrow"
+                    id="prev"
+                    aria-label="Предыдущий станок">
+                    ‹
+                </button>
+
+                <button class="primary" id="chooseProduct">
+                    Настроить станок →
+                </button>
+
+                <button
+                    class="arrow"
+                    id="next"
+                    aria-label="Следующий станок">
+                    ›
+                </button>
+
+            </div>
+
+            <div id="dots"></div>
+
+            <button id="orbitToggle">
+                ❚❚ Остановить вращение
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="tips">
+
+        <span>↻ Вращайте оборудование</span>
+
+        <span>☝ Выберите станок</span>
+
+        <span>⚙ Соберите комплектацию</span>
+
+        <span>💬 Получите расчёт стоимости</span>
+
+    </div>
+
+    <!-- ПРОЕКТЫ -->
+
+    <section class="content-section" id="projects">
+
+        <div class="section-heading">
+
+            <div class="section-badge">
+                СОБСТВЕННЫЕ РАЗРАБОТКИ
+            </div>
+
+            <h2>НАШИ ПРОЕКТЫ</h2>
+
+            <p>
+                Робототехника, лазерные технологии
+                и автоматизация производственных процессов.
+            </p>
+
+        </div>
+
+        <div class="projects-grid" id="projectsGrid"></div>
+
+    </section>
+
+    <!-- ОТЗЫВЫ -->
+
+    <section class="content-section" id="reviews">
+
+        <div class="section-heading">
+
+            <div class="section-badge">
+                ОБРАТНАЯ СВЯЗЬ
+            </div>
+
+            <h2>ОТЗЫВЫ О ВСЕМЛАЗЕР</h2>
+
+            <p>
+                Мнения компаний о нашем оборудовании,
+                разработках и сотрудничестве.
+            </p>
+
+        </div>
+
+        <div class="reviews-grid" id="reviewsGrid"></div>
+
+        <div class="review-request">
+
+            <button class="primary" id="leaveReview">
+                ✍ Оставить отзыв
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- КОНТАКТЫ -->
+
+    <section class="content-section" id="contacts">
+
+        <div class="section-heading">
+
+            <div class="section-badge">
+                СВЯЗАТЬСЯ С НАМИ
+            </div>
+
+            <h2>КОНТАКТЫ</h2>
+
+            <p>
+                Подберём оборудование и обсудим вашу задачу.
+            </p>
+
+        </div>
+
+        <div class="contacts">
+
+            <a href="tel:+79260008018">
+                ☎ +7 (926) 000-80-18
+            </a>
+
+            <a href="mailto:vsemlaser@gmail.com">
+                ✉ vsemlaser@gmail.com
+            </a>
+
+            <button class="primary" id="contactChat">
+                💬 Написать менеджеру
+            </button>
+
+        </div>
+
+    </section>
+
+</section>
+
+<!-- ======================================================
+     КОНФИГУРАТОР
+======================================================= -->
+
+<section id="config" hidden>
+
+    <button class="secondary" id="back">
+        ← Вернуться на поляну
+    </button>
+
+    <div class="configure">
+
+        <div class="preview">
+
+            <h2 id="modelTitle"></h2>
+
+            <div id="large" class="slot"></div>
+
+            <div class="controls">
+
+                <button id="minus" aria-label="Уменьшить">
+                    −
+                </button>
+
+                <button id="reset">
+                    ↻ Исходный вид
+                </button>
+
+                <button id="plus" aria-label="Увеличить">
+                    +
+                </button>
+
+                <button id="demo">
+                    ▶ Демонстрация
+                </button>
+
+            </div>
+
+            <div class="hint">
+                Вращайте модель мышью или пальцем
+            </div>
+
+        </div>
+
+        <div class="panel">
+
+            <h3>Соберите комплектацию</h3>
+
+            <div id="options"></div>
+
+            <div class="summary">
+
+                <h4>Ваша комплектация</h4>
+
+                <div id="summary"></div>
+
+            </div>
+
+            <p class="note" id="configNote"></p>
+
+            <button class="primary" id="cost">
+                💬 Получить стоимость
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+<!-- ФОТОГРАФИИ -->
+
+<dialog id="photoViewer">
+
+    <button id="photoClose" aria-label="Закрыть">
+        ×
+    </button>
+
+    <img id="photoImage" alt="Фотография проекта">
+
+    <div id="photoCaption"></div>
+
+</dialog>
+
+<footer>
+
+    <span>
+        © 2026 ВСЕМ ЛАЗЕР · Мир технологий 4.2
+    </span>
+
+</footer>
+
+<!-- ======================================================
+     ЧАТ
+======================================================= -->
+
+<button id="chatToggle">
+
+    💬 Поддержка
+
+    <span id="unread" hidden>0</span>
+
+</button>
+
+<aside id="chat" hidden aria-label="Чат поддержки">
+
+    <div class="chat-head">
+
+        <div>
+
+            <strong>ВСЕМ ЛАЗЕР</strong>
+
+            <small id="chatTitle">
+                Консультация менеджера
+            </small>
+
+        </div>
+
+        <button id="closeChat" aria-label="Закрыть чат">
+            ×
+        </button>
+
+    </div>
+
+    <div id="first">
+
+        <input
+            id="name"
+            maxlength="80"
+            autocomplete="name"
+            aria-label="Ваше имя"
+            placeholder="Ваше имя">
+
+        <input
+            id="phone"
+            maxlength="30"
+            type="tel"
+            autocomplete="tel"
+            aria-label="Ваш телефон"
+            placeholder="Ваш телефон">
+
+        <textarea
+            id="question"
+            maxlength="1500"
+            rows="7"
+            aria-label="Ваш вопрос"
+            placeholder="Ваш вопрос"></textarea>
+
+        <button class="primary" id="start">
+            Начать чат
+        </button>
+
+        <button class="chat-link" id="request">
+            Оставить заявку без чата
+        </button>
+
+        <small>
+            При отправке ваши контакты и сообщение
+            передаются менеджеру.
+        </small>
+
+    </div>
+
+    <div id="active" hidden>
+
+        <div id="messages" role="log" aria-live="polite"></div>
+
+        <textarea
+            id="reply"
+            maxlength="1500"
+            rows="4"
+            aria-label="Сообщение"
+            placeholder="Напишите сообщение"></textarea>
+
+        <button class="primary" id="send">
+            Отправить
+        </button>
+
+        <button class="chat-link" id="newChat">
+            Новый диалог
+        </button>
+
+    </div>
+
+    <div id="status" role="status"></div>
+
+    <div id="localNotice" hidden>
+
+        Предварительный просмотр.
+        Отправка сообщений доступна на официальном сайте.
+
+    </div>
+
+</aside>
+
+<!-- THREE.JS -->
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+
+<script>
+"use strict";
+
+const $=id=>document.getElementById(id);
+
+const PI=Math.PI;
+const TAU=PI*2;
+
+const reduced=matchMedia(
+    "(prefers-reduced-motion: reduce)"
+).matches;
+
+/* =========================================================
+   АНИМИРОВАННАЯ ПОЛЯНА
+========================================================= */
+
+const land=$("land");
+const ctx=land.getContext("2d");
+
+let W=0;
+let H=0;
+
+let grass=[];
+let flowers=[];
+let trees=[];
+let clouds=[];
+let motes=[];
+
+function prepareLand(){
+
+    W=innerWidth;
+    H=innerHeight;
+
+    const d=Math.min(devicePixelRatio||1,1.5);
+
+    land.width=Math.round(W*d);
+    land.height=Math.round(H*d);
+
+    ctx.setTransform(d,0,0,d,0,0);
+
+    grass=[];
+    flowers=[];
+    trees=[];
+    clouds=[];
+    motes=[];
+
+    for(let i=0;i<Math.min(3600,W*2.5);i++){
+
+        grass.push({
+            x:Math.random()*W,
+            y:H*(.44+Math.random()*.58),
+            h:3+Math.random()*9,
+            p:Math.random()*TAU,
+            c:Math.floor(Math.random()*5)
+        });
+    }
+
+    for(let i=0;i<85;i++){
+
+        flowers.push({
+            x:Math.random()*W,
+            y:H*(.48+Math.random()*.55),
+            s:1+Math.random()*2,
+            c:["#fff","#ffdf5b","#ff9bcd","#c9b3ff"][i%4]
+        });
+    }
+
+    for(let i=0;i<18;i++){
+
+        trees.push({
+            x:i*W/17+Math.random()*25,
+            y:H*(.39+Math.random()*.06),
+            s:Math.min(H/900,1.3)*(.45+Math.random()*.6)
+        });
+    }
+
+    for(let i=0;i<9;i++){
+
+        clouds.push({
+            x:Math.random()*(W+350),
+            y:H*(.03+Math.random()*.24),
+            s:.45+Math.random()*.75,
+            v:3+Math.random()*8
+        });
+    }
+
+    for(let i=0;i<32;i++){
+
+        motes.push({
+            x:Math.random()*W,
+            y:Math.random()*H,
+            p:Math.random()*TAU
+        });
+    }
+}
+
+function oval(x,y,a,b,color){
+
+    ctx.fillStyle=color;
+    ctx.beginPath();
+    ctx.ellipse(x,y,a,b,0,0,TAU);
+    ctx.fill();
+}
+
+function drawLand(t){
+
+    const sky=ctx.createLinearGradient(0,0,0,H*.6);
+
+    sky.addColorStop(0,"#56c5fc");
+    sky.addColorStop(.65,"#b6eeff");
+    sky.addColorStop(1,"#e6fbff");
+
+    ctx.fillStyle=sky;
+    ctx.fillRect(0,0,W,H);
+
+    const sx=W*.83;
+    const sy=H*.16;
+
+    const glow=ctx.createRadialGradient(
+        sx,sy,10,sx,sy,135
+    );
+
+    glow.addColorStop(0,"#fff9a9");
+    glow.addColorStop(1,"#fff9a900");
+
+    ctx.fillStyle=glow;
+
+    ctx.fillRect(sx-135,sy-135,270,270);
+
+    oval(sx,sy,40,40,"#fff5a0");
+    oval(sx-8,sy-8,27,27,"#fffbc5");
+
+    for(const c of clouds){
+
+        const x=(c.x+t*c.v)%(W+350)-175;
+        const y=c.y;
+        const s=c.s;
+
+        oval(x,y+9*s,87*s,23*s,"#c7eafa");
+        oval(x-38*s,y,44*s,24*s,"#fff");
+        oval(x,y-14*s,43*s,36*s,"#fff");
+        oval(x+38*s,y,43*s,24*s,"#fff");
+        oval(x,y+8*s,80*s,17*s,"#fff");
+    }
+
+    function hill(y,amp,color,phase){
+
+        ctx.fillStyle=color;
+        ctx.beginPath();
+        ctx.moveTo(0,H);
+
+        for(let x=0;x<=W+10;x+=8){
+
+            ctx.lineTo(
+                x,
+                y+
+                Math.sin(x*.006+phase)*amp+
+                Math.sin(x*.012+phase)*amp*.2
+            );
+        }
+
+        ctx.lineTo(W,H);
+        ctx.closePath();
+        ctx.fill();
+    }
+
+    hill(H*.33,30,"#81c7b5",2);
+    hill(H*.38,35,"#74c98a",5);
+    hill(H*.41,26,"#8ad969",1);
+
+    for(const tr of trees){
+
+        const x=tr.x;
+        const y=tr.y;
+        const s=tr.s;
+
+        ctx.fillStyle="#98633e";
+
+        ctx.fillRect(x-5*s,y-41*s,10*s,43*s);
+
+        oval(x,y-46*s,28*s,32*s,"#28985b");
+        oval(x-14*s,y-52*s,21*s,23*s,"#45bb57");
+        oval(x+10*s,y-57*s,24*s,27*s,"#64cf58");
+        oval(x-6*s,y-68*s,20*s,18*s,"#8ce161");
+    }
+
+    const ground=ctx.createLinearGradient(0,H*.41,0,H);
+
+    ground.addColorStop(0,"#97dd66");
+    ground.addColorStop(.5,"#76cd4e");
+    ground.addColorStop(1,"#4bb44a");
+
+    ctx.fillStyle=ground;
+    ctx.fillRect(0,H*.44,W,H*.56);
+
+    const colors=[
+        "#3b9c43",
+        "#76ce44",
+        "#a6e85b",
+        "#61bc42",
+        "#b9ef71"
+    ];
+
+    for(let k=0;k<5;k++){
+
+        ctx.strokeStyle=colors[k];
+        ctx.lineWidth=1.1;
+        ctx.beginPath();
+
+        for(const g of grass){
+
+            if(g.c!==k)continue;
+
+            const sway=Math.sin(
+                t*1.8+g.p+g.x*.009
+            )*2.7;
+
+            ctx.moveTo(g.x,g.y);
+
+            ctx.quadraticCurveTo(
+                g.x+sway*.3,
+                g.y-g.h*.6,
+                g.x+sway+1,
+                g.y-g.h
+            );
+        }
+
+        ctx.stroke();
+    }
+
+    for(const f of flowers){
+
+        for(let j=0;j<5;j++){
+
+            const a=j*TAU/5;
+
+            oval(
+                f.x+Math.cos(a)*f.s,
+                f.y+Math.sin(a)*f.s,
+                f.s*.8,
+                f.s*.8,
+                f.c
+            );
+        }
+
+        oval(
+            f.x,f.y,
+            f.s*.7,f.s*.7,
+            "#ffc739"
+        );
+    }
+
+    for(const p of motes){
+
+        const y=((p.y-t*9)%H+H)%H;
+
+        oval(
+            p.x+Math.sin(t+p.p)*12,
+            y,
+            2,2,
+            "#ffffffad"
+        );
+    }
+}
+
+prepareLand();
+drawLand(0);
+
+addEventListener("resize",()=>{
+
+    prepareLand();
+    drawLand(0);
+});
+
+/* =========================================================
+   КАТАЛОГ
+========================================================= */
+
+const products=[
+
+    {
+        name:"Лазерный маркер",
+        sub:"JPT MOPA M7 / UV · ЧПУ · Динамическая ось Z",
+        type:"marker",
+
+        v:{
+            source:"ИК JPT MOPA M7",
+            power:30,
+            lenses:[110],
+            cnc:false,
+            rotary:false,
+            dynamicZ:false
+        }
+    },
+
+    {
+        name:"Лазерная сварка",
+        sub:"Воздушная / Водяная · Роботизированная рука",
+        type:"welding",
+
+        v:{
+            cooling:"Воздушное",
+            gun:"3 в 1",
+            power:1200,
+            robot:false
+        }
+    },
+
+    {
+        name:"Принтер по металлу",
+        sub:"Чёрный и цветной металл",
+        type:"printer",
+
+        v:{
+            metal:"Чёрный металл"
+        }
+    },
+
+    {
+        name:"Лазерная резка",
+        sub:"Рабочее поле 500 × 500 мм / Труборез",
+        type:"cutter",
+
+        v:{
+            tube:false
+        }
+    }
+];
+
+const lensSizes=[
+    50,70,100,110,
+    150,175,200,220,
+    250,300,350,400
+];
+
+let current=-1;
+let savedScroll=0;
+let demoOn=false;
+
+const viewers=[];
+const cards=[];
+const dots=[];
+
+products.forEach((p,i)=>{
+
+    const card=document.createElement("article");
+
+    card.className="card";
+
+    card.innerHTML=`
+
+        <div class="number">
+            0${i+1}
+        </div>
+
+        <div class="slot" id="slot${i}"></div>
+
+        <button class="model-label">
+            ${p.name}
+        </button>
+    `;
+
+    $("catalog").appendChild(card);
+
+    card.querySelector("button").onclick=()=>{
+
+        openConfig(i);
+    };
+
+    cards.push(card);
+
+    const dot=document.createElement("button");
+
+    dot.className="dot";
+
+    dot.setAttribute(
+        "aria-label",
+        "Выбрать "+p.name
+    );
+
+    dot.onclick=()=>{
+
+        pauseOrbit();
+        selectOrbit(i);
+    };
+
+    $("dots").appendChild(dot);
+
+    dots.push(dot);
+});
+
+/* =========================================================
+   КРУГОВОЕ ВРАЩЕНИЕ
+========================================================= */
+
+let orbitAngle=0;
+let orbitTarget=0;
+let orbitSelected=0;
+let orbitRunning=!reduced;
+
+let orbitNextTime=performance.now()+3800;
+
+const orbitStep=TAU/products.length;
+
+function normalize(n){
+
+    return (
+        (n%products.length)+products.length
+    )%products.length;
+}
+
+function updateOrbitInfo(){
+
+    const p=products[orbitSelected];
+
+    $("orbitName").textContent=p.name;
+    $("orbitDescription").textContent=p.sub;
+
+    cards.forEach((card,i)=>{
+
+        card.classList.toggle(
+            "front",
+            i===orbitSelected
+        );
+    });
+
+    dots.forEach((dot,i)=>{
+
+        dot.classList.toggle(
+            "active",
+            i===orbitSelected
+        );
+
+        dot.setAttribute(
+            "aria-pressed",
+            String(i===orbitSelected)
+        );
+    });
+
+    $("orbitToggle").textContent=orbitRunning
+        ?"❚❚ Остановить вращение"
+        :"▶ Запустить вращение";
+}
+
+function layoutOrbit(){
+
+    const w=$("catalog").clientWidth;
+    const unit=cards[0].offsetWidth;
+
+    if(!w||!unit)return;
+
+    const mobile=w<600;
+
+    const radiusX=w*(mobile?.30:.34);
+
+    const radiusY=unit*.45;
+
+    const centerY=unit*.82;
+
+    cards.forEach((card,i)=>{
+
+        const a=i*orbitStep+orbitAngle;
+
+        const depth=(Math.cos(a)+1)/2;
+
+        const x=Math.sin(a)*radiusX;
+
+        const y=centerY+
+            Math.cos(a)*radiusY-
+            unit*.5;
+
+        const scale=mobile
+            ?.47+depth*.53
+            :.55+depth*.45;
+
+        card.style.transform=
+            `translate3d(${x}px,${y}px,0)
+             scale(${scale})`;
+
+        card.style.opacity=
+            String(.75+depth*.25);
+
+        card.style.zIndex=
+            String(10+Math.round(depth*100));
+    });
+}
+
+function moveOrbit(direction){
+
+    orbitSelected=normalize(
+        orbitSelected+direction
+    );
+
+    orbitTarget-=direction*orbitStep;
+
+    orbitNextTime=performance.now()+4800;
+
+    updateOrbitInfo();
+}
+
+function selectOrbit(index){
+
+    let distance=normalize(index-orbitSelected);
+
+    if(distance>products.length/2){
+
+        distance-=products.length;
+    }
+
+    moveOrbit(distance);
+}
+
+function pauseOrbit(){
+
+    orbitRunning=false;
+
+    updateOrbitInfo();
+}
+
+function animateOrbit(now,dt){
+
+    if(current!==-1)return;
+
+    const bounds=$("catalog").getBoundingClientRect();
+
+    if(bounds.bottom<0||bounds.top>innerHeight)return;
+
+    const dragging=viewers.some(m=>m&&m.drag);
+
+    if(dragging){
+
+        orbitNextTime=now+4500;
+
+        return;
+    }
+
+    const diff=orbitTarget-orbitAngle;
+
+    if(Math.abs(diff)>.0001){
+
+        orbitAngle=reduced
+            ?orbitTarget
+            :orbitAngle+diff*(1-Math.exp(-5*dt));
+
+        layoutOrbit();
+
+    }else{
+
+        orbitAngle=orbitTarget;
+
+        if(orbitRunning&&now>=orbitNextTime){
+
+            moveOrbit(1);
+        }
+    }
+}
+
+$("prev").onclick=()=>{
+
+    pauseOrbit();
+
+    moveOrbit(-1);
+};
+
+$("next").onclick=()=>{
+
+    pauseOrbit();
+
+    moveOrbit(1);
+};
+
+$("chooseProduct").onclick=()=>{
+
+    openConfig(orbitSelected);
+};
+
+$("orbitToggle").onclick=()=>{
+
+    orbitRunning=!orbitRunning;
+
+    orbitNextTime=performance.now()+3500;
+
+    updateOrbitInfo();
+};
+
+let swipe=null;
+
+$("catalog").addEventListener("pointerdown",e=>{
+
+    orbitNextTime=performance.now()+7000;
+
+    if(e.target.closest("canvas,button"))return;
+
+    swipe={
+        x:e.clientX,
+        y:e.clientY,
+        id:e.pointerId
+    };
+});
+
+addEventListener("pointerup",e=>{
+
+    if(!swipe||swipe.id!==e.pointerId)return;
+
+    const dx=e.clientX-swipe.x;
+    const dy=e.clientY-swipe.y;
+
+    swipe=null;
+
+    if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){
+
+        pauseOrbit();
+
+        moveOrbit(dx<0?1:-1);
+    }
+});
+
+addEventListener("pointercancel",()=>{
+
+    swipe=null;
+});
+
+addEventListener("resize",layoutOrbit);
+
+if("ResizeObserver" in window){
+
+    new ResizeObserver(layoutOrbit)
+        .observe($("catalog"));
+}
+
+updateOrbitInfo();
+layoutOrbit();
+
+/* =========================================================
+   КОНФИГУРАТОР
+========================================================= */
+
+function getPowers(v){
+
+    if(v.cooling==="Водяное"){
+
+        return [0,1200,1500,1800,2000,3000];
+    }
+
+    return v.gun==="3 в 1"
+        ?[1200,1500,1800]
+        :[1500,2000];
+}
+
+function addGroup(
+    title,
+    key,
+    values,
+    format=x=>x,
+    multi=false
+){
+
+    const v=products[current].v;
+
+    const block=document.createElement("div");
+
+    block.className="option";
+
+    const heading=document.createElement("div");
+
+    heading.className="option-title";
+    heading.textContent=title;
+
+    block.appendChild(heading);
+
+    const list=document.createElement("div");
+
+    list.className="choices"+
+        (key==="lenses"?" lenses":"");
+
+    values.forEach(value=>{
+
+        const label=document.createElement("label");
+
+        label.className="choice";
+
+        const input=document.createElement("input");
+
+        input.type=multi?"checkbox":"radio";
+        input.name=key;
+
+        input.checked=multi
+            ?v[key].includes(value)
+            :v[key]===value;
+
+        if(input.checked){
+
+            label.classList.add("selected");
+        }
+
+        input.onchange=()=>{
+
+            if(multi){
+
+                if(input.checked){
+
+                    v[key].push(value);
+
+                }else{
+
+                    v[key]=v[key].filter(
+                        n=>n!==value
+                    );
+                }
+
+                v[key].sort((a,b)=>a-b);
+
+            }else{
+
+                v[key]=value;
+            }
+
+            if(key==="source"){
+
+                v.power=value==="UV"?5:30;
+            }
+
+            if(key==="cooling"){
+
+                v.power=value==="Водяное"
+                    ?0:getPowers(v)[0];
+            }
+
+            if(key==="gun"){
+
+                const powers=getPowers(v);
+
+                if(!powers.includes(v.power)){
+
+                    v.power=powers[0];
+                }
+            }
+
+            updateConfiguration();
+        };
+
+        label.append(
+            input,
+            document.createTextNode(
+                String(format(value))
+            )
+        );
+
+        list.appendChild(label);
+    });
+
+    block.appendChild(list);
+
+    $("options").appendChild(block);
+}
+
+function addCheck(title,key){
+
+    const v=products[current].v;
+
+    const label=document.createElement("label");
+
+    label.className="choice"+
+        (v[key]?" selected":"");
+
+    label.style.marginBottom="12px";
+
+    const input=document.createElement("input");
+
+    input.type="checkbox";
+    input.checked=v[key];
+
+    input.onchange=()=>{
+
+        v[key]=input.checked;
+
+        updateConfiguration();
+    };
+
+    label.append(
+        input,
+        document.createTextNode(title)
+    );
+
+    $("options").appendChild(label);
+}
+
+function addNote(text){
+
+    const p=document.createElement("p");
+
+    p.className="note";
+
+    p.textContent=text;
+
+    $("options").appendChild(p);
+}
+
+function selectedRows(p){
+
+    const v=p.v;
+    const rows=[];
+
+    if(p.type==="marker"){
+
+        rows.push(["Источник",v.source]);
+
+        rows.push(["Мощность",v.power+" Вт"]);
+
+        rows.push([
+            "Линзы",
+            v.lenses.length
+                ?v.lenses.map(n=>n+" мм").join(", ")
+                :"Подобрать с менеджером"
+        ]);
+
+        rows.push([
+            "Количество линз",
+            String(v.lenses.length)
+        ]);
+
+        rows.push([
+            "Стол ЧПУ",
+            v.cnc?"350 × 350 мм":"Нет"
+        ]);
+
+        rows.push([
+            "Поворотное устройство",
+            v.rotary?"Да":"Нет"
+        ]);
+
+        rows.push([
+            "Динамическая ось Z",
+            v.dynamicZ?"Да":"Нет"
+        ]);
+    }
+
+    if(p.type==="welding"){
+
+        rows.push(["Охлаждение",v.cooling]);
+
+        rows.push([
+            "Корпус",
+            v.cooling==="Водяное"
+                ?"Бело-синий"
+                :v.gun==="3 в 1"
+                    ?"Жёлтый":"Синий"
+        ]);
+
+        rows.push([
+            v.cooling==="Водяное"
+                ?"Желаемый пистолет"
+                :"Пистолет",
+            v.gun
+        ]);
+
+        rows.push([
+            "Мощность",
+            v.power?v.power+" Вт":"Уточнить"
+        ]);
+
+        rows.push([
+            "Роботизированная рука",
+            v.robot?"Да":"Нет"
+        ]);
+    }
+
+    if(p.type==="printer"){
+
+        rows.push([
+            "Материал печати",
+            v.metal
+        ]);
+    }
+
+    if(p.type==="cutter"){
+
+        rows.push([
+            "Рабочее поле",
+            "500 × 500 мм"
+        ]);
+
+        rows.push([
+            "Труборез",
+            v.tube?"Да":"Нет"
+        ]);
+    }
+
+    return rows;
+}
+
+function renderOptions(){
+
+    const p=products[current];
+    const v=p.v;
+
+    $("options").replaceChildren();
+
+    if(p.type==="marker"){
+
+        addGroup(
+            "Тип лазера",
+            "source",
+            ["ИК JPT MOPA M7","UV"]
+        );
+
+        addGroup(
+            "Мощность",
+            "power",
+            v.source==="UV"
+                ?[5,7,10]
+                :[30,60,100],
+            n=>n+" Вт"
+        );
+
+        addGroup(
+            "Линзы — можно выбрать несколько",
+            "lenses",
+            lensSizes,
+            n=>n+" мм",
+            true
+        );
+
+        addNote(
+            "Совместимость оптики с выбранным "+
+            "источником уточнит менеджер."
+        );
+
+        addCheck(
+            "Координатный стол ЧПУ 350 × 350 мм",
+            "cnc"
+        );
+
+        addCheck(
+            "Поворотное устройство",
+            "rotary"
+        );
+
+        addCheck(
+            "Динамическая ось Z",
+            "dynamicZ"
+        );
+
+        if(v.dynamicZ){
+
+            addNote(
+                "На демонстрационной модели показано "+
+                "моторизованное перемещение головки "+
+                "по вертикальной оси. "+
+                "Исполнение и характеристики "+
+                "уточнит менеджер."
+            );
+        }
+    }
+
+    if(p.type==="welding"){
+
+        addGroup(
+            "Охлаждение",
+            "cooling",
+            ["Воздушное","Водяное"]
+        );
+
+        addGroup(
+            v.cooling==="Водяное"
+                ?"Желаемый пистолет"
+                :"Тип пистолета",
+            "gun",
+            ["3 в 1","5 в 1"]
+        );
+
+        addGroup(
+            "Мощность источника",
+            "power",
+            getPowers(v),
+            n=>n?n+" Вт":"Уточнить"
+        );
+
+        addCheck(
+            "Роботизированная рука",
+            "robot"
+        );
+
+        if(v.cooling==="Водяное"){
+
+            addNote(
+                "Мощность и пистолет указаны "+
+                "как пожелания к комплектации."
+            );
+        }
+    }
+
+    if(p.type==="printer"){
+
+        addGroup(
+            "Материал печати",
+            "metal",
+            ["Чёрный металл","Цветной металл"]
+        );
+
+        addNote(
+            "Цвет демонстрационной детали "+
+            "зависит от выбранного материала."
+        );
+    }
+
+    if(p.type==="cutter"){
+
+        addNote(
+            "Рабочее поле станка: 500 × 500 мм."
+        );
+
+        addCheck(
+            "Дополнительный модуль — труборез",
+            "tube"
+        );
+    }
+
+    $("summary").replaceChildren();
+
+    for(const [key,value] of selectedRows(p)){
+
+        const row=document.createElement("div");
+
+        row.className="row";
+
+        const a=document.createElement("span");
+        const b=document.createElement("b");
+
+        a.textContent=key;
+        b.textContent=value;
+
+        row.append(a,b);
+
+        $("summary").appendChild(row);
+    }
+
+    $("configNote").textContent=
+        "3D-модели являются иллюстрациями. "+
+        "Совместимость, стоимость и сроки поставки "+
+        "подтвердит менеджер.";
+
+    $("demo").hidden=!(
+        p.type==="printer"||
+        p.type==="cutter"||
+        (p.type==="marker"&&
+            (v.cnc||v.dynamicZ||v.rotary))||
+        (p.type==="welding"&&v.robot)
+    );
+
+    $("demo").textContent=demoOn
+        ?"❚❚ Остановить"
+        :"▶ Демонстрация";
+}
+
+function updateConfiguration(){
+
+    demoOn=false;
+
+    renderOptions();
+
+    if(viewers[current]){
+
+        rebuild(viewers[current]);
+    }
+}
+
+function openConfig(i){
+
+    if(current!==-1)return;
+
+    savedScroll=scrollY;
+
+    current=i;
+    demoOn=false;
+
+    $("world").hidden=true;
+    $("config").hidden=false;
+
+    $("modelTitle").textContent=products[i].name;
+
+    const m=viewers[i];
+
+    if(m){
+
+        $("large").appendChild(
+            m.renderer.domElement
+        );
+
+        m.rx=.24;
+        m.ry=-.45;
+        m.zoom=1;
+        m.hover=false;
+    }
+
+    renderOptions();
+
+    scrollTo({
+        top:0,
+        behavior:"instant"
+    });
+}
+
+function closeConfig(){
+
+    if(current<0)return;
+
+    const i=current;
+    const m=viewers[i];
+
+    if(m){
+
+        $("slot"+i).appendChild(
+            m.renderer.domElement
+        );
+
+        m.zoom=1;
+        m.hover=false;
+    }
+
+    demoOn=false;
+    current=-1;
+
+    $("config").hidden=true;
+    $("world").hidden=false;
+
+    selectOrbit(i);
+
+    orbitNextTime=performance.now()+5000;
+
+    layoutOrbit();
+
+    scrollTo({
+        top:savedScroll,
+        behavior:"instant"
+    });
+}
+
+$("back").onclick=closeConfig;
+
+$("home").onclick=e=>{
+
+    e.preventDefault();
+
+    closeConfig();
+
+    scrollTo(0,0);
+};
+
+document.querySelectorAll("[data-section]")
+.forEach(link=>{
+
+    link.onclick=e=>{
+
+        e.preventDefault();
+
+        closeConfig();
+
+        const id=link.dataset.section;
+
+        requestAnimationFrame(()=>{
+
+            $(id).scrollIntoView({
+                behavior:reduced?"instant":"smooth"
+            });
+        });
+    };
+});
+
+$("plus").onclick=()=>{
+
+    const m=viewers[current];
+
+    if(m)m.zoom=Math.min(1.8,m.zoom+.15);
+};
+
+$("minus").onclick=()=>{
+
+    const m=viewers[current];
+
+    if(m)m.zoom=Math.max(.5,m.zoom-.15);
+};
+
+$("reset").onclick=()=>{
+
+    const m=viewers[current];
+
+    if(!m)return;
+
+    m.rx=.24;
+    m.ry=-.45;
+    m.zoom=1;
+};
+
+$("demo").onclick=()=>{
+
+    demoOn=!demoOn;
+
+    $("demo").textContent=demoOn
+        ?"❚❚ Остановить"
+        :"▶ Демонстрация";
+};
+
+/* =========================================================
+   3D-ГЕОМЕТРИЯ
+========================================================= */
+
+const white=0xf1f5f6;
+const black=0x18232d;
+const dark=0x344656;
+const blue=0x1761bc;
+const silver=0xbacbd5;
+const yellow=0xffbd13;
+const orange=0xff861b;
+const copper=0xc77b40;
+const green=0x00da8c;
+const red=0xef3641;
+
+function group(parent,x=0,y=0,z=0){
+
+    const g=new THREE.Group();
+
+    g.position.set(x,y,z);
+
+    parent.add(g);
+
+    return g;
+}
+
+function material(color,metal=.18){
+
+    return new THREE.MeshStandardMaterial({
+        color,
+        metalness:metal,
+        roughness:.42
+    });
+}
+
+function mesh(parent,geo,color,x=0,y=0,z=0){
+
+    const mat=color&&color.isMaterial
+        ?color:material(color);
+
+    const obj=new THREE.Mesh(geo,mat);
+
+    obj.position.set(x,y,z);
+
+    parent.add(obj);
+
+    return obj;
+}
+
+function box(p,x,y,z,w,h,d,c){
+
+    return mesh(
+        p,
+        new THREE.BoxGeometry(w,h,d),
+        c,x,y,z
+    );
+}
+
+function cyl(p,x,y,z,r,h,c){
+
+    return mesh(
+        p,
+        new THREE.CylinderGeometry(r,r,h,24),
+        c,x,y,z
+    );
+}
+
+function front(p,x,y,z,r,h,c){
+
+    const o=cyl(p,x,y,z,r,h,c);
+
+    o.rotation.x=PI/2;
+
+    return o;
+}
+
+function side(p,x,y,z,r,h,c){
+
+    const o=cyl(p,x,y,z,r,h,c);
+
+    o.rotation.z=PI/2;
+
+    return o;
+}
+
+function ball(p,x,y,z,r,c){
+
+    return mesh(
+        p,
+        new THREE.SphereGeometry(r,18,12),
+        c,x,y,z
+    );
+}
+
+function cable(p,points,r=.035,c=black){
+
+    const curve=new THREE.CatmullRomCurve3(
+        points.map(a=>new THREE.Vector3(...a))
+    );
+
+    return mesh(
+        p,
+        new THREE.TubeGeometry(
+            curve,36,r,8,false
+        ),
+        c
+    );
+}
+
+function torus(p,x,y,z,r,t,c,flat=false){
+
+    const ring=mesh(
+        p,
+        new THREE.TorusGeometry(r,t,10,44),
+        c,x,y,z
+    );
+
+    if(flat)ring.rotation.x=PI/2;
+
+    return ring;
+}
+
+function segment(p,start,end,r,c){
+
+    const a=new THREE.Vector3(...start);
+    const b=new THREE.Vector3(...end);
+
+    const direction=b.clone().sub(a);
+
+    const obj=cyl(
+        p,0,0,0,r,
+        direction.length(),
+        c
+    );
+
+    obj.position.copy(a).add(b).multiplyScalar(.5);
+
+    obj.quaternion.setFromUnitVectors(
+        new THREE.Vector3(0,1,0),
+        direction.normalize()
+    );
+
+    return obj;
+}
+
+function label(
+    p,text,x,y,z,w,h,
+    bg="#103a50",
+    fg="#ffffff"
+){
+
+    const canvas=document.createElement("canvas");
+
+    canvas.width=512;
+    canvas.height=128;
+
+    const c=canvas.getContext("2d");
+
+    c.fillStyle=bg;
+    c.fillRect(0,0,512,128);
+
+    c.fillStyle=fg;
+    c.font="900 57px Arial";
+    c.textAlign="center";
+    c.textBaseline="middle";
+
+    c.fillText(text,256,66,480);
+
+    const tex=new THREE.CanvasTexture(canvas);
+
+    tex.colorSpace=THREE.SRGBColorSpace;
+
+    const mat=new THREE.MeshBasicMaterial({
+        map:tex,
+        side:THREE.DoubleSide
+    });
+
+    return mesh(
+        p,
+        new THREE.PlaneGeometry(w,h),
+        mat,x,y,z
+    );
+}
+
+function screen(p,x,y,z,w,h){
+
+    box(p,x,y,z,w,h,.09,black);
+
+    box(
+        p,x,y,z+.052,
+        w*.87,h*.79,.025,
+        0x5ab9d7
+    );
+
+    for(let i=0;i<3;i++){
+
+        box(
+            p,
+            x-w*.17,
+            y+h*(.21-i*.19),
+            z+.073,
+            w*.35,h*.065,.012,
+            0xd9ffff
+        );
+    }
+
+    box(
+        p,x+w*.23,y,z+.074,
+        w*.21,h*.48,.016,
+        0x197b9c
+    );
+}
+
+function button3D(p,x,y,z,color){
+
+    front(p,x,y,z,.105,.075,silver);
+
+    front(p,x,y,z+.055,.078,.08,color);
+}
+
+function wheels(p,w,d){
+
+    for(const x of [-w/2,w/2]){
+
+        for(const z of [-d/2,d/2]){
+
+            box(p,x,.23,z,.14,.23,.14,silver);
+
+            side(p,x,.12,z,.135,.13,black);
+
+            side(p,x,.12,z,.06,.15,silver);
+        }
+    }
+}
+
+function vent(p,x,y,z,w,n){
+
+    for(let i=0;i<n;i++){
+
+        box(
+            p,x,y+i*.071,z,
+            w,.031,.025,black
+        );
+    }
+}
+
+function sideVent(p,x,y,z,n){
+
+    for(let i=0;i<n;i++){
+
+        box(
+            p,x,y+i*.075,z,
+            .02,.029,1.05,dark
+        );
+    }
+}
+
+function handle(p,x,y,z,w){
+
+    box(p,x-w/2,y,z,.07,.23,.08,black);
+
+    box(p,x+w/2,y,z,.07,.23,.08,black);
+
+    box(p,x,y+.12,z,w+.07,.07,.08,black);
+}
+
+function gun(p,x,y,z,angled=false){
+
+    const a=group(p,x,y,z);
+
+    box(a,0,0,0,.22,.22,.62,silver);
+
+    front(a,0,0,.36,.093,.18,dark);
+
+    front(a,0,0,.51,.068,.2,copper);
+
+    front(a,0,0,.63,.044,.08,copper);
+
+    if(angled){
+
+        box(
+            a,0,-.16,-.15,
+            .17,.35,.18,black
+        ).rotation.x=-.3;
+
+        side(a,.12,.02,0,.12,.12,silver);
+
+        box(a,0,.125,.02,.13,.035,.27,green);
+
+    }else{
+
+        box(a,0,.12,-.06,.15,.03,.21,dark);
+    }
+
+    return a;
+}
+
+/* =========================================================
+   ЛАЗЕРНЫЙ МАРКЕР
+========================================================= */
+
+function buildMarker(p,v,parts){
+
+    const accent=v.source==="UV"
+        ?0x7956c7:blue;
+
+    // Источник
+
+    box(p,-1.15,1.03,-.05,.75,1.94,1.93,silver);
+
+    box(p,-1.15,1.03,-.05,.79,1.83,1.82,accent);
+
+    box(p,-1.15,1.03,.93,.74,1.94,.09,white);
+
+    for(const x of [-1.4,-.9]){
+
+        for(const z of [-.75,.73]){
+
+            cyl(p,x,.06,z,.075,.12,black);
+        }
+    }
+
+    button3D(p,-1.37,1.73,1,blue);
+    button3D(p,-1.15,1.73,1,green);
+    button3D(p,-.93,1.73,1,yellow);
+
+    for(let i=0;i<14;i++){
+
+        const length=.24+
+            .25*(.5+.5*Math.sin(i*.42));
+
+        box(
+            p,-1.09,.28+i*.083,.988,
+            length,.036,.02,dark
+        );
+    }
+
+    front(p,-1.4,1.38,1,.055,.05,black);
+    front(p,-1.4,1.16,1,.055,.05,black);
+
+    label(
+        p,
+        v.source==="UV"?"UV":"JPT MOPA M7",
+        -1.15,1.51,1.001,.55,.13
+    );
+
+    // Рабочая плита
+
+    box(p,.53,.13,0,2.17,.19,2.16,silver);
+
+    box(p,.53,.235,0,2.12,.04,2.1,white);
+
+    for(let x=0;x<8;x++){
+
+        for(let z=0;z<8;z++){
+
+            cyl(
+                p,
+                -.35+x*.25,
+                .26,
+                -.87+z*.25,
+                .023,.01,dark
+            );
+        }
+    }
+
+    box(p,-.43,.28,0,.075,.035,1.95,blue);
+
+    // Стойка
+
+    box(p,.68,1.72,-.79,.39,3.04,.35,silver);
+
+    for(let j=-1;j<=1;j++){
+
+        box(
+            p,.68+j*.115,1.72,-.601,
+            .028,2.95,.028,dark
+        );
+    }
+
+    box(p,.68,.33,-.77,.75,.15,.56,dark);
+
+    for(let i=0;i<24;i++){
+
+        box(
+            p,.82,.62+i*.104,-.58,
+            i%5===0?.07:.035,
+            .01,.016,black
+        );
+    }
+
+    box(p,.68,3.38,-.79,.42,.34,.4,black);
+
+    // Подвижная головка
+
+    const head=group(p);
+
+    box(head,.68,2.35,-.08,.58,.38,1.62,silver);
+
+    box(head,.68,2.35,-.08,.61,.27,1.48,accent);
+
+    box(head,.68,2.3,.71,.96,.61,.73,white);
+
+    box(head,.68,2.3,1.085,.9,.52,.04,silver);
+
+    for(const x of [.46,.9]){
+
+        box(head,x,2.36,1.113,.27,.17,.02,dark);
+
+        for(let j=0;j<3;j++){
+
+            box(
+                head,x,2.31+j*.05,1.13,
+                .21,.012,.01,black
+            );
+        }
+    }
+
+    label(
+        head,
+        v.power+" W",
+        .68,2.12,1.13,.46,.1
+    );
+
+    cyl(head,.68,1.91,.7,.29,.22,black);
+
+    cyl(head,.68,1.79,.7,.245,.07,dark);
+
+    cyl(head,.68,1.75,.7,.205,.035,0x347c92);
+
+    cable(p,[
+        [-1.1,1.92,-.68],
+        [-1,2.25,-1.12],
+        [.1,2.1,-1.22],
+        [.68,2.35,-.88]
+    ],.065);
+
+    cable(p,[
+        [.68,3.48,-.8],
+        [.68,3.65,-1.05],
+        [.68,3,-1.21],
+        [.68,2.4,-.91]
+    ],.036);
+
+    // Динамическая ось Z
+
+    if(v.dynamicZ){
+
+        parts.zHead=head;
+
+        box(p,.68,3.59,-.79,.49,.37,.46,black);
+
+        box(p,.68,3.8,-.79,.45,.075,.43,silver);
+
+        box(p,.68,3.55,-.545,.37,.19,.025,blue);
+
+        label(
+            p,"Z AXIS",
+            .68,3.55,-.525,
+            .34,.1,
+            "#1761bc","#ffffff"
+        );
+
+        for(const x of [.465,.895]){
+
+            cyl(p,x,1.78,-.54,.035,2.84,silver);
+
+            cyl(p,x,3.19,-.54,.058,.11,dark);
+
+            cyl(p,x,.4,-.54,.058,.11,dark);
+
+            cyl(
+                head,x,2.34,-.54,
+                .075,.43,silver
+            );
+        }
+
+        const screw=group(p,.68,1.78,-.505);
+
+        cyl(screw,0,0,0,.045,2.87,silver);
+
+        const threadPoints=[];
+
+        for(let i=0;i<=320;i++){
+
+            const a=i/320*TAU*22;
+
+            threadPoints.push(
+                new THREE.Vector3(
+                    Math.cos(a)*.052,
+                    -1.395+i/320*2.79,
+                    Math.sin(a)*.052
+                )
+            );
+        }
+
+        const curve=new THREE.CatmullRomCurve3(
+            threadPoints
+        );
+
+        mesh(
+            screw,
+            new THREE.TubeGeometry(
+                curve,320,.009,5,false
+            ),
+            dark
+        );
+
+        parts.zScrew=screw;
+
+        box(
+            head,.68,2.34,-.52,
+            .65,.51,.19,dark
+        );
+
+        box(
+            head,.68,2.34,-.4,
+            .59,.42,.07,blue
+        );
+
+        front(
+            head,.68,2.47,-.35,
+            .035,.03,green
+        );
+
+        cable(p,[
+            [.68,3.73,-.94],
+            [.99,3.86,-1.07],
+            [1.17,3.48,-1.11],
+            [1.14,2.74,-1.02],
+            [.94,2.54,-.94]
+        ],.032);
+
+        for(let i=0;i<23;i++){
+
+            box(
+                p,1.01,.64+i*.105,-.54,
+                i%5===0?.11:.055,
+                .012,.025,black
+            );
+        }
+    }
+
+    // Координатный стол
+
+    let surface=.28;
+    let workingParent=p;
+
+    if(v.cnc){
+
+        box(p,.6,.35,.12,1.65,.15,1.55,dark);
+
+        for(const x of [.07,1.13]){
+
+            front(p,x,.47,.1,.055,1.52,silver);
+        }
+
+        const bed=group(p,.6,.55,.12);
+
+        box(bed,0,0,0,1.52,.14,1.38,silver);
+
+        for(const z of [-.48,.48]){
+
+            side(bed,0,.11,z,.045,1.54,dark);
+        }
+
+        const plate=group(bed);
+
+        box(plate,0,.19,0,1.35,.12,1.29,white);
+
+        for(let i=0;i<6;i++){
+
+            box(
+                plate,-.54+i*.215,.255,0,
+                .034,.015,1.23,dark
+            );
+        }
+
+        box(p,1.54,.42,.12,.29,.28,.32,black);
+
+        box(p,.6,.42,.99,.31,.28,.28,black);
+
+        cable(p,[
+            [1.4,.42,-.5],
+            [1.66,.55,-.4],
+            [1.65,.64,.18],
+            [1.28,.59,.3]
+        ],.045);
+
+        parts.bed=bed;
+        parts.plate=plate;
+
+        surface=.82;
+
+        workingParent=group(
+            plate,-.6,-.55,-.12
+        );
+    }
+
+    // Поворотное устройство
+
+    if(v.rotary){
+
+        box(
+            workingParent,
+            .61,surface+.07,.38,
+            .87,.13,.85,dark
+        );
+
+        for(const x of [.32,.9]){
+
+            box(
+                workingParent,
+                x,surface+.23,.38,
+                .1,.39,.47,silver
+            );
+        }
+
+        const rotary=group(
+            workingParent,
+            .61,surface+.38,.38
+        );
+
+        front(rotary,0,0,-.08,.29,.58,silver);
+
+        front(rotary,0,0,.25,.28,.14,black);
+
+        for(let i=0;i<3;i++){
+
+            const a=i*TAU/3;
+
+            box(
+                rotary,
+                Math.cos(a)*.15,
+                Math.sin(a)*.15,
+                .345,
+                .11,.11,.1,silver
+            );
+        }
+
+        parts.rotary=rotary;
+    }
+
+    // Дополнительные линзы
+
+    v.lenses.slice(1).forEach((n,i)=>{
+
+        const x=-1.4+(i%4)*.35;
+
+        const z=1.3+Math.floor(i/4)*.36;
+
+        cyl(p,x,.15,z,.15,.23,black);
+
+        cyl(p,x,.28,z,.14,.035,silver);
+
+        cyl(p,x,.305,z,.11,.025,0x45909a);
+    });
+
+    if(v.lenses.length&&!v.rotary){
+
+        const size=.35+
+            Math.max(...v.lenses)/400*.87;
+
+        const y=surface+.018;
+
+        const glow=new THREE.MeshBasicMaterial({
+            color:0x00eac1
+        });
+
+        for(const s of [-1,1]){
+
+            box(
+                workingParent,
+                .65+s*size/2,y,.27,
+                .018,.018,size,glow
+            );
+
+            box(
+                workingParent,
+                .65,y,.27+s*size/2,
+                size,.018,.018,glow
+            );
+        }
+    }
+}
+
+/* =========================================================
+   ЖЁЛТАЯ ВОЗДУШНАЯ СВАРКА
+========================================================= */
+
+function buildYellow(p){
+
+    wheels(p,1.13,1.72);
+
+    box(p,0,1.53,0,1.48,2.47,2.15,yellow);
+
+    box(p,0,1.49,1.08,1.18,2.26,.09,black);
+
+    for(const x of [-.65,.65]){
+
+        box(p,x,1.55,1.14,.15,2.25,.13,yellow);
+    }
+
+    const panel=group(p,0,2.48,1.13);
+
+    panel.rotation.x=-.3;
+
+    box(panel,0,0,0,1.19,.62,.1,black);
+
+    screen(panel,0,.01,.08,.9,.43);
+
+    front(p,0,1.87,1.17,.15,.08,yellow);
+
+    front(p,0,1.87,1.23,.105,.1,red);
+
+    front(p,0,1.48,1.17,.095,.07,silver);
+
+    torus(p,0,1.32,1.23,.095,.018,silver);
+
+    label(
+        p,"ВСЕМ ЛАЗЕР",
+        0,.93,1.14,.96,.22,
+        "#18232d","#ffffff"
+    );
+
+    label(
+        p,"⚠",
+        0,.66,1.15,.29,.22,
+        "#ffcc00","#111111"
+    );
+
+    front(p,0,.46,1.18,.11,.14,dark);
+
+    handle(p,0,2.88,-.78,.77);
+
+    for(let i=0;i<11;i++){
+
+        box(
+            p,0,2.775,-.43+i*.075,
+            .85,.02,.035,black
+        );
+    }
+
+    const door=group(p,-.76,1.54,-.97);
+
+    door.rotation.y=-.55;
+
+    box(door,0,0,1,.08,2.18,1.96,yellow);
+
+    for(let i=0;i<7;i++){
+
+        box(
+            door,-.055,.23+i*.105,.94,
+            .025,.045,.9,dark
+        ).rotation.x=.25;
+    }
+
+    side(p,-.79,1.68,-.22,.39,.15,dark);
+
+    side(p,-.9,1.68,-.22,.33,.12,black);
+
+    side(p,-.98,1.68,-.22,.11,.08,silver);
+
+    box(p,-.83,.71,.61,.2,.39,.59,silver);
+
+    for(const z of [.48,.73]){
+
+        side(p,-.97,.74,z,.095,.12,dark);
+    }
+
+    for(let i=0;i<4;i++){
+
+        const ring=torus(
+            door,-.14-i*.052,-.21,1.03,
+            .51,.042,black
+        );
+
+        ring.rotation.y=PI/2;
+    }
+
+    gun(door,-.38,.18,1.5).rotation.x=PI/2;
+
+    cable(p,[
+        [0,.46,1.27],
+        [-.2,.15,1.47],
+        [-.88,.19,1.25],
+        [-1.28,.57,.5],
+        [-1.44,1.02,.21]
+    ],.058);
+}
+
+/* =========================================================
+   СИНЯЯ СВАРКА
+========================================================= */
+
+function buildBlue(p){
+
+    wheels(p,1.52,2.1);
+
+    box(p,0,1.18,0,1.94,1.74,2.55,blue);
+
+    box(p,0,.37,0,2.02,.18,2.61,0x12396e);
+
+    const panel=group(p,0,1.79,1.25);
+
+    panel.rotation.x=-.36;
+
+    box(panel,0,0,0,1.93,.87,.13,blue);
+
+    screen(panel,0,.03,.095,1.32,.61);
+
+    box(p,0,1.21,1.3,1.92,.29,.11,white);
+
+    box(p,-.65,1.21,1.365,.57,.29,.025,orange);
+
+    button3D(p,-.65,1.21,1.4,red);
+
+    button3D(p,.65,1.21,1.4,green);
+
+    box(p,0,.77,1.31,1.77,.65,.09,black);
+
+    for(let j=0;j<5;j++){
+
+        for(let i=0;i<13;i++){
+
+            mesh(
+                p,
+                new THREE.RingGeometry(.045,.054,6),
+                dark,
+                -.75+i*.121+(j%2)*.06,
+                .54+j*.11,
+                1.365
+            );
+        }
+    }
+
+    for(const s of [-1,1]){
+
+        box(
+            p,s*.57,.77,1.38,
+            .05,.76,.025,
+            s===1?white:orange
+        ).rotation.z=s*.68;
+    }
+
+    box(p,-.98,1.15,0,.04,1.43,2.16,white);
+
+    sideVent(p,.98,.58,0,10);
+
+    handle(p,-.61,2.18,0,.41);
+    handle(p,.61,2.18,0,.41);
+
+    gun(p,.03,2.38,.04,true).rotation.y=.98;
+
+    for(let i=0;i<4;i++){
+
+        torus(
+            p,-1.06-i*.045,1.21,-.1,
+            .59,.045,black
+        ).rotation.y=PI/2;
+    }
+
+    cable(p,[
+        [-.25,2.37,-.16],
+        [-.75,2.44,-.66],
+        [-1.22,2.15,-.91],
+        [-1.2,1.57,-.54]
+    ],.056);
+
+    label(
+        p,"ВСЕМ ЛАЗЕР",
+        0,.8,1.405,.83,.18
+    );
+}
+
+/* =========================================================
+   ВОДЯНАЯ СВАРКА
+========================================================= */
+
+function buildWater(p){
+
+    wheels(p,1.65,2.15);
+
+    box(p,0,1.23,0,2.13,1.92,2.57,white);
+
+    box(p,0,2.2,-.23,2.12,.17,2.12,blue);
+
+    for(const s of [-1,1]){
+
+        box(
+            p,s*1.075,1.27,0,
+            .065,1.79,2.41,blue
+        );
+
+        box(
+            p,s*1.116,1.24,0,
+            .04,1.48,2.13,white
+        );
+
+        sideVent(p,s*1.145,.65,0,9);
+    }
+
+    const panel=group(p,0,2.07,1.12);
+
+    panel.rotation.x=-.65;
+
+    box(panel,0,0,0,2.12,.91,.13,blue);
+
+    screen(panel,.4,0,.09,.99,.63);
+
+    button3D(panel,-.78,.09,.12,green);
+
+    button3D(panel,-.54,.09,.12,green);
+
+    button3D(panel,-.3,.09,.12,red);
+
+    box(p,-1,1.98,1.19,.13,.72,.25,white);
+
+    box(p,1,1.98,1.19,.13,.72,.25,white);
+
+    side(p,0,1.7,1.47,.047,1.94,silver);
+
+    for(const x of [-.95,.95]){
+
+        front(p,x,1.7,1.38,.05,.22,silver);
+    }
+
+    vent(p,0,.54,1.296,1.13,9);
+
+    label(
+        p,"ВСЕМ ЛАЗЕР",
+        0,1.43,1.299,1.12,.22,
+        "#ffffff","#1254a5"
+    );
+
+    for(let i=0;i<4;i++){
+
+        torus(
+            p,0,2.35+i*.095,-.17,
+            .72,.063,black,true
+        );
+    }
+
+    for(let i=0;i<4;i++){
+
+        const a=i*TAU/4;
+
+        box(
+            p,
+            Math.cos(a)*.78,
+            2.5,
+            -.17+Math.sin(a)*.78,
+            .075,.56,.075,
+            blue
+        );
+    }
+
+    gun(p,-.3,2.82,.17).rotation.y=-.52;
+
+    cable(p,[
+        [-.3,2.78,-.15],
+        [.11,2.91,-.44],
+        [.57,2.69,-.28],
+        [.66,2.53,.11]
+    ],.035);
+
+    cable(p,[
+        [-.25,2.87,.1],
+        [.06,3.05,.11],
+        [.25,2.94,-.14],
+        [.42,2.62,-.21]
+    ],.014,yellow);
+}
+
+/* =========================================================
+   РОБОТИЗИРОВАННАЯ РУКА
+========================================================= */
+
+function buildRobot(p,parts){
+
+    const base=group(p);
+
+    cyl(base,0,.12,0,.46,.24,dark);
+
+    cyl(base,0,.29,0,.37,.17,silver);
+
+    cyl(base,0,.49,0,.34,.3,orange);
+
+    const arm=group(base,0,.66,0);
+
+    parts.arm=arm;
+
+    front(arm,0,0,0,.31,.46,orange);
+
+    front(arm,0,0,.25,.25,.06,black);
+
+    segment(
+        arm,[0,0,0],[.44,1.47,0],
+        .16,black
+    );
+
+    segment(
+        arm,[.3,1.03,0],[.44,1.47,0],
+        .19,orange
+    );
+
+    front(arm,.44,1.47,0,.29,.42,orange);
+
+    front(arm,.44,1.47,.24,.2,.075,black);
+
+    segment(
+        arm,[.44,1.47,0],[1.37,1.62,0],
+        .19,orange
+    );
+
+    segment(
+        arm,[1.31,1.61,0],[2.06,1.66,0],
+        .135,black
+    );
+
+    front(arm,2.06,1.66,0,.225,.38,orange);
+
+    front(arm,2.06,1.66,.21,.17,.07,black);
+
+    segment(
+        arm,[2.06,1.66,0],[2.38,1.31,0],
+        .15,orange
+    );
+
+    front(arm,2.38,1.31,0,.22,.35,orange);
+
+    front(arm,2.38,1.31,.19,.16,.05,black);
+
+    segment(
+        arm,[2.38,1.31,0],[2.18,.89,0],
+        .115,silver
+    );
+
+    segment(
+        arm,[2.18,.89,0],[2.04,.52,0],
+        .063,dark
+    );
+
+    segment(
+        arm,[2.04,.52,0],[1.99,.37,0],
+        .035,copper
+    );
+
+    const light=new THREE.MeshBasicMaterial({
+        color:0xfff69a
+    });
+
+    parts.spark=ball(
+        arm,1.99,.36,0,.065,light
+    );
+
+    parts.spark.visible=false;
+
+    box(base,1.97,.61,0,1.5,.14,1.45,silver);
+
+    for(const x of [1.4,2.54]){
+
+        for(const z of [-.5,.5]){
+
+            box(
+                base,x,.31,z,
+                .11,.61,.11,dark
+            );
+        }
+    }
+
+    for(let i=0;i<7;i++){
+
+        box(
+            base,1.97,.695,-.58+i*.19,
+            1.47,.035,.035,dark
+        );
+    }
+
+    box(base,1.99,.85,0,.67,.31,.82,silver);
+
+    for(let i=0;i<3;i++){
+
+        front(
+            base,1.77+i*.22,.85,.419,
+            .046,.023,dark
+        );
+    }
+
+    parts.sparks=[];
+
+    for(let i=0;i<9;i++){
+
+        const s=ball(
+            arm,1.99,.36,0,.018,light
+        );
+
+        s.visible=false;
+
+        parts.sparks.push(s);
+    }
+}
+
+function buildWelding(p,v,parts){
+
+    const machine=group(
+        p,v.robot?-1.36:0,0,0
+    );
+
+    if(v.cooling==="Водяное"){
+
+        buildWater(machine);
+
+    }else if(v.gun==="3 в 1"){
+
+        buildYellow(machine);
+
+    }else{
+
+        buildBlue(machine);
+    }
+
+    if(v.robot){
+
+        buildRobot(
+            group(p,.4,0,.12),
+            parts
+        );
+    }
+}
+
+/* =========================================================
+   3D-ПРИНТЕР ПО МЕТАЛЛУ
+========================================================= */
+
+function buildPrinter(p,v,parts){
+
+    box(p,0,1.55,0,2.48,2.86,2.03,white);
+
+    for(const x of [-1.04,1.04]){
+
+        for(const z of [-.84,.84]){
+
+            cyl(p,x,.08,z,.09,.16,black);
+        }
+    }
+
+    for(const s of [-1,1]){
+
+        sideVent(p,s*1.25,2.43,0,6);
+    }
+
+    box(p,.14,.74,1.025,1.69,1.02,.06,silver);
+
+    box(p,.14,.74,1.06,1.62,.96,.04,white);
+
+    box(p,.79,.79,1.115,.068,.35,.07,dark);
+
+    box(p,.17,2.03,1.04,1.78,1.23,.09,dark);
+
+    box(p,.17,2.03,1.1,1.68,1.13,.065,0x88949a);
+
+    box(p,.17,2.03,1.15,.92,.91,.07,black);
+
+    const glass=new THREE.MeshPhysicalMaterial({
+
+        color:0x075c44,
+        transparent:true,
+        opacity:.5,
+        roughness:.12,
+        metalness:.15
+    });
+
+    parts.glass=box(
+        p,.17,2.03,1.34,
+        .74,.76,.025,
+        glass
+    );
+
+    box(
+        p,.17,2.03,1.2,
+        .75,.77,.035,
+        0x06372c
+    );
+
+    box(p,.17,1.72,1.27,.68,.045,.1,silver);
+
+    const gear=group(p,.17,1.75,1.28);
+
+    const color=v.metal==="Чёрный металл"
+        ?0xb5c5d3
+        :0xd99b4a;
+
+    front(gear,0,.15,0,.19,.045,color);
+
+    for(let i=0;i<10;i++){
+
+        const a=i*TAU/10;
+
+        const tooth=box(
+            gear,
+            Math.cos(a)*.21,
+            .15+Math.sin(a)*.21,
+            0,
+            .085,.085,.05,color
+        );
+
+        tooth.rotation.z=a;
+    }
+
+    front(gear,0,.15,.032,.073,.025,dark);
+
+    parts.gear=gear;
+
+    for(const y of [1.65,2.4]){
+
+        box(p,-.64,y,1.16,.075,.2,.08,dark);
+    }
+
+    box(p,.87,2.04,1.19,.055,.43,.08,silver);
+
+    front(p,.86,2.33,1.2,.065,.06,black);
+
+    for(let i=0;i<4;i++){
+
+        label(
+            p,
+            i%2===0?"⚠":"●",
+            -.98,2.39-i*.35,1.033,
+            .29,.24,
+            i%2===0?"#ffdb00":"#1467b8",
+            i%2===0?"#151515":"#ffffff"
+        );
+    }
+
+    label(
+        p,"ВСЕМ ЛАЗЕР",
+        -.5,2.79,1.033,
+        1.2,.21,
+        "#f1f5f6","#164779"
+    );
+
+    label(
+        p,"METAL 3D",
+        .8,2.79,1.033,
+        .71,.17,
+        "#f1f5f6","#344656"
+    );
+
+    box(p,1.39,2.29,.73,.49,.09,.1,black);
+
+    const display=group(p,1.89,2.29,.8);
+
+    display.rotation.y=-.2;
+
+    screen(display,0,0,0,1.09,.78);
+
+    label(
+        display,"3D PRINT",
+        0,.18,.092,
+        .68,.14,
+        "#174456","#aaffed"
+    );
+
+    box(
+        display,0,-.14,.094,
+        .78,.07,.016,dark
+    );
+
+    parts.progress=box(
+        display,-.18,-.14,.108,
+        .4,.055,.018,green
+    );
+
+    cable(p,[
+        [1.89,1.96,.73],
+        [1.86,1.69,.74],
+        [1.48,1.65,.66],
+        [1.22,1.96,.65]
+    ],.025);
+
+    cable(p,[
+        [1.71,1.96,.74],
+        [1.68,1.72,.72],
+        [1.38,1.71,.66],
+        [1.22,1.95,.68]
+    ],.018);
+}
+
+/* =========================================================
+   ЛАЗЕРНАЯ РЕЗКА
+========================================================= */
+
+function buildCutter(p,v,parts){
+
+    box(p,0,.65,0,2.7,1.16,2.32,white);
+
+    box(p,0,.21,0,2.83,.24,2.42,dark);
+
+    box(p,0,1.26,0,2.62,.15,2.25,blue);
+
+    for(let i=0;i<14;i++){
+
+        box(
+            p,-1.17+i*.18,1.37,0,
+            .05,.14,2.06,dark
+        );
+    }
+
+    for(const x of [-1.21,1.21]){
+
+        box(p,x,1.66,0,.12,.59,2.18,silver);
+    }
+
+    const gantry=group(p,0,1.99,0);
+
+    box(gantry,0,0,0,2.58,.22,.25,blue);
+
+    const head=group(gantry);
+
+    box(head,0,-.18,.09,.36,.53,.37,white);
+
+    cyl(head,0,-.5,.09,.11,.16,dark);
+
+    cyl(head,0,-.61,.09,.055,.09,copper);
+
+    parts.gantry=gantry;
+    parts.head=head;
+
+    screen(p,.77,.84,1.19,.66,.43);
+
+    label(
+        p,"ВСЕМ ЛАЗЕР",
+        -.5,.84,1.18,
+        1.25,.28,
+        "#ffffff","#154970"
+    );
+
+    vent(p,-.45,.36,1.18,1.16,4);
+
+    if(v.tube){
+
+        box(p,2.59,.48,0,2.46,.3,.85,dark);
+
+        for(const x of [1.65,3.49]){
+
+            box(p,x,.74,0,.3,.62,.71,blue);
+
+            side(p,x,1.04,0,.39,.29,black);
+
+            side(p,x,1.04,0,.31,.32,silver);
+        }
+
+        side(p,2.59,1.04,0,.145,3.16,silver);
+
+        for(const x of [1.76,3.39]){
+
+            for(const z of [-.3,.3]){
+
+                box(
+                    p,x,.23,z,
+                    .12,.46,.12,dark
+                );
+            }
+        }
+    }
+}
+
+/* =========================================================
+   3D-ПРОСМОТРЩИКИ
+========================================================= */
+
+function disposeObject(obj){
+
+    const geometries=new Set();
+    const materials=new Set();
+
+    obj.traverse(o=>{
+
+        if(o.geometry){
+
+            geometries.add(o.geometry);
+        }
+
+        if(o.material){
+
+            const list=Array.isArray(o.material)
+                ?o.material:[o.material];
+
+            list.forEach(m=>materials.add(m));
+        }
+    });
+
+    geometries.forEach(g=>g.dispose());
+
+    materials.forEach(m=>{
+
+        if(m.map)m.map.dispose();
+
+        m.dispose();
+    });
+}
+
+function rebuild(m){
+
+    if(m.model){
+
+        m.root.remove(m.model);
+
+        disposeObject(m.model);
+    }
+
+    const obj=new THREE.Group();
+
+    const p=products[m.index];
+
+    m.parts={};
+
+    if(p.type==="marker"){
+
+        buildMarker(obj,p.v,m.parts);
+    }
+
+    if(p.type==="welding"){
+
+        buildWelding(obj,p.v,m.parts);
+    }
+
+    if(p.type==="printer"){
+
+        buildPrinter(obj,p.v,m.parts);
+    }
+
+    if(p.type==="cutter"){
+
+        buildCutter(obj,p.v,m.parts);
+    }
+
+    const bounds=new THREE.Box3().setFromObject(obj);
+
+    const center=bounds.getCenter(
+        new THREE.Vector3()
+    );
+
+    const size=bounds.getSize(
+        new THREE.Vector3()
+    );
+
+    obj.position.sub(center);
+
+    m.size=Math.max(size.x,size.y,size.z);
+
+    m.model=obj;
+
+    m.root.add(obj);
+}
+
+function createViewer(index){
+
+    const host=$("slot"+index);
+
+    const renderer=new THREE.WebGLRenderer({
+
+        alpha:true,
+        antialias:true,
+        powerPreference:"high-performance"
+    });
+
+    renderer.setPixelRatio(
+        Math.min(devicePixelRatio||1,1.6)
+    );
+
+    renderer.outputColorSpace=THREE.SRGBColorSpace;
+
+    renderer.setClearColor(0x000000,0);
+
+    host.appendChild(renderer.domElement);
+
+    const scene=new THREE.Scene();
+
+    const camera=new THREE.OrthographicCamera(
+        -3,3,3,-3,.1,5000
+    );
+
+    camera.position.z=2000;
+
+    scene.add(
+        new THREE.HemisphereLight(
+            0xffffff,0xc8e9e3,2.2
+        )
+    );
+
+    const sun=new THREE.DirectionalLight(
+        0xffffff,2.35
+    );
+
+    sun.position.set(4,7,6);
+
+    scene.add(sun);
+
+    const rim=new THREE.DirectionalLight(
+        0xacecff,1.15
+    );
+
+    rim.position.set(-5,3,-3);
+
+    scene.add(rim);
+
+    const root=new THREE.Group();
+
+    scene.add(root);
+
+    const m={
+
+        index,
+        renderer,
+        scene,
+        camera,
+        root,
+
+        rx:.24,
+        ry:-.45,
+
+        zoom:1,
+        size:3,
+
+        hover:false,
+        drag:false,
+
+        last:performance.now(),
+
+        width:0,
+        height:0,
+
+        parts:{}
+    };
+
+    rebuild(m);
+
+    const el=renderer.domElement;
+
+    const pointers=new Map();
+
+    let travel=0;
+    let pinchDistance=0;
+    let pinchZoom=1;
+    let multiple=false;
+
+    function distance(){
+
+        const a=[...pointers.values()];
+
+        if(a.length<2)return 0;
+
+        return Math.hypot(
+            a[0].x-a[1].x,
+            a[0].y-a[1].y
+        );
+    }
+
+    el.addEventListener("pointerdown",e=>{
+
+        if(e.button!==0&&e.pointerType==="mouse"){
+
+            return;
+        }
+
+        if(pointers.size===0){
+
+            travel=0;
+            multiple=false;
+        }
+
+        pointers.set(e.pointerId,{
+            x:e.clientX,
+            y:e.clientY
+        });
+
+        m.drag=true;
+
+        m.last=performance.now();
+
+        el.setPointerCapture(e.pointerId);
+
+        if(pointers.size===2){
+
+            multiple=true;
+
+            pinchDistance=distance();
+
+            pinchZoom=m.zoom;
+        }
+    });
+
+    el.addEventListener("pointermove",e=>{
+
+        const old=pointers.get(e.pointerId);
+
+        if(!old)return;
+
+        const dx=e.clientX-old.x;
+        const dy=e.clientY-old.y;
+
+        travel+=Math.abs(dx)+Math.abs(dy);
+
+        pointers.set(e.pointerId,{
+            x:e.clientX,
+            y:e.clientY
+        });
+
+        if(pointers.size===2&&current===index){
+
+            if(pinchDistance>0){
+
+                m.zoom=Math.min(
+                    1.8,
+                    Math.max(
+                        .5,
+                        pinchZoom*distance()/pinchDistance
+                    )
+                );
+            }
+
+        }else if(pointers.size===1){
+
+            m.ry+=dx*.013;
+
+            m.rx+=dy*.013;
+        }
+
+        m.last=performance.now();
+    });
+
+    function finish(e,cancelled){
+
+        if(!pointers.has(e.pointerId))return;
+
+        pointers.delete(e.pointerId);
+
+        m.drag=pointers.size>0;
+
+        m.last=performance.now();
+
+        if(
+            !m.drag&&
+            !cancelled&&
+            !multiple&&
+            travel<8&&
+            current===-1
+        ){
+
+            openConfig(index);
+        }
+    }
+
+    el.addEventListener(
+        "pointerup",
+        e=>finish(e,false)
+    );
+
+    el.addEventListener(
+        "pointercancel",
+        e=>finish(e,true)
+    );
+
+    el.addEventListener(
+        "lostpointercapture",
+        e=>finish(e,true)
+    );
+
+    el.addEventListener("pointerenter",()=>{
+
+        m.hover=true;
+    });
+
+    el.addEventListener("pointerleave",()=>{
+
+        m.hover=false;
+    });
+
+    el.addEventListener("wheel",e=>{
+
+        if(current!==index)return;
+
+        e.preventDefault();
+
+        m.zoom=Math.max(
+            .5,
+            Math.min(
+                1.8,
+                m.zoom-e.deltaY*.001
+            )
+        );
+
+    },{passive:false});
+
+    return m;
+}
+
+/* =========================================================
+   АНИМАЦИЯ ОБОРУДОВАНИЯ
+========================================================= */
+
+function animateParts(m,t,playing){
+
+    const a=m.parts;
+
+    if(a.zHead){
+
+        const movement=playing
+            ?Math.sin(t*1.25)*.21
+            :0;
+
+        a.zHead.position.y=movement;
+
+        a.zScrew.rotation.y=movement*45;
+    }
+
+    if(a.rotary){
+
+        a.rotary.rotation.z=playing?t*.8:0;
+    }
+
+    if(a.bed){
+
+        a.bed.position.z=.12+
+            (playing?Math.sin(t)*.13:0);
+
+        a.plate.position.x=playing
+            ?Math.cos(t*.87)*.12
+            :0;
+    }
+
+    if(a.arm){
+
+        a.arm.rotation.y=playing
+            ?Math.sin(t*1.1)*.16
+            :0;
+
+        a.spark.visible=playing;
+
+        if(playing){
+
+            a.spark.scale.setScalar(
+                .6+Math.random()*.7
+            );
+        }
+
+        a.sparks.forEach((s,i)=>{
+
+            s.visible=playing;
+
+            if(!playing)return;
+
+            const q=(t*2+i*.123)%1;
+
+            s.position.set(
+                1.99+Math.cos(i*2.4)*q*.26,
+                .36+Math.sin(q*PI)*.23,
+                Math.sin(i*2.4)*q*.23
+            );
+
+            s.scale.setScalar(1-q*.75);
+        });
+    }
+
+    if(a.gear){
+
+        const value=playing
+            ?.1+(t*.16)%.9
+            :1;
+
+        a.gear.scale.y=value;
+
+        a.glass.material.opacity=playing?.26:.5;
+
+        a.progress.scale.x=value*1.85;
+
+        a.progress.position.x=-.37+.37*value;
+    }
+
+    if(a.gantry){
+
+        a.gantry.position.z=playing
+            ?Math.sin(t*.8)*.69
+            :0;
+
+        a.head.position.x=playing
+            ?Math.cos(t*1.3)*.78
+            :0;
+    }
+}
+
+function renderViewer(m,t,now,dt){
+
+    const el=m.renderer.domElement;
+
+    const host=el.parentElement;
+
+    if(!host)return;
+
+    const bounds=host.getBoundingClientRect();
+
+    if(
+        bounds.bottom<0||
+        bounds.top>innerHeight
+    ){
+        return;
+    }
+
+    const w=host.clientWidth;
+    const h=host.clientHeight;
+
+    if(!w||!h)return;
+
+    if(w!==m.width||h!==m.height){
+
+        m.width=w;
+        m.height=h;
+
+        m.renderer.setSize(w,h,false);
+
+        m.camera.left=-w/2;
+        m.camera.right=w/2;
+        m.camera.top=h/2;
+        m.camera.bottom=-h/2;
+
+        m.camera.updateProjectionMatrix();
+    }
+
+    const big=current===m.index;
+
+    if(
+        !reduced&&
+        !big&&
+        orbitRunning&&
+        !m.drag&&
+        !m.hover&&
+        now-m.last>4500
+    ){
+
+        m.ry+=dt*.15;
+    }
+
+    m.root.rotation.order="YXZ";
+
+    m.root.rotation.set(m.rx,m.ry,0);
+
+    const scale=Math.min(w,h)*
+        (big?.70:.65)/m.size;
+
+    const zoom=m.zoom*(
+        m.hover&&!big?1.055:1
+    );
+
+    m.root.scale.setScalar(scale*zoom);
+
+    m.root.position.y=h*.035+
+        (
+            reduced?0:
+            Math.sin(t*1.5+m.index)*h*.012
+        );
+
+    animateParts(
+        m,t,big&&demoOn
+    );
+
+    m.renderer.render(
+        m.scene,
+        m.camera
+    );
+}
+
+try{
+
+    if(typeof THREE==="undefined"){
+
+        throw new Error("Three.js не загружен");
+    }
+
+    products.forEach((p,i)=>{
+
+        viewers[i]=createViewer(i);
+    });
+
+}catch(error){
+
+    console.error(error);
+
+    $("warning").hidden=false;
+
+    $("warning").textContent=
+        "Не удалось загрузить все 3D-модели. "+
+        "Проверьте интернет, WebGL и аппаратное "+
+        "ускорение браузера. "+
+        "Конфигуратор остаётся доступен.";
+}
+
+let lastTime=0;
+let lastLand=0;
+
+function animate(now){
+
+    requestAnimationFrame(animate);
+
+    if(document.hidden)return;
+
+    const dt=Math.min(
+        .05,
+        (now-lastTime)/1000||0
+    );
+
+    lastTime=now;
+
+    const t=now/1000;
+
+    if(!reduced&&now-lastLand>50){
+
+        drawLand(t);
+
+        lastLand=now;
+    }
+
+    animateOrbit(now,dt);
+
+    for(const m of viewers){
+
+        if(!m)continue;
+
+        if(current!==-1&&current!==m.index){
+
+            continue;
+        }
+
+        renderViewer(m,t,now,dt);
+    }
+}
+
+requestAnimationFrame(animate);
+
+/* =========================================================
+   НАШИ ПРОЕКТЫ
+========================================================= */
+
+const companyProjects=[
+
+    {
+        title:"Робот-рука — сборщик мусора",
+
+        category:"МОБИЛЬНАЯ РОБОТОТЕХНИКА",
+
+        image:"images/projects/robot-cleaner.jpg",
+
+        icon:"🤖",
+
+        description:
+            "Роботизированная рука на колёсной "+
+            "платформе для автоматизации сбора "+
+            "мусора и перемещения предметов."
+    },
+
+    {
+        title:"Робот «Курка»",
+
+        category:"ЛАЗЕРНЫЕ ТЕХНОЛОГИИ",
+
+        image:"images/projects/robot-kurka.jpg",
+
+        icon:"❄️",
+
+        description:
+            "Проект роботизированной системы "+
+            "для удаления сосулек с применением "+
+            "лазерных технологий."
+    },
+
+    {
+        title:"SMD-сборщик",
+
+        category:"АВТОМАТИЗАЦИЯ ПРОИЗВОДСТВА",
+
+        image:"images/projects/smd-assembler.jpg",
+
+        icon:"🔬",
+
+        description:
+            "Автоматизированная установка "+
+            "для размещения электронных "+
+            "SMD-компонентов на печатных платах."
+    }
+];
+
+function showProjectPhoto(project){
+
+    $("photoImage").src=project.image;
+
+    $("photoImage").alt=project.title;
+
+    $("photoCaption").textContent=project.title;
+
+    $("photoViewer").showModal();
+}
+
+$("photoClose").onclick=()=>{
+
+    $("photoViewer").close();
+};
+
+$("photoViewer").addEventListener("click",e=>{
+
+    if(e.target===$("photoViewer")){
+
+        $("photoViewer").close();
+    }
+});
+
+function renderProjects(){
+
+    const grid=$("projectsGrid");
+
+    grid.replaceChildren();
+
+    companyProjects.forEach(project=>{
+
+        const card=document.createElement("article");
+
+        card.className="project-card";
+
+        const photo=document.createElement("button");
+
+        photo.className="project-photo";
+
+        photo.disabled=true;
+
+        photo.setAttribute(
+            "aria-label",
+            "Увеличить фотографию: "+project.title
+        );
+
+        const placeholder=document.createElement("div");
+
+        placeholder.className="placeholder";
+
+        const icon=document.createElement("b");
+
+        icon.textContent=project.icon;
+
+        const text=document.createElement("span");
+
+        text.textContent=
+            "Фотография проекта готовится";
+
+        placeholder.append(icon,text);
+
+        photo.appendChild(placeholder);
+
+        const image=new Image();
+
+        image.alt=project.title;
+
+        image.loading="lazy";
+        image.decoding="async";
+
+        image.style.visibility="hidden";
+
+        image.onload=()=>{
+
+            placeholder.remove();
+
+            image.style.visibility="visible";
+
+            photo.disabled=false;
+
+            const zoom=document.createElement("span");
+
+            zoom.className="photo-zoom";
+
+            zoom.textContent="⤢ Увеличить";
+
+            photo.appendChild(zoom);
+
+            photo.onclick=()=>{
+
+                showProjectPhoto(project);
+            };
+        };
+
+        image.onerror=()=>{
+
+            image.remove();
+
+            photo.disabled=true;
+        };
+
+        photo.appendChild(image);
+
+        image.src=project.image;
+
+        const info=document.createElement("div");
+
+        info.className="project-info";
+
+        const tag=document.createElement("span");
+
+        tag.className="project-tag";
+
+        tag.textContent=project.category;
+
+        const title=document.createElement("h3");
+
+        title.textContent=project.title;
+
+        const description=document.createElement("p");
+
+        description.textContent=project.description;
+
+        const contact=document.createElement("button");
+
+        contact.className="project-contact";
+
+        contact.textContent="Обсудить проект →";
+
+        contact.onclick=()=>{
+
+            prepareDraft(
+
+                "Здравствуйте!\n\n"+
+
+                "Меня интересует проект:\n"+
+
+                project.title+
+
+                "\n\nПрошу предоставить "+
+                "дополнительную информацию "+
+                "о возможностях сотрудничества."
+            );
+        };
+
+        info.append(
+            tag,
+            title,
+            description,
+            contact
+        );
+
+        card.append(
+            photo,
+            info
+        );
+
+        grid.appendChild(card);
+    });
+}
+
+renderProjects();
+
+/* =========================================================
+   ОТЗЫВЫ КОМПАНИЙ
+========================================================= */
+
+const companyReviews=[
+
+    /*
+    Добавляйте сюда настоящие отзывы компаний.
+
+    Формат записи:
+
+    {
+        company:"Название организации",
+
+        logo:"images/reviews/company-1.png",
+
+        author:"Имя представителя",
+
+        position:"Должность",
+
+        rating:5,
+
+        text:"Согласованный текст отзыва.",
+
+        date:"Март 2026"
+    }
+
+    Несколько записей разделяются запятыми.
+    */
+];
+
+function renderReviews(){
+
+    const grid=$("reviewsGrid");
+
+    grid.replaceChildren();
+
+    if(!companyReviews.length){
+
+        const empty=document.createElement("div");
+
+        empty.className="review-empty";
+
+        const title=document.createElement("h3");
+
+        title.textContent=
+            "Работали с компанией ВсемЛазер?";
+
+        const text=document.createElement("p");
+
+        text.textContent=
+            "Поделитесь впечатлениями о нашем "+
+            "оборудовании, обслуживании "+
+            "или совместном проекте.";
+
+        empty.append(title,text);
+
+        grid.appendChild(empty);
+
+        return;
+    }
+
+    companyReviews.forEach(review=>{
+
+        const card=document.createElement("article");
+
+        card.className="review-card";
+
+        const top=document.createElement("div");
+
+        top.className="review-top";
+
+        const logo=document.createElement("div");
+
+        logo.className="company-logo";
+
+        const initials=review.company
+            .replace(/ООО|АО|ИП|«|»/g,"")
+            .trim()
+            .slice(0,2)
+            .toUpperCase();
+
+        logo.textContent=initials;
+
+        if(review.logo){
+
+            const img=new Image();
+
+            img.alt=review.company;
+            img.loading="lazy";
+
+            img.onload=()=>{
+
+                logo.replaceChildren(img);
+            };
+
+            img.onerror=()=>{
+
+                logo.textContent=initials;
+            };
+
+            img.src=review.logo;
+        }
+
+        const info=document.createElement("div");
+
+        const company=document.createElement("h3");
+
+        company.className="review-company";
+
+        company.textContent=review.company;
+
+        const position=document.createElement("div");
+
+        position.className="review-position";
+
+        position.textContent=review.position||"";
+
+        info.append(company,position);
+
+        top.append(logo,info);
+
+        const stars=document.createElement("div");
+
+        stars.className="stars";
+
+        const rating=Math.max(
+            0,
+            Math.min(
+                5,
+                Math.round(
+                    Number(review.rating)||0
+                )
+            )
+        );
+
+        if(rating){
+
+            stars.textContent=
+                "★".repeat(rating)+
+                "☆".repeat(5-rating);
+
+            stars.setAttribute(
+                "aria-label",
+                "Оценка "+rating+" из 5"
+            );
+        }
+
+        const text=document.createElement("blockquote");
+
+        text.className="review-text";
+
+        text.textContent="«"+review.text+"»";
+
+        const author=document.createElement("div");
+
+        author.className="review-author";
+
+        author.textContent=[
+            review.author,
+            review.date
+        ].filter(Boolean).join(" · ");
+
+        card.append(
+            top,
+            stars,
+            text,
+            author
+        );
+
+        grid.appendChild(card);
+    });
+}
+
+renderReviews();
+
+$("leaveReview").onclick=()=>{
+
+    prepareDraft(
+
+        "ОТЗЫВ О КОМПАНИИ ВСЕМЛАЗЕР\n\n"+
+
+        "Название компании:\n\n"+
+
+        "Имя представителя:\n\n"+
+
+        "Должность:\n\n"+
+
+        "Оборудование или проект:\n\n"+
+
+        "Оценка от 1 до 5:\n\n"+
+
+        "Текст отзыва:\n\n"+
+
+        "Разрешаю публикацию на сайте: "+
+        "да / нет"
+    );
+};
+
+/* =========================================================
+   ЧАТ СУЩЕСТВУЮЩЕГО СЕРВЕРА
+========================================================= */
+
+const API=
+    "https://vsem-laser-server.vsemlaser.workers.dev";
+
+const SESSION_KEY="vsemLaserChatSessionV3";
+
+const official=[
+
+    "https://vsemlaser.pro",
+
+    "https://www.vsemlaser.pro"
+
+].includes(location.origin);
+
+let session="";
+
+try{
+
+    const stored=sessionStorage
+        .getItem(SESSION_KEY)||"";
+
+    if(/^[a-f0-9]{64}$/.test(stored)){
+
+        session=stored;
+    }
+
+}catch(e){}
+
+let lastId=0;
+let unread=0;
+let timer=null;
+let reading=false;
+let retry=0;
+let sending=false;
+let generation=0;
+let blocked=false;
+let refreshAgain=false;
+
+$("localNotice").hidden=official;
+
+function status(text){
+
+    $("status").textContent=text;
+}
+
+function syncChat(){
+
+    $("first").hidden=!!session;
+    $("active").hidden=!session;
+
+    $("start").disabled=sending||!official;
+    $("request").disabled=sending||!official;
+
+    $("send").disabled=
+        sending||blocked||!official;
+
+    $("reply").disabled=blocked;
+
+    $("newChat").disabled=sending;
+}
+
+function openChat(){
+
+    $("chat").hidden=false;
+
+    unread=0;
+
+    $("unread").hidden=true;
+
+    syncChat();
+
+    if(session&&official&&!blocked){
+
+        refreshMessages();
+    }
+}
+
+function closeChat(){
+
+    $("chat").hidden=true;
+}
+
+$("chatToggle").onclick=()=>{
+
+    if($("chat").hidden){
+
+        openChat();
+
+    }else{
+
+        closeChat();
+    }
+};
+
+$("closeChat").onclick=closeChat;
+
+$("contactChat").onclick=openChat;
+
+async function api(path,data=null,auth=false){
+
+    if(!official){
+
+        throw new Error(
+            "Отправка доступна только "+
+            "на официальном сайте."
+        );
+    }
+
+    const controller=new AbortController();
+
+    const timeout=setTimeout(
+        ()=>controller.abort(),
+        30000
+    );
+
+    const headers={};
+
+    if(data){
+
+        headers["Content-Type"]="application/json";
+    }
+
+    if(auth){
+
+        headers.Authorization="Bearer "+session;
+    }
+
+    try{
+
+        const response=await fetch(API+path,{
+
+            method:data?"POST":"GET",
+
+            headers,
+
+            body:data
+                ?JSON.stringify(data)
+                :undefined,
+
+            credentials:"omit",
+
+            cache:"no-store",
+
+            signal:controller.signal
+        });
+
+        let result;
+
+        try{
+
+            result=await response.json();
+
+        }catch(e){
+
+            const error=new Error(
+                "Сервер вернул некорректный ответ."
+            );
+
+            error.status=response.status;
+
+            throw error;
+        }
+
+        if(!response.ok||!result.success){
+
+            const error=new Error(
+                result.error||"Ошибка сервера"
+            );
+
+            error.status=response.status;
+
+            throw error;
+        }
+
+        return result;
+
+    }finally{
+
+        clearTimeout(timeout);
+    }
+}
+
+function appendMessage(message){
+
+    const id=Number(message.id);
+
+    if(
+        !Number.isSafeInteger(id)||
+        id<=lastId
+    ){
+        return;
+    }
+
+    const bubble=document.createElement("div");
+
+    bubble.className="bubble"+
+        (message.sender==="client"?" client":"");
+
+    bubble.append(
+        document.createTextNode(
+            String(message.message)
+        )
+    );
+
+    const small=document.createElement("small");
+
+    const date=new Date(
+        (Number(message.created_at)||
+        Date.now()/1000)*1000
+    );
+
+    const time=date.toLocaleTimeString("ru-RU",{
+
+        hour:"2-digit",
+        minute:"2-digit"
+    });
+
+    small.textContent=
+        (message.sender==="client"
+            ?"Вы":"Менеджер")+
+        " · "+time;
+
+    bubble.appendChild(small);
+
+    $("messages").appendChild(bubble);
+
+    $("messages").scrollTop=
+        $("messages").scrollHeight;
+
+    if(message.sender==="manager"){
+
+        status("✓ Ответ менеджера получен");
+
+        if($("chat").hidden){
+
+            unread++;
+
+            $("unread").hidden=false;
+
+            $("unread").textContent=String(unread);
+        }
+    }
+
+    lastId=id;
+}
+
+function scheduleRefresh(delay){
+
+    clearTimeout(timer);
+
+    if(!session||blocked||!official)return;
+
+    const wait=delay??(
+
+        document.hidden?30000:
+
+        $("chat").hidden?15000:3000
+    );
+
+    timer=setTimeout(
+        refreshMessages,
+        wait
+    );
+}
+
+async function refreshMessages(){
+
+    if(!session||blocked||!official)return;
+
+    if(reading){
+
+        refreshAgain=true;
+
+        return;
+    }
+
+    clearTimeout(timer);
+
+    reading=true;
+
+    const gen=generation;
+
+    let delay;
+
+    try{
+
+        for(let page=0;page<5;page++){
+
+            const r=await api(
+
+                "/api/chat/messages?after="+lastId,
+
+                null,true
+            );
+
+            if(gen!==generation)return;
+
+            $("chatTitle").textContent=
+                "Диалог № "+r.conversationId;
+
+            const messages=Array.isArray(r.messages)
+                ?r.messages:[];
+
+            messages
+                .slice()
+                .sort((a,b)=>Number(a.id)-Number(b.id))
+                .forEach(appendMessage);
+
+            if(r.status!=="open"){
+
+                blocked=true;
+
+                status(
+                    "Диалог закрыт. "+
+                    "Можно начать новый."
+                );
+
+                syncChat();
+
+                break;
+            }
+
+            if(messages.length<100)break;
+        }
+
+        retry=0;
+
+    }catch(e){
+
+        if(gen!==generation)return;
+
+        if(e.status===401||e.status===409){
+
+            blocked=true;
+
+            status(
+                "Диалог недоступен. "+
+                "Начните новый диалог."
+            );
+
+            syncChat();
+
+        }else{
+
+            retry++;
+
+            delay=e.status===429
+
+                ?60000
+
+                :Math.min(
+                    60000,
+                    5000*2**Math.min(4,retry-1)
+                );
+
+            status(
+                "Восстанавливаем связь с менеджером…"
+            );
+        }
+
+    }finally{
+
+        reading=false;
+
+        if(refreshAgain){
+
+            refreshAgain=false;
+
+            scheduleRefresh(delay??100);
+
+        }else{
+
+            scheduleRefresh(delay);
+        }
+    }
+}
+
+function validateFirst(name,phone,message){
+
+    const digits=phone.replace(/\D/g,"");
+
+    if(
+        !name||
+        name.length>80||
+        /[\r\n]/.test(name)
+    ){
+
+        throw new Error(
+            "Введите ваше имя."
+        );
+    }
+
+    if(
+        !/^[+\d ().-]+$/.test(phone)||
+        digits.length<10||
+        digits.length>15
+    ){
+
+        throw new Error(
+            "Проверьте номер телефона."
+        );
+    }
+
+    if(!message||message.length>1500){
+
+        throw new Error(
+            "Введите сообщение до 1500 символов."
+        );
+    }
+}
+
+async function submitFirst(chatMode){
+
+    if(sending||!official)return;
+
+    const name=$("name").value.trim();
+
+    const phone=$("phone").value.trim();
+
+    const message=$("question").value.trim();
+
+    try{
+
+        validateFirst(name,phone,message);
+
+        sending=true;
+
+        syncChat();
+
+        status("Отправляем сообщение…");
+
+        const r=await api(
+
+            chatMode
+                ?"/api/chat/start"
+                :"/api/support",
+
+            {name,phone,message}
+        );
+
+        if(chatMode){
+
+            if(!/^[a-f0-9]{64}$/.test(r.session)){
+
+                throw new Error(
+                    "Не удалось открыть диалог."
+                );
+            }
+
+            session=r.session;
+
+            generation++;
+
+            blocked=false;
+
+            lastId=0;
+
+            try{
+
+                sessionStorage.setItem(
+                    SESSION_KEY,session
+                );
+
+            }catch(e){}
+
+            $("messages").replaceChildren();
+
+            $("chatTitle").textContent=
+                "Диалог № "+r.conversationId;
+
+            appendMessage({
+
+                id:r.messageId,
+
+                sender:"client",
+
+                message,
+
+                created_at:Date.now()/1000
+            });
+
+            $("question").value="";
+
+            status(
+                "✓ Сообщение отправлено. "+
+                "Ожидаем ответ."
+            );
+
+            scheduleRefresh(1000);
+
+        }else{
+
+            $("question").value="";
+
+            status(
+                "✓ Заявка отправлена. "+
+                "Менеджер свяжется с вами по телефону."
+            );
+        }
+
+    }catch(e){
+
+        status(
+
+            e.name==="AbortError"
+
+            ?"Время ожидания истекло. "+
+             "Проверьте результат перед повторной отправкой."
+
+            :e.message
+        );
+
+    }finally{
+
+        sending=false;
+
+        syncChat();
+    }
+}
+
+$("start").onclick=()=>submitFirst(true);
+
+$("request").onclick=()=>submitFirst(false);
+
+async function sendReply(){
+
+    if(
+        !session||
+        sending||
+        blocked||
+        !official
+    ){
+        return;
+    }
+
+    const message=$("reply").value.trim();
+
+    if(!message||message.length>1500){
+
+        status(
+            "Введите сообщение до 1500 символов."
+        );
+
+        return;
+    }
+
+    try{
+
+        sending=true;
+
+        syncChat();
+
+        status("Отправляем…");
+
+        await api(
+
+            "/api/chat/send",
+
+            {message},
+
+            true
+        );
+
+        if($("reply").value.trim()===message){
+
+            $("reply").value="";
+        }
+
+        status("✓ Сообщение отправлено");
+
+        await refreshMessages();
+
+    }catch(e){
+
+        if(e.status===401||e.status===409){
+
+            blocked=true;
+        }
+
+        status(
+
+            e.name==="AbortError"
+
+            ?"Не удалось подтвердить отправку. "+
+             "Проверьте переписку."
+
+            :e.message
+        );
+
+    }finally{
+
+        sending=false;
+
+        syncChat();
+    }
+}
+
+$("send").onclick=sendReply;
+
+$("reply").addEventListener("keydown",e=>{
+
+    if(
+        e.key==="Enter"&&
+        !e.shiftKey&&
+        !e.isComposing
+    ){
+
+        e.preventDefault();
+
+        sendReply();
+    }
+});
+
+$("newChat").onclick=()=>{
+
+    if(sending)return;
+
+    if(!confirm(
+
+        "Начать новый диалог? "+
+        "Доступ к старой переписке "+
+        "в этой вкладке будет сброшен."
+
+    )){
+        return;
+    }
+
+    const draft=$("reply").value;
+
+    generation++;
+
+    clearTimeout(timer);
+
+    session="";
+
+    lastId=0;
+    blocked=false;
+    unread=0;
+    retry=0;
+    refreshAgain=false;
+
+    try{
+
+        sessionStorage.removeItem(SESSION_KEY);
+
+    }catch(e){}
+
+    $("unread").hidden=true;
+
+    $("messages").replaceChildren();
+
+    $("chatTitle").textContent=
+        "Консультация менеджера";
+
+    $("question").value=draft;
+
+    $("reply").value="";
+
+    status("");
+
+    syncChat();
+};
+
+/* =========================================================
+   ЗАПРОС СТОИМОСТИ
+========================================================= */
+
+function configurationText(){
+
+    const p=products[current];
+
+    const lines=selectedRows(p).map(
+
+        ([key,value])=>"• "+key+": "+value
+    );
+
+    return [
+
+        "📋 ЗАПРОС НА РАСЧЁТ ОБОРУДОВАНИЯ",
+
+        "",
+
+        "🔧 "+p.name,
+
+        "",
+
+        ...lines,
+
+        "",
+
+        "Прошу подтвердить совместимость "+
+        "комплектации, рассчитать стоимость "+
+        "и сообщить сроки поставки."
+
+    ].join("\n");
+}
+
+function prepareDraft(text){
+
+    if(sending){
+
+        openChat();
+
+        status(
+            "Дождитесь завершения отправки."
+        );
+
+        return;
+    }
+
+    const field=session
+        ?$("reply")
+        :$("question");
+
+    if(
+        field.value.trim()&&
+        field.value.trim()!==text&&
+        !confirm(
+            "Заменить текущий черновик?"
+        )
+    ){
+        return;
+    }
+
+    field.value=text;
+
+    openChat();
+
+    if(blocked){
+
+        status(
+            "Диалог закрыт. "+
+            "Нажмите «Новый диалог». "+
+            "Текст сохранится в черновике."
+        );
+
+    }else{
+
+        status(
+            "Сообщение подготовлено. "+
+            "Проверьте его перед отправкой."
+        );
+    }
+
+    field.scrollTop=0;
+}
+
+$("cost").onclick=()=>{
+
+    if(current<0)return;
+
+    prepareDraft(configurationText());
+};
+
+/* =========================================================
+   КЛАВИАТУРА И ВИДИМОСТЬ ВКЛАДКИ
+========================================================= */
+
+document.addEventListener("keydown",e=>{
+
+    if($("photoViewer").open)return;
+
+    if(e.key==="Escape"){
+
+        if(!$("chat").hidden){
+
+            closeChat();
+
+        }else if(current!==-1){
+
+            closeConfig();
+        }
+
+        return;
+    }
+
+    if(current!==-1)return;
+
+    if(!$("chat").hidden)return;
+
+    if(
+        e.target.closest(
+            "input,textarea,select,[contenteditable]"
+        )
+    ){
+        return;
+    }
+
+    const bounds=$("catalog")
+        .getBoundingClientRect();
+
+    if(
+        bounds.bottom<0||
+        bounds.top>innerHeight
+    ){
+        return;
+    }
+
+    if(e.key==="ArrowLeft"){
+
+        e.preventDefault();
+
+        pauseOrbit();
+
+        moveOrbit(-1);
+    }
+
+    if(e.key==="ArrowRight"){
+
+        e.preventDefault();
+
+        pauseOrbit();
+
+        moveOrbit(1);
+    }
+});
+
+document.addEventListener("visibilitychange",()=>{
+
+    if(!document.hidden){
+
+        orbitNextTime=performance.now()+3500;
+
+        if(session&&official&&!blocked){
+
+            refreshMessages();
+        }
+    }
+});
+
+/* =========================================================
+   ЗАПУСК ЧАТА
+========================================================= */
+
+syncChat();
+
+if(session&&official){
+
+    refreshMessages();
+}
+
+</script>
+
+</body>
+</html>
