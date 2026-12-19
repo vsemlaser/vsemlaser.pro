@@ -1,13 +1,30 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
+
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
 <title>Всем Лазер — Продажа лазерного оборудования</title>
-<meta name="description" content="Всем Лазер — лазерное оборудование для резки, сварки, очистки, маркировки и гравировки. Телефон +7 (926) 000-80-18, почта vsemlaser@gmail.com">
+
+<meta name="description"
+      content="Всем Лазер — лазерное оборудование для резки, сварки, очистки, маркировки и гравировки. Телефон +7 (926) 000-80-18, почта vsemlaser@gmail.com">
+
+<meta name="theme-color" content="#05090e">
 
 <style>
-* { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* ═══════════════════════════════════════
+   ОСНОВНЫЕ НАСТРОЙКИ
+   ═══════════════════════════════════════ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
 :root {
     --accent: #00f5d4;
@@ -16,7 +33,9 @@
     --half: calc(var(--size) / 2);
 }
 
-html { scroll-behavior: smooth; }
+html {
+    scroll-behavior: smooth;
+}
 
 body {
     background: var(--background);
@@ -32,13 +51,49 @@ body::before {
     inset: 0;
     pointer-events: none;
     background:
-        radial-gradient(ellipse at 73% 48%, #003a3a55, transparent 50%),
-        radial-gradient(ellipse at 15% 100%, #092c3b44, transparent 45%);
+        radial-gradient(
+            ellipse at 73% 48%,
+            #003a3a55,
+            transparent 50%
+        ),
+        radial-gradient(
+            ellipse at 15% 100%,
+            #092c3b44,
+            transparent 45%
+        );
 }
 
-canvas#particles { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+button {
+    font-family: inherit;
+    cursor: pointer;
+    transition: .3s;
+}
 
-/* ───────── HEADER ───────── */
+button:disabled {
+    opacity: .5;
+    cursor: wait;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+#particles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* ═══════════════════════════════════════
+   ШАПКА САЙТА
+   ═══════════════════════════════════════ */
 
 header {
     position: relative;
@@ -54,18 +109,20 @@ header {
 }
 
 .logo {
-    font-size: 22px;
-    font-weight: 900;
-    letter-spacing: 2px;
     display: flex;
     align-items: center;
     gap: 12px;
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: 2px;
     color: #fff;
     text-decoration: none;
     white-space: nowrap;
 }
 
-.logo span { color: var(--accent); }
+.logo span {
+    color: var(--accent);
+}
 
 .logo-icon {
     width: 27px;
@@ -85,16 +142,52 @@ header {
     box-shadow: 0 0 15px var(--accent);
 }
 
-nav { display: flex; gap: 32px; }
-nav a { color: #a5b5be; text-decoration: none; font-size: 14px; transition: .3s; white-space: nowrap; }
-nav a:hover { color: var(--accent); }
+nav {
+    display: flex;
+    gap: 32px;
+}
 
-.header-contacts { display: flex; flex-direction: column; gap: 5px; text-align: right; }
-.header-phone { color: #fff; font-size: 19px; font-weight: 700; text-decoration: none; transition: .3s; white-space: nowrap; }
-.header-phone:hover { color: var(--accent); text-shadow: 0 0 15px #00f5d460; }
-.header-email { color: var(--accent); text-decoration: none; font-size: 13px; }
+nav a {
+    color: #a5b5be;
+    text-decoration: none;
+    font-size: 14px;
+    white-space: nowrap;
+    transition: .3s;
+}
 
-/* ───────── HERO ───────── */
+nav a:hover {
+    color: var(--accent);
+}
+
+.header-contacts {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    text-align: right;
+}
+
+.header-phone {
+    color: #fff;
+    font-size: 19px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.header-phone:hover {
+    color: var(--accent);
+    text-shadow: 0 0 15px #00f5d460;
+}
+
+.header-email {
+    color: var(--accent);
+    text-decoration: none;
+    font-size: 13px;
+}
+
+/* ═══════════════════════════════════════
+   ГЛАВНЫЙ ЭКРАН
+   ═══════════════════════════════════════ */
 
 .hero {
     position: relative;
@@ -108,7 +201,11 @@ nav a:hover { color: var(--accent); }
     z-index: 3;
 }
 
-.content { position: relative; z-index: 5; }
+.content {
+    position: relative;
+    z-index: 5;
+    min-width: 0;
+}
 
 .badge {
     display: inline-flex;
@@ -131,17 +228,24 @@ nav a:hover { color: var(--accent); }
     animation: pulse 2s infinite;
 }
 
-@keyframes pulse { 50% { opacity: .3; } }
+@keyframes pulse {
+    50% {
+        opacity: .3;
+    }
+}
 
 h1 {
-    font-size: clamp(42px, 5.1vw, 85px);
-    line-height: 1.02;
+    font-size: clamp(38px, 4.7vw, 80px);
+    line-height: 1.05;
     letter-spacing: -2px;
     font-weight: 900;
     margin-bottom: 25px;
 }
 
-h1 span { color: var(--accent); text-shadow: 0 0 40px #00f5d430; }
+h1 span {
+    color: var(--accent);
+    text-shadow: 0 0 40px #00f5d430;
+}
 
 .description {
     color: #94a5b3;
@@ -151,30 +255,40 @@ h1 span { color: var(--accent); text-shadow: 0 0 40px #00f5d430; }
     margin-bottom: 35px;
 }
 
-.actions { display: flex; flex-wrap: wrap; gap: 15px; }
-
-button { font-family: inherit; cursor: pointer; transition: .3s; }
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
 
 .primary {
     background: var(--accent);
     color: #031619;
     border: 1px solid var(--accent);
     padding: 18px 28px;
-    border-radius: 5px;
+    border-radius: 7px;
     font-weight: 700;
     font-size: 15px;
 }
-.primary:hover { box-shadow: 0 0 35px #00f5d460; transform: translateY(-3px); }
+
+.primary:hover {
+    box-shadow: 0 0 35px #00f5d460;
+    transform: translateY(-3px);
+}
 
 .secondary {
     background: #ffffff05;
     border: 1px solid #ffffff25;
     color: #fff;
     padding: 18px 25px;
-    border-radius: 5px;
+    border-radius: 7px;
     font-size: 15px;
 }
-.secondary:hover { border-color: var(--accent); color: var(--accent); }
+
+.secondary:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
 
 .features {
     display: flex;
@@ -185,15 +299,28 @@ button { font-family: inherit; cursor: pointer; transition: .3s; }
     max-width: 470px;
 }
 
-.feature strong { display: block; font-size: 21px; margin-bottom: 7px; color: #e9fffc; }
-.feature small { color: #728591; font-size: 12px; }
+.feature strong {
+    display: block;
+    font-size: 21px;
+    margin-bottom: 7px;
+    color: #e9fffc;
+}
 
-/* ───────── 3D-КУБ ───────── */
+.feature small {
+    color: #859ba8;
+    font-size: 12px;
+}
+
+/* ═══════════════════════════════════════
+   3D-КУБ
+   ═══════════════════════════════════════ */
 
 .visual {
     position: relative;
-    display: flex; align-items: center;
-    flex-direction: column; justify-content: center;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    justify-content: center;
     min-width: 0;
 }
 
@@ -201,167 +328,421 @@ button { font-family: inherit; cursor: pointer; transition: .3s; }
     width: 100%;
     height: calc(var(--size) * 1.65);
     position: relative;
-    display: grid; place-items: center;
+    display: grid;
+    place-items: center;
     perspective: 1200px;
     cursor: grab;
     touch-action: pan-y;
     user-select: none;
 }
-.scene:active { cursor: grabbing; }
+
+.scene:active {
+    cursor: grabbing;
+}
 
 .glow {
     position: absolute;
-    width: 90%; aspect-ratio: 1;
+    width: 90%;
+    aspect-ratio: 1;
     border-radius: 50%;
-    background: radial-gradient(circle, #00f5d425, transparent 68%);
+    background: radial-gradient(
+        circle,
+        #00f5d425,
+        transparent 68%
+    );
     pointer-events: none;
 }
 
 .orbit {
     position: absolute;
-    width: 93%; max-width: 580px; aspect-ratio: 1;
-    border: 1px solid #00f5d415;
+    width: 93%;
+    max-width: 580px;
+    aspect-ratio: 1;
+    border: 1px solid #00f5d425;
     border-radius: 50%;
     pointer-events: none;
     animation: orbit 30s linear infinite;
 }
+
 .orbit::before {
     content: "";
     position: absolute;
-    left: 50%; top: -3px;
-    width: 6px; height: 6px;
+    left: 50%;
+    top: -3px;
+    width: 6px;
+    height: 6px;
     background: var(--accent);
     box-shadow: 0 0 15px var(--accent);
     border-radius: 50%;
 }
-.orbit.two { width: 83%; border-style: dashed; animation-direction: reverse; animation-duration: 45s; }
-@keyframes orbit { to { transform: rotate(360deg); } }
 
-.float { transform-style: preserve-3d; animation: floating 5s ease-in-out infinite; }
-@keyframes floating { 0%,100% { transform: translateY(-7px); } 50% { transform: translateY(10px); } }
+.orbit.two {
+    width: 83%;
+    border-style: dashed;
+    animation-direction: reverse;
+    animation-duration: 45s;
+}
 
-.tilt { transform-style: preserve-3d; transform: rotateX(-13deg) rotateY(-23deg); }
+@keyframes orbit {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.float {
+    transform-style: preserve-3d;
+    animation: floating 5s ease-in-out infinite;
+}
+
+@keyframes floating {
+    0%, 100% {
+        transform: translateY(-7px);
+    }
+
+    50% {
+        transform: translateY(10px);
+    }
+}
+
+.tilt {
+    transform-style: preserve-3d;
+    transform: rotateX(-13deg) rotateY(-23deg);
+}
 
 .cube {
     position: relative;
-    width: var(--size); height: var(--size);
+    width: var(--size);
+    height: var(--size);
     transform-style: preserve-3d;
     transition: transform 1.25s cubic-bezier(.2,.75,.2,1);
 }
 
 .face {
-    position: absolute; inset: 0;
-    background: linear-gradient(135deg, #182b35, #09151e 65%);
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        135deg,
+        #182b35,
+        #09151e 65%
+    );
     border: 1px solid #00f5d4aa;
-    box-shadow: inset 0 0 35px #00f5d411, 0 0 12px #00f5d425;
+    box-shadow:
+        inset 0 0 35px #00f5d411,
+        0 0 12px #00f5d425;
     backface-visibility: hidden;
     overflow: hidden;
-    display: flex; flex-direction: column; justify-content: space-between;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
     padding: 7%;
 }
+
 .face::before {
     content: "";
-    position: absolute; inset: 0;
+    position: absolute;
+    inset: 0;
     background-image:
-        linear-gradient(#00f5d409 1px, transparent 1px),
-        linear-gradient(90deg, #00f5d409 1px, transparent 1px);
+        linear-gradient(
+            #00f5d409 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            #00f5d409 1px,
+            transparent 1px
+        );
     background-size: 22px 22px;
     pointer-events: none;
 }
+
 .face::after {
     content: "";
     position: absolute;
-    width: 100%; height: 1px;
-    background: linear-gradient(90deg, transparent, #00f5d4aa, transparent);
-    left: 0; top: 0;
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #00f5d4aa,
+        transparent
+    );
+    left: 0;
+    top: 0;
     box-shadow: 0 0 10px #00f5d4;
     animation: scan 5s linear infinite;
 }
-@keyframes scan { 0% { top: 0; opacity: 0; } 20%,80% { opacity: .6; } 100% { top: 100%; opacity: 0; } }
 
-.front  { transform: translateZ(var(--half)); }
-.right  { transform: rotateY(90deg)   translateZ(var(--half)); }
-.back   { transform: rotateY(180deg)  translateZ(var(--half)); }
-.left   { transform: rotateY(-90deg)  translateZ(var(--half)); }
-.top    { transform: rotateX(90deg)   translateZ(var(--half)); }
-.bottom { transform: rotateX(-90deg)  translateZ(var(--half)); }
+@keyframes scan {
+    0% {
+        top: 0;
+        opacity: 0;
+    }
 
-.face-header { display: flex; justify-content: space-between; color: var(--accent); font-size: clamp(9px,.8vw,12px); letter-spacing: 2px; }
+    20%, 80% {
+        opacity: .6;
+    }
 
-.machine { width: 100%; height: 65%; position: relative; filter: drop-shadow(0 13px 12px #0009); }
-.machine svg { width: 100%; height: 100%; overflow: visible; }
+    100% {
+        top: 100%;
+        opacity: 0;
+    }
+}
 
-.face h3 { font-size: clamp(14px,1.3vw,20px); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
-.face p { color: #80a2ae; margin-top: 7px; font-size: 11px; }
+.front {
+    transform: translateZ(var(--half));
+}
+
+.right {
+    transform: rotateY(90deg) translateZ(var(--half));
+}
+
+.back {
+    transform: rotateY(180deg) translateZ(var(--half));
+}
+
+.left {
+    transform: rotateY(-90deg) translateZ(var(--half));
+}
+
+.top {
+    transform: rotateX(90deg) translateZ(var(--half));
+}
+
+.bottom {
+    transform: rotateX(-90deg) translateZ(var(--half));
+}
+
+.face-header {
+    display: flex;
+    justify-content: space-between;
+    color: var(--accent);
+    font-size: clamp(9px,.8vw,12px);
+    letter-spacing: 2px;
+}
+
+.machine {
+    width: 100%;
+    height: 65%;
+    position: relative;
+    filter: drop-shadow(0 13px 12px #0009);
+}
+
+.machine svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.face h3 {
+    font-size: clamp(14px,1.3vw,20px);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.face p {
+    color: #80a2ae;
+    margin-top: 7px;
+    font-size: 11px;
+}
 
 .platform {
-    position: absolute; bottom: 7%;
-    width: 85%; height: 17%;
+    position: absolute;
+    bottom: 7%;
+    width: 85%;
+    height: 17%;
     border: 1px solid #00f5d450;
     border-radius: 50%;
-    background: radial-gradient(ellipse, #00f5d420, transparent 70%);
+    background: radial-gradient(
+        ellipse,
+        #00f5d420,
+        transparent 70%
+    );
     box-shadow: 0 0 30px #00f5d415;
     pointer-events: none;
 }
+
 .platform::after {
     content: "";
-    position: absolute; inset: 15%;
+    position: absolute;
+    inset: 15%;
     border: 1px dashed #00f5d450;
     border-radius: 50%;
 }
 
 .laser-line {
     position: absolute;
-    width: 130%; height: 1px;
-    background: linear-gradient(90deg, transparent, #00f5d470, transparent);
+    width: 115%;
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #00f5d470,
+        transparent
+    );
     transform: rotate(-28deg);
     pointer-events: none;
 }
 
-.product-info { text-align: center; position: relative; z-index: 3; margin-top: 15px; }
-.product-info small { color: var(--accent); font-size: 11px; letter-spacing: 3px; }
-.product-info h2 { font-size: 24px; margin: 12px 0; }
-.product-info p { color: #8396a4; font-size: 14px; }
+.product-info {
+    text-align: center;
+    position: relative;
+    z-index: 3;
+    margin-top: 15px;
+}
 
-.controls { display: flex; align-items: center; justify-content: center; gap: 22px; margin-top: 25px; }
-.arrow { width: 45px; height: 45px; background: #0b1820; border: 1px solid #ffffff25; color: #fff; border-radius: 50%; font-size: 23px; }
-.arrow:hover { color: var(--accent); border-color: var(--accent); box-shadow: 0 0 15px #00f5d430; }
+.product-info small {
+    color: var(--accent);
+    font-size: 11px;
+    letter-spacing: 3px;
+}
 
-.dots { display: flex; align-items: center; gap: 9px; }
-.dot { width: 8px; height: 8px; background: #34434d; border: none; border-radius: 10px; }
-.dot.active { width: 26px; background: var(--accent); box-shadow: 0 0 10px #00f5d480; }
+.product-info h2 {
+    font-size: 24px;
+    margin: 12px 0;
+}
 
-.drag-hint { color: #647986; font-size: 11px; letter-spacing: 1.5px; margin-top: 20px; }
+.product-info p {
+    color: #8396a4;
+    font-size: 14px;
+}
 
-#play { background: none; color: #91a9b2; border: none; font-size: 13px; margin-top: 14px; }
-#play:hover { color: var(--accent); }
+.controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    margin-top: 25px;
+}
 
-/* ───────── КАТАЛОГ ───────── */
+.arrow {
+    width: 45px;
+    height: 45px;
+    background: #0b1820;
+    border: 1px solid #ffffff25;
+    color: #fff;
+    border-radius: 50%;
+    font-size: 23px;
+}
 
-.catalog { position: relative; padding: 100px 7%; max-width: 1700px; margin: auto; z-index: 3; }
-.catalog h2 { font-size: clamp(30px,4vw,55px); margin-bottom: 40px; }
+.arrow:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+    box-shadow: 0 0 15px #00f5d430;
+}
 
-.catalog-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+.dots {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+    background: #34434d;
+    border: none;
+    border-radius: 10px;
+}
+
+.dot.active {
+    width: 26px;
+    background: var(--accent);
+    box-shadow: 0 0 10px #00f5d480;
+}
+
+.drag-hint {
+    color: #78909e;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    margin-top: 20px;
+}
+
+#play {
+    background: none;
+    color: #91a9b2;
+    border: none;
+    font-size: 13px;
+    margin-top: 14px;
+}
+
+#play:hover {
+    color: var(--accent);
+}
+
+/* ═══════════════════════════════════════
+   КАТАЛОГ
+   ═══════════════════════════════════════ */
+
+.catalog {
+    position: relative;
+    padding: 100px 7%;
+    max-width: 1700px;
+    margin: auto;
+    z-index: 3;
+}
+
+.catalog h2 {
+    font-size: clamp(30px,4vw,55px);
+    margin-bottom: 40px;
+}
+
+.catalog-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+}
 
 .card {
-    text-align: left; color: #fff;
+    text-align: left;
+    color: #fff;
     padding: 27px;
     border: 1px solid #ffffff14;
-    background: linear-gradient(135deg,#101f29,#081118);
+    background: linear-gradient(
+        135deg,
+        #101f29,
+        #081118
+    );
     border-radius: 12px;
+    min-width: 0;
 }
-.card:hover { border-color: var(--accent); transform: translateY(-7px); box-shadow: 0 15px 40px #00f5d410; }
-.card svg { width: 100%; height: 180px; }
-.card h3 { margin: 20px 0 10px; font-size: 19px; }
-.card p { color: #90a4af; line-height: 1.6; font-size: 14px; }
-.card span { display: block; color: var(--accent); margin-top: 20px; }
 
-/* ───────── FOOTER ───────── */
+.card:hover {
+    border-color: var(--accent);
+    transform: translateY(-7px);
+    box-shadow: 0 15px 40px #00f5d410;
+}
+
+.card svg {
+    width: 100%;
+    height: 180px;
+}
+
+.card h3 {
+    margin: 20px 0 10px;
+    font-size: 19px;
+}
+
+.card p {
+    color: #90a4af;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+.card span {
+    display: block;
+    color: var(--accent);
+    margin-top: 20px;
+}
+
+/* ═══════════════════════════════════════
+   ПОДВАЛ САЙТА
+   ═══════════════════════════════════════ */
 
 footer {
     position: relative;
     border-top: 1px solid #ffffff15;
-    padding: 45px 7%;
+    padding: 45px 7% 100px;
     display: flex;
     justify-content: space-between;
     color: #8da0ac;
@@ -369,108 +750,189 @@ footer {
     gap: 30px;
     z-index: 3;
 }
-footer a { color: var(--accent); text-decoration: none; }
-footer a:hover { text-decoration: underline; }
 
-/* ───────── ЧАТ ПОДДЕРЖКИ ───────── */
+footer a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+/* ═══════════════════════════════════════
+   ОНЛАЙН-ЧАТ ВСЕМ ЛАЗЕР
+   ═══════════════════════════════════════ */
 
 .support-widget {
     position: fixed;
-    bottom: 30px; right: 30px;
+    bottom: 30px;
+    right: 30px;
     z-index: 9999;
     font-family: Arial, sans-serif;
 }
 
 .support-toggle {
     position: relative;
-    width: 68px; height: 68px;
+    width: 68px;
+    height: 68px;
     border-radius: 50%;
     border: none;
-    background: linear-gradient(135deg, #00ffda, #00b89d);
+    background: linear-gradient(
+        135deg,
+        #00ffda,
+        #00b89d
+    );
     color: #031b1c;
-    display: flex; align-items: center; justify-content: center;
-    box-shadow: 0 0 25px #00f5d460, 0 8px 25px #0006;
-    cursor: pointer;
-    transition: .3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow:
+        0 0 25px #00f5d460,
+        0 8px 25px #0006;
 }
-.support-toggle:hover { transform: scale(1.1); box-shadow: 0 0 45px #00f5d490; }
+
+.support-toggle:hover {
+    transform: scale(1.09);
+    box-shadow: 0 0 45px #00f5d490;
+}
+
 .support-toggle::before,
 .support-toggle::after {
     content: "";
-    position: absolute; inset: 0;
+    position: absolute;
+    inset: 0;
     border-radius: 50%;
     border: 1px solid #00f5d4;
     animation: supportPulse 2.8s infinite;
     pointer-events: none;
 }
-.support-toggle::after { animation-delay: 1.4s; }
+
+.support-toggle::after {
+    animation-delay: 1.4s;
+}
+
 @keyframes supportPulse {
-    0% { transform: scale(1); opacity: .8; }
-    100% { transform: scale(1.65); opacity: 0; }
+    0% {
+        transform: scale(1);
+        opacity: .8;
+    }
+
+    100% {
+        transform: scale(1.6);
+        opacity: 0;
+    }
 }
 
 .support-window {
     position: absolute;
-    right: 0; bottom: 86px;
-    width: 370px;
+    right: 0;
+    bottom: 86px;
+    width: 395px;
     max-width: calc(100vw - 30px);
+    max-height: calc(100vh - 130px);
     max-height: calc(100dvh - 130px);
     border-radius: 22px;
     overflow: hidden;
-    display: flex; flex-direction: column;
+    display: flex;
+    flex-direction: column;
     background: #0a141d;
     border: 1px solid #00f5d445;
-    box-shadow: 0 25px 80px #000a, 0 0 40px #00f5d415;
-    opacity: 0; visibility: hidden;
+    box-shadow:
+        0 25px 80px #000a,
+        0 0 40px #00f5d415;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
     transform: translateY(25px) scale(.93);
     transform-origin: right bottom;
-    transition: transform .35s ease, opacity .35s ease, visibility .35s;
+    transition:
+        transform .35s ease,
+        opacity .35s ease,
+        visibility .35s;
 }
-.support-window.open { opacity: 1; visibility: visible; transform: translateY(0) scale(1); }
+
+.support-window.open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0) scale(1);
+}
 
 .support-header {
-    display: flex; align-items: center; gap: 13px;
-    padding: 20px; flex-shrink: 0;
-    background: linear-gradient(135deg, #13313a, #0b202b);
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 19px;
+    flex-shrink: 0;
+    background: linear-gradient(
+        135deg,
+        #13313a,
+        #0b202b
+    );
     border-bottom: 1px solid #00f5d420;
 }
 
 .support-avatar {
-    position: relative;
-    width: 48px; height: 48px;
+    width: 48px;
+    height: 48px;
     border-radius: 50%;
-    display: grid; place-items: center;
-    background: #00f5d4;
+    display: grid;
+    place-items: center;
+    background: var(--accent);
     color: #042124;
-    font-weight: 900; font-size: 17px;
+    font-weight: 900;
+    font-size: 17px;
     box-shadow: 0 0 20px #00f5d430;
-}
-.support-avatar span {
-    position: absolute; right: 0; bottom: 0;
-    width: 13px; height: 13px;
-    border-radius: 50%;
-    background: #38ec87;
-    border: 3px solid #13313a;
+    flex-shrink: 0;
 }
 
-.support-company { flex: 1; }
-.support-company strong { display: block; font-size: 19px; color: #fff; margin-bottom: 5px; }
-.support-company small { color: #9cb9c1; font-size: 12px; }
+.support-company {
+    flex: 1;
+    min-width: 0;
+}
+
+.support-company strong {
+    display: block;
+    font-size: 19px;
+    color: #fff;
+    margin-bottom: 5px;
+}
+
+.support-company small {
+    display: block;
+    color: #9cb9c1;
+    font-size: 12px;
+    line-height: 1.4;
+}
 
 .support-close {
-    background: transparent; border: none;
-    color: #9bb4be; font-size: 29px;
-    width: 35px; height: 35px;
+    background: transparent;
+    border: none;
+    color: #9bb4be;
+    font-size: 28px;
+    width: 36px;
+    height: 36px;
     border-radius: 50%;
 }
-.support-close:hover { color: #fff; background: #ffffff15; transform: rotate(90deg); }
+
+.support-close:hover {
+    color: #fff;
+    background: #ffffff15;
+    transform: rotate(90deg);
+}
 
 .support-body {
     padding: 19px;
+    min-height: 0;
     overflow-y: auto;
     scrollbar-width: thin;
     scrollbar-color: #27525a #0a141d;
-    background: radial-gradient(circle at 100% 0, #00f5d409, transparent 65%);
+    background: radial-gradient(
+        circle at 100% 0,
+        #00f5d409,
+        transparent 65%
+    );
 }
 
 .support-message {
@@ -478,17 +940,26 @@ footer a:hover { text-decoration: underline; }
     color: #d2e6ec;
     padding: 16px;
     border-radius: 4px 18px 18px 18px;
-    font-size: 14px; line-height: 1.55;
+    font-size: 14px;
+    line-height: 1.55;
     margin-bottom: 18px;
     border: 1px solid #ffffff08;
 }
 
-#supportForm { display: flex; flex-direction: column; gap: 12px; }
+.support-message strong {
+    color: var(--accent);
+}
+
+#supportForm {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
 
 #supportForm input,
 #supportForm textarea {
     width: 100%;
-    padding: 15px;
+    padding: 14px;
     background: #101f2a;
     color: #fff;
     border: 1px solid #29404e;
@@ -498,102 +969,623 @@ footer a:hover { text-decoration: underline; }
     font-family: inherit;
     transition: .3s;
 }
+
 #supportForm input:focus,
 #supportForm textarea:focus {
-    border-color: #00f5d4;
+    border-color: var(--accent);
     box-shadow: 0 0 15px #00f5d415;
 }
+
 #supportForm input::placeholder,
-#supportForm textarea::placeholder { color: #78909e; }
-#supportForm textarea { resize: vertical; min-height: 90px; }
+#supportForm textarea::placeholder {
+    color: #78909e;
+}
+
+#supportForm textarea {
+    resize: vertical;
+    min-height: 85px;
+}
 
 .support-send {
-    display: flex; justify-content: center; align-items: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
     gap: 12px;
-    padding: 17px;
-    background: linear-gradient(135deg, #00f5d4, #00c9aa);
+    padding: 16px;
+    background: linear-gradient(
+        135deg,
+        #00f5d4,
+        #00c9aa
+    );
     color: #032124;
-    font-size: 15px; font-weight: 700;
-    border: none; border-radius: 12px;
+    font-size: 15px;
+    font-weight: 700;
+    border: none;
+    border-radius: 12px;
 }
-.support-send:hover { transform: translateY(-2px); box-shadow: 0 0 25px #00f5d440; }
-.support-send:disabled { opacity: .5; cursor: wait; transform: none; }
 
-.support-status { font-size: 14px; text-align: center; line-height: 1.5; }
-.support-status:empty { display: none; }
-.support-status.success { color: #45e7a5; }
-.support-status.error { color: #ff8585; }
-.support-status a { color: var(--accent); font-weight: 700; }
+.support-send:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 0 25px #00f5d440;
+}
 
-.support-notice { color: #8da4b0; font-size: 11px; line-height: 1.5; text-align: center; }
+.vl-request {
+    background: transparent;
+    border: 1px solid #29444e;
+    border-radius: 12px;
+    color: #a4bbc4;
+    padding: 12px;
+    font-size: 14px;
+}
+
+.vl-request:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.support-status {
+    font-size: 14px;
+    text-align: center;
+    line-height: 1.5;
+}
+
+.support-status:empty {
+    display: none;
+}
+
+.support-status.success {
+    color: #45e7a5;
+}
+
+.support-status.error {
+    color: #ff8585;
+}
+
+.support-notice {
+    color: #8da4b0;
+    font-size: 11px;
+    line-height: 1.5;
+    text-align: center;
+}
 
 .support-links {
-    display: flex; align-items: center;
-    flex-direction: column; gap: 8px;
-    padding-top: 16px; margin-top: 15px;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    gap: 8px;
+    padding-top: 16px;
+    margin-top: 15px;
     border-top: 1px solid #ffffff10;
 }
-.support-links a { color: #00f5d4; font-size: 14px; text-decoration: none; }
-.support-links a:hover { text-decoration: underline; }
 
-/* ───────── АДАПТИВ ───────── */
+.support-links a {
+    color: var(--accent);
+    font-size: 14px;
+    text-decoration: none;
+}
 
-@media (max-width: 1000px) {
-    nav { display: none; }
+.support-links a:hover {
+    text-decoration: underline;
+}
+
+/* ═══════════════════════════════════════
+   ОКНО ПЕРЕПИСКИ
+   ═══════════════════════════════════════ */
+
+.vl-chat {
+    display: flex;
+    flex-direction: column;
+    height: 500px;
+    min-height: 0;
+    overflow: hidden;
+    background:
+        radial-gradient(
+            circle at 90% 0%,
+            #00f5d40b,
+            transparent 55%
+        ),
+        #08131c;
+}
+
+.vl-messages {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 18px 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    scrollbar-width: thin;
+    scrollbar-color: #27525a #08131c;
+    overscroll-behavior: contain;
+}
+
+.vl-messages::-webkit-scrollbar {
+    width: 5px;
+}
+
+.vl-messages::-webkit-scrollbar-thumb {
+    background: #27525a;
+    border-radius: 10px;
+}
+
+.vl-row {
+    display: flex;
+    flex-direction: column;
+    max-width: 85%;
+    flex-shrink: 0;
+    animation: messageIn .25s ease;
+}
+
+@keyframes messageIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.vl-row.client {
+    align-self: flex-end;
+    align-items: flex-end;
+}
+
+.vl-row.manager {
+    align-self: flex-start;
+    align-items: flex-start;
+}
+
+.vl-bubble {
+    max-width: 100%;
+    padding: 12px 15px;
+    font-size: 14px;
+    line-height: 1.55;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.vl-row.client .vl-bubble {
+    background: linear-gradient(
+        135deg,
+        #00f5d4,
+        #00c8ae
+    );
+    color: #032124;
+    border-radius: 17px 17px 4px 17px;
+    box-shadow: 0 4px 18px #00f5d412;
+}
+
+.vl-row.manager .vl-bubble {
+    background: linear-gradient(
+        145deg,
+        #18313e,
+        #11232f
+    );
+    color: #e4f5fa;
+    border: 1px solid #ffffff0d;
+    border-radius: 17px 17px 17px 4px;
+}
+
+.vl-author {
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 700;
+    margin: 0 0 6px 3px;
+}
+
+.vl-time {
+    color: #829daa;
+    font-size: 11px;
+    margin: 5px 4px 0;
+}
+
+.vl-row.client .vl-time {
+    color: #83bdb8;
+}
+
+.vl-system {
+    align-self: center;
+    text-align: center;
+    color: #9bb4be;
+    font-size: 12px;
+    line-height: 1.5;
+    padding: 8px 13px;
+    background: #ffffff05;
+    border-radius: 12px;
+    max-width: 95%;
+    flex-shrink: 0;
+}
+
+.vl-connection {
+    color: #82a5b1;
+    font-size: 12px;
+    text-align: center;
+    padding: 8px 12px;
+    line-height: 1.5;
+    flex-shrink: 0;
+}
+
+.vl-connection:empty {
+    display: none;
+}
+
+.vl-connection.error {
+    color: #ff9c9c;
+    background: #ff555510;
+}
+
+.vl-connection.success {
+    color: #00e9bd;
+}
+
+.vl-compose {
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+    padding: 13px;
+    border-top: 1px solid #ffffff10;
+    background: #0c1b25;
+    flex-shrink: 0;
+}
+
+.vl-compose textarea {
+    flex: 1;
+    min-width: 0;
+    min-height: 46px;
+    max-height: 120px;
+    resize: none;
+    border: 1px solid #29434f;
+    background: #08151e;
+    outline: none;
+    color: #fff;
+    border-radius: 14px;
+    font-family: inherit;
+    font-size: 15px;
+    line-height: 20px;
+    padding: 12px 13px;
+    transition: border-color .2s;
+    overflow-y: auto;
+}
+
+.vl-compose textarea:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 15px #00f5d412;
+}
+
+.vl-compose textarea::placeholder {
+    color: #75909d;
+}
+
+.vl-send {
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    border: none;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(
+        135deg,
+        #00f5d4,
+        #00bc9e
+    );
+    color: #032124;
+}
+
+.vl-send:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 0 20px #00f5d450;
+}
+
+.vl-tools {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px 16px 13px;
+    background: #0c1b25;
+    flex-shrink: 0;
+    gap: 8px;
+}
+
+.vl-tools button {
+    background: transparent;
+    border: none;
+    font-size: 12px;
+    color: #8ca5b1;
+    padding: 5px;
+}
+
+.vl-tools button:hover {
+    color: var(--accent);
+}
+
+.vl-unread {
+    position: absolute;
+    right: -3px;
+    top: -3px;
+    min-width: 25px;
+    height: 25px;
+    padding: 0 6px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #ff435d;
+    color: white;
+    border: 2px solid #07151b;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    z-index: 5;
+    box-shadow: 0 0 17px #ff435d55;
+}
+
+.vl-toast {
+    position: absolute;
+    width: 245px;
+    max-width: calc(100vw - 40px);
+    right: 0;
+    bottom: 87px;
+    padding: 15px;
+    border-radius: 16px;
+    border: 1px solid #00f5d450;
+    background: #102630;
+    box-shadow: 0 10px 45px #0009;
+    color: #fff;
+    text-align: left;
+    animation: messageIn .3s ease;
+}
+
+.vl-toast strong {
+    display: block;
+    color: var(--accent);
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+.vl-toast span {
+    display: block;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #d7e8ee;
+}
+
+/* ═══════════════════════════════════════
+   АДАПТАЦИЯ ДЛЯ ТЕЛЕФОНОВ
+   ═══════════════════════════════════════ */
+
+@media (max-width: 1100px) {
+
+    nav {
+        display: none;
+    }
+
 }
 
 @media (max-width: 950px) {
-    .hero { grid-template-columns: 1fr; text-align: center; padding-top: 65px; gap: 45px; }
-    .description { margin-left: auto; margin-right: auto; }
-    .actions, .features { justify-content: center; margin-left: auto; margin-right: auto; }
-    .visual { width: 100%; max-width: 550px; margin: auto; }
-    :root { --size: min(54vw, 310px); }
-    .catalog-grid { grid-template-columns: repeat(2,1fr); }
-    .header-contacts { display: none; }
+
+    .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding-top: 65px;
+        gap: 45px;
+    }
+
+    .description {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .actions,
+    .features {
+        justify-content: center;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .visual {
+        width: 100%;
+        max-width: 550px;
+        margin: auto;
+    }
+
+    :root {
+        --size: min(54vw, 310px);
+    }
+
+    .catalog-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .header-contacts {
+        display: none;
+    }
+
 }
 
 @media (max-width: 600px) {
-    header { padding: 18px 5%; }
-    .logo { font-size: 17px; letter-spacing: 1px; }
-    .logo-icon { width: 22px; height: 22px; }
-    h1 { font-size: clamp(32px,9.1vw,48px); }
-    .description { font-size: 15px; }
-    .badge { font-size: 9px; letter-spacing: 2px; }
-    .features { gap: 20px; margin-top: 35px; }
-    .feature strong { font-size: 17px; }
-    .feature small { font-size: 11px; }
-    .primary, .secondary { width: 100%; }
-    .catalog-grid { grid-template-columns: 1fr; }
-    .product-info h2 { font-size: 21px; }
-    .face h3 { font-size: 12px; }
-    .face p { font-size: 9px; }
-    .face-header { font-size: 8px; }
-    .catalog { padding-top: 60px; }
 
-    .support-widget { right: 15px; bottom: 18px; }
-    .support-toggle { width: 58px; height: 58px; }
-    .support-window { width: calc(100vw - 30px); bottom: 73px; max-height: calc(100dvh - 110px); }
-    .support-header { padding: 15px; }
-    .support-body { padding: 15px; }
-    #supportForm input, #supportForm textarea { font-size: 16px; }
+    header {
+        padding: 18px 5%;
+    }
+
+    .logo {
+        font-size: 17px;
+        letter-spacing: 1px;
+    }
+
+    .logo-icon {
+        width: 22px;
+        height: 22px;
+    }
+
+    h1 {
+        font-size: clamp(25px,8.5vw,48px);
+        letter-spacing: -1px;
+    }
+
+    .description {
+        font-size: 15px;
+    }
+
+    .badge {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    .features {
+        gap: 20px;
+        margin-top: 35px;
+    }
+
+    .feature strong {
+        font-size: 17px;
+    }
+
+    .feature small {
+        font-size: 11px;
+    }
+
+    .primary,
+    .secondary {
+        width: 100%;
+    }
+
+    .catalog-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .product-info h2 {
+        font-size: 21px;
+    }
+
+    .face h3 {
+        font-size: 12px;
+    }
+
+    .face p {
+        font-size: 9px;
+    }
+
+    .face-header {
+        font-size: 8px;
+    }
+
+    .catalog {
+        padding-top: 60px;
+    }
+
+    .support-widget {
+        right: 15px;
+        bottom: 18px;
+    }
+
+    .support-toggle {
+        width: 58px;
+        height: 58px;
+    }
+
+    .support-window {
+        width: calc(100vw - 30px);
+        max-width: none;
+        bottom: 73px;
+        max-height: calc(100vh - 110px);
+        max-height: calc(100dvh - 110px);
+    }
+
+    .support-header {
+        padding: 15px;
+    }
+
+    .support-body {
+        padding: 15px;
+    }
+
+    #supportForm input,
+    #supportForm textarea,
+    .vl-compose textarea {
+        font-size: 16px;
+    }
+
+    .vl-chat {
+        height: 520px;
+    }
+
+    .vl-messages {
+        padding: 15px 12px;
+    }
+
+    .vl-bubble {
+        font-size: 15px;
+    }
+
+    .vl-row {
+        max-width: 90%;
+    }
+
+    .vl-toast {
+        bottom: 76px;
+    }
+
+}
+
+@media (max-height: 550px) {
+
+    .support-window.open {
+        position: fixed;
+        inset: 8px;
+        width: auto;
+        max-width: none;
+        max-height: none;
+        z-index: 10;
+    }
+
+    .support-window.open .vl-chat {
+        flex: 1;
+        height: auto;
+    }
+
+    .support-header {
+        padding: 10px 14px;
+    }
+
+    .support-avatar {
+        width: 38px;
+        height: 38px;
+    }
+
 }
 
 @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
+
+    *,
+    *::before,
+    *::after {
         animation: none !important;
         transition: none !important;
         scroll-behavior: auto !important;
     }
+
 }
+
 </style>
+
 </head>
 
 <body>
 
-<canvas id="particles"></canvas>
+<canvas id="particles" aria-hidden="true"></canvas>
+
+<!-- ═══════════════════════════════════════
+     ШАПКА
+     ═══════════════════════════════════════ -->
 
 <header>
-    <a href="#" class="logo">
+
+    <a href="#home" class="logo">
         <div class="logo-icon"></div>
         <div>ВСЕМ <span>ЛАЗЕР</span></div>
     </a>
@@ -606,15 +1598,32 @@ footer a:hover { text-decoration: underline; }
     </nav>
 
     <div class="header-contacts">
-        <a class="header-phone" href="tel:+79260008018">+7 (926) 000-80-18</a>
-        <a class="header-email" href="mailto:vsemlaser@gmail.com">vsemlaser@gmail.com</a>
+
+        <a class="header-phone"
+           href="tel:+79260008018">
+            +7 (926) 000-80-18
+        </a>
+
+        <a class="header-email"
+           href="mailto:vsemlaser@gmail.com">
+            vsemlaser@gmail.com
+        </a>
+
     </div>
+
 </header>
+
+<!-- ═══════════════════════════════════════
+     ГЛАВНАЯ СТРАНИЦА
+     ═══════════════════════════════════════ -->
 
 <main class="hero" id="home">
 
     <section class="content">
-        <div class="badge">Промышленные технологии</div>
+
+        <div class="badge">
+            Промышленные технологии
+        </div>
 
         <h1>
             ЛАЗЕРНОЕ<br>
@@ -622,160 +1631,433 @@ footer a:hover { text-decoration: underline; }
         </h1>
 
         <p class="description">
-            «Всем Лазер» — современные решения для лазерной резки,
-            сварки, маркировки, очистки и гравировки металла.
-            Технологии нового поколения для вашего производства.
+            «Всем Лазер» — современные решения
+            для лазерной резки, сварки, маркировки,
+            очистки и гравировки металла.
+            Технологии нового поколения
+            для вашего производства.
         </p>
 
         <div class="actions">
-            <button class="primary" onclick="location.href='#catalog'">
+
+            <button class="primary"
+                    type="button"
+                    onclick="location.href='#catalog'">
                 Смотреть каталог ↗
             </button>
 
-            <button class="secondary" onclick="openSupport()">
+            <button class="secondary"
+                    type="button"
+                    onclick="openSupport()">
                 Подобрать станок
             </button>
+
         </div>
 
         <div class="features">
-            <div class="feature"><strong>01</strong><small>Подбор техники</small></div>
-            <div class="feature"><strong>02</strong><small>Установка</small></div>
-            <div class="feature"><strong>03</strong><small>Обслуживание</small></div>
+
+            <div class="feature">
+                <strong>01</strong>
+                <small>Подбор техники</small>
+            </div>
+
+            <div class="feature">
+                <strong>02</strong>
+                <small>Установка</small>
+            </div>
+
+            <div class="feature">
+                <strong>03</strong>
+                <small>Обслуживание</small>
+            </div>
+
         </div>
+
     </section>
 
+    <!-- 3D-ВИТРИНА -->
+
     <section class="visual" id="visual">
+
         <div class="scene" id="scene">
+
             <div class="glow"></div>
+
             <div class="orbit"></div>
+
             <div class="orbit two"></div>
+
             <div class="laser-line"></div>
+
             <div class="platform"></div>
 
             <div class="float">
+
                 <div class="tilt">
+
                     <div class="cube" id="cube"></div>
+
                 </div>
+
             </div>
+
         </div>
 
         <div class="product-info">
+
             <small id="number">01 / 06</small>
+
             <h2 id="title">Лазерная резка</h2>
-            <p id="subtitle">Волоконный лазерный станок</p>
+
+            <p id="subtitle">
+                Волоконный лазерный станок
+            </p>
 
             <div class="controls">
-                <button class="arrow" id="prev" aria-label="Предыдущее">←</button>
+
+                <button class="arrow"
+                        id="prev"
+                        aria-label="Предыдущее оборудование">
+                    ←
+                </button>
+
                 <div class="dots" id="dots"></div>
-                <button class="arrow" id="next" aria-label="Следующее">→</button>
+
+                <button class="arrow"
+                        id="next"
+                        aria-label="Следующее оборудование">
+                    →
+                </button>
+
             </div>
 
-            <div class="drag-hint">↔ ВРАЩАЙТЕ КУБ МЫШЬЮ ИЛИ ПАЛЬЦЕМ</div>
+            <div class="drag-hint">
+                ↔ ВРАЩАЙТЕ КУБ МЫШЬЮ ИЛИ ПАЛЬЦЕМ
+            </div>
+
             <button id="play">Ⅱ Пауза</button>
+
         </div>
+
     </section>
 
 </main>
 
+<!-- ═══════════════════════════════════════
+     КАТАЛОГ
+     ═══════════════════════════════════════ -->
+
 <section class="catalog" id="catalog">
-    <div class="badge">Наша продукция</div>
+
+    <div class="badge">
+        Наша продукция
+    </div>
+
     <h2>Каталог оборудования</h2>
+
     <div class="catalog-grid" id="catalogGrid"></div>
+
 </section>
 
+<!-- ═══════════════════════════════════════
+     КОНТАКТЫ
+     ═══════════════════════════════════════ -->
+
 <footer id="contacts">
+
     <div>
+
         <div class="logo" style="font-size:20px">
-            <div class="logo-icon" style="width:23px;height:23px"></div>
+
+            <div class="logo-icon"></div>
+
             <div>ВСЕМ <span>ЛАЗЕР</span></div>
+
         </div>
+
         <br>
+
         <p>Промышленное лазерное оборудование</p>
+
     </div>
 
     <div>
-        <strong style="color:#fff">Контакты</strong>
+
+        <strong style="color:#fff">
+            Контакты
+        </strong>
+
         <br><br>
-        <a href="tel:+79260008018" style="font-size:22px;font-weight:700">
+
+        <a href="tel:+79260008018"
+           style="font-size:22px;font-weight:700">
             +7 (926) 000-80-18
         </a>
+
         <br><br>
-        <a href="mailto:vsemlaser@gmail.com">vsemlaser@gmail.com</a>
+
+        <a href="mailto:vsemlaser@gmail.com">
+            vsemlaser@gmail.com
+        </a>
+
     </div>
 
     <div>
-        <button class="primary" onclick="openSupport()">Написать в поддержку ↗</button>
+
+        <button class="primary"
+                type="button"
+                onclick="openSupport()">
+            Написать в поддержку ↗
+        </button>
+
         <br><br>
+
         <small>© 2026 Всем Лазер</small>
+
     </div>
+
 </footer>
 
-<!-- ═══ ОКНО ЧАТА ПОДДЕРЖКИ ═══ -->
+<!-- ═══════════════════════════════════════
+     ДВУСТОРОННИЙ ОНЛАЙН-ЧАТ
+     ═══════════════════════════════════════ -->
 
 <div class="support-widget">
 
-    <div class="support-window" id="supportWindow">
+    <div class="support-window"
+         id="supportWindow"
+         role="dialog"
+         aria-label="Чат с менеджером Всем Лазер"
+         inert>
+
+        <!-- Шапка чата -->
 
         <div class="support-header">
-            <div class="support-avatar">ВЛ<span></span></div>
-            <div class="support-company">
-                <strong>Всем Лазер</strong>
-                <small>Служба поддержки</small>
+
+            <div class="support-avatar">
+                ВЛ
             </div>
-            <button class="support-close" id="supportClose" aria-label="Закрыть чат">×</button>
+
+            <div class="support-company">
+
+                <strong>Всем Лазер</strong>
+
+                <small id="chatSubtitle">
+                    Консультация специалиста
+                </small>
+
+            </div>
+
+            <button class="support-close"
+                    type="button"
+                    id="supportClose"
+                    aria-label="Свернуть чат">
+                ×
+            </button>
+
         </div>
 
-        <div class="support-body">
+        <!-- Первое обращение клиента -->
+
+        <div class="support-body" id="supportBody">
 
             <div class="support-message">
-                👋 Здравствуйте!<br><br>
+
+                <strong>👋 Здравствуйте!</strong>
+
+                <br><br>
+
                 Поможем подобрать лазерное оборудование
-                и рассчитать стоимость.<br><br>
-                Оставьте ваш вопрос и номер телефона —
-                мы свяжемся с вами.
+                и рассчитать стоимость.
+
+                <br><br>
+
+                Напишите ваш вопрос — ответ менеджера
+                появится прямо в этом окне.
+
             </div>
 
             <form id="supportForm">
-                <input type="text" name="name" placeholder="Ваше имя"
-                       autocomplete="name" maxlength="80" required>
 
-                <input type="tel" name="phone" placeholder="+7 (___) ___-__-__"
-                       autocomplete="tel" maxlength="30" required>
+                <input type="text"
+                       name="name"
+                       placeholder="Ваше имя"
+                       aria-label="Ваше имя"
+                       autocomplete="name"
+                       maxlength="80"
+                       required>
 
-                <textarea name="message" placeholder="Напишите ваш вопрос..."
-                          rows="4" maxlength="1500" required></textarea>
+                <input type="tel"
+                       name="phone"
+                       placeholder="+7 (___) ___-__-__"
+                       aria-label="Номер телефона"
+                       autocomplete="tel"
+                       maxlength="30"
+                       required>
 
-                <button type="submit" class="support-send" id="supportSend">
-                    Отправить сообщение
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
-                         stroke="currentColor" stroke-width="2">
+                <textarea name="message"
+                          placeholder="Напишите ваш вопрос..."
+                          aria-label="Ваш вопрос"
+                          rows="3"
+                          maxlength="1500"
+                          required></textarea>
+
+                <button type="submit"
+                        class="support-send"
+                        id="supportSend">
+
+                    Начать чат
+
+                    <svg width="20"
+                         height="20"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="2">
+
                         <path d="M22 2L11 13"/>
                         <path d="M22 2L15 22L11 13L2 9L22 2Z"/>
+
                     </svg>
+
                 </button>
 
-                <div class="support-status" id="supportStatus" role="status"></div>
+                <button type="submit"
+                        class="vl-request"
+                        id="vlRequest">
+
+                    Оставить заявку без чата
+
+                </button>
+
+                <div class="support-status"
+                     id="supportStatus"
+                     role="status"></div>
 
                 <div class="support-notice">
+
                     Имя, телефон и сообщение будут переданы
-                    службе поддержки «Всем Лазер».
+                    службе поддержки «Всем Лазер»
+                    для обработки вашего обращения.
+
                 </div>
+
             </form>
 
             <div class="support-links">
-                <a href="tel:+79260008018">☎ +7 (926) 000-80-18</a>
-                <a href="mailto:vsemlaser@gmail.com">vsemlaser@gmail.com</a>
+
+                <a href="tel:+79260008018">
+                    ☎ +7 (926) 000-80-18
+                </a>
+
+                <a href="mailto:vsemlaser@gmail.com">
+                    vsemlaser@gmail.com
+                </a>
+
             </div>
+
         </div>
+
+        <!-- Активная переписка -->
+
+        <div class="vl-chat" id="vlChat" hidden>
+
+            <div class="vl-messages"
+                 id="vlMessages"
+                 role="log"
+                 aria-label="История переписки"
+                 aria-live="polite"
+                 aria-relevant="additions">
+            </div>
+
+            <div class="vl-connection"
+                 id="vlConnection"
+                 role="status">
+            </div>
+
+            <form class="vl-compose" id="vlCompose">
+
+                <textarea
+                    id="vlInput"
+                    placeholder="Напишите сообщение..."
+                    aria-label="Новое сообщение"
+                    rows="1"
+                    maxlength="1500"
+                    required></textarea>
+
+                <button type="submit"
+                        class="vl-send"
+                        id="vlSend"
+                        aria-label="Отправить сообщение">
+
+                    <svg width="23"
+                         height="23"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="2"
+                         stroke-linecap="round"
+                         stroke-linejoin="round">
+
+                        <path d="M22 2L11 13"/>
+                        <path d="M22 2L15 22L11 13L2 9L22 2Z"/>
+
+                    </svg>
+
+                </button>
+
+            </form>
+
+            <div class="vl-tools">
+
+                <button type="button" id="vlSound">
+                    ♫ Звук вкл.
+                </button>
+
+                <button type="button" id="vlNewChat">
+                    Новый диалог
+                </button>
+
+            </div>
+
+        </div>
+
     </div>
 
-    <button class="support-toggle" id="supportToggle"
+    <!-- Всплывающее уведомление -->
+
+    <button type="button"
+            class="vl-toast"
+            id="vlToast"
+            hidden>
+
+        <strong>Всем Лазер</strong>
+
+        <span>
+            Вам ответил менеджер.
+            Открыть чат →
+        </span>
+
+    </button>
+
+    <!-- Плавающая кнопка -->
+
+    <button type="button"
+            class="support-toggle"
+            id="supportToggle"
             aria-label="Открыть чат поддержки"
             aria-expanded="false"
             aria-controls="supportWindow">
-        <svg width="32" height="32" viewBox="0 0 24 24" fill="none"
-             stroke="currentColor" stroke-width="1.8"
-             stroke-linecap="round" stroke-linejoin="round">
+
+        <svg width="32"
+             height="32"
+             viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.8"
+             stroke-linecap="round"
+             stroke-linejoin="round">
+
             <path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8
                      8.5 8.5 0 0 1-7.6 4.7
                      8.4 8.4 0 0 1-3.8-.9
@@ -784,474 +2066,2709 @@ footer a:hover { text-decoration: underline; }
                      8.5 8.5 0 0 1 4.7-7.6
                      8.4 8.4 0 0 1 3.8-.9
                      h.5a8.5 8.5 0 0 1 8 8Z"/>
+
             <path d="M8 11h.01"/>
             <path d="M12 11h.01"/>
             <path d="M16 11h.01"/>
+
         </svg>
+
+        <span class="vl-unread"
+              id="vlUnread"
+              hidden>
+        </span>
+
     </button>
+
 </div>
 
-<script>
+<!-- ═══════════════════════════════════════
+     JAVASCRIPT — ОБОРУДОВАНИЕ
+     ═══════════════════════════════════════ -->
 
-/* ═══════════════════════════════════════════════════
-   ЛАЗЕРНОЕ ОБОРУДОВАНИЕ (SVG)
-   ═══════════════════════════════════════════════════ */
+<script>
 
 function machine(type, id) {
 
     const metal = `url(#metal${id})`;
-    const dark  = `url(#dark${id})`;
+    const dark = `url(#dark${id})`;
     const glass = `url(#glass${id})`;
 
     const drawings = [
 
-    /* 1 — Лазерная резка */
-    `<path d="M24 56 L64 30 H249 L282 52 L244 75 Z" fill="#d0e0e5"/>
-     <path d="M244 75 L282 52 V143 L244 165 Z" fill="#536875"/>
-     <rect x="24" y="56" width="220" height="108" rx="4" fill="${metal}"/>
-     <rect x="35" y="69" width="165" height="78" rx="3" fill="${dark}"/>
-     <rect x="43" y="77" width="70" height="57" rx="3" fill="${glass}"/>
-     <rect x="121" y="77" width="70" height="57" rx="3" fill="${glass}"/>
-     <path d="M48 118 H186 M48 123 H186 M48 128 H186" stroke="#00ab94" stroke-width="2"/>
-     <path d="M80 82 V103" stroke="#b8d3db" stroke-width="9"/>
-     <path d="M80 103 V121" stroke="#00ffdc" stroke-width="3"/>
-     <circle cx="80" cy="121" r="5" fill="#baffef"/>
-     <rect x="207" y="74" width="28" height="36" fill="#12242c"/>
-     <rect x="211" y="78" width="20" height="17" fill="#00bfa7"/>
-     <circle cx="220" cy="103" r="4" fill="#ff574b"/>
-     <rect x="24" y="148" width="220" height="16" fill="#142b36"/>
-     <path d="M250 91 L275 76 M250 99 L275 84 M250 107 L275 92" stroke="#263f4c" stroke-width="3"/>`,
+    /* 1. Лазерная резка */
 
-    /* 2 — Лазерная сварка */
-    `<path d="M65 58 L105 37 H192 L224 58 L186 78 Z" fill="#d8e7ed"/>
-     <path d="M186 78 L224 58 V145 L186 165 Z" fill="#516875"/>
-     <rect x="65" y="58" width="121" height="107" rx="5" fill="${metal}"/>
-     <rect x="77" y="68" width="96" height="45" rx="4" fill="${dark}"/>
-     <rect x="88" y="76" width="53" height="28" fill="#007a72"/>
-     <path d="M92 93 L103 85 L114 96 L127 81 L137 88" fill="none" stroke="#00ffcf" stroke-width="2"/>
+    `<path d="M24 56 L64 30 H249 L282 52 L244 75 Z"
+           fill="#d0e0e5"/>
+
+     <path d="M244 75 L282 52 V143 L244 165 Z"
+           fill="#536875"/>
+
+     <rect x="24" y="56" width="220" height="108"
+           rx="4" fill="${metal}"/>
+
+     <rect x="35" y="69" width="165" height="78"
+           rx="3" fill="${dark}"/>
+
+     <rect x="43" y="77" width="70" height="57"
+           rx="3" fill="${glass}"/>
+
+     <rect x="121" y="77" width="70" height="57"
+           rx="3" fill="${glass}"/>
+
+     <path d="M48 118 H186 M48 123 H186 M48 128 H186"
+           stroke="#00ab94" stroke-width="2"/>
+
+     <path d="M80 82 V103"
+           stroke="#b8d3db" stroke-width="9"/>
+
+     <path d="M80 103 V121"
+           stroke="#00ffdc" stroke-width="3"/>
+
+     <circle cx="80" cy="121" r="5" fill="#baffef"/>
+
+     <rect x="207" y="74" width="28" height="36"
+           fill="#12242c"/>
+
+     <rect x="211" y="78" width="20" height="17"
+           fill="#00bfa7"/>
+
+     <circle cx="220" cy="103" r="4" fill="#ff574b"/>
+
+     <rect x="24" y="148" width="220" height="16"
+           fill="#142b36"/>
+
+     <path d="M250 91 L275 76
+              M250 99 L275 84
+              M250 107 L275 92"
+           stroke="#263f4c" stroke-width="3"/>`,
+
+    /* 2. Лазерная сварка */
+
+    `<path d="M65 58 L105 37 H192 L224 58 L186 78 Z"
+           fill="#d8e7ed"/>
+
+     <path d="M186 78 L224 58 V145 L186 165 Z"
+           fill="#516875"/>
+
+     <rect x="65" y="58" width="121" height="107"
+           rx="5" fill="${metal}"/>
+
+     <rect x="77" y="68" width="96" height="45"
+           rx="4" fill="${dark}"/>
+
+     <rect x="88" y="76" width="53" height="28"
+           fill="#007a72"/>
+
+     <path d="M92 93 L103 85 L114 96 L127 81 L137 88"
+           fill="none" stroke="#00ffcf" stroke-width="2"/>
+
      <circle cx="158" cy="84" r="7" fill="#ff5252"/>
+
      <circle cx="158" cy="101" r="5" fill="#00f5d4"/>
-     <path d="M81 124 H167 M81 132 H167 M81 140 H167 M81 148 H167" stroke="#304650" stroke-width="4"/>
+
+     <path d="M81 124 H167
+              M81 132 H167
+              M81 140 H167
+              M81 148 H167"
+           stroke="#304650" stroke-width="4"/>
+
      <circle cx="83" cy="165" r="9" fill="#1c303b"/>
+
      <circle cx="169" cy="165" r="9" fill="#1c303b"/>
-     <path d="M188 127 C256 160 283 113 237 76" fill="none" stroke="#344c5a" stroke-width="7"/>
+
+     <path d="M188 127 C256 160 283 113 237 76"
+           fill="none" stroke="#344c5a" stroke-width="7"/>
+
      <g transform="rotate(-30 235 65)">
-       <rect x="207" y="48" width="55" height="25" rx="5" fill="${metal}"/>
-       <rect x="231" y="67" width="15" height="28" fill="#324853"/>
-       <path d="M207 49 L185 56 V65 L207 72" fill="#a5bbc5"/>
-       <path d="M185 60 H149" stroke="#00ffdf" stroke-width="3"/>
+
+         <rect x="207" y="48" width="55" height="25"
+               rx="5" fill="${metal}"/>
+
+         <rect x="231" y="67" width="15" height="28"
+               fill="#324853"/>
+
+         <path d="M207 49 L185 56 V65 L207 72"
+               fill="#a5bbc5"/>
+
+         <path d="M185 60 H149"
+               stroke="#00ffdf" stroke-width="3"/>
+
      </g>`,
 
-    /* 3 — Лазерная маркировка */
-    `<path d="M45 139 L94 111 H258 L215 143 Z" fill="#d9e7ec"/>
-     <path d="M215 143 L258 111 V132 L215 164 Z" fill="#536c7b"/>
-     <rect x="45" y="139" width="170" height="25" fill="${metal}"/>
-     <rect x="174" y="25" width="25" height="113" fill="${metal}"/>
-     <rect x="181" y="30" width="6" height="97" fill="#526b78"/>
-     <path d="M91 36 L125 19 H225 L199 36 Z" fill="#d2e4eb"/>
-     <path d="M199 36 L225 19 V55 L199 72 Z" fill="#526976"/>
-     <rect x="91" y="36" width="108" height="36" rx="4" fill="${metal}"/>
-     <rect x="98" y="42" width="65" height="22" fill="#18343c"/>
-     <rect x="113" y="70" width="36" height="18" rx="4" fill="#253f4c"/>
-     <path d="M120 88 L105 130 H156 L142 88 Z" fill="#00f5d425"/>
-     <path d="M131 88 V130" stroke="#00f5d4" stroke-width="3"/>
-     <rect x="101" y="126" width="60" height="8" rx="2" fill="#5a7685"/>
-     <path d="M113 129 H150" stroke="#00ffdd" stroke-width="3"/>
+    /* 3. Лазерная маркировка */
+
+    `<path d="M45 139 L94 111 H258 L215 143 Z"
+           fill="#d9e7ec"/>
+
+     <path d="M215 143 L258 111 V132 L215 164 Z"
+           fill="#536c7b"/>
+
+     <rect x="45" y="139" width="170" height="25"
+           fill="${metal}"/>
+
+     <rect x="174" y="25" width="25" height="113"
+           fill="${metal}"/>
+
+     <rect x="181" y="30" width="6" height="97"
+           fill="#526b78"/>
+
+     <path d="M91 36 L125 19 H225 L199 36 Z"
+           fill="#d2e4eb"/>
+
+     <path d="M199 36 L225 19 V55 L199 72 Z"
+           fill="#526976"/>
+
+     <rect x="91" y="36" width="108" height="36"
+           rx="4" fill="${metal}"/>
+
+     <rect x="98" y="42" width="65" height="22"
+           fill="#18343c"/>
+
+     <rect x="113" y="70" width="36" height="18"
+           rx="4" fill="#253f4c"/>
+
+     <path d="M120 88 L105 130 H156 L142 88 Z"
+           fill="#00f5d425"/>
+
+     <path d="M131 88 V130"
+           stroke="#00f5d4" stroke-width="3"/>
+
+     <rect x="101" y="126" width="60" height="8"
+           rx="2" fill="#5a7685"/>
+
+     <path d="M113 129 H150"
+           stroke="#00ffdd" stroke-width="3"/>
+
      <circle cx="190" cy="151" r="6" fill="#ff5656"/>`,
 
-    /* 4 — Лазерная очистка */
-    `<path d="M72 48 L106 29 H191 L217 47 L185 66 Z" fill="#dbe9ef"/>
-     <path d="M185 66 L217 47 V139 L185 160 Z" fill="#48616e"/>
-     <rect x="72" y="48" width="113" height="112" rx="7" fill="${dark}"/>
-     <rect x="82" y="58" width="93" height="90" rx="4" fill="${metal}"/>
-     <rect x="92" y="68" width="73" height="33" rx="3" fill="#15313c"/>
-     <rect x="100" y="75" width="42" height="18" fill="#00a994"/>
+    /* 4. Лазерная очистка */
+
+    `<path d="M72 48 L106 29 H191 L217 47 L185 66 Z"
+           fill="#dbe9ef"/>
+
+     <path d="M185 66 L217 47 V139 L185 160 Z"
+           fill="#48616e"/>
+
+     <rect x="72" y="48" width="113" height="112"
+           rx="7" fill="${dark}"/>
+
+     <rect x="82" y="58" width="93" height="90"
+           rx="4" fill="${metal}"/>
+
+     <rect x="92" y="68" width="73" height="33"
+           rx="3" fill="#15313c"/>
+
+     <rect x="100" y="75" width="42" height="18"
+           fill="#00a994"/>
+
      <circle cx="155" cy="84" r="6" fill="#ff554e"/>
-     <path d="M98 112 H160 M98 120 H160 M98 128 H160 M98 136 H160" stroke="#385364" stroke-width="4"/>
+
+     <path d="M98 112 H160
+              M98 120 H160
+              M98 128 H160
+              M98 136 H160"
+           stroke="#385364" stroke-width="4"/>
+
      <circle cx="90" cy="162" r="10" fill="#263d49"/>
+
      <circle cx="167" cy="162" r="10" fill="#263d49"/>
-     <path d="M216 112 C285 163 294 82 246 58" stroke="#3b5765" stroke-width="6" fill="none"/>
+
+     <path d="M216 112 C285 163 294 82 246 58"
+           stroke="#3b5765" stroke-width="6" fill="none"/>
+
      <g transform="rotate(24 242 60)">
-       <rect x="219" y="41" width="48" height="24" rx="5" fill="${metal}"/>
-       <rect x="230" y="61" width="15" height="24" fill="#24404a"/>
-       <path d="M267 44 L282 48 V60 L267 64 Z" fill="#708d9b"/>
-       <path d="M282 50 L307 39 V70 L282 58 Z" fill="#00ffcb55"/>
+
+         <rect x="219" y="41" width="48" height="24"
+               rx="5" fill="${metal}"/>
+
+         <rect x="230" y="61" width="15" height="24"
+               fill="#24404a"/>
+
+         <path d="M267 44 L282 48 V60 L267 64 Z"
+               fill="#708d9b"/>
+
+         <path d="M282 50 L307 39 V70 L282 58 Z"
+               fill="#00ffcb55"/>
+
      </g>`,
 
-    /* 5 — Резка труб */
-    `<path d="M20 97 L66 70 H281 L240 98 Z" fill="#adc3cc"/>
-     <path d="M240 98 L281 70 V124 L240 153 Z" fill="#536c7a"/>
-     <rect x="20" y="97" width="220" height="56" fill="${metal}"/>
-     <rect x="30" y="110" width="200" height="28" fill="${dark}"/>
-     <path d="M42 118 H216 M42 126 H216" stroke="#4b6877" stroke-width="3"/>
-     <rect x="34" y="56" width="58" height="49" rx="6" fill="${dark}"/>
-     <ellipse cx="89" cy="79" rx="16" ry="26" fill="#72909d"/>
-     <ellipse cx="89" cy="79" rx="10" ry="18" fill="#182e3a"/>
-     <path d="M89 70 H256 V88 H89 Z" fill="${metal}"/>
-     <ellipse cx="256" cy="79" rx="7" ry="9" fill="#253e4a" stroke="#daf0fa" stroke-width="3"/>
-     <rect x="150" y="28" width="64" height="32" rx="4" fill="${metal}"/>
-     <rect x="166" y="56" width="18" height="13" fill="#223b46"/>
-     <path d="M175 68 V79" stroke="#00ffda" stroke-width="3"/>
-     <circle cx="175" cy="79" r="5" fill="#94fff3"/>
-     <rect x="218" y="45" width="22" height="57" fill="#526c79"/>`,
+    /* 5. Лазерная резка труб */
 
-    /* 6 — Лазерная гравировка */
-    `<path d="M35 83 L71 47 H260 L230 83 Z" fill="#bcd5e0"/>
-     <path d="M230 83 L260 47 V127 L230 159 Z" fill="#536e7e"/>
-     <rect x="35" y="83" width="195" height="76" rx="5" fill="${metal}"/>
-     <path d="M50 78 L80 52 H239 L218 78 Z" fill="${glass}" stroke="#00bda8" stroke-width="2"/>
-     <rect x="48" y="95" width="125" height="43" rx="4" fill="${dark}"/>
-     <rect x="56" y="100" width="109" height="30" fill="#123e42"/>
-     <path d="M64 123 H156 M64 117 H156 M64 111 H156" stroke="#16847e" stroke-width="2"/>
-     <path d="M107 102 V122" stroke="#00ffe1" stroke-width="3"/>
+    `<path d="M20 97 L66 70 H281 L240 98 Z"
+           fill="#adc3cc"/>
+
+     <path d="M240 98 L281 70 V124 L240 153 Z"
+           fill="#536c7a"/>
+
+     <rect x="20" y="97" width="220" height="56"
+           fill="${metal}"/>
+
+     <rect x="30" y="110" width="200" height="28"
+           fill="${dark}"/>
+
+     <path d="M42 118 H216 M42 126 H216"
+           stroke="#4b6877" stroke-width="3"/>
+
+     <rect x="34" y="56" width="58" height="49"
+           rx="6" fill="${dark}"/>
+
+     <ellipse cx="89" cy="79" rx="16" ry="26"
+              fill="#72909d"/>
+
+     <ellipse cx="89" cy="79" rx="10" ry="18"
+              fill="#182e3a"/>
+
+     <path d="M89 70 H256 V88 H89 Z"
+           fill="${metal}"/>
+
+     <ellipse cx="256" cy="79" rx="7" ry="9"
+              fill="#253e4a"
+              stroke="#daf0fa" stroke-width="3"/>
+
+     <rect x="150" y="28" width="64" height="32"
+           rx="4" fill="${metal}"/>
+
+     <rect x="166" y="56" width="18" height="13"
+           fill="#223b46"/>
+
+     <path d="M175 68 V79"
+           stroke="#00ffda" stroke-width="3"/>
+
+     <circle cx="175" cy="79" r="5" fill="#94fff3"/>
+
+     <rect x="218" y="45" width="22" height="57"
+           fill="#526c79"/>`,
+
+    /* 6. Лазерная гравировка */
+
+    `<path d="M35 83 L71 47 H260 L230 83 Z"
+           fill="#bcd5e0"/>
+
+     <path d="M230 83 L260 47 V127 L230 159 Z"
+           fill="#536e7e"/>
+
+     <rect x="35" y="83" width="195" height="76"
+           rx="5" fill="${metal}"/>
+
+     <path d="M50 78 L80 52 H239 L218 78 Z"
+           fill="${glass}"
+           stroke="#00bda8" stroke-width="2"/>
+
+     <rect x="48" y="95" width="125" height="43"
+           rx="4" fill="${dark}"/>
+
+     <rect x="56" y="100" width="109" height="30"
+           fill="#123e42"/>
+
+     <path d="M64 123 H156
+              M64 117 H156
+              M64 111 H156"
+           stroke="#16847e" stroke-width="2"/>
+
+     <path d="M107 102 V122"
+           stroke="#00ffe1" stroke-width="3"/>
+
      <circle cx="107" cy="122" r="4" fill="#baffed"/>
-     <rect x="183" y="96" width="36" height="28" fill="#14313d"/>
-     <rect x="188" y="101" width="26" height="12" fill="#009d8d"/>
+
+     <rect x="183" y="96" width="36" height="28"
+           fill="#14313d"/>
+
+     <rect x="188" y="101" width="26" height="12"
+           fill="#009d8d"/>
+
      <circle cx="201" cy="136" r="7" fill="#ff564c"/>
-     <rect x="35" y="148" width="195" height="11" fill="#23404e"/>`
+
+     <rect x="35" y="148" width="195" height="11"
+           fill="#23404e"/>`
+
     ];
 
-    return `<svg viewBox="0 0 300 190" xmlns="http://www.w3.org/2000/svg">
+    return `
+
+    <svg viewBox="0 0 300 190"
+         xmlns="http://www.w3.org/2000/svg"
+         aria-hidden="true">
+
         <defs>
-            <linearGradient id="metal${id}" x1="0" y1="0" x2=".3" y2="1">
+
+            <linearGradient id="metal${id}"
+                            x1="0" y1="0" x2=".3" y2="1">
+
                 <stop stop-color="#eef8ff"/>
-                <stop offset=".55" stop-color="#b0c4ce"/>
-                <stop offset="1" stop-color="#718e9d"/>
+
+                <stop offset=".55"
+                      stop-color="#b0c4ce"/>
+
+                <stop offset="1"
+                      stop-color="#718e9d"/>
+
             </linearGradient>
-            <linearGradient id="dark${id}" x1="0" y1="0" x2="1" y2="1">
+
+            <linearGradient id="dark${id}"
+                            x1="0" y1="0" x2="1" y2="1">
+
                 <stop stop-color="#384f5e"/>
-                <stop offset="1" stop-color="#10222e"/>
+
+                <stop offset="1"
+                      stop-color="#10222e"/>
+
             </linearGradient>
-            <linearGradient id="glass${id}" x1="0" y1="0" x2="1" y2="1">
+
+            <linearGradient id="glass${id}"
+                            x1="0" y1="0" x2="1" y2="1">
+
                 <stop stop-color="#00665e"/>
-                <stop offset=".6" stop-color="#003c41"/>
-                <stop offset="1" stop-color="#0a202c"/>
+
+                <stop offset=".6"
+                      stop-color="#003c41"/>
+
+                <stop offset="1"
+                      stop-color="#0a202c"/>
+
             </linearGradient>
+
         </defs>
-        <ellipse cx="150" cy="165" rx="120" ry="14" fill="#00000055"/>
+
+        <ellipse cx="150" cy="165"
+                 rx="120" ry="14"
+                 fill="#00000055"/>
+
         ${drawings[type]}
+
     </svg>`;
+
 }
 
-/* ═══════════════════════════════════════════════════
-   ОБОРУДОВАНИЕ НА ГРАНЯХ КУБА
-   ═══════════════════════════════════════════════════ */
+/* ═══════════════════════════════════════
+   СПИСОК ОБОРУДОВАНИЯ
+   ═══════════════════════════════════════ */
 
 const products = [
-    { title: "Лазерная резка",       subtitle: "Волоконный лазерный станок",
-      description: "Высокоточная обработка листового металла и изготовление деталей сложной формы.",
-      face: "front",  x: 0,   y: 0 },
-    { title: "Лазерная сварка",      subtitle: "Аппарат ручной лазерной сварки",
-      description: "Соединение металлических деталей с аккуратным сварным швом.",
-      face: "right",  x: 0,   y: -90 },
-    { title: "Лазерная маркировка",  subtitle: "Волоконный лазерный маркер",
-      description: "Нанесение логотипов, серийных номеров, штрихкодов и технических обозначений.",
-      face: "back",   x: 0,   y: -180 },
-    { title: "Лазерная очистка",     subtitle: "Установка очистки поверхностей",
-      description: "Удаление ржавчины, краски и загрязнений с металлических поверхностей.",
-      face: "left",   x: 0,   y: -270 },
-    { title: "Резка труб",           subtitle: "Лазерный труборез с ЧПУ",
-      description: "Автоматизированная обработка круглых и профильных металлических труб.",
-      face: "top",    x: -90, y: -360 },
-    { title: "Лазерная гравировка",  subtitle: "Лазерный гравировальный станок CO₂",
-      description: "Гравировка и раскрой дерева, акрила и других совместимых материалов.",
-      face: "bottom", x: 90,  y: -360 }
+
+    {
+        title: "Лазерная резка",
+        subtitle: "Волоконный лазерный станок",
+        description:
+            "Высокоточная обработка листового металла и изготовление деталей сложной формы.",
+        face: "front",
+        x: 0,
+        y: 0
+    },
+
+    {
+        title: "Лазерная сварка",
+        subtitle: "Аппарат ручной лазерной сварки",
+        description:
+            "Соединение металлических деталей с аккуратным сварным швом.",
+        face: "right",
+        x: 0,
+        y: -90
+    },
+
+    {
+        title: "Лазерная маркировка",
+        subtitle: "Волоконный лазерный маркер",
+        description:
+            "Нанесение логотипов, серийных номеров, штрихкодов и технических обозначений.",
+        face: "back",
+        x: 0,
+        y: -180
+    },
+
+    {
+        title: "Лазерная очистка",
+        subtitle: "Установка очистки поверхностей",
+        description:
+            "Удаление ржавчины, краски и загрязнений с металлических поверхностей.",
+        face: "left",
+        x: 0,
+        y: -270
+    },
+
+    {
+        title: "Резка труб",
+        subtitle: "Лазерный труборез с ЧПУ",
+        description:
+            "Автоматизированная обработка круглых и профильных металлических труб.",
+        face: "top",
+        x: -90,
+        y: -360
+    },
+
+    {
+        title: "Лазерная гравировка",
+        subtitle: "Лазерный гравировальный станок CO₂",
+        description:
+            "Гравировка и раскрой дерева, акрила и других совместимых материалов.",
+        face: "bottom",
+        x: 90,
+        y: -360
+    }
+
 ];
 
-const cube    = document.getElementById("cube");
-const scene   = document.getElementById("scene");
-const dots    = document.getElementById("dots");
+const cube = document.getElementById("cube");
+const scene = document.getElementById("scene");
+const dots = document.getElementById("dots");
 const catalog = document.getElementById("catalogGrid");
 
+const reducedMotion = matchMedia(
+    "(prefers-reduced-motion: reduce)"
+);
+
 let current = 0;
-let playing = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+let currentY = 0;
+
+let playing = !reducedMotion.matches;
+
 let timer;
 
 products.forEach((product, index) => {
 
     const number = String(index + 1).padStart(2, "0");
 
-    cube.innerHTML += `
-        <div class="face ${product.face}">
-            <div class="face-header">
-                <span>ВСЕМ ЛАЗЕР</span>
-                <span>LT — ${number}</span>
-            </div>
-            <div class="machine">${machine(index, "cube" + index)}</div>
-            <div>
-                <h3>${product.title}</h3>
-                <p>${product.subtitle}</p>
-            </div>
-        </div>`;
+    const face = document.createElement("div");
+
+    face.className = "face " + product.face;
+
+    face.innerHTML = `
+
+        <div class="face-header">
+
+            <span>ВСЕМ ЛАЗЕР</span>
+
+            <span>LT — ${number}</span>
+
+        </div>
+
+        <div class="machine">
+
+            ${machine(index, "cube" + index)}
+
+        </div>
+
+        <div>
+
+            <h3>${product.title}</h3>
+
+            <p>${product.subtitle}</p>
+
+        </div>
+
+    `;
+
+    cube.appendChild(face);
 
     const dot = document.createElement("button");
+
     dot.className = "dot";
+
+    dot.type = "button";
+
     dot.setAttribute("aria-label", product.title);
-    dot.onclick = () => { showProduct(index); restartTimer(); };
+
+    dot.onclick = () => {
+
+        showProduct(index);
+
+        restartTimer();
+
+    };
+
     dots.appendChild(dot);
 
     const card = document.createElement("button");
+
+    card.type = "button";
+
     card.className = "card";
+
     card.innerHTML = `
+
         ${machine(index, "catalog" + index)}
+
         <h3>${product.title}</h3>
+
         <p>${product.description}</p>
-        <span>Показать на 3D-кубе ↗</span>`;
+
+        <span>Показать на 3D-кубе ↗</span>
+
+    `;
+
     card.onclick = () => {
+
         showProduct(index);
-        scene.scrollIntoView({ behavior: "smooth", block: "center" });
+
+        scene.scrollIntoView({
+
+            behavior: reducedMotion.matches
+                ? "auto"
+                : "smooth",
+
+            block: "center"
+
+        });
+
         restartTimer();
+
     };
+
     catalog.appendChild(card);
+
 });
 
-/* ═══ ВРАЩЕНИЕ КУБА ═══ */
-
-let currentY = 0;
+/* ═══════════════════════════════════════
+   ВРАЩЕНИЕ КУБА
+   ═══════════════════════════════════════ */
 
 function showProduct(index) {
 
-    current = (index + products.length) % products.length;
+    current =
+        (index + products.length) % products.length;
+
     const product = products[current];
 
     let angleY = product.y;
-    while (angleY - currentY > 180) angleY -= 360;
-    while (angleY - currentY < -180) angleY += 360;
+
+    while (angleY - currentY > 180) {
+
+        angleY -= 360;
+
+    }
+
+    while (angleY - currentY < -180) {
+
+        angleY += 360;
+
+    }
+
     currentY = angleY;
 
-    cube.style.transform = `rotateX(${product.x}deg) rotateY(${angleY}deg)`;
+    cube.style.transform =
 
-    document.getElementById("title").textContent = product.title;
-    document.getElementById("subtitle").textContent = product.subtitle;
+        `rotateX(${product.x}deg) rotateY(${angleY}deg)`;
+
+    document.getElementById("title").textContent =
+        product.title;
+
+    document.getElementById("subtitle").textContent =
+        product.subtitle;
+
     document.getElementById("number").textContent =
         String(current + 1).padStart(2, "0") + " / 06";
 
     document.querySelectorAll(".dot").forEach((dot, i) => {
+
         dot.classList.toggle("active", i === current);
+
+        dot.setAttribute(
+            "aria-pressed",
+            String(i === current)
+        );
+
     });
+
 }
 
 function restartTimer() {
+
     clearInterval(timer);
-    if (playing) {
-        timer = setInterval(() => showProduct(current + 1), 4000);
+
+    if (playing && !document.hidden) {
+
+        timer = setInterval(() => {
+
+            showProduct(current + 1);
+
+        }, 4000);
+
     }
+
 }
 
-document.getElementById("next").onclick = () => { showProduct(current + 1); restartTimer(); };
-document.getElementById("prev").onclick = () => { showProduct(current - 1); restartTimer(); };
+document.getElementById("next").onclick = () => {
+
+    showProduct(current + 1);
+
+    restartTimer();
+
+};
+
+document.getElementById("prev").onclick = () => {
+
+    showProduct(current - 1);
+
+    restartTimer();
+
+};
 
 const playButton = document.getElementById("play");
-function updatePlayButton() { playButton.textContent = playing ? "Ⅱ Пауза" : "▶ Автовращение"; }
-playButton.onclick = () => { playing = !playing; updatePlayButton(); restartTimer(); };
 
-/* ═══ УПРАВЛЕНИЕ МЫШЬЮ И ПАЛЬЦЕМ ═══ */
+function updatePlayButton() {
 
-let dragging = false, startX = 0, deltaX = 0;
+    playButton.textContent = playing
+        ? "Ⅱ Пауза"
+        : "▶ Автовращение";
+
+}
+
+playButton.onclick = () => {
+
+    playing = !playing;
+
+    updatePlayButton();
+
+    restartTimer();
+
+};
+
+/* Управление мышкой и пальцем */
+
+let dragging = false;
+
+let startX = 0;
+
+let deltaX = 0;
 
 scene.addEventListener("pointerdown", event => {
+
+    if (!event.isPrimary) return;
+
     dragging = true;
+
     startX = event.clientX;
+
     deltaX = 0;
+
     clearInterval(timer);
+
     scene.setPointerCapture(event.pointerId);
+
     cube.style.transition = "none";
+
 });
 
 scene.addEventListener("pointermove", event => {
+
     if (!dragging) return;
+
     deltaX = event.clientX - startX;
+
     const rotation = currentY + deltaX * .45;
-    cube.style.transform = `rotateX(${products[current].x}deg) rotateY(${rotation}deg)`;
+
+    cube.style.transform =
+        `rotateX(${products[current].x}deg)
+         rotateY(${rotation}deg)`;
+
 });
 
 function stopDrag() {
+
     if (!dragging) return;
+
     dragging = false;
-    cube.style.transition = "transform 1s cubic-bezier(.2,.75,.2,1)";
-    if (deltaX < -30)      showProduct(current + 1);
-    else if (deltaX > 30)  showProduct(current - 1);
-    else                   showProduct(current);
-    restartTimer();
-}
 
-scene.addEventListener("pointerup", stopDrag);
-scene.addEventListener("pointercancel", stopDrag);
+    cube.style.transition = "";
 
-document.addEventListener("keydown", event => {
-    if (event.target.matches("input, textarea")) return;
-    if (event.key === "ArrowRight") { showProduct(current + 1); restartTimer(); }
-    if (event.key === "ArrowLeft")  { showProduct(current - 1); restartTimer(); }
-});
+    if (deltaX < -30) {
 
-showProduct(0);
-updatePlayButton();
-restartTimer();
+        showProduct(current + 1);
 
-/* ═══ ЧАСТИЦЫ НА ФОНЕ ═══ */
+    } else if (deltaX > 30) {
 
-const canvas = document.getElementById("particles");
-const ctx = canvas.getContext("2d");
-let particles = [];
-
-function resize() {
-    canvas.width  = window.innerWidth;
-    canvas.height = window.innerHeight;
-    particles = Array.from({ length: Math.min(100, Math.floor(innerWidth / 13)) }, () => ({
-        x: Math.random() * canvas.width,
-        y: Math.random() * canvas.height,
-        size: Math.random() * 1.5 + .3,
-        speed: Math.random() * .35 + .08,
-        opacity: Math.random() * .45 + .08
-    }));
-}
-
-function animateParticles() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    particles.forEach(p => {
-        p.y -= p.speed;
-        if (p.y < 0) { p.y = canvas.height; p.x = Math.random() * canvas.width; }
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(0,245,212,${p.opacity})`;
-        ctx.fill();
-    });
-    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        requestAnimationFrame(animateParticles);
-    }
-}
-
-window.addEventListener("resize", resize);
-resize();
-animateParticles();
-
-/* ═══════════════════════════════════════════════════
-   ЧАТ ПОДДЕРЖКИ
-   ═══════════════════════════════════════════════════ */
-
-const SUPPORT_API = "https://vsem-laser-server.vsemlaser.workers.dev/api/support";
-const SUPPORT_EMAIL = "vsemlaser@gmail.com";
-const SUPPORT_PHONE_DISPLAY = "+7 (926) 000-80-18";
-
-const supportToggle = document.getElementById("supportToggle");
-const supportWindow = document.getElementById("supportWindow");
-const supportClose  = document.getElementById("supportClose");
-const supportForm   = document.getElementById("supportForm");
-const supportSend   = document.getElementById("supportSend");
-const supportStatus = document.getElementById("supportStatus");
-
-function openSupport() {
-    supportWindow.classList.add("open");
-    supportToggle.setAttribute("aria-expanded", "true");
-    supportToggle.setAttribute("aria-label", "Закрыть чат поддержки");
-    setTimeout(() => supportForm.querySelector("input").focus(), 300);
-}
-
-function closeSupport() {
-    supportWindow.classList.remove("open");
-    supportToggle.setAttribute("aria-expanded", "false");
-    supportToggle.setAttribute("aria-label", "Открыть чат поддержки");
-}
-
-supportToggle.addEventListener("click", () => {
-    supportWindow.classList.contains("open") ? closeSupport() : openSupport();
-});
-
-supportClose.addEventListener("click", closeSupport);
-
-document.addEventListener("keydown", event => {
-    if (event.key === "Escape") closeSupport();
-});
-
-supportForm.addEventListener("keydown", event => {
-    if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
-        event.stopPropagation();
-    }
-});
-
-supportForm.addEventListener("submit", async event => {
-
-    event.preventDefault();
-
-    const formData = new FormData(supportForm);
-
-    const data = {
-        name:    (formData.get("name")    || "").toString().trim(),
-        phone:   (formData.get("phone")   || "").toString().trim(),
-        message: (formData.get("message") || "").toString().trim()
-    };
-
-    const digits = data.phone.replace(/\D/g, "");
-
-    if (digits.length < 10 || digits.length > 15) {
-        supportStatus.className = "support-status error";
-        supportStatus.textContent = "Введите корректный номер телефона.";
-        return;
-    }
-
-    const originalButton = supportSend.innerHTML;
-
-    supportSend.disabled = true;
-    supportSend.textContent = "Отправляем...";
-    supportStatus.textContent = "";
-    supportStatus.className = "support-status";
-
-    let sent = false;
-
-    /* Пытаемся отправить через сервер (Telegram) */
-    try {
-        const response = await fetch(SUPPORT_API, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(data)
-        });
-
-        if (response.ok) {
-            const result = await response.json();
-            if (result && result.success) sent = true;
-        }
-    } catch {
-        /* Сервер недоступен — например, сайт на GitHub Pages */
-    }
-
-    /* Если сервер недоступен — формируем письмо на почту */
-    if (!sent) {
-
-        const subject = "Заявка с сайта Всем Лазер";
-        const body =
-`Имя: ${data.name}
-Телефон: ${data.phone}
-
-Сообщение:
-${data.message}
-
-Дата: ${new Date().toLocaleString("ru-RU")}`;
-
-        const mailto =
-            `mailto:${SUPPORT_EMAIL}` +
-            `?subject=${encodeURIComponent(subject)}` +
-            `&body=${encodeURIComponent(body)}`;
-
-        supportStatus.className = "support-status error";
-        supportStatus.innerHTML =
-            `Не удалось отправить автоматически.<br>` +
-            `<a href="${mailto}">Открыть письмо в почте →</a><br>` +
-            `или позвоните: <a href="tel:+79260008018">${SUPPORT_PHONE_DISPLAY}</a>`;
-
-        /* Автоматически открываем письмо */
-        window.location.href = mailto;
+        showProduct(current - 1);
 
     } else {
 
-        supportStatus.className = "support-status success";
-        supportStatus.textContent =
-            "✓ Сообщение отправлено! Мы свяжемся с вами.";
-        supportForm.reset();
+        showProduct(current);
+
     }
 
-    supportSend.disabled = false;
-    supportSend.innerHTML = originalButton;
+    restartTimer();
+
+}
+
+scene.addEventListener("pointerup", stopDrag);
+
+scene.addEventListener("pointercancel", stopDrag);
+
+scene.addEventListener("lostpointercapture", stopDrag);
+
+document.addEventListener("keydown", event => {
+
+    if (
+        event.target.closest(
+            "input, textarea, .support-widget"
+        )
+    ) return;
+
+    if (event.key === "ArrowRight") {
+
+        showProduct(current + 1);
+
+        restartTimer();
+
+    }
+
+    if (event.key === "ArrowLeft") {
+
+        showProduct(current - 1);
+
+        restartTimer();
+
+    }
+
 });
+
+document.addEventListener(
+    "visibilitychange",
+    restartTimer
+);
+
+showProduct(0);
+
+updatePlayButton();
+
+restartTimer();
+
+/* ═══════════════════════════════════════
+   АНИМАЦИЯ ЧАСТИЦ
+   ═══════════════════════════════════════ */
+
+const canvas = document.getElementById("particles");
+
+const ctx = canvas.getContext("2d");
+
+let particles = [];
+
+function resize() {
+
+    canvas.width = window.innerWidth;
+
+    canvas.height = window.innerHeight;
+
+    particles = Array.from({
+
+        length: Math.min(
+            100,
+            Math.floor(innerWidth / 13)
+        )
+
+    }, () => ({
+
+        x: Math.random() * canvas.width,
+
+        y: Math.random() * canvas.height,
+
+        size: Math.random() * 1.5 + .3,
+
+        speed: Math.random() * .35 + .08,
+
+        opacity: Math.random() * .45 + .08
+
+    }));
+
+}
+
+function animateParticles() {
+
+    if (!ctx) return;
+
+    ctx.clearRect(
+        0,
+        0,
+        canvas.width,
+        canvas.height
+    );
+
+    particles.forEach(p => {
+
+        p.y -= p.speed;
+
+        if (p.y < 0) {
+
+            p.y = canvas.height;
+
+            p.x = Math.random() * canvas.width;
+
+        }
+
+        ctx.beginPath();
+
+        ctx.arc(
+            p.x,
+            p.y,
+            p.size,
+            0,
+            Math.PI * 2
+        );
+
+        ctx.fillStyle =
+            `rgba(0,245,212,${p.opacity})`;
+
+        ctx.fill();
+
+    });
+
+    if (!reducedMotion.matches) {
+
+        requestAnimationFrame(animateParticles);
+
+    }
+
+}
+
+window.addEventListener("resize", resize);
+
+resize();
+
+animateParticles();
+
+</script>
+
+<!-- ═══════════════════════════════════════
+     TELEGRAM + CLOUDFLARE D1
+     ДВУСТОРОННИЙ ЧАТ 3.2
+     ═══════════════════════════════════════ -->
+
+<script>
+
+(() => {
+
+    "use strict";
+
+    /* ───────── НАСТРОЙКИ СЕРВЕРА ───────── */
+
+    const API =
+        "https://vsem-laser-server.vsemlaser.workers.dev";
+
+    const SESSION_KEY = "vsemLaserChatSessionV3";
+
+    const SOUND_KEY = "vsemLaserChatSoundV3";
+
+    const OPEN_INTERVAL = 3000;
+
+    const CLOSED_INTERVAL = 15000;
+
+    const BACKGROUND_INTERVAL = 30000;
+
+    const TIMEOUT = 30000;
+
+    /* ───────── ЭЛЕМЕНТЫ ЧАТА ───────── */
+
+    const $ = id => document.getElementById(id);
+
+    const panel = $("supportWindow");
+
+    const toggle = $("supportToggle");
+
+    const closeButton = $("supportClose");
+
+    const subtitle = $("chatSubtitle");
+
+    const firstScreen = $("supportBody");
+
+    const form = $("supportForm");
+
+    const startButton = $("supportSend");
+
+    const requestButton = $("vlRequest");
+
+    const startStatus = $("supportStatus");
+
+    const chat = $("vlChat");
+
+    const messages = $("vlMessages");
+
+    const input = $("vlInput");
+
+    const compose = $("vlCompose");
+
+    const sendButton = $("vlSend");
+
+    const connection = $("vlConnection");
+
+    const soundButton = $("vlSound");
+
+    const newChatButton = $("vlNewChat");
+
+    const unreadBadge = $("vlUnread");
+
+    const toast = $("vlToast");
+
+    /* ───────── СОСТОЯНИЕ ДИАЛОГА ───────── */
+
+    let session = "";
+
+    let lastId = 0;
+
+    let unread = 0;
+
+    let pollTimer = null;
+
+    let toastTimer = null;
+
+    let reading = false;
+
+    let sending = false;
+
+    let starting = false;
+
+    let firstLoad = true;
+
+    let closed = false;
+
+    let inactive = false;
+
+    let soundEnabled = true;
+
+    let audioContext = null;
+
+    let generation = 0;
+
+    let failures = 0;
+
+    let sendError = "";
+
+    let sessionSaved = true;
+
+    let pendingRefresh = false;
+
+    let retryAfter = 0;
+
+    const originalTitle = document.title;
+
+    /* ───────── ВОССТАНОВЛЕНИЕ СЕССИИ ───────── */
+
+    try {
+
+        const saved = sessionStorage.getItem(
+            SESSION_KEY
+        );
+
+        if (
+            saved &&
+            /^[a-f0-9]{64}$/.test(saved)
+        ) {
+
+            session = saved;
+
+        }
+
+    } catch {
+
+        sessionSaved = false;
+
+    }
+
+    try {
+
+        soundEnabled =
+            localStorage.getItem(SOUND_KEY) !== "off";
+
+    } catch {}
+
+    /* ───────── ЗАПРОС К СЕРВЕРУ ───────── */
+
+    async function api(path, options = {}) {
+
+        const headers = {};
+
+        if (options.body) {
+
+            headers["Content-Type"] =
+                "application/json";
+
+        }
+
+        if (options.auth) {
+
+            if (!session) {
+
+                throw new Error(
+                    "Не найден текущий диалог."
+                );
+
+            }
+
+            headers.Authorization =
+                "Bearer " + session;
+
+        }
+
+        const controller = new AbortController();
+
+        const timeout = setTimeout(() => {
+
+            controller.abort();
+
+        }, TIMEOUT);
+
+        try {
+
+            const response = await fetch(
+
+                API + path,
+
+                {
+
+                    method: options.body
+                        ? "POST"
+                        : "GET",
+
+                    headers,
+
+                    body: options.body
+                        ? JSON.stringify(options.body)
+                        : undefined,
+
+                    cache: "no-store",
+
+                    credentials: "omit",
+
+                    signal: controller.signal
+
+                }
+
+            );
+
+            let result;
+
+            try {
+
+                result = await response.json();
+
+            } catch {
+
+                const error = new Error(
+                    "Сервер вернул некорректный ответ."
+                );
+
+                error.status = response.status;
+
+                throw error;
+
+            }
+
+            if (!response.ok || !result?.success) {
+
+                const error = new Error(
+
+                    result?.error ||
+                    "Не удалось выполнить запрос."
+
+                );
+
+                error.status = response.status;
+
+                throw error;
+
+            }
+
+            return result;
+
+        } catch (error) {
+
+            if (error.name === "AbortError") {
+
+                throw new Error(
+                    "Сервер долго не отвечает. " +
+                    "Проверьте переписку перед повторной отправкой."
+                );
+
+            }
+
+            if (error instanceof TypeError) {
+
+                throw new Error(
+                    "Нет соединения с сервером. " +
+                    "Проверьте подключение к интернету."
+                );
+
+            }
+
+            throw error;
+
+        } finally {
+
+            clearTimeout(timeout);
+
+        }
+
+    }
+
+    /* ───────── СТАТУСЫ ───────── */
+
+    function formStatus(text, type = "") {
+
+        startStatus.className =
+            "support-status " + type;
+
+        startStatus.textContent = text;
+
+    }
+
+    function chatStatus(text, type = "") {
+
+        connection.className =
+            "vl-connection " + type;
+
+        connection.textContent = text;
+
+    }
+
+    function systemMessage(text) {
+
+        const element = document.createElement("div");
+
+        element.className = "vl-system";
+
+        element.textContent = text;
+
+        messages.appendChild(element);
+
+    }
+
+    function scrollBottom() {
+
+        messages.scrollTop = messages.scrollHeight;
+
+    }
+
+    function isOpen() {
+
+        return panel.classList.contains("open");
+
+    }
+
+    /* ═══════════════════════════════════════
+       ЗВУК УВЕДОМЛЕНИЙ
+       ═══════════════════════════════════════ */
+
+    function prepareAudio() {
+
+        if (!soundEnabled) return;
+
+        try {
+
+            const Audio =
+                window.AudioContext ||
+                window.webkitAudioContext;
+
+            if (!Audio) return;
+
+            if (!audioContext) {
+
+                audioContext = new Audio();
+
+            }
+
+            if (audioContext.state === "suspended") {
+
+                audioContext.resume().catch(() => {});
+
+            }
+
+        } catch {}
+
+    }
+
+    function playNotification() {
+
+        if (!soundEnabled || !audioContext) return;
+
+        if (audioContext.state !== "running") return;
+
+        try {
+
+            const now = audioContext.currentTime;
+
+            [660, 880].forEach((frequency, index) => {
+
+                const oscillator =
+                    audioContext.createOscillator();
+
+                const gain =
+                    audioContext.createGain();
+
+                const start = now + index * .12;
+
+                oscillator.type = "sine";
+
+                oscillator.frequency.value = frequency;
+
+                oscillator.connect(gain);
+
+                gain.connect(audioContext.destination);
+
+                gain.gain.setValueAtTime(
+                    .001,
+                    start
+                );
+
+                gain.gain.exponentialRampToValueAtTime(
+                    .07,
+                    start + .025
+                );
+
+                gain.gain.exponentialRampToValueAtTime(
+                    .001,
+                    start + .23
+                );
+
+                oscillator.start(start);
+
+                oscillator.stop(start + .25);
+
+            });
+
+        } catch {}
+
+    }
+
+    function updateSoundButton() {
+
+        soundButton.textContent = soundEnabled
+            ? "♫ Звук вкл."
+            : "♫ Звук выкл.";
+
+        soundButton.setAttribute(
+            "aria-pressed",
+            String(soundEnabled)
+        );
+
+    }
+
+    soundButton.addEventListener("click", () => {
+
+        soundEnabled = !soundEnabled;
+
+        try {
+
+            localStorage.setItem(
+
+                SOUND_KEY,
+
+                soundEnabled ? "on" : "off"
+
+            );
+
+        } catch {}
+
+        updateSoundButton();
+
+        if (soundEnabled) {
+
+            prepareAudio();
+
+            setTimeout(playNotification, 150);
+
+        }
+
+    });
+
+    /* ═══════════════════════════════════════
+       НЕПРОЧИТАННЫЕ СООБЩЕНИЯ
+       ═══════════════════════════════════════ */
+
+    function markRead() {
+
+        unread = 0;
+
+        unreadBadge.hidden = true;
+
+        toast.hidden = true;
+
+        document.title = originalTitle;
+
+        clearTimeout(toastTimer);
+
+    }
+
+    function notify(count) {
+
+        if (count <= 0) return;
+
+        playNotification();
+
+        if (isOpen() && !document.hidden) {
+
+            return;
+
+        }
+
+        unread += count;
+
+        unreadBadge.textContent =
+            unread > 99 ? "99+" : String(unread);
+
+        unreadBadge.hidden = false;
+
+        document.title =
+            "(" + unread + ") Новое сообщение — Всем Лазер";
+
+        if (!isOpen()) {
+
+            toast.hidden = false;
+
+            clearTimeout(toastTimer);
+
+            toastTimer = setTimeout(() => {
+
+                toast.hidden = true;
+
+            }, 10000);
+
+        }
+
+    }
+
+    /* ═══════════════════════════════════════
+       ПОЛУЧЕНИЕ ВРЕМЕНИ СООБЩЕНИЯ
+       ═══════════════════════════════════════ */
+
+    function parseDate(value) {
+
+        if (value == null) return null;
+
+        let date;
+
+        if (/^\d+$/.test(String(value))) {
+
+            const number = Number(value);
+
+            date = new Date(
+
+                number < 1000000000000
+                    ? number * 1000
+                    : number
+
+            );
+
+        } else {
+
+            let normalized = String(value);
+
+            if (
+                /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/
+                    .test(normalized)
+            ) {
+
+                normalized =
+                    normalized.replace(" ", "T") + "Z";
+
+            }
+
+            date = new Date(normalized);
+
+        }
+
+        return Number.isNaN(date.getTime())
+            ? null
+            : date;
+
+    }
+
+    /* ═══════════════════════════════════════
+       ОТОБРАЖЕНИЕ СООБЩЕНИЙ
+       ═══════════════════════════════════════ */
+
+    function renderMessage(item) {
+
+        const manager = item.sender === "manager";
+
+        const row = document.createElement("div");
+
+        row.className = manager
+            ? "vl-row manager"
+            : "vl-row client";
+
+        row.dataset.messageId = String(item.id);
+
+        if (manager) {
+
+            const author =
+                document.createElement("div");
+
+            author.className = "vl-author";
+
+            author.textContent = "Всем Лазер";
+
+            row.appendChild(author);
+
+        }
+
+        const bubble = document.createElement("div");
+
+        bubble.className = "vl-bubble";
+
+        // Не исполняем HTML из сообщений.
+
+        bubble.textContent = String(
+            item.message ?? ""
+        );
+
+        row.appendChild(bubble);
+
+        const time = document.createElement("div");
+
+        time.className = "vl-time";
+
+        const date = parseDate(item.created_at);
+
+        if (date) {
+
+            time.textContent = date.toLocaleTimeString(
+
+                "ru-RU",
+
+                {
+
+                    hour: "2-digit",
+
+                    minute: "2-digit"
+
+                }
+
+            );
+
+            time.title = date.toLocaleString("ru-RU");
+
+        }
+
+        if (!manager) {
+
+            time.textContent += " ✓";
+
+        }
+
+        row.appendChild(time);
+
+        messages.appendChild(row);
+
+    }
+
+    /* ═══════════════════════════════════════
+       ПЕРЕКЛЮЧЕНИЕ ЭКРАНОВ
+       ═══════════════════════════════════════ */
+
+    function showChat(id = null) {
+
+        firstScreen.hidden = true;
+
+        chat.hidden = false;
+
+        subtitle.textContent = id
+            ? "Диалог № " + id
+            : "Загрузка переписки...";
+
+        input.disabled = closed || inactive;
+
+        sendButton.disabled =
+            sending || closed || inactive;
+
+    }
+
+    function showForm() {
+
+        chat.hidden = true;
+
+        firstScreen.hidden = false;
+
+        subtitle.textContent =
+            "Консультация специалиста";
+
+    }
+
+    /* ═══════════════════════════════════════
+       ОТКРЫТИЕ И ЗАКРЫТИЕ ЧАТА
+       ═══════════════════════════════════════ */
+
+    function openSupport() {
+
+        prepareAudio();
+
+        panel.removeAttribute("inert");
+
+        panel.classList.add("open");
+
+        toggle.setAttribute(
+            "aria-expanded",
+            "true"
+        );
+
+        toggle.setAttribute(
+            "aria-label",
+            "Закрыть чат поддержки"
+        );
+
+        markRead();
+
+        if (session) {
+
+            refreshMessages();
+
+            requestAnimationFrame(scrollBottom);
+
+        }
+
+        setTimeout(() => {
+
+            if (!isOpen()) return;
+
+            if (session) {
+
+                if (!input.disabled) {
+
+                    input.focus({
+                        preventScroll: true
+                    });
+
+                }
+
+            } else {
+
+                form.querySelector("input").focus({
+
+                    preventScroll: true
+
+                });
+
+            }
+
+        }, 350);
+
+    }
+
+    function closeSupport() {
+
+        if (!isOpen()) return;
+
+        panel.classList.remove("open");
+
+        toggle.setAttribute(
+            "aria-expanded",
+            "false"
+        );
+
+        toggle.setAttribute(
+            "aria-label",
+            "Открыть чат поддержки"
+        );
+
+        toggle.focus({
+            preventScroll: true
+        });
+
+        panel.setAttribute("inert", "");
+
+        schedulePoll(CLOSED_INTERVAL);
+
+    }
+
+    window.openSupport = openSupport;
+
+    window.closeSupport = closeSupport;
+
+    toggle.addEventListener("click", () => {
+
+        if (isOpen()) {
+
+            closeSupport();
+
+        } else {
+
+            openSupport();
+
+        }
+
+    });
+
+    closeButton.addEventListener(
+        "click",
+        closeSupport
+    );
+
+    toast.addEventListener(
+        "click",
+        openSupport
+    );
+
+    document.addEventListener("keydown", event => {
+
+        if (event.key === "Escape" && isOpen()) {
+
+            closeSupport();
+
+        }
+
+    });
+
+    /* ═══════════════════════════════════════
+       АВТОМАТИЧЕСКОЕ ОБНОВЛЕНИЕ
+       ═══════════════════════════════════════ */
+
+    function interval() {
+
+        if (document.hidden) {
+
+            return BACKGROUND_INTERVAL;
+
+        }
+
+        return isOpen()
+            ? OPEN_INTERVAL
+            : CLOSED_INTERVAL;
+
+    }
+
+    function schedulePoll(delay) {
+
+        clearTimeout(pollTimer);
+
+        if (!session || closed || inactive) {
+
+            return;
+
+        }
+
+        const wait = Math.max(
+            delay,
+            retryAfter - Date.now(),
+            0
+        );
+
+        pollTimer = setTimeout(() => {
+
+            loadMessages();
+
+        }, wait);
+
+    }
+
+    function refreshMessages() {
+
+        if (!session || closed || inactive) {
+
+            return;
+
+        }
+
+        if (reading) {
+
+            pendingRefresh = true;
+
+            return;
+
+        }
+
+        schedulePoll(0);
+
+    }
+
+    /* ═══════════════════════════════════════
+       ПОЛУЧЕНИЕ ОТВЕТОВ ИЗ TELEGRAM
+       ═══════════════════════════════════════ */
+
+    async function loadMessages() {
+
+        if (!session || closed || inactive) {
+
+            return;
+
+        }
+
+        if (reading) {
+
+            pendingRefresh = true;
+
+            return;
+
+        }
+
+        if (retryAfter > Date.now()) {
+
+            schedulePoll(0);
+
+            return;
+
+        }
+
+        clearTimeout(pollTimer);
+
+        reading = true;
+
+        const currentGeneration = generation;
+
+        let nextDelay = null;
+
+        let managerCount = 0;
+
+        let addedCount = 0;
+
+        let more = true;
+
+        let pages = 0;
+
+        let status = "open";
+
+        const nearBottom =
+
+            messages.scrollHeight -
+            messages.scrollTop -
+            messages.clientHeight < 100;
+
+        try {
+
+            while (more && pages < 5) {
+
+                const result = await api(
+
+                    "/api/chat/messages?after=" + lastId,
+
+                    {
+
+                        auth: true
+
+                    }
+
+                );
+
+                if (currentGeneration !== generation) {
+
+                    return;
+
+                }
+
+                if (!Array.isArray(result.messages)) {
+
+                    throw new Error(
+                        "Не удалось прочитать историю."
+                    );
+
+                }
+
+                subtitle.textContent =
+                    "Диалог № " + result.conversationId;
+
+                status = result.status;
+
+                const previousId = lastId;
+
+                for (const item of result.messages) {
+
+                    const id = Number(item.id);
+
+                    if (
+
+                        !Number.isSafeInteger(id) ||
+                        id <= lastId
+
+                    ) {
+
+                        continue;
+
+                    }
+
+                    renderMessage(item);
+
+                    lastId = id;
+
+                    addedCount++;
+
+                    if (item.sender === "manager") {
+
+                        managerCount++;
+
+                    }
+
+                }
+
+                more =
+
+                    result.messages.length === 100 &&
+                    lastId > previousId;
+
+                pages++;
+
+            }
+
+            failures = 0;
+
+            retryAfter = 0;
+
+            if (more) {
+
+                nextDelay = 1500;
+
+            }
+
+            if (
+
+                addedCount > 0 &&
+
+                (
+                    nearBottom ||
+                    firstLoad ||
+                    !isOpen()
+                )
+
+            ) {
+
+                scrollBottom();
+
+            }
+
+            if (!firstLoad && managerCount > 0) {
+
+                notify(managerCount);
+
+            }
+
+            if (!more) {
+
+                firstLoad = false;
+
+                closed = status !== "open";
+
+            }
+
+            input.disabled = closed || inactive;
+
+            sendButton.disabled =
+                sending || closed || inactive;
+
+            if (closed) {
+
+                chatStatus(
+
+                    "Диалог закрыт. " +
+                    "Вы можете начать новый.",
+
+                    "error"
+
+                );
+
+            } else if (sendError) {
+
+                chatStatus(sendError, "error");
+
+            } else if (!sessionSaved) {
+
+                chatStatus(
+
+                    "Не закрывайте вкладку: " +
+                    "браузер не сохранил доступ к диалогу."
+
+                );
+
+            } else if (!sending) {
+
+                if (managerCount > 0) {
+
+                    chatStatus(
+
+                        "✓ Ответ менеджера получен",
+
+                        "success"
+
+                    );
+
+                } else {
+
+                    chatStatus(
+
+                        "Ответ менеджера появится здесь"
+
+                    );
+
+                }
+
+            }
+
+        } catch (error) {
+
+            if (currentGeneration !== generation) {
+
+                return;
+
+            }
+
+            failures++;
+
+            if (error.status === 401) {
+
+                inactive = true;
+
+                input.disabled = true;
+
+                sendButton.disabled = true;
+
+                chatStatus(
+
+                    "Доступ к диалогу потерян. " +
+                    "Начните новый диалог.",
+
+                    "error"
+
+                );
+
+            } else {
+
+                nextDelay = error.status === 429
+
+                    ? 60000
+
+                    : Math.min(
+
+                        60000,
+
+                        5000 * Math.pow(
+                            2,
+                            Math.min(failures - 1, 4)
+                        )
+
+                    );
+
+                retryAfter = Date.now() + nextDelay;
+
+                chatStatus(
+
+                    error.message +
+                    " Повторим подключение автоматически.",
+
+                    "error"
+
+                );
+
+            }
+
+        } finally {
+
+            reading = false;
+
+            if (currentGeneration !== generation) {
+
+                if (session) {
+
+                    schedulePoll(0);
+
+                }
+
+            } else if (pendingRefresh) {
+
+                pendingRefresh = false;
+
+                schedulePoll(500);
+
+            } else {
+
+                schedulePoll(
+                    nextDelay ?? interval()
+                );
+
+            }
+
+        }
+
+    }
+
+    /* ═══════════════════════════════════════
+       СОЗДАНИЕ ДИАЛОГА
+       ═══════════════════════════════════════ */
+
+    form.addEventListener("submit", async event => {
+
+        event.preventDefault();
+
+        if (starting || session) return;
+
+        prepareAudio();
+
+        const ordinaryRequest =
+            event.submitter === requestButton;
+
+        const formData = new FormData(form);
+
+        const data = {
+
+            name: String(
+                formData.get("name") || ""
+            ).trim(),
+
+            phone: String(
+                formData.get("phone") || ""
+            ).trim(),
+
+            message: String(
+                formData.get("message") || ""
+            ).trim()
+
+        };
+
+        const digits = data.phone.replace(/\D/g, "");
+
+        if (!data.name || !data.message) {
+
+            formStatus(
+
+                "Введите имя и сообщение.",
+
+                "error"
+
+            );
+
+            return;
+
+        }
+
+        if (
+
+            digits.length < 10 ||
+            digits.length > 15 ||
+            !/^[+\d ().-]+$/.test(data.phone)
+
+        ) {
+
+            formStatus(
+
+                "Введите корректный номер телефона.",
+
+                "error"
+
+            );
+
+            return;
+
+        }
+
+        if (data.message.length > 1500) {
+
+            formStatus(
+
+                "Максимальная длина сообщения — 1500 символов.",
+
+                "error"
+
+            );
+
+            return;
+
+        }
+
+        if (
+
+            !ordinaryRequest &&
+
+            ![
+
+                "https://vsemlaser.pro",
+
+                "https://www.vsemlaser.pro"
+
+            ].includes(location.origin)
+
+        ) {
+
+            formStatus(
+
+                "Для проверки онлайн-чата откройте " +
+                "официальный сайт https://vsemlaser.pro",
+
+                "error"
+
+            );
+
+            return;
+
+        }
+
+        starting = true;
+
+        formStatus("");
+
+        const activeButton = ordinaryRequest
+            ? requestButton
+            : startButton;
+
+        const originalContent =
+            activeButton.innerHTML;
+
+        activeButton.textContent = "Отправляем...";
+
+        startButton.disabled = true;
+
+        requestButton.disabled = true;
+
+        const fields = form.querySelectorAll(
+            "input, textarea"
+        );
+
+        fields.forEach(field => {
+
+            field.readOnly = true;
+
+        });
+
+        try {
+
+            /* Обычная односторонняя заявка */
+
+            if (ordinaryRequest) {
+
+                await api(
+
+                    "/api/support",
+
+                    {
+
+                        body: data
+
+                    }
+
+                );
+
+                formStatus(
+
+                    "✓ Заявка отправлена! " +
+                    "Мы свяжемся с вами.",
+
+                    "success"
+
+                );
+
+                form.reset();
+
+                return;
+
+            }
+
+            /* Двусторонний чат */
+
+            const result = await api(
+
+                "/api/chat/start",
+
+                {
+
+                    body: data
+
+                }
+
+            );
+
+            if (
+
+                typeof result.session !== "string" ||
+
+                !/^[a-f0-9]{64}$/.test(result.session)
+
+            ) {
+
+                throw new Error(
+
+                    "Сервер не вернул ключ диалога."
+
+                );
+
+            }
+
+            generation++;
+
+            session = result.session;
+
+            lastId = 0;
+
+            closed = false;
+
+            inactive = false;
+
+            firstLoad = false;
+
+            failures = 0;
+
+            sendError = "";
+
+            sessionSaved = true;
+
+            pendingRefresh = false;
+
+            retryAfter = 0;
+
+            try {
+
+                sessionStorage.setItem(
+
+                    SESSION_KEY,
+
+                    session
+
+                );
+
+            } catch {
+
+                sessionSaved = false;
+
+            }
+
+            messages.replaceChildren();
+
+            markRead();
+
+            form.reset();
+
+            showChat(result.conversationId);
+
+            systemMessage(
+
+                "✓ Ваше сообщение передано менеджеру."
+
+            );
+
+            systemMessage(
+
+                "Ответ появится прямо в этом окне. " +
+                "Вы можете свернуть чат."
+
+            );
+
+            const messageId =
+                Number(result.messageId);
+
+            if (
+
+                Number.isSafeInteger(messageId) &&
+
+                messageId > 0
+
+            ) {
+
+                renderMessage({
+
+                    id: messageId,
+
+                    sender: "client",
+
+                    message: data.message,
+
+                    created_at: Date.now()
+
+                });
+
+                lastId = messageId;
+
+            }
+
+            scrollBottom();
+
+            chatStatus(
+
+                "Ожидаем ответ менеджера..."
+
+            );
+
+            refreshMessages();
+
+            if (isOpen()) {
+
+                input.focus({
+
+                    preventScroll: true
+
+                });
+
+            }
+
+        } catch (error) {
+
+            formStatus(
+
+                error.message +
+                " Вы также можете позвонить нам " +
+                "или написать на почту.",
+
+                "error"
+
+            );
+
+        } finally {
+
+            starting = false;
+
+            startButton.disabled = false;
+
+            requestButton.disabled = false;
+
+            activeButton.innerHTML = originalContent;
+
+            fields.forEach(field => {
+
+                field.readOnly = false;
+
+            });
+
+        }
+
+    });
+
+    /* ═══════════════════════════════════════
+       ПРОДОЛЖЕНИЕ ПЕРЕПИСКИ
+       ═══════════════════════════════════════ */
+
+    compose.addEventListener("submit", async event => {
+
+        event.preventDefault();
+
+        if (
+
+            !session ||
+            sending ||
+            closed ||
+            inactive
+
+        ) {
+
+            return;
+
+        }
+
+        const text = input.value.trim();
+
+        if (!text) return;
+
+        if (text.length > 1500) {
+
+            chatStatus(
+
+                "Максимум 1500 символов.",
+
+                "error"
+
+            );
+
+            return;
+
+        }
+
+        prepareAudio();
+
+        sending = true;
+
+        sendError = "";
+
+        sendButton.disabled = true;
+
+        input.readOnly = true;
+
+        newChatButton.disabled = true;
+
+        chatStatus("Отправляем...");
+
+        try {
+
+            await api(
+
+                "/api/chat/send",
+
+                {
+
+                    auth: true,
+
+                    body: {
+
+                        message: text
+
+                    }
+
+                }
+
+            );
+
+            input.value = "";
+
+            input.style.height = "46px";
+
+            chatStatus(
+
+                "✓ Сообщение отправлено",
+
+                "success"
+
+            );
+
+            scrollBottom();
+
+            await loadMessages();
+
+            scrollBottom();
+
+        } catch (error) {
+
+            sendError = error.message;
+
+            if (error.status === 401) {
+
+                inactive = true;
+
+                sendError =
+
+                    "Доступ к диалогу потерян. " +
+                    "Начните новый диалог.";
+
+            }
+
+            if (error.status === 409) {
+
+                closed = true;
+
+                sendError =
+
+                    "Диалог закрыт. Начните новый.";
+
+            }
+
+            chatStatus(sendError, "error");
+
+            // Введённый текст при ошибке остаётся.
+
+        } finally {
+
+            sending = false;
+
+            input.readOnly = false;
+
+            input.disabled = closed || inactive;
+
+            sendButton.disabled = closed || inactive;
+
+            newChatButton.disabled = false;
+
+            if (isOpen() && !input.disabled) {
+
+                input.focus({
+
+                    preventScroll: true
+
+                });
+
+            }
+
+            if (!failures && !closed && !inactive) {
+
+                schedulePoll(1500);
+
+            }
+
+        }
+
+    });
+
+    /* ═══════════════════════════════════════
+       УПРАВЛЕНИЕ ПОЛЕМ ВВОДА
+       ═══════════════════════════════════════ */
+
+    input.addEventListener("input", () => {
+
+        input.style.height = "auto";
+
+        input.style.height =
+            Math.min(120, input.scrollHeight) + "px";
+
+        sendError = "";
+
+    });
+
+    input.addEventListener("keydown", event => {
+
+        if (
+
+            event.key === "Enter" &&
+
+            !event.shiftKey &&
+
+            !event.isComposing
+
+        ) {
+
+            event.preventDefault();
+
+            compose.requestSubmit();
+
+        }
+
+    });
+
+    /* ═══════════════════════════════════════
+       НАЧАТЬ НОВЫЙ ДИАЛОГ
+       ═══════════════════════════════════════ */
+
+    newChatButton.addEventListener("click", () => {
+
+        if (sending || starting) return;
+
+        const accepted = confirm(
+
+            "Начать новый диалог?\n\n" +
+
+            "Текущая переписка больше не будет " +
+
+            "доступна в этой вкладке.\n\n" +
+
+            "Сообщения на сервере не удаляются."
+
+        );
+
+        if (!accepted) return;
+
+        generation++;
+
+        clearTimeout(pollTimer);
+
+        session = "";
+
+        lastId = 0;
+
+        unread = 0;
+
+        firstLoad = true;
+
+        closed = false;
+
+        inactive = false;
+
+        failures = 0;
+
+        sendError = "";
+
+        pendingRefresh = false;
+
+        sessionSaved = true;
+
+        retryAfter = 0;
+
+        try {
+
+            sessionStorage.removeItem(
+                SESSION_KEY
+            );
+
+        } catch {}
+
+        messages.replaceChildren();
+
+        input.value = "";
+
+        input.disabled = false;
+
+        input.readOnly = false;
+
+        input.style.height = "46px";
+
+        sendButton.disabled = false;
+
+        form.reset();
+
+        formStatus("");
+
+        chatStatus("");
+
+        markRead();
+
+        showForm();
+
+        form.querySelector("input").focus();
+
+    });
+
+    /* ═══════════════════════════════════════
+       ВОЗВРАЩЕНИЕ НА СТРАНИЦУ
+       ═══════════════════════════════════════ */
+
+    document.addEventListener(
+
+        "visibilitychange",
+
+        () => {
+
+            if (!session) return;
+
+            if (!document.hidden) {
+
+                if (isOpen()) {
+
+                    markRead();
+
+                }
+
+                refreshMessages();
+
+            } else {
+
+                schedulePoll(
+                    BACKGROUND_INTERVAL
+                );
+
+            }
+
+        }
+
+    );
+
+    window.addEventListener("online", () => {
+
+        if (session) {
+
+            chatStatus(
+                "Восстанавливаем соединение..."
+            );
+
+            refreshMessages();
+
+        }
+
+    });
+
+    window.addEventListener("offline", () => {
+
+        if (session) {
+
+            chatStatus(
+
+                "Нет подключения к интернету.",
+
+                "error"
+
+            );
+
+        }
+
+    });
+
+    /* ═══════════════════════════════════════
+       ЗАПУСК ОНЛАЙН-ЧАТА
+       ═══════════════════════════════════════ */
+
+    updateSoundButton();
+
+    if (session) {
+
+        showChat();
+
+        chatStatus(
+            "Восстанавливаем переписку..."
+        );
+
+        loadMessages();
+
+    } else {
+
+        showForm();
+
+    }
+
+})();
 
 </script>
 
