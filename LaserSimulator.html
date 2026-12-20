@@ -1,0 +1,1524 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1">
+<title>ВСЕМ ЛАЗЕР — Laser Master</title>
+<style>
+*{box-sizing:border-box}
+:root{
+ --bg:#0c1119;
+ --panel:#151e2b;
+ --line:#2b3a4d;
+ --muted:#8fa1b9;
+ --white:#e9f0fa;
+ --blue:#55b5ff;
+ --green:#34d399;
+ --red:#f45161;
+}
+body{
+ margin:0;background:var(--bg);
+ font-family:Arial,sans-serif;
+ color:var(--white);font-size:14px;
+}
+header{
+ display:flex;align-items:center;
+ justify-content:space-between;
+ padding:17px 25px;background:#111a27;
+ border-bottom:1px solid var(--line);
+ gap:15px;flex-wrap:wrap;
+}
+.logo{
+ font-size:25px;font-weight:900;
+ letter-spacing:1px;
+}
+.logo span{color:#ff4657}
+.subtitle{
+ color:var(--muted);font-size:10px;
+ letter-spacing:3px;margin-top:5px;
+}
+.badge{
+ padding:9px 15px;border-radius:6px;
+ background:#12372d;color:#4de3af;
+ font-size:12px;font-weight:bold;
+}
+nav{
+ display:flex;gap:12px;padding:15px 22px;
+ flex-wrap:wrap;
+}
+button,select,input{
+ font:inherit;
+}
+button{
+ cursor:pointer;border:1px solid #35485f;
+ color:#e8f1fc;background:#202e41;
+ padding:11px 15px;border-radius:7px;
+ font-weight:bold;transition:.2s;
+}
+button:hover{filter:brightness(1.3)}
+button:disabled{opacity:.4;cursor:not-allowed}
+nav button{flex:1;min-width:230px}
+.active{
+ background:#153f65!important;
+ border-color:#469fea!important;
+ color:#8bceff!important;
+}
+.layout{
+ display:grid;
+ grid-template-columns:235px minmax(0,1fr) 285px;
+ gap:14px;padding:0 22px 20px;
+ max-width:1900px;margin:auto;
+}
+.panel{
+ background:var(--panel);
+ border:1px solid var(--line);
+ border-radius:12px;
+ padding:17px;
+ min-width:0;
+}
+h2{font-size:18px;margin:0 0 12px}
+h3{
+ font-size:11px;color:var(--muted);
+ letter-spacing:1.5px;margin:0 0 16px;
+ text-transform:uppercase;
+}
+p{line-height:1.6}
+.small{
+ font-size:12px;color:var(--muted);
+ line-height:1.6;
+}
+.stage{
+ display:flex;gap:10px;
+ align-items:center;
+ padding:13px 8px;
+ border-radius:7px;
+ margin-bottom:7px;
+ border:1px solid transparent;
+ color:var(--muted);
+}
+.stage b{
+ width:28px;height:28px;
+ border-radius:50%;background:#293a50;
+ display:grid;place-items:center;
+ flex-shrink:0;
+}
+.stage.done{color:var(--green)}
+.stage.current{
+ background:#183c5c;
+ border-color:#357db2;color:white;
+}
+hr{
+ border:0;border-top:1px solid var(--line);
+ margin:19px 0;
+}
+.spec{
+ display:flex;justify-content:space-between;
+ gap:8px;margin:13px 0;
+ font-size:12px;color:var(--muted);
+}
+.spec strong{color:var(--white);text-align:right}
+#goal{
+ padding:13px;
+ border-left:3px solid #50afff;
+ background:#122a41;
+ border-radius:4px;
+ line-height:1.6;font-size:13px;
+}
+.centerHead{
+ display:flex;justify-content:space-between;
+ align-items:center;gap:8px;flex-wrap:wrap;
+ margin-bottom:12px;
+}
+.centerHead h2{margin:0}
+#live{
+ font-size:11px;color:#56ddae;
+}
+.screen{
+ position:relative;
+ background:radial-gradient(#263441,#0b1119);
+ border-radius:9px;
+ overflow:hidden;border:1px solid #334459;
+ display:flex;align-items:center;
+ justify-content:center;
+}
+canvas{
+ width:100%;max-width:690px;
+ aspect-ratio:1;display:block;
+}
+.screenLabel{
+ position:absolute;top:12px;left:12px;
+ color:#a7bacf;font-size:10px;
+ letter-spacing:1px;
+ pointer-events:none;
+}
+.screenLabel2{
+ position:absolute;bottom:12px;right:12px;
+ font-family:monospace;color:#96abc3;
+ pointer-events:none;
+}
+.toolbar{
+ display:flex;gap:7px;
+ margin-top:12px;flex-wrap:wrap;
+}
+.toolbar button{
+ font-size:11px;flex:1;
+ padding:9px 6px;
+}
+.meters{
+ display:grid;grid-template-columns:1fr 1fr;
+ gap:16px;margin:20px 0 8px;
+}
+.meterTitle{
+ display:flex;justify-content:space-between;
+ margin-bottom:7px;font-size:12px;
+ color:var(--muted);gap:5px;
+}
+.meterTitle b{color:#e9f3ff}
+.track{
+ height:7px;background:#293647;
+ border-radius:5px;overflow:hidden;
+}
+.fill{
+ height:100%;width:0;
+ background:var(--blue);
+ transition:width .12s;
+ border-radius:5px;
+}
+#message{
+ margin-top:16px;padding:12px;
+ background:#101926;border-radius:6px;
+ color:#b6cce3;font-size:12px;
+ min-height:42px;line-height:1.5;
+}
+.setting{
+ margin:17px 0;
+}
+.setting label{
+ display:flex;align-items:center;
+ justify-content:space-between;
+ color:#b6c7dc;font-size:13px;
+ margin-bottom:10px;gap:6px;
+}
+input[type=number]{
+ width:82px;border:1px solid #344963;
+ border-radius:5px;background:#0b1521;
+ color:#71c3ff;
+ padding:7px 5px;text-align:center;
+ font-weight:bold;
+}
+input[type=range]{
+ width:100%;accent-color:#39a2ff;
+ cursor:pointer;margin:0;
+}
+select{
+ width:100%;padding:10px;
+ background:#101a28;color:white;
+ border:1px solid #344963;
+ border-radius:6px;
+}
+.source{
+ padding:14px;background:#101a28;
+ border:1px solid #31435b;
+ border-radius:7px;
+}
+.source strong{color:#68bcff;font-size:16px}
+.actions{
+ display:grid;grid-template-columns:1fr 1fr;
+ gap:8px;
+}
+.start{
+ background:#087853;border-color:#15b883;
+ grid-column:1/-1;font-size:16px;
+ padding:15px;
+}
+.stop{
+ background:#702a36;
+ border-color:#a33e50;
+}
+.next{
+ width:100%;margin-top:10px;
+ background:#1b5992;border-color:#3983c5;
+}
+.reset{
+ width:100%;font-size:12px;
+ margin-top:13px;
+}
+.stat{
+ text-align:center;
+ font-size:37px;font-weight:bold;
+ color:var(--green);margin:10px;
+}
+#work{
+ height:5px;margin:15px 0 8px;
+ background:#26374b;border-radius:5px;
+ overflow:hidden;
+}
+#work div{
+ height:100%;width:0;background:#35d39b;
+}
+#report{
+ display:none;position:fixed;
+ inset:0;background:#02060bcc;
+ place-items:center;z-index:20;
+ padding:20px;
+}
+.reportBox{
+ max-width:530px;width:100%;
+ background:#152132;
+ border:1px solid #47617b;
+ border-radius:15px;padding:30px;
+ box-shadow:0 20px 100px #000;
+ max-height:95vh;overflow:auto;
+}
+.reportBox h2{text-align:center}
+#finalScore{
+ font-size:58px;color:var(--green);
+ font-weight:900;text-align:center;
+ margin:20px 0;
+}
+#reportText{line-height:1.8}
+footer{
+ border-top:1px solid var(--line);
+ padding:15px;text-align:center;
+ color:#849ab3;font-size:12px;
+}
+@media(max-width:1050px){
+.layout{grid-template-columns:1fr 265px}
+.left{grid-column:1/-1}
+#stages{display:flex;flex-wrap:wrap}
+.stage{flex:1;min-width:170px}
+}
+@media(max-width:700px){
+.layout{display:flex;flex-direction:column;padding:0 10px 10px}
+header{padding:14px}
+nav{padding:12px}
+.logo{font-size:21px}
+.panel{padding:13px}
+.left{order:0}
+.middle{order:1}
+.right{order:2}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div>
+  <div class="logo">ВСЕМ <span>ЛАЗЕР</span></div>
+  <div class="subtitle">LASER MASTER • SIMULATOR 1.0</div>
+ </div>
+ <div class="badge">● ПРАКТИЧЕСКИЙ ЭКЗАМЕН</div>
+</header>
+
+<nav>
+ <button id="steelBtn" class="active">
+  01 · 2.5D-гравировка нержавейки
+ </button>
+ <button id="coinBtn">
+  02 · Реставрация монеты
+ </button>
+</nav>
+
+<div class="layout">
+
+<section class="panel left">
+ <h3>Практическое задание</h3>
+ <h2 id="taskTitle"></h2>
+ <div id="stages"></div>
+
+ <hr>
+ <h3>Техническое задание</h3>
+ <div id="goal"></div>
+
+ <div class="spec">
+  <span>Материал</span>
+  <strong id="materialText"></strong>
+ </div>
+ <div class="spec">
+  <span>Источник</span><strong>JPT M7</strong>
+ </div>
+ <div class="spec">
+  <span>Мощность</span><strong>100 Вт</strong>
+ </div>
+ <div class="spec">
+  <span>Линза</span><strong>F160</strong>
+ </div>
+ <div class="spec">
+  <span>Деталь</span><strong id="sizeText"></strong>
+ </div>
+
+ <hr>
+ <h3>Сохранность изделия</h3>
+ <div class="stat" id="health">100%</div>
+ <div class="track"><div class="fill" id="healthBar"></div></div>
+
+ <p class="small">
+  Снятый материал и повреждённые детали
+  не восстанавливаются при смене настроек.
+ </p>
+
+ <button class="reset" id="resetBtn">
+  ↻ Новая заготовка
+ </button>
+</section>
+
+<section class="panel middle">
+
+ <div class="centerHead">
+  <h2 id="stageTitle"></h2>
+  <span id="live">● ГОТОВ К РАБОТЕ</span>
+ </div>
+
+ <div class="screen">
+  <canvas id="canvas" width="560" height="560"></canvas>
+  <span class="screenLabel">VIRTUAL WORKSPACE</span>
+  <span class="screenLabel2" id="passText">Проход: 0</span>
+ </div>
+
+ <div class="toolbar">
+  <button id="normalBtn" class="active">Поверхность</button>
+  <button id="depthBtn">Карта рельефа</button>
+  <button id="originalBtn">До обработки</button>
+  <button id="lightBtn">Освещение</button>
+ </div>
+
+ <div id="work"><div id="workFill"></div></div>
+ <div id="workText" class="small">Ожидание запуска</div>
+
+ <div class="meters" id="meters"></div>
+
+ <div id="message">
+  Выберите параметры и нажмите «Пуск».
+ </div>
+</section>
+
+<section class="panel right">
+ <h3>Параметры источника</h3>
+ <div class="source">
+  <strong>JPT M7 MOPA</strong>
+  <div class="small">100 W • 1064 nm • F160</div>
+ </div>
+
+ <div id="settings"></div>
+
+ <div class="setting">
+  <label>Угол заливки</label>
+  <select id="angle">
+   <option value="0">0°</option>
+   <option value="45">45°</option>
+   <option value="90">90°</option>
+   <option value="135">135°</option>
+  </select>
+ </div>
+
+ <div class="setting">
+  <label>Скорость симуляции</label>
+  <select id="simulationSpeed">
+   <option value="1">×1</option>
+   <option value="3">×3</option>
+   <option value="8">×8</option>
+   <option value="20">×20</option>
+  </select>
+ </div>
+
+ <div class="actions">
+  <button class="start" id="startBtn">▶ ПУСК</button>
+  <button id="pauseBtn">Ⅱ ПАУЗА</button>
+  <button class="stop" id="stopBtn">■ СТОП</button>
+ </div>
+
+ <button class="next" id="nextBtn">
+  Завершить этап →
+ </button>
+
+ <p class="small">
+  Учебная модель. Диапазоны регуляторов
+  являются условными, не паспортными
+  характеристиками источника.
+ </p>
+</section>
+
+</div>
+
+<footer>
+ ВСЕМ ЛАЗЕР • Учебная симуляция обработки.
+ Не использовать как готовую технологическую карту.
+</footer>
+
+<div id="report">
+ <div class="reportBox">
+  <h2>Результат экзамена</h2>
+  <div id="finalScore"></div>
+  <div id="reportText"></div>
+  <button class="next" id="againBtn">Пройти ещё раз</button>
+  <button class="reset" id="closeBtn">Осмотреть изделие</button>
+ </div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+
+const canvas=$('canvas');
+const ctx=canvas.getContext('2d');
+const N=280;
+const total=N*N;
+
+const surface=document.createElement('canvas');
+surface.width=surface.height=N;
+const sc=surface.getContext('2d');
+const image=sc.createImageData(N,N);
+
+const model={
+ power:50,
+ frequency:100,
+ pulse:100,
+ speed:1500,
+ hatch:0.04,
+ passes:10
+};
+
+const controls=[
+ ['power','Мощность, %',1,100,1],
+ ['frequency','Частота, кГц',10,500,1],
+ ['pulse','Ширина импульса, нс',2,500,1],
+ ['speed','Скорость, мм/с',100,5000,50],
+ ['hatch','Шаг заливки, мм',0.01,0.15,0.01],
+ ['passes','Количество проходов',1,100,1]
+];
+
+for(const [id,title,min,max,step] of controls){
+ let div=document.createElement('div');
+ div.className='setting';
+ div.innerHTML=`
+ <label>${title}
+ <input type="number" id="${id}N"
+ min="${min}" max="${max}" step="${step}"
+ value="${model[id]}">
+ </label>
+ <input type="range" id="${id}R"
+ min="${min}" max="${max}" step="${step}"
+ value="${model[id]}">`;
+
+ $('settings').appendChild(div);
+
+ const range=$(id+'R');
+ const num=$(id+'N');
+
+ range.oninput=()=>{
+  model[id]=+range.value;
+  num.value=range.value;
+ };
+
+ num.onchange=()=>{
+  const v=clamp(
+   Number.isFinite(+num.value)?+num.value:min,
+   min,max
+  );
+  range.value=v;
+  model[id]=+range.value;
+  num.value=range.value;
+ };
+}
+
+const meterNames=[
+ 'Глубина','Загрязнение',
+ 'Полировка','Повреждение'
+];
+
+for(let i=0;i<4;i++){
+ const div=document.createElement('div');
+ div.innerHTML=`
+ <div class="meterTitle">
+ <span id="meterName${i}">${meterNames[i]}</span>
+ <b id="meterValue${i}"></b>
+ </div>
+ <div class="track">
+ <div class="fill" id="meterBar${i}"></div>
+ </div>`;
+ $('meters').append(div);
+}
+
+let task=0,stage=0;
+let running=false,paused=false,finished=false;
+let view='normal',lightAngle=-.7;
+let progress=0,batchPasses=0,totalPasses=0;
+let lastRow=0;
+let scores=[];
+let stageWork=0;
+let currentBatchSettings=null;
+
+const depth=new Float32Array(total);
+const dirt=new Float32Array(total);
+const shine=new Float32Array(total);
+const damage=new Float32Array(total);
+const target=new Float32Array(total);
+const texture=new Float32Array(total);
+const coinRelief=new Float32Array(total);
+const initialDirt=new Float32Array(total);
+const active=new Uint8Array(total);
+
+let seed=1537;
+function random(){
+ seed=(seed*1664525+1013904223)>>>0;
+ return seed/4294967296;
+}
+
+function makeDesign(){
+ const c=document.createElement('canvas');
+ c.width=c.height=N;
+ const g=c.getContext('2d');
+
+ g.fillStyle='black';
+ g.fillRect(0,0,N,N);
+ g.translate(N/2,N/2);
+
+ if(task===0){
+  // Художественная карта высот:
+  // декоративный компас с розой ветров.
+  g.strokeStyle='white';
+  g.lineWidth=3;
+
+  for(const r of [46,75,89,95]){
+   g.beginPath();
+   g.arc(0,0,r,0,Math.PI*2);
+   g.stroke();
+  }
+
+  for(let i=0;i<72;i++){
+   g.save();
+   g.rotate(i*Math.PI/36);
+   g.fillStyle='white';
+   g.fillRect(-.8,-88,1.6,i%3===0?9:4);
+   g.restore();
+  }
+
+  for(let i=0;i<16;i++){
+   g.save();
+   g.rotate(i*Math.PI/8);
+   const size=i%4===0?77:i%2===0?59:40;
+
+   g.fillStyle=i%2===0?'white':'#aaaaaa';
+   g.beginPath();
+   g.moveTo(0,-size);
+   g.lineTo(11,0);
+   g.lineTo(0,14);
+   g.lineTo(-11,0);
+   g.closePath();
+   g.fill();
+
+   g.fillStyle='#777777';
+   g.beginPath();
+   g.moveTo(0,-size);
+   g.lineTo(11,0);
+   g.lineTo(0,14);
+   g.closePath();
+   g.fill();
+
+   g.restore();
+  }
+
+  g.fillStyle='white';
+  g.beginPath();
+  g.arc(0,0,13,0,Math.PI*2);
+  g.fill();
+
+  g.fillStyle='black';
+  g.beginPath();
+  g.arc(0,0,7,0,Math.PI*2);
+  g.fill();
+
+ }else{
+  g.strokeStyle='white';
+  for(const r of [105,110,115]){
+   g.lineWidth=r===110?1:3;
+   g.beginPath();
+   g.arc(0,0,r,0,Math.PI*2);
+   g.stroke();
+  }
+
+  for(let i=0;i<90;i++){
+   const a=i*Math.PI*2/90;
+   g.fillStyle='white';
+   g.beginPath();
+   g.arc(Math.cos(a)*100,Math.sin(a)*100,
+    1.3,0,Math.PI*2);
+   g.fill();
+  }
+
+  g.textAlign='center';
+  g.textBaseline='middle';
+  g.fillStyle='white';
+
+  g.font='bold 79px Georgia';
+  g.fillText('5',0,-21);
+
+  g.font='bold 19px Georgia';
+  g.fillText('КОПЕЕК',0,25);
+
+  g.font='bold 21px Georgia';
+  g.fillText('1898',0,56);
+
+  g.font='bold 12px Georgia';
+  g.fillText('УЧЕБНАЯ МОНЕТА',0,-70);
+
+  for(const s of [-1,1]){
+   for(let j=0;j<12;j++){
+    const a=-.8+j*.13;
+
+    g.save();
+    g.translate(s*80*Math.cos(a),82*Math.sin(a));
+    g.rotate(s*(a+.5));
+    g.beginPath();
+    g.ellipse(0,0,4,9,0,0,Math.PI*2);
+    g.fill();
+    g.restore();
+   }
+  }
+ }
+
+ const pixels=g.getImageData(0,0,N,N).data;
+
+ for(let y=0;y<N;y++){
+  for(let x=0;x<N;x++){
+   const i=y*N+x;
+   const r=Math.hypot(x-140,y-140);
+
+   texture[i]=random()-.5;
+   const t=pixels[i*4]/255;
+
+   if(task===0){
+    active[i]=x>11&&x<269&&y>11&&y<269;
+    target[i]=r<97?.12+.88*t:0;
+    coinRelief[i]=0;
+    initialDirt[i]=0;
+   }else{
+    active[i]=r<119;
+    target[i]=0;
+    coinRelief[i]=t;
+
+    initialDirt[i]=clamp(
+     .71+.2*Math.sin(x*.092)*Math.cos(y*.13)
+     +.11*Math.sin(x*.035+y*.06)
+     +texture[i]*.25
+    );
+   }
+
+   dirt[i]=initialDirt[i];
+  }
+ }
+}
+
+const titles=[
+ ['Черновая гравировка','Чистящий слой','Полировка'],
+ ['Очистка монеты','Финишная полировка']
+];
+
+const goals=[
+ [
+  'Выполните 2.5D-гравировку декоративного компаса. Целевая глубина 1,00 мм, допуск ±0,05 мм. Сохраните мелкие детали.',
+  'Удалите нагар после гравировки. Не нарушайте геометрию рисунка и не превышайте заданную глубину.',
+  'Получите равномерный металлический блеск, не повредив детали рельефа.'
+ ],
+ [
+  'Удалите загрязнения с учебной медной монеты. Сохраните надписи, кант и мелкие элементы.',
+  'Выполните финишную обработку виртуальной монеты. Не уничтожьте исходный рельеф.'
+ ]
+];
+
+function updateStage(){
+ $('taskTitle').textContent=task===0?
+ '2.5D-гравировка':'Реставрация монеты';
+
+ $('stageTitle').textContent=titles[task][stage];
+ $('goal').textContent=goals[task][stage];
+ $('materialText').textContent=task===0?
+ 'AISI 304':'Медь';
+
+ $('sizeText').textContent=task===0?
+ '100 × 100 мм':'Ø 35 мм';
+
+ $('stages').innerHTML=titles[task].map((t,i)=>`
+ <div class="stage ${
+ i===stage?'current':i<stage?'done':''
+ }">
+ <b>${i<stage?'✓':i+1}</b><span>${t}</span>
+ </div>`).join('');
+
+ $('nextBtn').textContent=
+ stage===titles[task].length-1?
+ 'Завершить экзамен':'Завершить этап →';
+
+ $('steelBtn').classList.toggle('active',task===0);
+ $('coinBtn').classList.toggle('active',task===1);
+}
+
+function reset(which=task){
+ task=which;
+ stage=0;
+ scores=[];
+ running=false;
+ paused=false;
+ finished=false;
+ progress=0;
+ totalPasses=0;
+ lastRow=0;
+ stageWork=0;
+ seed=1537;
+
+ depth.fill(0);
+ damage.fill(0);
+ shine.fill(0);
+ dirt.fill(0);
+ active.fill(0);
+
+ makeDesign();
+ updateStage();
+ setView('normal');
+
+ $('report').style.display='none';
+ $('workFill').style.width='0%';
+ $('workText').textContent='Ожидание запуска';
+ $('message').textContent=
+ 'Настройте маркер и выполните первый проход.';
+
+ updateButtons();
+ draw();
+ updateStats();
+}
+
+function match(value,reference,width){
+ return Math.exp(-Math.pow(
+  (value-reference)/width,2
+ ));
+}
+
+/*
+ Учебная модель.
+ Не является эмпирической моделью реального лазера.
+ Опорные частоты для стали предоставлены пользователем.
+ Остальные коэффициенты нормируют игровые регуляторы.
+*/
+function virtualEffects(p){
+ const frequency=task===0?
+  [80,150,300][stage]:[150,300][stage];
+
+ const f=match(p.frequency,frequency,
+  frequency*.35+10);
+
+ const pulse=task===0&&stage===0?
+  match(p.pulse,80,65):
+  .55+.45*match(p.pulse,110,160);
+
+ const energy=clamp(
+  (p.power/50)*
+  Math.pow(1500/p.speed,.58)*
+  Math.pow(.04/p.hatch,.45),
+  .015,5
+ );
+
+ const balanced=Math.exp(
+  -Math.pow(Math.log(energy)/.95,2)
+ );
+
+ const quality=clamp(
+  .47*f+.21*pulse+.32*balanced
+ );
+
+ const overload=Math.max(0,energy-1.4);
+ const mismatch=1-quality;
+
+ return {
+  energy,quality,overload,mismatch,f
+ };
+}
+
+function processRows(from,to,p){
+ const effect=virtualEffects(p);
+ const a=p.angle*Math.PI/180;
+
+ for(let y=from;y<to;y++){
+  for(let x=0;x<N;x++){
+   const i=y*N+x;
+   if(!active[i])continue;
+
+   const stripe=
+    .92+.08*Math.cos(
+    (x*Math.sin(a)+y*Math.cos(a))*
+    (.07/p.hatch)
+   );
+
+   const e=effect.energy*stripe;
+   const q=effect.quality;
+   const bad=effect.mismatch;
+   const over=effect.overload;
+
+   if(task===0&&stage===0){
+    if(target[i]<=0)continue;
+
+    const removal=.038*e*(.45+.55*q);
+
+    depth[i]+=target[i]*removal;
+
+    dirt[i]=clamp(
+     dirt[i]+.038*e*(.6+bad)
+    );
+
+    damage[i]=clamp(
+     damage[i]+.006*bad*e+
+     .019*over+.01*Math.max(0,depth[i]-1.05)
+    );
+
+    shine[i]=0;
+
+   }else if((task===0&&stage===1)||
+            (task===1&&stage===0)){
+
+    if(task===0&&target[i]<=0)continue;
+
+    const before=dirt[i];
+
+    dirt[i]=clamp(
+     dirt[i]-.115*e*q+
+     .025*e*bad+.032*over
+    );
+
+    const exposed=before<.08?1:.15;
+
+    damage[i]=clamp(
+     damage[i]+.012*bad*e+
+     .038*over+
+     .006*e*exposed
+    );
+
+    if(task===0){
+     depth[i]+=.00045*e*(.4+bad*4);
+    }
+
+    shine[i]=clamp(
+     shine[i]-.01*e
+    );
+
+   }else{
+    if(task===0&&target[i]<=0)continue;
+
+    const clean=1-dirt[i];
+
+    shine[i]=clamp(
+     shine[i]+.102*e*q*clean-
+     .024*over-.018*bad
+    );
+
+    damage[i]=clamp(
+     damage[i]+.009*bad*e+
+     .03*over+
+     (shine[i]>.97?.006*e:0)
+    );
+
+    dirt[i]=clamp(
+     dirt[i]+.008*bad*e-.004*q
+    );
+
+    if(task===0){
+     depth[i]+=.0003*e*(.5+bad);
+    }
+   }
+  }
+ }
+}
+
+function getStats(){
+ let d=0,s=0,dam=0,n=0;
+ let depthSum=0,depthWeight=0;
+
+ for(let i=0;i<total;i++){
+  if(!active[i])continue;
+  if(task===0&&target[i]<=0)continue;
+
+  d+=dirt[i];
+  s+=shine[i];
+  dam+=damage[i];
+  n++;
+
+  if(task===0&&target[i]>.8){
+   depthSum+=depth[i]/target[i];
+   depthWeight++;
+  }
+ }
+
+ return {
+  dirt:d/Math.max(n,1),
+  shine:s/Math.max(n,1),
+  damage:dam/Math.max(n,1),
+  depth:depthSum/Math.max(depthWeight,1)
+ };
+}
+
+function meter(id,name,text,value,color){
+ $('meterName'+id).textContent=name;
+ $('meterValue'+id).textContent=text;
+ $('meterBar'+id).style.width=
+ clamp(value)*100+'%';
+ $('meterBar'+id).style.background=color;
+}
+
+function updateStats(){
+ const s=getStats();
+ const pct=v=>Math.round(v*100)+'%';
+
+ if(task===0){
+  meter(0,'Глубина',
+   s.depth.toFixed(3)+' мм',
+   s.depth,s.depth>1.05?'#f35c66':'#52b2fc');
+ }else{
+  meter(0,'Читаемость',
+   pct((1-s.dirt)*(1-s.damage)),
+   (1-s.dirt)*(1-s.damage),'#47d8ac');
+ }
+
+ meter(1,'Загрязнение',
+  pct(s.dirt),s.dirt,'#d9a24c');
+
+ meter(2,'Блеск',
+  pct(s.shine),s.shine,'#78caff');
+
+ meter(3,'Повреждение',
+  pct(s.damage),s.damage,'#f45766');
+
+ $('health').textContent=pct(1-s.damage);
+ $('health').style.color=s.damage>.15?
+ '#f45766':'#34d399';
+
+ $('healthBar').style.width=
+ (1-s.damage)*100+'%';
+
+ $('healthBar').style.background=
+ s.damage>.15?'#f45766':'#34d399';
+
+ $('passText').textContent=
+ 'Проходов: '+totalPasses;
+}
+
+function draw(){
+ const data=image.data;
+ const before=view==='before';
+ const map=view==='depth';
+
+ const lx=Math.cos(lightAngle);
+ const ly=Math.sin(lightAngle);
+
+ for(let y=0;y<N;y++){
+  for(let x=0;x<N;x++){
+   const i=y*N+x;
+   const k=i*4;
+
+   if(!active[i]){
+    data[k]=16;
+    data[k+1]=24;
+    data[k+2]=35;
+    data[k+3]=255;
+
+    if(x%28===0||y%28===0){
+     data[k]=24;
+     data[k+1]=35;
+     data[k+2]=48;
+    }
+    continue;
+   }
+
+   const d=before?initialDirt[i]:dirt[i];
+   const s=before?0:shine[i];
+   const damageNow=before?0:damage[i];
+
+   const h=j=>{
+    if(task===0)return before?0:-depth[j]*8;
+    return coinRelief[j]*
+      (before?1:1-damage[j])*3;
+   };
+
+   const gx=h(i+1)-h(i-1);
+   const gy=h(i+N)-h(i-N);
+   const light=clamp(
+    .68+(gx*lx+gy*ly)*.23,
+    .08,1.42
+   );
+
+   const grain=texture[i]*(32-23*s);
+   const brushed=task===0?
+    Math.sin(y*2.1+x*.004)*4:0;
+
+   const shinePos=
+    ((x-140)*lx+(y-140)*ly)/48;
+
+   const reflection=
+    72*s*Math.exp(-shinePos*shinePos*.45);
+
+   const base=(light*188+
+    grain+brushed+reflection);
+
+   let r,g,b;
+
+   if(map){
+    const v=task===0?
+     clamp((before?0:depth[i])/1.1):
+     coinRelief[i]*(1-damageNow);
+
+    r=40+210*v;
+    g=95+130*Math.sin(v*Math.PI);
+    b=220-160*v;
+
+   }else if(task===0){
+    const shade=1-.63*d;
+
+    r=base*shade+damageNow*40;
+    g=base*shade*1.025-damageNow*45;
+    b=base*shade*1.055-damageNow*35;
+
+    if(d>.35){
+     r+=d*14;
+     b-=d*12;
+    }
+
+   }else{
+    const radial=Math.hypot(x-140,y-140);
+    const edge=radial>115?.65:1;
+
+    const cleanR=base*1.15*edge;
+    const cleanG=base*.69*edge;
+    const cleanB=base*.39*edge;
+
+    const patch=.5+.5*Math.sin(
+     x*.052+y*.034
+    )*Math.cos(y*.078);
+
+    r=cleanR*(1-d)+d*(27+patch*32+grain);
+    g=cleanG*(1-d)+d*(44+patch*31+grain);
+    b=cleanB*(1-d)+d*(34+patch*13+grain);
+
+    r+=damageNow*47;
+    g-=damageNow*20;
+    b-=damageNow*12;
+   }
+
+   if(damageNow>.15&&!map){
+    const scar=texture[i]*
+     damageNow*145;
+    r+=scar;g+=scar;b+=scar;
+   }
+
+   data[k]=clamp(r,0,255);
+   data[k+1]=clamp(g,0,255);
+   data[k+2]=clamp(b,0,255);
+   data[k+3]=255;
+  }
+ }
+
+ sc.putImageData(image,0,0);
+
+ ctx.clearRect(0,0,560,560);
+ ctx.imageSmoothingEnabled=true;
+ ctx.drawImage(surface,0,0,560,560);
+
+ if(task===0&&!before&&
+     stage===0&&totalPasses===0&&progress===0){
+  ctx.save();
+  ctx.strokeStyle='rgba(70,150,255,.5)';
+  ctx.setLineDash([8,6]);
+  ctx.strokeRect(85,85,390,390);
+  ctx.restore();
+
+  ctx.fillStyle='rgba(20,45,75,.8)';
+  ctx.font='14px Arial';
+  ctx.textAlign='center';
+  ctx.fillText('Область гравировки 2.5D',280,464);
+ }
+
+ if(running&&!paused&&!before){
+  const y=lastRow*2;
+  let x=280+Math.sin(performance.now()*.044)*188;
+
+  if(task===1){
+   const r=Math.sqrt(
+    Math.max(0,118*118-
+    Math.pow(lastRow-140,2))
+   )*2;
+   x=280+Math.sin(performance.now()*.044)*r;
+  }
+
+  ctx.save();
+
+  ctx.strokeStyle='rgba(255,76,55,.42)';
+  ctx.lineWidth=1.2;
+  ctx.beginPath();
+  ctx.moveTo(85,y);
+  ctx.lineTo(475,y);
+  ctx.stroke();
+
+  const gradient=ctx.createRadialGradient(
+   x,y,0,x,y,18
+  );
+
+  gradient.addColorStop(0,'#ffffff');
+  gradient.addColorStop(.2,'#ffe3a0');
+  gradient.addColorStop(.5,'#ff7927aa');
+  gradient.addColorStop(1,'#ff421000');
+
+  ctx.fillStyle=gradient;
+  ctx.beginPath();
+  ctx.arc(x,y,18,0,Math.PI*2);
+  ctx.fill();
+  ctx.restore();
+ }
+}
+
+function setView(v){
+ view=v;
+ $('normalBtn').classList.toggle(
+  'active',v==='normal'
+ );
+ $('depthBtn').classList.toggle(
+  'active',v==='depth'
+ );
+ $('originalBtn').classList.toggle(
+  'active',v==='before'
+ );
+ draw();
+}
+
+function updateButtons(){
+ $('startBtn').disabled=running||finished;
+ $('pauseBtn').disabled=!running;
+ $('stopBtn').disabled=!running;
+ $('nextBtn').disabled=running||
+  finished||stageWork===0;
+
+ $('pauseBtn').textContent=
+ paused?'▶ ПРОДОЛЖИТЬ':'Ⅱ ПАУЗА';
+
+ $('live').textContent=finished?
+ '● ЭКЗАМЕН ЗАВЕРШЁН':
+ paused?'● ПАУЗА':
+ running?'● ОБРАБОТКА':'● ГОТОВ К РАБОТЕ';
+
+ for(const [id] of controls){
+  $(id+'R').disabled=running&&!paused;
+  $(id+'N').disabled=running&&!paused;
+ }
+
+ $('angle').disabled=running&&!paused;
+}
+
+function readSettings(){
+ return {
+  ...model,
+  angle:+$('angle').value
+ };
+}
+
+function start(){
+ if(finished||running)return;
+
+ currentBatchSettings=readSettings();
+ running=true;
+ paused=false;
+ progress=0;
+ lastRow=0;
+ batchPasses=0;
+
+ setView('normal');
+
+ $('message').textContent=
+ 'Выполняется обработка. Следите за состоянием поверхности.';
+
+ updateButtons();
+}
+
+function stop(){
+ running=false;
+ paused=false;
+ updateButtons();
+ draw();
+ updateStats();
+
+ $('message').textContent=
+ 'Процесс остановлен. Результат сохранён на заготовке.';
+}
+
+function assess(){
+ const s=getStats();
+ let score=0;
+ const integrity=1-s.damage;
+
+ if(task===0&&stage===0){
+  const accuracy=clamp(
+   1-Math.max(0,Math.abs(s.depth-1)-.05)/.4
+  );
+  score=100*accuracy*integrity;
+ }else if(
+  (task===0&&stage===1)||
+  (task===1&&stage===0)
+ ){
+  score=100*(1-s.dirt)*integrity;
+ }else{
+  score=100*s.shine*
+   (1-s.dirt)*integrity;
+ }
+
+ return Math.round(clamp(score,0,100));
+}
+
+function next(){
+ if(running||stageWork===0||finished)return;
+
+ const s=getStats();
+ const score=assess();
+
+ scores.push(score);
+
+ if(stage<titles[task].length-1){
+  stage++;
+  stageWork=0;
+  progress=0;
+  lastRow=0;
+
+  $('workFill').style.width='0%';
+
+  $('workText').textContent=
+   'Настройте следующий этап';
+
+  $('message').textContent=
+   'Предыдущая операция завершена. Поверхность сохранена.';
+
+  updateStage();
+  updateButtons();
+  draw();
+  return;
+ }
+
+ finished=true;
+ let finalScore;
+
+ if(task===0){
+  finalScore=Math.round(
+   scores[0]*.4+scores[1]*.3+scores[2]*.3
+  );
+
+  if(Math.abs(s.depth-1)>.15)
+   finalScore=Math.min(finalScore,59);
+
+ }else{
+  finalScore=Math.round(
+   scores[0]*.5+scores[1]*.5
+  );
+ }
+
+ if(s.damage>.25){
+  finalScore=Math.min(finalScore,39);
+ }
+
+ const grade=finalScore>=90?
+ 'Отлично. Опытный оператор':
+ finalScore>=75?'Хороший результат':
+ finalScore>=60?'Экзамен сдан':
+ 'Необходимо повторить задание';
+
+ $('finalScore').textContent=finalScore+' / 100';
+
+ $('finalScore').style.color=
+ finalScore>=60?'#34d399':'#f45161';
+
+ let html='<h2>'+grade+'</h2><hr>';
+
+ scores.forEach((value,i)=>{
+  html+=`<div class="spec">
+  <span>${titles[task][i]}</span>
+  <strong>${value} / 100</strong>
+  </div>`;
+ });
+
+ html+='<hr>';
+
+ if(task===0){
+  html+=`Глубина: <b>${s.depth.toFixed(3)} мм</b><br>`;
+
+  if(s.depth<.95)
+   html+='⚠ Недостаточная глубина.<br>';
+
+  if(s.depth>1.05)
+   html+='⚠ Превышена заданная глубина.<br>';
+ }
+
+ html+=`Остаточное загрязнение:
+ ${Math.round(s.dirt*100)}%<br>`;
+
+ html+=`Блеск поверхности:
+ ${Math.round(s.shine*100)}%<br>`;
+
+ html+=`Повреждение изделия:
+ ${Math.round(s.damage*100)}%<br>`;
+
+ if(s.dirt>.15)
+  html+='⚠ Требовалась более качественная очистка.<br>';
+
+ if(s.shine<.65)
+  html+='⚠ Недостаточная финишная обработка.<br>';
+
+ if(s.damage>.15)
+  html+='⚠ Слишком агрессивное воздействие.<br>';
+
+ html+='<hr><div class="small">Результат относится к учебной модели, а не к аттестации на реальном оборудовании.</div>';
+
+ $('reportText').innerHTML=html;
+ $('report').style.display='grid';
+ updateButtons();
+}
+
+let lastTime=performance.now();
+let lastDraw=0;
+
+function animate(time){
+ const dt=Math.min((time-lastTime)/1000,.06);
+ lastTime=time;
+
+ if(running&&!paused){
+  const speed=+$('simulationSpeed').value;
+  const p=currentBatchSettings;
+
+  const passDuration=clamp(
+   1.55*(1500/p.speed)*(.04/p.hatch),
+   .55,5
+  );
+
+  progress+=dt*speed/passDuration;
+
+  while(progress>=1&&running){
+   processRows(lastRow,N,p);
+
+   stageWork++;
+   batchPasses++;
+   totalPasses++;
+
+   progress-=1;
+   lastRow=0;
+
+   if(batchPasses>=p.passes){
+    running=false;
+    progress=0;
+
+    $('workFill').style.width='100%';
+    $('workText').textContent=
+     'Обработка завершена: '+batchPasses+' проходов';
+
+    $('message').textContent=
+     'Осмотрите изделие. Можно изменить настройки, продолжить или завершить этап.';
+
+    updateButtons();
+    updateStats();
+    draw();
+   }
+  }
+
+  if(running){
+   const row=Math.floor(progress*N);
+
+   if(row>lastRow){
+    processRows(lastRow,row,p);
+    stageWork+=
+     (row-lastRow)/N;
+    lastRow=row;
+   }
+
+   const percentage=clamp(
+    (batchPasses+progress)/p.passes
+   )*100;
+
+   $('workFill').style.width=percentage+'%';
+
+   $('workText').textContent=
+    'Проход '+(batchPasses+1)+' / '+p.passes+
+    ' • '+percentage.toFixed(1)+'%';
+  }
+
+  if(time-lastDraw>55){
+   updateStats();
+   draw();
+   lastDraw=time;
+  }
+ }
+
+ requestAnimationFrame(animate);
+}
+
+$('startBtn').onclick=start;
+$('stopBtn').onclick=stop;
+
+$('pauseBtn').onclick=()=>{
+ if(!running)return;
+ paused=!paused;
+
+ if(!paused){
+  const newSettings=readSettings();
+
+  // Изменения действуют только на последующие строки.
+  currentBatchSettings={
+   ...newSettings,
+   passes:currentBatchSettings.passes
+  };
+ }
+
+ updateButtons();
+ draw();
+};
+
+$('nextBtn').onclick=next;
+
+function chooseTask(which){
+ if((totalPasses>0||stageWork>0)&&!finished){
+  if(!confirm('Текущая заготовка будет сброшена. Продолжить?'))
+   return;
+ }
+ reset(which);
+}
+
+$('steelBtn').onclick=()=>chooseTask(0);
+$('coinBtn').onclick=()=>chooseTask(1);
+
+$('resetBtn').onclick=()=>{
+ if(confirm('Начать обработку новой заготовки?'))
+  reset();
+};
+
+$('normalBtn').onclick=()=>setView('normal');
+$('depthBtn').onclick=()=>setView('depth');
+$('originalBtn').onclick=()=>setView('before');
+
+$('lightBtn').onclick=()=>{
+ lightAngle+=Math.PI/4;
+ draw();
+};
+
+$('againBtn').onclick=()=>reset();
+
+$('closeBtn').onclick=()=>{
+ $('report').style.display='none';
+};
+
+canvas.addEventListener('pointermove',e=>{
+ if(e.buttons!==1)return;
+
+ const rect=canvas.getBoundingClientRect();
+
+ lightAngle=Math.atan2(
+  e.clientY-rect.top-rect.height/2,
+  e.clientX-rect.left-rect.width/2
+ );
+
+ draw();
+});
+
+reset(0);
+requestAnimationFrame(animate);
+</script>
+</body>
+</html>
