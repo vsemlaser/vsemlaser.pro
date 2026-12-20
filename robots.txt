@@ -1,0 +1,9 @@
+# ВСЕМ ЛАЗЕР
+# https://vsemlaser.pro/
+# Правила для поисковых систем
+
+User-agent: *
+Allow: /
+
+# Карта сайта
+Sitemap: https://vsemlaser.pro/sitemap.xml
