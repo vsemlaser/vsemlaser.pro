@@ -1,42 +1,42 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-
 <meta charset="UTF-8">
-
 <meta name="viewport"
       content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
 <title>Всем Лазер — Промышленное лазерное оборудование</title>
 
 <meta name="description"
-      content="Всем Лазер — продажа лазерного оборудования для резки, сварки, маркировки, очистки и гравировки. Интерактивный конфигуратор станков, робототехника и автоматизация.">
+      content="Всем Лазер — лазерная резка, сварка, маркировка, очистка, гравировка, робототехника, автоматизация и интерактивный конфигуратор оборудования.">
 
 <meta name="theme-color" content="#05090e">
-
 <link rel="canonical" href="https://vsemlaser.pro/">
+<link rel="icon" type="image/png" href="./images/logo/favicon.png">
 
 <style>
-
-/* ==========================================
-   ВСЕМ ЛАЗЕР — ГЛАВНАЯ СТРАНИЦА 6.0
-   ========================================== */
+/* ==============================================
+   ВСЕМ ЛАЗЕР — ГЛАВНАЯ СТРАНИЦА 7.0
+   ============================================== */
 
 *{
     margin:0;
     padding:0;
     box-sizing:border-box;
 }
-
 :root{
     --accent:#00f5d4;
-    --accent2:#00bfff;
-    --background:#05090e;
+    --blue:#00bfff;
+    --bg:#05090e;
     --panel:#0c1822;
-    --border:#ffffff16;
-    --muted:#93a8b6;
+    --border:#ffffff19;
+    --muted:#9aafbd;
     --size:clamp(235px,25vw,370px);
-    --half:calc(var(--size) / 2);
+    --half:calc(var(--size)/2);
+    --vh:100dvh;
+    --vt:0px;
+    --vl:0px;
+    --vw:100vw;
 }
 
 html{
@@ -46,8 +46,8 @@ html{
 
 body{
     font-family:Arial,Helvetica,sans-serif;
-    background:var(--background);
-    color:#fff;
+    background:var(--bg);
+    color:white;
     min-height:100vh;
     overflow-x:hidden;
 }
@@ -59,15 +59,22 @@ body::before{
     pointer-events:none;
     background:
         radial-gradient(
-            ellipse at 73% 40%,
-            #003a3a55,
+            ellipse at 75% 35%,
+            #00414355,
             transparent 50%
         ),
         radial-gradient(
             ellipse at 15% 100%,
-            #092c3b44,
+            #092c3b55,
             transparent 45%
         );
+}
+
+html.locked,
+html.locked body{
+    overflow:hidden;
+    overscroll-behavior:none;
+    scroll-behavior:auto;
 }
 
 button,input,textarea{
@@ -76,7 +83,11 @@ button,input,textarea{
 
 button{
     cursor:pointer;
-    transition:.3s;
+    transition:background .25s,
+               color .25s,
+               border-color .25s,
+               box-shadow .25s,
+               transform .25s;
 }
 
 button:disabled{
@@ -93,7 +104,7 @@ a{
 button:focus-visible,
 a:focus-visible{
     outline:2px solid var(--accent);
-    outline-offset:5px;
+    outline-offset:4px;
 }
 
 [hidden]{
@@ -101,8 +112,8 @@ a:focus-visible{
 }
 
 img{
-    max-width:100%;
     display:block;
+    max-width:100%;
 }
 
 #particles{
@@ -117,52 +128,49 @@ main,footer{
     z-index:2;
 }
 
-.accent{
-    color:var(--accent);
-}
-
 .container{
     width:min(1480px,86%);
     margin:auto;
 }
 
-.section{
-    padding:100px 0;
+.accent{
+    color:var(--accent);
 }
 
-.section-border{
+.section{
+    padding:100px 0;
     border-top:1px solid var(--border);
 }
 
 .section-header{
-    margin-bottom:45px;
+    margin-bottom:42px;
 }
 
 .section-header h2{
-    font-size:clamp(32px,4vw,60px);
+    font-size:clamp(30px,4vw,60px);
     font-weight:900;
-    line-height:1.1;
+    line-height:1.12;
     letter-spacing:-1.5px;
     margin-bottom:20px;
 }
 
 .section-header p{
-    font-size:17px;
-    line-height:1.75;
-    color:var(--muted);
     max-width:760px;
+    font-size:17px;
+    color:var(--muted);
+    line-height:1.75;
 }
 
 .badge{
     display:inline-flex;
     align-items:center;
     gap:10px;
-    color:var(--accent);
-    font-size:11px;
-    letter-spacing:3px;
-    margin-bottom:25px;
     text-transform:uppercase;
+    font-size:11px;
     font-weight:700;
+    letter-spacing:3px;
+    color:var(--accent);
+    margin-bottom:24px;
 }
 
 .badge::before{
@@ -171,7 +179,7 @@ main,footer{
     height:7px;
     border-radius:50%;
     background:var(--accent);
-    box-shadow:0 0 13px var(--accent);
+    box-shadow:0 0 15px var(--accent);
     animation:pulse 2s infinite;
 }
 
@@ -179,45 +187,55 @@ main,footer{
     50%{opacity:.3}
 }
 
-/* ==========================================
-   ШАПКА
-   ========================================== */
+/* ==============================================
+   ШАПКА И ЛОГОТИП
+   ============================================== */
 
 header{
     position:sticky;
     top:0;
     z-index:1000;
     display:flex;
-    align-items:center;
     justify-content:space-between;
-    gap:24px;
-    padding:22px 5%;
-    border-bottom:1px solid #ffffff12;
-    background:#05090ee8;
+    align-items:center;
+    gap:22px;
+    padding:17px 5%;
+    min-height:80px;
+    background:#05090eef;
+    border-bottom:1px solid #ffffff15;
     backdrop-filter:blur(18px);
 }
 
 .logo{
-    display:flex;
+    display:inline-flex;
     align-items:center;
-    gap:14px;
-    font-size:22px;
+    gap:13px;
+    font-size:21px;
     font-weight:900;
-    letter-spacing:1px;
     white-space:nowrap;
+    letter-spacing:1px;
     color:white;
 }
 
-.logo span{
-    color:var(--accent);
+.logo-image{
+    width:185px;
+    height:56px;
+    object-fit:contain;
+    object-position:left center;
+}
+
+.logo-fallback{
+    display:flex;
+    align-items:center;
+    gap:14px;
 }
 
 .logo-icon{
-    width:27px;
-    height:27px;
+    width:26px;
+    height:26px;
     border:2px solid var(--accent);
     transform:rotate(45deg);
-    box-shadow:0 0 18px #00f5d440;
+    box-shadow:0 0 18px #00f5d450;
     position:relative;
     flex-shrink:0;
 }
@@ -230,47 +248,38 @@ header{
     box-shadow:0 0 15px var(--accent);
 }
 
-.logo:hover .logo-icon{
-    box-shadow:0 0 30px #00f5d490;
-}
-
 nav{
     display:flex;
     align-items:center;
-    gap:24px;
+    gap:21px;
 }
 
 nav a{
-    color:#a5b5be;
+    color:#a9bdc9;
     font-size:14px;
     white-space:nowrap;
 }
 
-nav a:hover{
+nav a:hover,
+.nav-config{
     color:var(--accent);
 }
 
-nav .nav-config{
-    color:var(--accent);
+.nav-config{
     font-weight:700;
 }
 
 .header-contacts{
     display:flex;
     flex-direction:column;
-    gap:5px;
     text-align:right;
+    gap:5px;
 }
 
 .header-phone{
-    color:white;
-    font-size:18px;
     font-weight:700;
+    font-size:17px;
     white-space:nowrap;
-}
-
-.header-phone:hover{
-    color:var(--accent);
 }
 
 .header-email{
@@ -289,19 +298,19 @@ nav .nav-config{
     font-size:24px;
 }
 
-/* ==========================================
+/* ==============================================
    ГЛАВНЫЙ ЭКРАН
-   ========================================== */
+   ============================================== */
 
 .hero{
     display:grid;
     grid-template-columns:1fr 1.1fr;
-    align-items:center;
     max-width:1700px;
-    margin:auto;
-    min-height:calc(100svh - 85px);
-    padding:65px 7%;
+    min-height:calc(100svh - 80px);
+    align-items:center;
     gap:30px;
+    margin:auto;
+    padding:65px 7%;
 }
 
 .content{
@@ -312,8 +321,8 @@ nav .nav-config{
 
 h1{
     font-size:clamp(37px,4.5vw,77px);
-    font-weight:900;
     line-height:1.06;
+    font-weight:900;
     letter-spacing:-2px;
     margin-bottom:25px;
 }
@@ -326,18 +335,18 @@ h1 span{
 }
 
 .description{
-    color:#9caebc;
     font-size:17px;
     line-height:1.8;
+    color:#a1b6c3;
     max-width:490px;
     margin-bottom:32px;
 }
 
 .actions{
+    max-width:510px;
     display:flex;
     flex-direction:column;
     gap:18px;
-    max-width:510px;
 }
 
 .primary,
@@ -346,51 +355,46 @@ h1 span{
     align-items:center;
     justify-content:center;
     gap:10px;
-    padding:17px 25px;
+    padding:17px 24px;
     font-weight:700;
     font-size:15px;
+    border-radius:10px;
     line-height:1.4;
-    border-radius:9px;
-    transition:.3s;
     text-align:center;
 }
 
 .primary{
-    color:#031619;
     background:var(--accent);
+    color:#032124;
     border:1px solid var(--accent);
 }
 
-.primary:hover{
-    transform:translateY(-3px);
-    box-shadow:0 0 35px #00f5d455;
-}
-
 .secondary{
-    color:white;
     background:#ffffff04;
+    color:white;
     border:1px solid #ffffff28;
 }
 
+.primary:hover{
+    box-shadow:0 0 35px #00f5d455;
+    transform:translateY(-3px);
+}
+
 .secondary:hover{
-    color:var(--accent);
     border-color:var(--accent);
+    color:var(--accent);
     transform:translateY(-3px);
 }
 
 .action-row{
     display:flex;
-    gap:14px;
     flex-wrap:wrap;
+    gap:14px;
 }
 
 .action-row>*{
     flex:1 1 auto;
 }
-
-/* ==========================================
-   ГЛАВНАЯ КНОПКА КОНФИГУРАТОРА
-   ========================================== */
 
 .build-button{
     position:relative;
@@ -399,35 +403,27 @@ h1 span{
     align-items:center;
     justify-content:space-between;
     gap:17px;
-    padding:21px 24px;
     min-height:94px;
-    border-radius:13px;
+    padding:21px 24px;
     background:linear-gradient(
-        110deg,
-        #00ffda,
-        #00e6c5,
-        #00cbb4
+        110deg,#00ffda,#00e6c5,#00cbb4
     );
     color:#002b27;
     border:1px solid #65ffe9;
-    box-shadow:
-        0 0 25px #00f5d430,
-        0 12px 35px #00e9c51e;
-    transition:.35s;
+    border-radius:14px;
+    box-shadow:0 0 25px #00f5d433,
+               0 12px 35px #00e9c51e;
 }
 
 .build-button::before{
     content:"";
     position:absolute;
     top:-70%;
-    left:-45%;
+    left:-50%;
     width:35%;
     height:250%;
     background:linear-gradient(
-        90deg,
-        transparent,
-        #ffffff85,
-        transparent
+        90deg,transparent,#ffffff85,transparent
     );
     transform:rotate(25deg);
     animation:buttonLaser 4s infinite;
@@ -435,39 +431,32 @@ h1 span{
 }
 
 @keyframes buttonLaser{
-    0%,25%{
-        left:-50%;
-    }
-    70%,100%{
-        left:140%;
-    }
+    0%,25%{left:-50%}
+    70%,100%{left:140%}
 }
 
 .build-button:hover{
     transform:translateY(-5px);
-    box-shadow:
-        0 0 45px #00f5d470,
-        0 16px 40px #00f5d430;
+    box-shadow:0 0 45px #00f5d470;
 }
 
 .build-icon{
-    display:grid;
-    place-items:center;
+    flex-shrink:0;
     width:54px;
     height:54px;
-    border-radius:13px;
+    display:grid;
+    place-items:center;
     background:#003b3430;
-    flex-shrink:0;
+    border-radius:13px;
 }
 
 .build-icon svg{
-    width:36px;
-    height:36px;
+    width:35px;
+    height:35px;
 }
 
 .build-text{
     flex:1;
-    position:relative;
     text-align:left;
 }
 
@@ -475,35 +464,28 @@ h1 span{
     display:block;
     font-size:20px;
     font-weight:900;
-    letter-spacing:.2px;
-    line-height:1.25;
     text-transform:uppercase;
+    line-height:1.25;
 }
 
 .build-text small{
     display:block;
-    margin-top:5px;
     font-size:14px;
     font-weight:600;
+    margin-top:5px;
 }
 
 .build-arrow{
     font-size:33px;
-    font-weight:400;
-    transition:.3s;
-}
-
-.build-button:hover .build-arrow{
-    transform:translateX(6px);
 }
 
 .features{
     display:flex;
-    gap:35px;
+    gap:30px;
     margin-top:45px;
-    border-top:1px solid #ffffff15;
-    padding-top:25px;
     max-width:510px;
+    border-top:1px solid var(--border);
+    padding-top:25px;
 }
 
 .feature{
@@ -518,13 +500,13 @@ h1 span{
 }
 
 .feature small{
-    color:#859ba8;
+    color:#90a8b6;
     font-size:13px;
 }
 
-/* ==========================================
-   ВРАЩАЮЩИЙСЯ 3D-КУБ
-   ========================================== */
+/* ==============================================
+   3D-КУБ
+   ============================================== */
 
 .visual{
     position:relative;
@@ -537,7 +519,7 @@ h1 span{
 
 .scene{
     width:100%;
-    height:calc(var(--size) * 1.65);
+    height:calc(var(--size)*1.65);
     position:relative;
     display:grid;
     place-items:center;
@@ -546,30 +528,29 @@ h1 span{
     touch-action:pan-y;
     user-select:none;
     -webkit-user-drag:none;
+    -webkit-tap-highlight-color:transparent;
 }
 
 .scene:active{
     cursor:grabbing;
 }
 
-.scene:hover .face{
-    border-color:#00ffe5;
-    box-shadow:
-        inset 0 0 45px #00f5d420,
-        0 0 25px #00f5d450;
-}
-
 .glow{
     position:absolute;
-    width:90%;
+    width:95%;
     aspect-ratio:1;
     border-radius:50%;
     background:radial-gradient(
-        circle,
-        #00f5d425,
-        transparent 68%
+        circle,#00f5d431,transparent 68%
     );
     pointer-events:none;
+    transition:opacity .4s,transform .4s;
+    opacity:.75;
+}
+
+.scene.moving .glow{
+    opacity:1;
+    transform:scale(1.18);
 }
 
 .orbit{
@@ -577,7 +558,7 @@ h1 span{
     width:93%;
     max-width:580px;
     aspect-ratio:1;
-    border:1px solid #00f5d425;
+    border:1px solid #00f5d42c;
     border-radius:50%;
     pointer-events:none;
     animation:orbit 30s linear infinite;
@@ -590,8 +571,8 @@ h1 span{
     top:-3px;
     width:6px;
     height:6px;
-    border-radius:50%;
     background:var(--accent);
+    border-radius:50%;
     box-shadow:0 0 15px var(--accent);
 }
 
@@ -626,28 +607,39 @@ h1 span{
     width:var(--size);
     height:var(--size);
     transform-style:preserve-3d;
-    transition:transform 1.25s cubic-bezier(.2,.75,.2,1);
+    will-change:transform;
 }
 
 .face{
     position:absolute;
     inset:0;
     background:linear-gradient(
-        135deg,
-        #182b35,
-        #09151e 65%
+        135deg,#182b35,#09151e 65%
     );
     border:1px solid #00f5d4aa;
-    box-shadow:
-        inset 0 0 35px #00f5d411,
-        0 0 12px #00f5d425;
+    box-shadow:inset 0 0 35px #00f5d413,
+                      0 0 12px #00f5d425;
     backface-visibility:hidden;
+    -webkit-backface-visibility:hidden;
     overflow:hidden;
     display:flex;
     flex-direction:column;
     justify-content:space-between;
-    padding:7%;
-    transition:border-color .3s,box-shadow .3s;
+    padding:6%;
+    transition:border-color .25s,box-shadow .25s;
+}
+
+.scene:hover .face,
+.scene.moving .face{
+    border-color:#76fff0;
+    box-shadow:inset 0 0 45px #00f5d424,
+                      0 0 25px #00f5d450;
+}
+
+.scene.flash .face{
+    border-color:#e0fff9;
+    box-shadow:inset 0 0 44px #00f5d445,
+                      0 0 34px #00f5d485;
 }
 
 .face::before{
@@ -655,8 +647,8 @@ h1 span{
     position:absolute;
     inset:0;
     background-image:
-        linear-gradient(#00f5d409 1px,transparent 1px),
-        linear-gradient(90deg,#00f5d409 1px,transparent 1px);
+        linear-gradient(#00f5d40b 1px,transparent 1px),
+        linear-gradient(90deg,#00f5d40b 1px,transparent 1px);
     background-size:22px 22px;
     pointer-events:none;
 }
@@ -664,49 +656,30 @@ h1 span{
 .face::after{
     content:"";
     position:absolute;
-    width:100%;
-    height:1px;
     left:0;
     top:0;
+    width:100%;
+    height:1px;
     background:linear-gradient(
-        90deg,
-        transparent,
-        #00f5d4aa,
-        transparent
+        90deg,transparent,#00f5d4cc,transparent
     );
     box-shadow:0 0 10px #00f5d4;
     animation:scan 5s linear infinite;
+    pointer-events:none;
 }
 
 @keyframes scan{
     0%{top:0;opacity:0}
-    20%,80%{opacity:.6}
+    20%,80%{opacity:.7}
     100%{top:100%;opacity:0}
 }
 
-.front{
-    transform:translateZ(var(--half));
-}
-
-.right{
-    transform:rotateY(90deg) translateZ(var(--half));
-}
-
-.back{
-    transform:rotateY(180deg) translateZ(var(--half));
-}
-
-.left{
-    transform:rotateY(-90deg) translateZ(var(--half));
-}
-
-.top{
-    transform:rotateX(90deg) translateZ(var(--half));
-}
-
-.bottom{
-    transform:rotateX(-90deg) translateZ(var(--half));
-}
+.front{transform:translateZ(var(--half))}
+.right{transform:rotateY(90deg) translateZ(var(--half))}
+.back{transform:rotateY(180deg) translateZ(var(--half))}
+.left{transform:rotateY(-90deg) translateZ(var(--half))}
+.top{transform:rotateX(90deg) translateZ(var(--half))}
+.bottom{transform:rotateX(-90deg) translateZ(var(--half))}
 
 .face-header{
     display:flex;
@@ -714,32 +687,46 @@ h1 span{
     color:var(--accent);
     font-size:clamp(9px,.8vw,12px);
     letter-spacing:2px;
+    position:relative;
 }
 
 .machine{
-    width:100%;
-    height:65%;
     position:relative;
+    width:100%;
+    height:66%;
+    min-height:0;
+    display:grid;
+    place-items:center;
     filter:drop-shadow(0 13px 12px #0009);
 }
 
+.machine img,
 .machine svg{
+    position:absolute;
+    inset:0;
     width:100%;
     height:100%;
-    overflow:visible;
+    object-fit:contain;
+    pointer-events:none;
+    user-select:none;
+}
+
+.machine img{
+    border-radius:7px;
 }
 
 .face h3{
-    font-size:clamp(14px,1.3vw,20px);
+    position:relative;
+    font-size:clamp(13px,1.25vw,20px);
     font-weight:700;
     text-transform:uppercase;
-    letter-spacing:.5px;
 }
 
 .face p{
-    color:#80a2ae;
-    margin-top:7px;
+    position:relative;
+    color:#91afbb;
     font-size:11px;
+    margin-top:6px;
 }
 
 .platform{
@@ -750,9 +737,7 @@ h1 span{
     border:1px solid #00f5d450;
     border-radius:50%;
     background:radial-gradient(
-        ellipse,
-        #00f5d420,
-        transparent 70%
+        ellipse,#00f5d420,transparent 70%
     );
     box-shadow:0 0 30px #00f5d415;
     pointer-events:none;
@@ -771,42 +756,39 @@ h1 span{
     width:105%;
     height:1px;
     background:linear-gradient(
-        90deg,
-        transparent,
-        #00f5d470,
-        transparent
+        90deg,transparent,#00f5d470,transparent
     );
     transform:rotate(-28deg);
     pointer-events:none;
 }
 
 .product-info{
-    text-align:center;
     position:relative;
     z-index:3;
+    text-align:center;
     margin-top:12px;
 }
 
 .product-info>small{
-    color:var(--accent);
     font-size:11px;
+    color:var(--accent);
     letter-spacing:3px;
 }
 
 .product-info h2{
-    font-size:25px;
     margin:12px 0;
+    font-size:25px;
 }
 
 .product-info p{
-    color:#8396a4;
+    color:#8fa8b7;
     font-size:14px;
 }
 
 .controls{
     display:flex;
-    align-items:center;
     justify-content:center;
+    align-items:center;
     gap:20px;
     margin-top:22px;
 }
@@ -814,10 +796,10 @@ h1 span{
 .arrow{
     width:45px;
     height:45px;
+    border-radius:50%;
     background:#0b1820;
     border:1px solid #ffffff25;
     color:white;
-    border-radius:50%;
     font-size:23px;
 }
 
@@ -834,11 +816,11 @@ h1 span{
 }
 
 .dot{
-    width:9px;
-    height:9px;
+    width:10px;
+    height:10px;
+    border-radius:10px;
     background:#34434d;
     border:none;
-    border-radius:10px;
 }
 
 .dot.active{
@@ -848,67 +830,73 @@ h1 span{
 }
 
 .drag-hint{
-    color:#78909e;
+    margin-top:18px;
     font-size:11px;
     letter-spacing:1px;
-    margin-top:18px;
+    color:#86a1af;
     line-height:1.6;
 }
 
 .cube-link{
     display:inline-block;
+    margin-top:15px;
     color:var(--accent);
     font-size:14px;
     font-weight:700;
-    margin-top:15px;
 }
 
-.cube-link:hover{
-    text-shadow:0 0 15px #00f5d490;
+.cube-tools{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:12px;
+    margin-top:18px;
 }
 
-#play{
-    color:#91a9b2;
-    border:none;
-    background:none;
+.cube-tools button{
+    padding:11px 15px;
+    background:#0d1b25;
+    border:1px solid #ffffff20;
+    color:#a3bbc7;
+    border-radius:10px;
     font-size:13px;
-    margin-top:13px;
 }
 
-#play:hover{
+.cube-tools button:hover,
+.cube-tools button.active{
+    background:#00f5d410;
+    border-color:#00f5d470;
     color:var(--accent);
+    box-shadow:0 0 15px #00f5d415;
 }
 
-/* ==========================================
-   КАТАЛОГ ОБОРУДОВАНИЯ
-   ========================================== */
+/* ==============================================
+   КАТАЛОГ
+   ============================================== */
 
-.catalog-grid{
+.grid{
     display:grid;
     grid-template-columns:repeat(3,minmax(0,1fr));
-    gap:22px;
+    gap:23px;
 }
 
 .card{
     display:flex;
     flex-direction:column;
-    text-align:left;
-    color:white;
-    padding:27px;
-    border:1px solid #ffffff14;
-    background:linear-gradient(
-        135deg,
-        #101f29,
-        #081118
-    );
-    border-radius:16px;
     min-width:0;
+    padding:27px;
+    background:linear-gradient(
+        135deg,#101f29,#081118
+    );
+    border:1px solid var(--border);
+    border-radius:18px;
     transition:.35s;
 }
 
-.card:hover{
-    border-color:var(--accent);
-    transform:translateY(-7px);
+.card:hover,
+.project-card:hover{
+    border-color:#00f5d490;
+    transform:translateY(-6px);
     box-shadow:0 15px 40px #00f5d415;
 }
 
@@ -916,107 +904,82 @@ h1 span{
     color:var(--accent);
     font-size:12px;
     letter-spacing:2px;
+    margin-bottom:15px;
 }
 
-.card svg{
-    width:100%;
-    height:195px;
-    transition:.4s;
+.card .machine{
+    height:215px;
+    flex-shrink:0;
+    transition:transform .4s;
 }
 
-.card:hover svg{
-    transform:scale(1.08);
+.card:hover .machine{
+    transform:scale(1.05);
 }
 
 .card h3{
-    margin:20px 0 10px;
     font-size:21px;
+    margin:22px 0 12px;
 }
 
 .card p{
     flex:1;
-    color:#90a4af;
-    line-height:1.65;
     font-size:15px;
+    line-height:1.65;
+    color:var(--muted);
 }
 
 .card-link{
-    display:block;
     color:var(--accent);
     margin-top:22px;
-    font-weight:700;
     font-size:14px;
+    font-weight:700;
 }
 
 .catalog-bottom{
     display:flex;
     justify-content:center;
-    margin-top:45px;
+    margin-top:42px;
 }
 
 .catalog-bottom .build-button{
     width:min(100%,510px);
 }
 
-/* ==========================================
+/* ==============================================
    НАШИ ПРОЕКТЫ
-   ========================================== */
+   ============================================== */
 
-.projects{
-    background:
-        radial-gradient(
-            ellipse at 10% 50%,
-            #003a412b,
-            transparent 60%
-        ),
-        #071019aa;
-}
-
-.projects-grid{
-    display:grid;
-    grid-template-columns:repeat(3,minmax(0,1fr));
-    gap:23px;
+.projects,
+.reviews{
+    background:#07121baa;
 }
 
 .project-card{
-    overflow:hidden;
-    border:1px solid #ffffff18;
-    border-radius:19px;
-    background:linear-gradient(
-        135deg,
-        #10202b,
-        #09141d
-    );
     display:flex;
     flex-direction:column;
+    min-width:0;
+    background:linear-gradient(
+        135deg,#10202b,#09141d
+    );
+    border:1px solid var(--border);
+    border-radius:19px;
+    overflow:hidden;
     transition:.35s;
-}
-
-.project-card:hover{
-    border-color:#00f5d490;
-    transform:translateY(-7px);
-    box-shadow:0 20px 50px #0005;
 }
 
 .project-photo{
     position:relative;
-    width:100%;
-    aspect-ratio:4/3;
     display:grid;
     place-items:center;
-    background:
-        linear-gradient(#00f5d408 1px,transparent 1px),
-        linear-gradient(90deg,#00f5d408 1px,transparent 1px),
-        radial-gradient(ellipse,#123e4b,#0b1822);
-    background-size:25px 25px,25px 25px,100% 100%;
+    width:100%;
+    aspect-ratio:4/3;
+    background:radial-gradient(
+        ellipse,#123e4b,#0b1822
+    );
     border:none;
-    overflow:hidden;
     color:white;
-}
-
-.project-photo:disabled{
-    opacity:1;
-    cursor:default;
+    overflow:hidden;
 }
 
 .project-photo img{
@@ -1025,30 +988,37 @@ h1 span{
     width:100%;
     height:100%;
     object-fit:cover;
-    transition:.5s;
+    transition:transform .5s;
 }
 
 .project-card:hover .project-photo img{
-    transform:scale(1.06);
+    transform:scale(1.055);
 }
 
 .project-placeholder{
-    display:grid;
-    justify-items:center;
-    gap:12px;
-    width:100%;
-    padding:20px;
+    color:#9bb6c5;
+    padding:24px;
+    font-size:15px;
+    line-height:1.6;
 }
 
 .project-placeholder svg{
-    width:90%;
-    max-height:210px;
-    filter:drop-shadow(0 12px 16px #0006);
+    width:100%;
+    max-height:180px;
+    margin-bottom:14px;
 }
 
-.project-placeholder small{
-    color:#90afbf;
+.gallery-badge{
+    position:absolute;
+    bottom:14px;
+    left:14px;
+    border-radius:8px;
+    background:#04121edb;
+    color:white;
+    border:1px solid #ffffff25;
+    padding:9px 13px;
     font-size:12px;
+    backdrop-filter:blur(10px);
 }
 
 .project-body{
@@ -1069,11 +1039,11 @@ h1 span{
 .project-body h3{
     font-size:23px;
     line-height:1.25;
-    margin-bottom:15px;
+    margin-bottom:14px;
 }
 
 .project-body p{
-    color:#99acb9;
+    color:var(--muted);
     font-size:15px;
     line-height:1.75;
     flex:1;
@@ -1086,7 +1056,7 @@ h1 span{
     font-size:15px;
     font-weight:700;
     text-align:left;
-    margin-top:24px;
+    margin-top:23px;
 }
 
 .text-button:hover{
@@ -1094,25 +1064,23 @@ h1 span{
     transform:translateX(4px);
 }
 
-/* ==========================================
-   СЕРТИФИКАТЫ
-   ========================================== */
+/* ==============================================
+   СЕРТИФИКАТЫ И ОТЗЫВЫ
+   ============================================== */
 
 .cert-grid{
     display:grid;
     grid-template-columns:repeat(4,minmax(0,1fr));
-    gap:23px;
+    gap:22px;
 }
 
 .cert-card{
-    background:#0b1822;
-    border:1px solid #ffffff18;
+    padding:18px;
     border-radius:18px;
-    overflow:hidden;
-    padding:20px;
-    transition:.3s;
-    text-align:center;
+    background:#0b1822;
+    border:1px solid var(--border);
     color:white;
+    text-align:center;
 }
 
 .cert-card:hover{
@@ -1124,50 +1092,46 @@ h1 span{
     width:100%;
     aspect-ratio:210/297;
     object-fit:contain;
-    background:#fff;
+    background:white;
     border-radius:7px;
 }
 
 .cert-card h3{
+    margin-top:17px;
     font-size:17px;
-    margin-top:18px;
-    line-height:1.5;
 }
 
 .cert-card span{
     display:block;
     color:var(--accent);
     font-size:13px;
-    margin-top:14px;
+    margin-top:12px;
 }
 
 .empty-block{
-    grid-column:1/-1;
     display:flex;
     justify-content:space-between;
     align-items:center;
-    gap:35px;
+    gap:32px;
     padding:40px;
     border-radius:20px;
-    background:linear-gradient(125deg,#112733,#09151e);
+    background:linear-gradient(
+        125deg,#112733,#09151e
+    );
     border:1px solid #00f5d431;
 }
 
 .empty-icon{
     flex-shrink:0;
-    width:95px;
-    height:95px;
+    width:88px;
+    height:88px;
     display:grid;
     place-items:center;
     color:var(--accent);
     background:#00f5d40b;
     border:1px solid #00f5d440;
     border-radius:22px;
-}
-
-.empty-icon svg{
-    width:55px;
-    height:55px;
+    font-size:42px;
 }
 
 .empty-content{
@@ -1175,64 +1139,39 @@ h1 span{
 }
 
 .empty-content h3{
-    font-size:24px;
+    font-size:23px;
     margin-bottom:12px;
 }
 
 .empty-content p{
-    color:#98adbc;
+    color:var(--muted);
     line-height:1.7;
     font-size:15px;
 }
 
-.empty-block .secondary{
-    flex-shrink:0;
-}
-
-/* ==========================================
-   ОТЗЫВЫ
-   ========================================== */
-
-.reviews{
-    background:#07121baa;
-}
-
-.review-grid{
-    display:grid;
-    grid-template-columns:repeat(3,minmax(0,1fr));
-    gap:22px;
-}
-
 .review-card{
-    border:1px solid #ffffff18;
+    border:1px solid var(--border);
+    border-radius:18px;
     background:#0d1d29;
-    border-radius:20px;
     padding:28px;
-    transition:.3s;
-}
-
-.review-card:hover{
-    border-color:#00f5d470;
 }
 
 .review-head{
     display:flex;
     align-items:center;
     gap:15px;
-    margin-bottom:22px;
+    margin-bottom:20px;
 }
 
 .review-logo{
+    flex-shrink:0;
     width:58px;
     height:58px;
     display:grid;
     place-items:center;
     background:#12343e;
+    border-radius:13px;
     color:var(--accent);
-    border-radius:15px;
-    font-size:19px;
-    font-weight:900;
-    flex-shrink:0;
     overflow:hidden;
 }
 
@@ -1243,138 +1182,269 @@ h1 span{
     background:white;
 }
 
-.review-head h3{
-    font-size:18px;
-    line-height:1.3;
-}
-
-.review-head small{
-    color:var(--muted);
-    font-size:12px;
-}
-
 .review-stars{
-    color:#ffce55;
     font-size:20px;
+    color:#ffd067;
     letter-spacing:4px;
-    margin-bottom:18px;
+    margin-bottom:16px;
 }
 
 .review-card p{
-    color:#c1d3df;
-    line-height:1.75;
     font-size:15px;
+    color:#c1d3df;
     white-space:pre-line;
+    overflow-wrap:anywhere;
+    line-height:1.75;
 }
 
 .review-author{
-    padding-top:20px;
-    margin-top:23px;
+    padding-top:18px;
+    margin-top:20px;
     border-top:1px solid var(--border);
     font-size:14px;
 }
 
-.review-author small{
-    display:block;
+.review-card small{
     color:var(--muted);
-    margin-top:7px;
+    display:block;
+    margin-top:6px;
 }
 
 .review-action{
     text-align:center;
-    margin-top:35px;
+    margin-top:32px;
 }
 
-/* ==========================================
-   УВЕЛИЧЕНИЕ ФОТОГРАФИЙ
-   ========================================== */
+/* ==============================================
+   ГАЛЕРЕЯ ПРОЕКТОВ
+   ============================================== */
 
-#imageViewer{
+.modal{
     position:fixed;
     inset:0;
     margin:auto;
-    max-width:94vw;
-    max-height:94vh;
-    padding:13px;
-    background:#09151e;
-    border:1px solid #00f5d455;
+    padding:0;
     color:white;
-    border-radius:17px;
+    background:#0a1721;
+    border:1px solid #00f5d455;
+    border-radius:20px;
+    width:min(960px,94vw);
+    max-width:94vw;
+    max-height:92vh;
+    max-height:92dvh;
+    overflow-y:auto;
+    overscroll-behavior:contain;
+    box-shadow:0 30px 100px #000b;
 }
 
-#imageViewer::backdrop{
+.modal::backdrop{
     background:#000d;
     backdrop-filter:blur(8px);
 }
 
-#viewerImage{
-    max-width:88vw;
-    max-height:78vh;
-    object-fit:contain;
-    margin:auto;
-    border-radius:8px;
-}
-
-.viewer-bottom{
+.modal-header{
+    position:sticky;
+    top:0;
+    z-index:4;
     display:flex;
-    justify-content:space-between;
     align-items:center;
-    padding:13px 5px 3px;
-    gap:15px;
+    justify-content:space-between;
+    gap:16px;
+    padding:19px 23px;
+    background:#0c1d28f7;
+    border-bottom:1px solid var(--border);
 }
 
-#viewerClose{
-    color:white;
-    background:#14303d;
+.modal-header h2{
+    font-size:clamp(17px,3vw,25px);
+    line-height:1.3;
+}
+
+.modal-close{
+    flex-shrink:0;
+    width:42px;
+    height:42px;
+    background:#16313e;
     border:1px solid #ffffff20;
-    border-radius:10px;
-    padding:9px 17px;
+    color:white;
+    border-radius:12px;
+    font-size:27px;
 }
 
-/* ==========================================
-   ФИНАЛЬНЫЙ БЛОК
-   ========================================== */
+.modal-content{
+    padding:22px;
+}
+
+.gallery-stage{
+    position:relative;
+    display:grid;
+    place-items:center;
+    width:100%;
+    background:#030b10;
+    border-radius:15px;
+    overflow:hidden;
+    min-height:180px;
+    touch-action:pan-y pinch-zoom;
+}
+
+.gallery-stage img,
+.gallery-stage video{
+    width:100%;
+    height:min(52vh,540px);
+    height:min(52dvh,540px);
+    object-fit:contain;
+    background:#030b10;
+}
+
+.gallery-stage img{
+    cursor:zoom-in;
+    user-select:none;
+    -webkit-user-drag:none;
+}
+
+.gallery-stage img.zoomed{
+    height:auto;
+    cursor:zoom-out;
+    max-height:none;
+}
+
+.gallery-arrow{
+    position:absolute;
+    top:50%;
+    transform:translateY(-50%);
+    width:44px;
+    height:44px;
+    border:1px solid #ffffff45;
+    border-radius:50%;
+    color:white;
+    background:#071720cb;
+    font-size:25px;
+    z-index:2;
+}
+
+.gallery-arrow:hover{
+    color:var(--accent);
+    border-color:var(--accent);
+}
+
+#galleryPrev{left:12px}
+#galleryNext{right:12px}
+
+.gallery-count{
+    text-align:center;
+    padding:13px;
+    color:var(--accent);
+    font-size:13px;
+}
+
+.gallery-thumbs{
+    display:flex;
+    gap:10px;
+    overflow-x:auto;
+    padding:5px 0 14px;
+    scrollbar-width:thin;
+}
+
+.gallery-thumb{
+    flex-shrink:0;
+    width:92px;
+    height:68px;
+    color:white;
+    background:#102a36;
+    border:2px solid transparent;
+    border-radius:10px;
+    overflow:hidden;
+    font-size:13px;
+}
+
+.gallery-thumb img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.gallery-thumb.selected{
+    border-color:var(--accent);
+    box-shadow:0 0 12px #00f5d430;
+}
+
+.gallery-description{
+    padding:20px 0;
+    color:#b3c7d4;
+    line-height:1.8;
+}
+
+.gallery-description h3{
+    color:white;
+    margin:13px 0;
+    font-size:20px;
+}
+
+.gallery-description ul{
+    padding-left:23px;
+}
+
+.gallery-description li{
+    margin-bottom:7px;
+}
+
+.gallery-description li::marker{
+    color:var(--accent);
+}
+
+#galleryDiscuss{
+    width:100%;
+}
+
+#viewerImage{
+    width:100%;
+    max-height:75vh;
+    object-fit:contain;
+    background:#061019;
+}
+
+/* ==============================================
+   КОНТАКТЫ
+   ============================================== */
 
 .cta{
     margin:75px auto;
     padding:50px;
-    border-radius:25px;
-    border:1px solid #00f5d440;
     background:
-        radial-gradient(ellipse at 90% 40%,#004c4b66,transparent 55%),
+        radial-gradient(
+            ellipse at 90% 40%,
+            #004c4b66,
+            transparent 55%
+        ),
         #0b1d29;
+    border:1px solid #00f5d440;
+    border-radius:25px;
     display:flex;
-    justify-content:space-between;
     align-items:center;
+    justify-content:space-between;
     gap:35px;
 }
 
 .cta h2{
     font-size:clamp(28px,3.3vw,45px);
-    margin-bottom:15px;
-    font-weight:900;
     line-height:1.12;
+    margin-bottom:15px;
 }
 
 .cta p{
-    color:#99adbd;
     font-size:16px;
     line-height:1.7;
-    max-width:640px;
+    color:var(--muted);
 }
 
 .cta .primary{
     flex-shrink:0;
 }
 
-/* ==========================================
-   ПОДВАЛ
-   ========================================== */
-
 footer{
-    border-top:1px solid #ffffff15;
+    border-top:1px solid var(--border);
     padding:55px 7% 100px;
-    color:#8da0ac;
+    color:#90a7b5;
 }
 
 .footer-grid{
@@ -1385,7 +1455,6 @@ footer{
 
 .footer-grid h3{
     color:white;
-    font-size:18px;
     margin-bottom:10px;
 }
 
@@ -1397,41 +1466,36 @@ footer{
 
 .footer-links{
     display:flex;
-    align-items:flex-start;
     flex-direction:column;
+    align-items:flex-start;
     gap:14px;
-}
-
-.footer-links a{
-    color:#a9bdca;
-    font-size:15px;
 }
 
 .footer-links a:hover{
     color:var(--accent);
 }
 
-.footer-links .footer-phone{
-    font-size:21px;
+.footer-phone{
     color:var(--accent);
+    font-size:21px;
     font-weight:700;
 }
 
 .copyright{
-    padding-top:25px;
     margin-top:40px;
+    padding-top:25px;
     border-top:1px solid var(--border);
     font-size:13px;
 }
 
-/* ==========================================
-   ДВУСТОРОННИЙ ОНЛАЙН-ЧАТ
-   ========================================== */
+/* ==============================================
+   ЧАТ С МЕНЕДЖЕРОМ
+   ============================================== */
 
 .support-widget{
     position:fixed;
-    bottom:max(30px,env(safe-area-inset-bottom));
     right:30px;
+    bottom:max(30px,env(safe-area-inset-bottom));
     z-index:9999;
 }
 
@@ -1441,16 +1505,18 @@ footer{
     height:68px;
     border-radius:50%;
     border:none;
-    background:linear-gradient(135deg,#00ffda,#00b89d);
+    background:linear-gradient(
+        135deg,#00ffda,#00b89d
+    );
     color:#031b1c;
     display:grid;
     place-items:center;
-    box-shadow:0 0 25px #00f5d460,0 8px 25px #0006;
+    box-shadow:0 0 25px #00f5d460,
+               0 8px 25px #0006;
 }
 
 .support-toggle:hover{
-    transform:scale(1.09);
-    box-shadow:0 0 45px #00f5d490;
+    transform:scale(1.07);
 }
 
 .support-toggle::before,
@@ -1459,7 +1525,7 @@ footer{
     position:absolute;
     inset:0;
     border-radius:50%;
-    border:1px solid #00f5d4;
+    border:1px solid var(--accent);
     animation:supportPulse 2.8s infinite;
     pointer-events:none;
 }
@@ -1470,60 +1536,69 @@ footer{
 
 @keyframes supportPulse{
     0%{transform:scale(1);opacity:.8}
-    100%{transform:scale(1.6);opacity:0}
+    100%{transform:scale(1.55);opacity:0}
 }
 
 .support-window{
-    position:absolute;
-    right:0;
-    bottom:86px;
+    position:fixed;
+    inset:auto 30px 115px auto;
     width:395px;
     max-width:calc(100vw - 30px);
-    max-height:calc(100vh - 130px);
-    max-height:calc(100dvh - 130px);
+    max-height:calc(100vh - 140px);
+    max-height:calc(100dvh - 140px);
+    margin:0;
+    padding:0;
     border-radius:22px;
     overflow:hidden;
-    display:flex;
     flex-direction:column;
     background:#0a141d;
+    color:white;
     border:1px solid #00f5d445;
-    box-shadow:0 25px 80px #000a,0 0 40px #00f5d415;
-    opacity:0;
-    visibility:hidden;
-    pointer-events:none;
-    transform:translateY(25px) scale(.93);
-    transform-origin:right bottom;
-    transition:.35s;
+    box-shadow:0 25px 80px #000a;
+    z-index:10000;
+    overscroll-behavior:contain;
+    transform:none;
+    transition:none;
 }
 
-.support-window.open{
-    opacity:1;
-    visibility:visible;
-    pointer-events:auto;
-    transform:translateY(0) scale(1);
+.support-window[open]{
+    display:flex;
+}
+
+.support-window::backdrop{
+    background:#07121b;
 }
 
 .support-header{
     display:flex;
     align-items:center;
     gap:13px;
-    padding:19px;
-    flex-shrink:0;
-    background:linear-gradient(135deg,#13313a,#0b202b);
+    padding:18px;
+    flex:0 0 auto;
+    background:linear-gradient(
+        135deg,#13313a,#0b202b
+    );
     border-bottom:1px solid #00f5d420;
 }
 
 .support-avatar{
     width:48px;
     height:48px;
+    flex-shrink:0;
     border-radius:50%;
     display:grid;
     place-items:center;
     background:var(--accent);
     color:#042124;
     font-weight:900;
-    font-size:17px;
-    flex-shrink:0;
+    overflow:hidden;
+}
+
+.support-avatar img{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+    background:#0a2029;
 }
 
 .support-company{
@@ -1545,37 +1620,32 @@ footer{
 }
 
 .support-close{
+    flex-shrink:0;
     background:transparent;
     border:none;
-    color:#9bb4be;
-    font-size:28px;
-    width:36px;
-    height:36px;
-    border-radius:50%;
-}
-
-.support-close:hover{
-    color:white;
-    background:#ffffff15;
-    transform:rotate(90deg);
+    color:#c1d6df;
+    font-size:29px;
+    width:40px;
+    height:40px;
 }
 
 .support-body{
     padding:19px;
     min-height:0;
     overflow-y:auto;
+    overscroll-behavior:contain;
+    -webkit-overflow-scrolling:touch;
     scrollbar-width:thin;
-    scrollbar-color:#27525a #0a141d;
 }
 
 .support-message{
     background:#142833;
-    color:#d2e6ec;
-    padding:16px;
+    padding:15px;
     border-radius:4px 18px 18px 18px;
     font-size:14px;
-    line-height:1.55;
-    margin-bottom:18px;
+    line-height:1.6;
+    margin-bottom:17px;
+    color:#d2e6ec;
 }
 
 .support-message strong{
@@ -1589,22 +1659,24 @@ footer{
 }
 
 #supportForm input,
-#supportForm textarea{
+#supportForm textarea,
+.vl-compose textarea{
     width:100%;
+    min-width:0;
     padding:14px;
     background:#101f2a;
     color:white;
     border:1px solid #29404e;
     border-radius:12px;
     outline:none;
-    font-size:15px;
+    font-size:16px;
+    line-height:1.45;
 }
 
 #supportForm textarea{
     resize:vertical;
     min-height:90px;
     max-height:300px;
-    line-height:1.5;
 }
 
 #supportForm input:focus,
@@ -1615,52 +1687,40 @@ footer{
 
 .support-send{
     padding:16px;
-    background:linear-gradient(135deg,#00f5d4,#00c9aa);
-    color:#032124;
-    font-size:15px;
-    font-weight:700;
     border:none;
+    background:linear-gradient(
+        135deg,#00f5d4,#00c9aa
+    );
+    color:#032124;
     border-radius:12px;
-}
-
-.support-send:hover:not(:disabled){
-    box-shadow:0 0 25px #00f5d440;
+    font-weight:700;
+    font-size:15px;
 }
 
 .vl-request{
     background:transparent;
     border:1px solid #29444e;
     border-radius:12px;
-    color:#a4bbc4;
-    padding:12px;
+    padding:13px;
+    color:#b3cbd5;
     font-size:14px;
-}
-
-.vl-request:hover{
-    border-color:var(--accent);
-    color:var(--accent);
 }
 
 .support-status{
     font-size:14px;
-    text-align:center;
     line-height:1.5;
+    text-align:center;
 }
 
 .support-status:empty{
     display:none;
 }
 
-.success{
-    color:#45e7a5 !important;
-}
-
-.error{
-    color:#ff9696 !important;
-}
+.success{color:#45e7a5 !important}
+.error{color:#ff9696 !important}
 
 .support-notice{
-    color:#8da4b0;
+    color:#94adbb;
     font-size:11px;
     line-height:1.5;
     text-align:center;
@@ -1668,15 +1728,12 @@ footer{
 
 .support-links{
     display:flex;
-    align-items:center;
     flex-direction:column;
-    gap:8px;
-    padding-top:16px;
+    align-items:center;
+    gap:9px;
+    padding-top:15px;
     margin-top:15px;
-    border-top:1px solid #ffffff10;
-}
-
-.support-links a{
+    border-top:1px solid var(--border);
     color:var(--accent);
     font-size:14px;
 }
@@ -1691,16 +1748,16 @@ footer{
 }
 
 .vl-messages{
-    flex:1;
+    flex:1 1 auto;
     min-height:0;
     overflow-y:auto;
+    overscroll-behavior:contain;
+    -webkit-overflow-scrolling:touch;
     padding:18px 15px;
     display:flex;
     flex-direction:column;
     gap:15px;
     scrollbar-width:thin;
-    scrollbar-color:#27525a #08131c;
-    overscroll-behavior:contain;
 }
 
 .vl-row{
@@ -1708,12 +1765,6 @@ footer{
     flex-direction:column;
     max-width:87%;
     flex-shrink:0;
-    animation:messageIn .25s ease;
-}
-
-@keyframes messageIn{
-    from{opacity:0;transform:translateY(8px)}
-    to{opacity:1;transform:translateY(0)}
 }
 
 .vl-row.client{
@@ -1735,14 +1786,18 @@ footer{
     overflow-wrap:anywhere;
 }
 
-.vl-row.client .vl-bubble{
-    background:linear-gradient(135deg,#00f5d4,#00c8ae);
+.client .vl-bubble{
+    background:linear-gradient(
+        135deg,#00f5d4,#00c8ae
+    );
     color:#032124;
     border-radius:17px 17px 4px 17px;
 }
 
-.vl-row.manager .vl-bubble{
-    background:linear-gradient(145deg,#18313e,#11232f);
+.manager .vl-bubble{
+    background:linear-gradient(
+        145deg,#18313e,#11232f
+    );
     color:#e4f5fa;
     border-radius:17px 17px 17px 4px;
 }
@@ -1755,17 +1810,17 @@ footer{
 }
 
 .vl-time{
-    color:#829daa;
     font-size:11px;
+    color:#8aa6b5;
     margin:5px 4px 0;
 }
 
 .vl-connection{
-    color:#82a5b1;
-    font-size:12px;
     text-align:center;
     padding:8px 12px;
-    line-height:1.5;
+    color:#92afbd;
+    font-size:12px;
+    line-height:1.4;
     flex-shrink:0;
 }
 
@@ -1773,57 +1828,54 @@ footer{
     display:flex;
     align-items:flex-end;
     gap:10px;
-    padding:13px;
-    border-top:1px solid #ffffff10;
+    padding:12px;
+    border-top:1px solid var(--border);
     background:#0c1b25;
     flex-shrink:0;
 }
 
 .vl-compose textarea{
     flex:1;
-    min-width:0;
     min-height:46px;
-    max-height:180px;
+    max-height:160px;
     resize:none;
-    border:1px solid #29434f;
-    background:#08151e;
-    outline:none;
-    color:white;
-    border-radius:14px;
-    font-size:15px;
     line-height:20px;
     padding:12px 13px;
     overflow-y:auto;
+    background:#08151e;
 }
 
 .vl-send{
+    flex-shrink:0;
     width:46px;
     height:46px;
-    flex-shrink:0;
     border:none;
     border-radius:14px;
+    background:linear-gradient(
+        135deg,#00f5d4,#00bc9e
+    );
+    color:#032124;
     display:grid;
     place-items:center;
-    background:linear-gradient(135deg,#00f5d4,#00bc9e);
-    color:#032124;
+    font-size:23px;
 }
 
 .vl-tools{
     display:flex;
-    justify-content:space-between;
     align-items:center;
-    padding:5px 16px 13px;
+    justify-content:space-between;
+    gap:8px;
+    padding:4px 14px 12px;
     background:#0c1b25;
     flex-shrink:0;
-    gap:8px;
 }
 
 .vl-tools button{
-    background:transparent;
+    background:none;
     border:none;
     font-size:12px;
-    color:#8ca5b1;
-    padding:5px;
+    color:#a5becb;
+    padding:6px;
 }
 
 .vl-tools button:hover{
@@ -1850,25 +1902,23 @@ footer{
 
 .vl-toast{
     position:absolute;
+    right:0;
+    bottom:85px;
     width:245px;
     max-width:calc(100vw - 40px);
-    right:0;
-    bottom:87px;
     padding:15px;
     border-radius:16px;
-    border:1px solid #00f5d450;
     background:#102630;
+    border:1px solid #00f5d450;
     box-shadow:0 10px 45px #0009;
-    color:white;
     text-align:left;
-    animation:messageIn .3s ease;
+    color:white;
 }
 
 .vl-toast strong{
     display:block;
     color:var(--accent);
-    font-size:14px;
-    margin-bottom:6px;
+    margin-bottom:7px;
 }
 
 .vl-toast span{
@@ -1876,39 +1926,20 @@ footer{
     line-height:1.5;
 }
 
-/* ==========================================
-   АДАПТАЦИЯ
-   ========================================== */
+/* ==============================================
+   АДАПТАЦИЯ ПОД ПЛАНШЕТЫ
+   ============================================== */
 
 @media(max-width:1350px){
-
-    nav{
-        gap:15px;
-    }
-
-    nav a{
-        font-size:13px;
-    }
-
-    .logo{
-        font-size:20px;
-    }
-
-    .header-phone{
-        font-size:16px;
-    }
-
+    nav{gap:14px}
+    nav a{font-size:13px}
+    .header-phone{font-size:16px}
+    .logo{font-size:19px}
 }
 
 @media(max-width:1150px){
-
-    .menu-toggle{
-        display:block;
-    }
-
-    .header-contacts{
-        margin-left:auto;
-    }
+    .menu-toggle{display:block}
+    .header-contacts{margin-left:auto}
 
     nav{
         display:none;
@@ -1916,22 +1947,22 @@ footer{
         top:100%;
         left:0;
         right:0;
-        padding:18px 5%;
         flex-direction:column;
-        gap:0;
         align-items:stretch;
+        gap:0;
         background:#08141f;
         border-bottom:1px solid #00f5d430;
+        padding:15px 5%;
+        max-height:75dvh;
+        overflow:auto;
     }
 
-    nav.open{
-        display:flex;
-    }
+    nav.open{display:flex}
 
     nav a{
         padding:15px;
         font-size:16px;
-        border-bottom:1px solid #ffffff10;
+        border-bottom:1px solid var(--border);
     }
 
     .hero{
@@ -1939,22 +1970,12 @@ footer{
         padding-right:5%;
     }
 
-    .container{
-        width:90%;
-    }
-
-    .build-text strong{
-        font-size:17px;
-    }
-
-    .build-text small{
-        font-size:13px;
-    }
-
+    .container{width:90%}
+    .build-text strong{font-size:17px}
+    .build-text small{font-size:13px}
 }
 
 @media(max-width:950px){
-
     :root{
         --size:min(54vw,310px);
     }
@@ -1962,7 +1983,7 @@ footer{
     .hero{
         grid-template-columns:1fr;
         text-align:center;
-        padding-top:65px;
+        padding-top:60px;
         gap:45px;
     }
 
@@ -1983,22 +2004,12 @@ footer{
         margin:auto;
     }
 
-    .catalog-grid,
-    .projects-grid,
-    .review-grid{
-        grid-template-columns:repeat(2,minmax(0,1fr));
-    }
-
+    .grid,
     .cert-grid{
         grid-template-columns:repeat(2,minmax(0,1fr));
     }
 
-    .empty-block{
-        flex-direction:column;
-        text-align:center;
-        align-items:center;
-    }
-
+    .empty-block,
     .cta{
         flex-direction:column;
         text-align:center;
@@ -2007,23 +2018,17 @@ footer{
     .footer-grid{
         grid-template-columns:1fr 1fr;
     }
-
 }
 
 @media(max-width:600px){
-
     header{
-        padding:17px 5%;
+        min-height:70px;
+        padding:12px 5%;
     }
 
-    .header-contacts{
-        display:none;
-    }
-
-    .logo{
-        font-size:17px;
-        letter-spacing:1px;
-    }
+    .header-contacts{display:none}
+    .logo{font-size:17px}
+    .logo-image{width:150px;height:46px}
 
     .logo-icon{
         width:22px;
@@ -2040,9 +2045,7 @@ footer{
         padding-bottom:55px;
     }
 
-    .description{
-        font-size:15px;
-    }
+    .description{font-size:15px}
 
     .badge{
         font-size:9px;
@@ -2065,104 +2068,57 @@ footer{
         height:29px;
     }
 
-    .build-text strong{
-        font-size:16px;
-    }
-
-    .build-text small{
-        font-size:12px;
-    }
-
-    .build-arrow{
-        font-size:26px;
-    }
+    .build-text strong{font-size:16px}
+    .build-text small{font-size:12px}
+    .build-arrow{font-size:26px}
 
     .features{
-        gap:15px;
+        gap:12px;
         margin-top:35px;
     }
 
-    .feature strong{
-        font-size:17px;
-    }
-
-    .feature small{
-        font-size:11px;
-    }
+    .feature strong{font-size:17px}
+    .feature small{font-size:11px}
 
     .primary,
     .secondary{
         width:100%;
     }
 
-    .catalog-grid,
-    .projects-grid,
-    .review-grid{
-        grid-template-columns:1fr;
-    }
-
+    .grid,
     .cert-grid{
         grid-template-columns:1fr;
     }
 
-    .section{
-        padding:65px 0;
-    }
-
-    .section-header{
-        margin-bottom:30px;
-    }
+    .section{padding:65px 0}
+    .section-header{margin-bottom:30px}
 
     .section-header h2{
-        font-size:33px;
+        font-size:clamp(26px,7.8vw,35px);
         letter-spacing:-1px;
     }
 
-    .section-header p{
-        font-size:15px;
-    }
-
-    .product-info h2{
-        font-size:21px;
-    }
-
-    .face h3{
-        font-size:12px;
-    }
-
-    .face p{
-        font-size:9px;
-    }
-
-    .face-header{
-        font-size:8px;
-    }
-
-    .controls{
-        gap:14px;
-    }
+    .section-header p{font-size:15px}
+    .product-info h2{font-size:21px}
+    .face h3{font-size:12px}
+    .face p{font-size:9px}
+    .face-header{font-size:8px}
+    .controls{gap:14px}
 
     .empty-block{
         padding:28px 20px;
         gap:22px;
     }
 
-    .empty-content h3{
-        font-size:21px;
-    }
+    .empty-content h3{font-size:21px}
 
     .cta{
         padding:32px 20px;
         margin:45px auto;
     }
 
-    .footer-grid{
-        grid-template-columns:1fr;
-    }
-
-    footer{
-        padding:45px 5% 100px;
-    }
+    .footer-grid{grid-template-columns:1fr}
+    footer{padding:45px 5% 100px}
 
     .support-widget{
         right:15px;
@@ -2174,59 +2130,150 @@ footer{
         height:58px;
     }
 
-    .support-window{
-        width:calc(100vw - 30px);
+    .vl-toast{bottom:75px}
+
+    .modal{
+        width:96vw;
+        max-width:96vw;
+        max-height:94dvh;
+        border-radius:14px;
+    }
+
+    .modal-content{padding:12px}
+    .modal-header{padding:12px}
+
+    .gallery-stage img,
+    .gallery-stage video{
+        height:38dvh;
+    }
+
+    .gallery-thumb{
+        width:76px;
+        height:57px;
+    }
+
+    .gallery-arrow{
+        width:36px;
+        height:36px;
+    }
+
+    #galleryPrev{left:6px}
+    #galleryNext{right:6px}
+}
+
+/* ==============================================
+   МОБИЛЬНЫЙ ЧАТ БЕЗ ПЛАВАЮЩЕГО ОКНА
+   ============================================== */
+
+@media(max-width:760px),(max-height:550px){
+
+    .support-window[open]{
+        position:fixed;
+        top:var(--vt);
+        left:var(--vl);
+        right:auto;
+        bottom:auto;
+        width:var(--vw);
+        height:100vh;
+        height:var(--vh);
+        min-width:0;
+        min-height:0;
         max-width:none;
-        bottom:73px;
-        max-height:calc(100vh - 110px);
-        max-height:calc(100dvh - 110px);
+        max-height:none;
+        padding:0;
+        margin:0;
+        border:0;
+        border-radius:0;
+        box-shadow:none;
+        transform:none;
+        transition:none;
+        animation:none;
+        display:flex;
+        flex-direction:column;
+        overflow:hidden;
+        background:#08131c;
     }
 
-    .support-header,
+    .support-header{
+        padding:13px 15px;
+        padding-top:max(13px,env(safe-area-inset-top));
+        flex:0 0 auto;
+    }
+
+    .support-avatar{
+        width:42px;
+        height:42px;
+    }
+
     .support-body{
-        padding:15px;
+        flex:1 1 auto;
+        min-height:0;
+        padding:16px;
+        padding-bottom:max(
+            20px,env(safe-area-inset-bottom)
+        );
     }
 
-    #supportForm input,
-    #supportForm textarea,
+    .vl-chat{
+        flex:1 1 auto;
+        height:auto;
+        min-height:0;
+    }
+
+    .vl-messages{
+        flex:1 1 auto;
+        min-height:0;
+    }
+
+    .vl-compose{
+        padding:10px 12px;
+    }
+
     .vl-compose textarea{
         font-size:16px;
+        max-height:min(140px,25vh);
+    }
+
+    .vl-tools{
+        padding-bottom:max(
+            9px,env(safe-area-inset-bottom)
+        );
     }
 
     .vl-row{
         max-width:90%;
     }
 
-    .vl-toast{
-        bottom:76px;
+    .vl-bubble{
+        font-size:15px;
     }
-
 }
 
-@media(max-height:550px){
-
-    .support-window.open{
-        position:fixed;
-        inset:8px;
-        width:auto;
-        max-width:none;
-        max-height:none;
-        z-index:10;
-    }
-
-    .support-window.open .vl-chat{
-        flex:1;
-        height:auto;
-    }
-
+@media(max-height:400px){
     .support-header{
-        padding:10px 14px;
+        padding:7px 12px;
     }
 
+    .support-avatar{
+        width:34px;
+        height:34px;
+    }
+
+    .support-company strong{
+        font-size:16px;
+        margin-bottom:2px;
+    }
+
+    .vl-connection{
+        padding:4px 8px;
+    }
+
+    .vl-tools{
+        padding:0 10px 3px;
+    }
 }
 
 @media(prefers-reduced-motion:reduce){
-
     *,
     *::before,
     *::after{
@@ -2234,11 +2281,8 @@ footer{
         transition:none !important;
         scroll-behavior:auto !important;
     }
-
 }
-
 </style>
-
 </head>
 
 <body>
@@ -2251,52 +2295,38 @@ footer{
 
 <header>
 
-    <a href="#home" class="logo">
-
-        <div class="logo-icon"></div>
-
-        <div>
-            ВСЕМ <span>ЛАЗЕР</span>
-        </div>
-
+    <a href="#home" class="logo" aria-label="Всем Лазер">
+        <span class="logo-fallback">
+            <span class="logo-icon"></span>
+            <span>ВСЕМ <span class="accent">ЛАЗЕР</span></span>
+        </span>
     </a>
 
     <nav id="navigation">
-
         <a href="#home">Главная</a>
-
         <a href="#catalog">Оборудование</a>
-
         <a href="./configurator.html" class="nav-config">
             3D-конфигуратор
         </a>
-
         <a href="#projects">Проекты</a>
-
         <a href="#certificates">Сертификаты</a>
-
         <a href="#reviews">Отзывы</a>
-
         <a href="#contacts">Контакты</a>
-
     </nav>
 
     <div class="header-contacts">
-
         <a class="header-phone" href="tel:+79260008018">
             +7 (926) 000-80-18
         </a>
 
-        <a class="header-email"
-           href="mailto:vsemlaser@gmail.com">
+        <a class="header-email" href="mailto:vsemlaser@gmail.com">
             vsemlaser@gmail.com
         </a>
-
     </div>
 
-    <button class="menu-toggle"
+    <button type="button"
+            class="menu-toggle"
             id="menuToggle"
-            type="button"
             aria-expanded="false"
             aria-controls="navigation"
             aria-label="Открыть меню">
@@ -2308,7 +2338,7 @@ footer{
 <main>
 
 <!-- ==========================================
-     ГЛАВНАЯ СТРАНИЦА
+     ГЛАВНЫЙ ЭКРАН
      ========================================== -->
 
 <section class="hero" id="home">
@@ -2325,48 +2355,33 @@ footer{
         </h1>
 
         <p class="description">
-
-            «Всем Лазер» — современные решения
-            для лазерной резки, сварки, маркировки,
-            очистки и гравировки металла.
+            «Всем Лазер» — современные решения для
+            лазерной резки, сварки, маркировки,
+            очистки и гравировки.
             Технологии нового поколения
             для вашего производства.
-
         </p>
 
         <div class="actions">
 
-            <!-- ГЛАВНАЯ ССЫЛКА НА ВТОРУЮ СТРАНИЦУ -->
-
-            <a class="build-button"
-               href="./configurator.html">
+            <a class="build-button" href="./configurator.html">
 
                 <div class="build-icon">
-
                     <svg viewBox="0 0 24 24"
                          fill="none"
                          stroke="currentColor"
                          stroke-width="1.7"
                          stroke-linejoin="round">
-
                         <path d="M12 2 22 7 12 12 2 7Z"/>
-
                         <path d="M2 7V17L12 22L22 17V7"/>
-
                         <path d="M12 12V22"/>
-
                         <path d="M7 4.5 17 9.5"/>
-
                     </svg>
-
                 </div>
 
                 <div class="build-text">
-
                     <strong>Собрать станок</strong>
-
                     <small>в интерактивном режиме</small>
-
                 </div>
 
                 <span class="build-arrow">→</span>
@@ -2374,17 +2389,15 @@ footer{
             </a>
 
             <div class="action-row">
-
                 <a class="secondary" href="#catalog">
                     Смотреть каталог ↗
                 </a>
 
-                <button class="secondary"
-                        type="button"
+                <button type="button"
+                        class="secondary"
                         onclick="openSupport()">
                     Консультация
                 </button>
-
             </div>
 
         </div>
@@ -2421,23 +2434,15 @@ footer{
            aria-label="Открыть интерактивный конфигуратор">
 
             <div class="glow"></div>
-
             <div class="orbit"></div>
-
             <div class="orbit two"></div>
-
             <div class="laser-line"></div>
-
             <div class="platform"></div>
 
             <div class="float">
-
                 <div class="tilt">
-
                     <div class="cube" id="cube"></div>
-
                 </div>
-
             </div>
 
         </a>
@@ -2455,6 +2460,7 @@ footer{
             <div class="controls">
 
                 <button class="arrow"
+                        type="button"
                         id="prev"
                         aria-label="Предыдущее оборудование">
                     ←
@@ -2463,6 +2469,7 @@ footer{
                 <div class="dots" id="dots"></div>
 
                 <button class="arrow"
+                        type="button"
                         id="next"
                         aria-label="Следующее оборудование">
                     →
@@ -2471,19 +2478,25 @@ footer{
             </div>
 
             <div class="drag-hint">
-
                 ↔ ВРАЩАЙТЕ КУБ МЫШЬЮ ИЛИ ПАЛЬЦЕМ
-
             </div>
 
-            <a class="cube-link" href="./configurator.html">
+            <a class="cube-link"
+               id="cubeLink"
+               href="./configurator.html">
                 Нажмите на куб, чтобы собрать станок →
             </a>
 
-            <div>
+            <div class="cube-tools">
 
-                <button id="play" type="button">
+                <button type="button" id="play">
                     Ⅱ Пауза
+                </button>
+
+                <button type="button"
+                        id="cubeSound"
+                        aria-pressed="false">
+                    🔇 Звук выкл.
                 </button>
 
             </div>
@@ -2495,18 +2508,16 @@ footer{
 </section>
 
 <!-- ==========================================
-     КАТАЛОГ ОБОРУДОВАНИЯ
+     КАТАЛОГ
      ========================================== -->
 
-<section class="section section-border" id="catalog">
+<section class="section" id="catalog">
 
     <div class="container">
 
         <div class="section-header">
 
-            <div class="badge">
-                Наша продукция
-            </div>
+            <div class="badge">Наша продукция</div>
 
             <h2>
                 КАТАЛОГ
@@ -2522,35 +2533,26 @@ footer{
 
         </div>
 
-        <div class="catalog-grid" id="catalogGrid"></div>
+        <div class="grid" id="catalogGrid"></div>
 
         <div class="catalog-bottom">
 
             <a class="build-button" href="./configurator.html">
 
                 <div class="build-icon">
-
                     <svg viewBox="0 0 24 24"
                          fill="none"
                          stroke="currentColor"
                          stroke-width="1.7">
-
                         <path d="M12 2 22 7 12 12 2 7Z"/>
-
                         <path d="M2 7V17L12 22L22 17V7"/>
-
                         <path d="M12 12V22"/>
-
                     </svg>
-
                 </div>
 
                 <div class="build-text">
-
                     <strong>Собрать свой станок</strong>
-
                     <small>Открыть 3D-конфигуратор</small>
-
                 </div>
 
                 <span class="build-arrow">→</span>
@@ -2564,11 +2566,10 @@ footer{
 </section>
 
 <!-- ==========================================
-     НАШИ ПРОЕКТЫ
+     ПРОЕКТЫ
      ========================================== -->
 
-<section class="section projects section-border"
-         id="projects">
+<section class="section projects" id="projects">
 
     <div class="container">
 
@@ -2579,57 +2580,44 @@ footer{
             </div>
 
             <h2>
-
-                НАШИ
-                <span class="accent">ПРОЕКТЫ</span>
-
+                НАШИ <span class="accent">ПРОЕКТЫ</span>
             </h2>
 
             <p>
-
                 Помимо поставок лазерного оборудования,
                 мы занимаемся разработкой индивидуальных
                 инженерных решений, робототехникой
                 и автоматизацией производственных процессов.
-
             </p>
 
         </div>
 
-        <div class="projects-grid" id="projectsGrid"></div>
+        <div class="grid" id="projectsGrid"></div>
 
     </div>
 
 </section>
 
 <!-- ==========================================
-     НАШИ СЕРТИФИКАТЫ
+     СЕРТИФИКАТЫ
      ========================================== -->
 
-<section class="section section-border"
-         id="certificates">
+<section class="section" id="certificates">
 
     <div class="container">
 
         <div class="section-header">
 
-            <div class="badge">
-                Документация
-            </div>
+            <div class="badge">Документация</div>
 
             <h2>
-
-                НАШИ
-                <span class="accent">СЕРТИФИКАТЫ</span>
-
+                НАШИ <span class="accent">СЕРТИФИКАТЫ</span>
             </h2>
 
             <p>
-
-                Сертификаты и документация на оборудование.
-                Уточнить наличие необходимых документов
-                для конкретной модели можно у нашего специалиста.
-
+                Сертификаты и техническая документация
+                на оборудование. Наличие документов
+                для конкретной модели уточняйте у специалиста.
             </p>
 
         </div>
@@ -2638,49 +2626,24 @@ footer{
 
         <div class="empty-block" id="certEmpty">
 
-            <div class="empty-icon">
-
-                <svg viewBox="0 0 24 24"
-                     fill="none"
-                     stroke="currentColor"
-                     stroke-width="1.4"
-                     stroke-linecap="round"
-                     stroke-linejoin="round">
-
-                    <path d="M14 2H5A2 2 0 0 0 3 4V20A2 2 0 0 0 5 22H13"/>
-
-                    <path d="M14 2V8H20M14 2L20 8V12"/>
-
-                    <path d="M7 11H14M7 15H11"/>
-
-                    <circle cx="17" cy="17" r="4"/>
-
-                    <path d="M15 21L14 24L17 22L20 24L19 21"/>
-
-                </svg>
-
-            </div>
+            <div class="empty-icon">▤</div>
 
             <div class="empty-content">
 
                 <h3>Нужны документы на оборудование?</h3>
 
                 <p>
-
                     Напишите, какая модель вас интересует.
-                    Менеджер уточнит наличие сертификатов,
-                    деклараций и технической документации.
-
+                    Менеджер уточнит наличие необходимых
+                    сертификатов и технической документации.
                 </p>
 
             </div>
 
-            <button class="secondary"
-                    type="button"
+            <button type="button"
+                    class="secondary"
                     id="requestCertificates">
-
                 Запросить документы →
-
             </button>
 
         </div>
@@ -2690,54 +2653,36 @@ footer{
 </section>
 
 <!-- ==========================================
-     ОТЗЫВЫ НАШИХ КЛИЕНТОВ
+     ОТЗЫВЫ
      ========================================== -->
 
-<section class="section reviews section-border"
-         id="reviews">
+<section class="section reviews" id="reviews">
 
     <div class="container">
 
         <div class="section-header">
 
-            <div class="badge">
-                Обратная связь
-            </div>
+            <div class="badge">Обратная связь</div>
 
             <h2>
-
                 ОТЗЫВЫ
                 <span class="accent">НАШИХ КЛИЕНТОВ</span>
-
             </h2>
 
             <p>
-
-                Отзывы компаний о сотрудничестве с «Всем Лазер»,
-                поставках оборудования, технической поддержке
-                и реализации инженерных проектов.
-
+                Отзывы компаний о сотрудничестве
+                с «Всем Лазер», поставках оборудования,
+                технической поддержке и реализации
+                инженерных проектов.
             </p>
 
         </div>
 
-        <div class="review-grid" id="reviewGrid"></div>
+        <div class="grid" id="reviewGrid"></div>
 
         <div class="empty-block" id="reviewsEmpty">
 
-            <div class="empty-icon">
-
-                <svg viewBox="0 0 24 24"
-                     fill="none"
-                     stroke="currentColor"
-                     stroke-width="1.5"
-                     stroke-linejoin="round">
-
-                    <path d="M12 2L15 8.5L22 9.5L17 14.5L18.2 22L12 18.4L5.8 22L7 14.5L2 9.5L9 8.5Z"/>
-
-                </svg>
-
-            </div>
+            <div class="empty-icon">☆</div>
 
             <div class="empty-content">
 
@@ -2746,11 +2691,9 @@ footer{
                 </h3>
 
                 <p>
-
                     Поделитесь вашим опытом приобретения
-                    оборудования или реализации совместного проекта.
-                    Отзывы публикуются после согласования.
-
+                    оборудования или реализации совместного
+                    проекта. Отзывы публикуются после согласования.
                 </p>
 
             </div>
@@ -2758,9 +2701,7 @@ footer{
             <button class="secondary"
                     type="button"
                     id="leaveReview">
-
                 ★ Оставить отзыв
-
             </button>
 
         </div>
@@ -2770,9 +2711,7 @@ footer{
             <button class="primary"
                     type="button"
                     id="leaveReviewSecond">
-
                 ★ Оставить свой отзыв
-
             </button>
 
         </div>
@@ -2792,18 +2731,14 @@ footer{
         <div>
 
             <h2>
-
                 Создадим решение
                 <span class="accent">для вашего бизнеса</span>
-
             </h2>
 
             <p>
-
                 Расскажите о своей производственной задаче.
-                Мы поможем подобрать оборудование
-                или обсудить индивидуальную разработку.
-
+                Мы поможем подобрать оборудование или обсудить
+                индивидуальную разработку.
             </p>
 
         </div>
@@ -2811,9 +2746,7 @@ footer{
         <button class="primary"
                 type="button"
                 onclick="openSupport()">
-
             Обсудить задачу →
-
         </button>
 
     </div>
@@ -2823,7 +2756,7 @@ footer{
 </main>
 
 <!-- ==========================================
-     КОНТАКТЫ
+     ПОДВАЛ
      ========================================== -->
 
 <footer id="contacts">
@@ -2832,21 +2765,20 @@ footer{
 
         <div>
 
-            <a href="#home" class="logo">
+            <a href="#home" class="logo" aria-label="Всем Лазер">
 
-                <div class="logo-icon"></div>
-
-                <div>
-                    ВСЕМ <span>ЛАЗЕР</span>
-                </div>
+                <span class="logo-fallback">
+                    <span class="logo-icon"></span>
+                    <span>
+                        ВСЕМ <span class="accent">ЛАЗЕР</span>
+                    </span>
+                </span>
 
             </a>
 
             <p>
-
                 Промышленное лазерное оборудование,
                 робототехника и автоматизация.
-
             </p>
 
         </div>
@@ -2856,7 +2788,6 @@ footer{
             <h3>Разделы сайта</h3>
 
             <a href="#home">Главная</a>
-
             <a href="#catalog">Каталог оборудования</a>
 
             <a href="./configurator.html">
@@ -2864,9 +2795,7 @@ footer{
             </a>
 
             <a href="#projects">Наши проекты</a>
-
             <a href="#certificates">Сертификаты</a>
-
             <a href="#reviews">Отзывы</a>
 
         </div>
@@ -2890,9 +2819,7 @@ footer{
             <button class="primary"
                     type="button"
                     onclick="openSupport()">
-
                 Написать в поддержку ↗
-
             </button>
 
         </div>
@@ -2900,27 +2827,94 @@ footer{
     </div>
 
     <div class="copyright">
-
         © 2026 Всем Лазер. Все права защищены.
-
     </div>
 
 </footer>
 
 <!-- ==========================================
-     ПРОСМОТР ФОТОГРАФИЙ И СЕРТИФИКАТОВ
+     ГАЛЕРЕЯ ПРОЕКТОВ
      ========================================== -->
 
-<dialog id="imageViewer">
+<dialog class="modal"
+        id="gallery"
+        aria-labelledby="galleryTitle">
 
-    <img id="viewerImage" alt="">
+    <div class="modal-header">
 
-    <div class="viewer-bottom">
+        <h2 id="galleryTitle"></h2>
 
-        <strong id="viewerTitle"></strong>
+        <button class="modal-close"
+                type="button"
+                id="galleryClose"
+                aria-label="Закрыть галерею">
+            ×
+        </button>
 
-        <button id="viewerClose" type="button">
-            Закрыть ×
+    </div>
+
+    <div class="modal-content">
+
+        <div class="gallery-stage" id="galleryStage">
+
+            <img id="galleryPhoto"
+                 alt=""
+                 draggable="false"
+                 hidden>
+
+            <video id="galleryVideo"
+                   controls
+                   playsinline
+                   preload="none"
+                   hidden>
+            </video>
+
+            <div id="galleryMessage"
+                 class="project-placeholder">
+                Загружаем материалы проекта...
+            </div>
+
+            <button class="gallery-arrow"
+                    type="button"
+                    id="galleryPrev"
+                    aria-label="Предыдущий материал"
+                    hidden>
+                ‹
+            </button>
+
+            <button class="gallery-arrow"
+                    type="button"
+                    id="galleryNext"
+                    aria-label="Следующий материал"
+                    hidden>
+                ›
+            </button>
+
+        </div>
+
+        <div class="gallery-count"
+             id="galleryCount"
+             aria-live="polite">
+        </div>
+
+        <div class="gallery-thumbs" id="galleryThumbs"></div>
+
+        <div class="gallery-description">
+
+            <h3>О проекте</h3>
+
+            <p id="galleryDescription"></p>
+
+            <h3>Техническое описание</h3>
+
+            <ul id="galleryTechnical"></ul>
+
+        </div>
+
+        <button class="primary"
+                type="button"
+                id="galleryDiscuss">
+            Обсудить подобный проект →
         </button>
 
     </div>
@@ -2928,186 +2922,197 @@ footer{
 </dialog>
 
 <!-- ==========================================
-     ДВУСТОРОННИЙ ЧАТ
+     ПРОСМОТР СЕРТИФИКАТОВ
      ========================================== -->
 
-<div class="support-widget">
+<dialog class="modal"
+        id="imageViewer"
+        aria-labelledby="viewerTitle">
 
-    <div class="support-window"
-         id="supportWindow"
-         role="dialog"
-         aria-label="Чат с менеджером Всем Лазер"
-         inert>
+    <div class="modal-header">
 
-        <div class="support-header">
+        <h2 id="viewerTitle"></h2>
 
-            <div class="support-avatar">ВЛ</div>
+        <button class="modal-close"
+                type="button"
+                id="viewerClose"
+                aria-label="Закрыть изображение">
+            ×
+        </button>
 
-            <div class="support-company">
+    </div>
 
-                <strong>Всем Лазер</strong>
+    <div class="modal-content">
+        <img id="viewerImage" alt="">
+    </div>
 
-                <small id="chatSubtitle">
-                    Консультация специалиста
-                </small>
+</dialog>
 
-            </div>
+<!-- ==========================================
+     ОКНО ЧАТА
+     ========================================== -->
 
-            <button class="support-close"
-                    type="button"
-                    id="supportClose"
-                    aria-label="Свернуть чат">
-                ×
+<dialog class="support-window"
+        id="supportWindow"
+        aria-label="Чат с менеджером Всем Лазер">
+
+    <div class="support-header">
+
+        <div class="support-avatar" id="supportAvatar">
+            ВЛ
+        </div>
+
+        <div class="support-company">
+
+            <strong>Всем Лазер</strong>
+
+            <small id="chatSubtitle">
+                Консультация специалиста
+            </small>
+
+        </div>
+
+        <button class="support-close"
+                type="button"
+                id="supportClose"
+                aria-label="Закрыть чат"
+                autofocus>
+            ×
+        </button>
+
+    </div>
+
+    <div class="support-body" id="supportBody">
+
+        <div class="support-message">
+
+            <strong>👋 Здравствуйте!</strong>
+            <br><br>
+
+            Поможем подобрать лазерное оборудование
+            и рассчитать стоимость.
+            <br><br>
+
+            Напишите ваш вопрос — ответ менеджера
+            появится прямо в этом окне.
+
+        </div>
+
+        <form id="supportForm">
+
+            <input type="text"
+                   name="name"
+                   placeholder="Ваше имя"
+                   aria-label="Ваше имя"
+                   autocomplete="name"
+                   maxlength="80"
+                   required>
+
+            <input type="tel"
+                   name="phone"
+                   placeholder="+7 (___) ___-__-__"
+                   aria-label="Номер телефона"
+                   autocomplete="tel"
+                   maxlength="30"
+                   required>
+
+            <textarea name="message"
+                      placeholder="Напишите ваш вопрос..."
+                      aria-label="Ваш вопрос"
+                      rows="3"
+                      maxlength="1500"
+                      required></textarea>
+
+            <button type="submit"
+                    class="support-send"
+                    id="supportSend">
+                Начать чат ➤
             </button>
 
-        </div>
+            <button type="submit"
+                    class="vl-request"
+                    id="vlRequest">
+                Оставить заявку без чата
+            </button>
 
-        <div class="support-body" id="supportBody">
-
-            <div class="support-message">
-
-                <strong>👋 Здравствуйте!</strong>
-
-                <br><br>
-
-                Поможем подобрать лазерное оборудование
-                и рассчитать стоимость.
-
-                <br><br>
-
-                Напишите ваш вопрос — ответ менеджера
-                появится прямо в этом окне.
-
+            <div class="support-status"
+                 id="supportStatus"
+                 role="status">
             </div>
 
-            <form id="supportForm">
-
-                <input type="text"
-                       name="name"
-                       placeholder="Ваше имя"
-                       aria-label="Ваше имя"
-                       autocomplete="name"
-                       maxlength="80"
-                       required>
-
-                <input type="tel"
-                       name="phone"
-                       placeholder="+7 (___) ___-__-__"
-                       aria-label="Номер телефона"
-                       autocomplete="tel"
-                       maxlength="30"
-                       required>
-
-                <textarea name="message"
-                          placeholder="Напишите ваш вопрос..."
-                          aria-label="Ваш вопрос"
-                          rows="3"
-                          maxlength="1500"
-                          required></textarea>
-
-                <button type="submit"
-                        class="support-send"
-                        id="supportSend">
-
-                    Начать чат ➤
-
-                </button>
-
-                <button type="submit"
-                        class="vl-request"
-                        id="vlRequest">
-
-                    Оставить заявку без чата
-
-                </button>
-
-                <div class="support-status"
-                     id="supportStatus"
-                     role="status"></div>
-
-                <div class="support-notice">
-
-                    Имя, телефон и сообщение будут переданы
-                    службе поддержки «Всем Лазер»
-                    для обработки вашего обращения.
-
-                </div>
-
-            </form>
-
-            <div class="support-links">
-
-                <a href="tel:+79260008018">
-                    ☎ +7 (926) 000-80-18
-                </a>
-
-                <a href="mailto:vsemlaser@gmail.com">
-                    vsemlaser@gmail.com
-                </a>
-
+            <div class="support-notice">
+                Имя, телефон и сообщение будут переданы
+                службе поддержки «Всем Лазер»
+                для обработки вашего обращения.
             </div>
 
-        </div>
+        </form>
 
-        <div class="vl-chat" id="vlChat" hidden>
+        <div class="support-links">
 
-            <div class="vl-messages"
-                 id="vlMessages"
-                 role="log"
-                 aria-label="История переписки"
-                 aria-live="polite"></div>
+            <a href="tel:+79260008018">
+                ☎ +7 (926) 000-80-18
+            </a>
 
-            <div class="vl-connection"
-                 id="vlConnection"
-                 role="status"></div>
-
-            <form class="vl-compose" id="vlCompose">
-
-                <textarea id="vlInput"
-                          placeholder="Напишите сообщение..."
-                          aria-label="Новое сообщение"
-                          rows="1"
-                          maxlength="1500"
-                          required></textarea>
-
-                <button type="submit"
-                        class="vl-send"
-                        id="vlSend"
-                        aria-label="Отправить сообщение">
-
-                    <svg width="23"
-                         height="23"
-                         viewBox="0 0 24 24"
-                         fill="none"
-                         stroke="currentColor"
-                         stroke-width="2"
-                         stroke-linejoin="round">
-
-                        <path d="M22 2L11 13"/>
-
-                        <path d="M22 2L15 22L11 13L2 9L22 2Z"/>
-
-                    </svg>
-
-                </button>
-
-            </form>
-
-            <div class="vl-tools">
-
-                <button type="button" id="vlSound">
-                    ♫ Звук вкл.
-                </button>
-
-                <button type="button" id="vlNewChat">
-                    Новый диалог
-                </button>
-
-            </div>
+            <a href="mailto:vsemlaser@gmail.com">
+                vsemlaser@gmail.com
+            </a>
 
         </div>
 
     </div>
+
+    <div class="vl-chat" id="vlChat" hidden>
+
+        <div class="vl-messages"
+             id="vlMessages"
+             role="log"
+             aria-label="История переписки"
+             aria-live="polite">
+        </div>
+
+        <div class="vl-connection"
+             id="vlConnection"
+             role="status">
+        </div>
+
+        <form class="vl-compose" id="vlCompose">
+
+            <textarea id="vlInput"
+                      placeholder="Напишите сообщение..."
+                      aria-label="Новое сообщение"
+                      rows="1"
+                      maxlength="1500"
+                      required></textarea>
+
+            <button type="submit"
+                    class="vl-send"
+                    id="vlSend"
+                    aria-label="Отправить сообщение">
+                ➤
+            </button>
+
+        </form>
+
+        <div class="vl-tools">
+
+            <button type="button" id="vlSound">
+                ♫ Звук вкл.
+            </button>
+
+            <button type="button" id="vlNewChat">
+                Новый диалог
+            </button>
+
+        </div>
+
+    </div>
+
+</dialog>
+
+<!-- КНОПКА ВЫЗОВА ЧАТА -->
+
+<div class="support-widget" id="supportWidget">
 
     <button type="button"
             class="vl-toast"
@@ -3149,9 +3154,7 @@ footer{
                      h.5a8.5 8.5 0 0 1 8 8Z"/>
 
             <path d="M8 11h.01"/>
-
             <path d="M12 11h.01"/>
-
             <path d="M16 11h.01"/>
 
         </svg>
@@ -3163,12 +3166,11 @@ footer{
 </div>
 
 <script>
-
-/* ==========================================
-   ОБЩИЕ ФУНКЦИИ
-   ========================================== */
-
 "use strict";
+
+/* ==============================================
+   ОБЩИЕ ФУНКЦИИ
+   ============================================== */
 
 const $=id=>document.getElementById(id);
 
@@ -3176,21 +3178,87 @@ const reducedMotion=matchMedia(
     "(prefers-reduced-motion: reduce)"
 );
 
+const mobileChat=matchMedia(
+    "(max-width:760px),(max-height:550px)"
+);
+
 function element(tag,className="",text=""){
-
     const node=document.createElement(tag);
-
     node.className=className;
-
     if(text)node.textContent=text;
-
     return node;
-
 }
 
-/* ==========================================
-   МОБИЛЬНОЕ МЕНЮ
-   ========================================== */
+function readLocal(key,fallback=""){
+    try{
+        return localStorage.getItem(key)??fallback;
+    }catch{
+        return fallback;
+    }
+}
+
+function writeLocal(key,value){
+    try{
+        localStorage.setItem(key,value);
+    }catch{}
+}
+
+function overlayOpen(){
+    return $("gallery").open ||
+           $("imageViewer").open ||
+           $("supportWindow").open;
+}
+
+/* Блокировка прокрутки страницы */
+
+let lockedPosition=null;
+
+function updatePageLock(){
+
+    const needLock=
+        $("gallery").open ||
+        $("imageViewer").open ||
+        ($("supportWindow").open && mobileChat.matches);
+
+    if(needLock && lockedPosition===null){
+
+        lockedPosition=window.scrollY;
+
+        document.documentElement.classList.add("locked");
+
+        Object.assign(document.body.style,{
+            position:"fixed",
+            width:"100%",
+            left:"0",
+            top:`-${lockedPosition}px`
+        });
+
+    }else if(!needLock && lockedPosition!==null){
+
+        const y=lockedPosition;
+
+        lockedPosition=null;
+
+        Object.assign(document.body.style,{
+            position:"",
+            width:"",
+            left:"",
+            top:""
+        });
+
+        window.scrollTo(0,y);
+
+        document.documentElement.classList.remove("locked");
+    }
+}
+
+/* Мобильное меню */
+
+function closeMenu(){
+    $("navigation").classList.remove("open");
+    $("menuToggle").textContent="☰";
+    $("menuToggle").setAttribute("aria-expanded","false");
+}
 
 $("menuToggle").onclick=()=>{
 
@@ -3199,319 +3267,276 @@ $("menuToggle").onclick=()=>{
     $("menuToggle").textContent=active?"×":"☰";
 
     $("menuToggle").setAttribute(
-        "aria-expanded",
-        String(active)
+        "aria-expanded",String(active)
     );
-
 };
 
-$("navigation").addEventListener("click",()=>{
+$("navigation").addEventListener("click",closeMenu);
 
-    $("navigation").classList.remove("open");
+/* ==============================================
+   ЗАГРУЗКА ИЗОБРАЖЕНИЙ
+   ============================================== */
 
-    $("menuToggle").textContent="☰";
+function loadPicture(src){
 
-    $("menuToggle").setAttribute("aria-expanded","false");
+    return new Promise(resolve=>{
 
-});
+        const image=new Image();
 
-/* ==========================================
-   ИЛЛЮСТРАЦИИ ЛАЗЕРНОГО ОБОРУДОВАНИЯ
-   ========================================== */
+        image.decoding="async";
 
-function machine(type,id){
+        image.onload=()=>resolve(image);
+
+        image.onerror=()=>resolve(null);
+
+        image.src=src;
+    });
+}
+
+async function findPicture(base){
+
+    const extensions=[
+        "png","webp","jpg","jpeg"
+    ];
+
+    for(const ext of extensions){
+
+        const image=await loadPicture(
+            `${base}.${ext}`
+        );
+
+        if(image)return image;
+    }
+
+    return null;
+}
+
+/* Настоящий логотип компании */
+
+(async()=>{
+
+    const image=await findPicture("./images/logo/logo");
+
+    if(image){
+
+        document.querySelectorAll(".logo").forEach(logo=>{
+
+            const copy=image.cloneNode();
+
+            copy.className="logo-image";
+            copy.alt="ВСЕМ ЛАЗЕР";
+
+            logo.replaceChildren(copy);
+        });
+    }
+
+    const avatar=await loadPicture(
+        "./images/logo/favicon.png"
+    );
+
+    if(avatar){
+        avatar.alt="";
+        $("supportAvatar").replaceChildren(avatar);
+    }else if(image){
+        const copy=image.cloneNode();
+        copy.alt="";
+        $("supportAvatar").replaceChildren(copy);
+    }
+
+})();
+
+/* ==============================================
+   РЕЗЕРВНЫЕ РИСУНКИ СТАНКОВ
+   ============================================== */
+
+function machine(index,id){
 
     const metal=`url(#metal${id})`;
-
     const dark=`url(#dark${id})`;
-
     const glass=`url(#glass${id})`;
 
     const drawings=[
 
-    /* ЛАЗЕРНАЯ РЕЗКА */
+    /* 01 — ЛАЗЕРНАЯ РЕЗКА */
 
-    `<path d="M24 56 L64 30 H249 L282 52 L244 75 Z"
+    `<path d="M24 56L64 30H249L282 52L244 75Z"
            fill="#d0e0e5"/>
-
-     <path d="M244 75 L282 52 V143 L244 165 Z"
+     <path d="M244 75L282 52V143L244 165Z"
            fill="#536875"/>
-
      <rect x="24" y="56" width="220" height="108"
            rx="4" fill="${metal}"/>
-
      <rect x="35" y="69" width="165" height="78"
            rx="3" fill="${dark}"/>
-
      <rect x="43" y="77" width="70" height="57"
            rx="3" fill="${glass}"/>
-
      <rect x="121" y="77" width="70" height="57"
            rx="3" fill="${glass}"/>
-
-     <path d="M48 118 H186 M48 123 H186 M48 128 H186"
+     <path d="M48 118H186M48 123H186M48 128H186"
            stroke="#00ab94" stroke-width="2"/>
-
-     <path d="M80 82 V103"
+     <path d="M80 82V103"
            stroke="#b8d3db" stroke-width="9"/>
-
-     <path d="M80 103 V121"
+     <path d="M80 103V121"
            stroke="#00ffdc" stroke-width="3"/>
-
      <circle cx="80" cy="121" r="5" fill="#baffef"/>
-
      <rect x="207" y="74" width="28" height="36"
            fill="#12242c"/>
-
      <rect x="211" y="78" width="20" height="17"
            fill="#00bfa7"/>
-
      <circle cx="220" cy="103" r="4" fill="#ff574b"/>
-
      <rect x="24" y="148" width="220" height="16"
-           fill="#142b36"/>
+           fill="#142b36"/>`,
 
-     <path d="M250 91 L275 76 M250 99 L275 84 M250 107 L275 92"
-           stroke="#263f4c" stroke-width="3"/>`,
+    /* 02 — СВАРКА */
 
-    /* ЛАЗЕРНАЯ СВАРКА */
-
-    `<path d="M65 58 L105 37 H192 L224 58 L186 78 Z"
+    `<path d="M65 58L105 37H192L224 58L186 78Z"
            fill="#d8e7ed"/>
-
-     <path d="M186 78 L224 58 V145 L186 165 Z"
+     <path d="M186 78L224 58V145L186 165Z"
            fill="#516875"/>
-
      <rect x="65" y="58" width="121" height="107"
            rx="5" fill="${metal}"/>
-
      <rect x="77" y="68" width="96" height="45"
            rx="4" fill="${dark}"/>
-
      <rect x="88" y="76" width="53" height="28"
            fill="#007a72"/>
-
-     <path d="M92 93 L103 85 L114 96 L127 81 L137 88"
+     <path d="M92 93L103 85L114 96L127 81L137 88"
            fill="none" stroke="#00ffcf" stroke-width="2"/>
-
      <circle cx="158" cy="84" r="7" fill="#ff5252"/>
-
      <circle cx="158" cy="101" r="5" fill="#00f5d4"/>
-
-     <path d="M81 124 H167 M81 132 H167
-              M81 140 H167 M81 148 H167"
+     <path d="M81 124H167M81 132H167M81 140H167M81 148H167"
            stroke="#304650" stroke-width="4"/>
-
      <circle cx="83" cy="165" r="9" fill="#1c303b"/>
-
      <circle cx="169" cy="165" r="9" fill="#1c303b"/>
-
-     <path d="M188 127 C256 160 283 113 237 76"
+     <path d="M188 127C256 160 283 113 237 76"
            fill="none" stroke="#344c5a" stroke-width="7"/>
-
      <g transform="rotate(-30 235 65)">
-
-         <rect x="207" y="48" width="55" height="25"
-               rx="5" fill="${metal}"/>
-
-         <rect x="231" y="67" width="15" height="28"
-               fill="#324853"/>
-
-         <path d="M207 49 L185 56 V65 L207 72"
-               fill="#a5bbc5"/>
-
-         <path d="M185 60 H149"
-               stroke="#00ffdf" stroke-width="3"/>
-
+        <rect x="207" y="48" width="55" height="25"
+              rx="5" fill="${metal}"/>
+        <rect x="231" y="67" width="15" height="28"
+              fill="#324853"/>
+        <path d="M207 49L185 56V65L207 72" fill="#a5bbc5"/>
+        <path d="M185 60H149" stroke="#00ffdf" stroke-width="3"/>
      </g>`,
 
-    /* ЛАЗЕРНАЯ МАРКИРОВКА */
+    /* 03 — МАРКЕР */
 
-    `<path d="M45 139 L94 111 H258 L215 143 Z"
+    `<path d="M45 139L94 111H258L215 143Z"
            fill="#d9e7ec"/>
-
-     <path d="M215 143 L258 111 V132 L215 164 Z"
+     <path d="M215 143L258 111V132L215 164Z"
            fill="#536c7b"/>
-
      <rect x="45" y="139" width="170" height="25"
            fill="${metal}"/>
-
      <rect x="174" y="25" width="25" height="113"
            fill="${metal}"/>
-
      <rect x="181" y="30" width="6" height="97"
            fill="#526b78"/>
-
-     <path d="M91 36 L125 19 H225 L199 36 Z"
+     <path d="M91 36L125 19H225L199 36Z"
            fill="#d2e4eb"/>
-
-     <path d="M199 36 L225 19 V55 L199 72 Z"
+     <path d="M199 36L225 19V55L199 72Z"
            fill="#526976"/>
-
      <rect x="91" y="36" width="108" height="36"
            rx="4" fill="${metal}"/>
-
      <rect x="98" y="42" width="65" height="22"
            fill="#18343c"/>
-
      <rect x="113" y="70" width="36" height="18"
            rx="4" fill="#253f4c"/>
-
-     <path d="M120 88 L105 130 H156 L142 88 Z"
+     <path d="M120 88L105 130H156L142 88Z"
            fill="#00f5d425"/>
-
-     <path d="M131 88 V130"
+     <path d="M131 88V130"
            stroke="#00f5d4" stroke-width="3"/>
-
      <rect x="101" y="126" width="60" height="8"
            rx="2" fill="#5a7685"/>
-
-     <path d="M113 129 H150"
+     <path d="M113 129H150"
            stroke="#00ffdd" stroke-width="3"/>
-
      <circle cx="190" cy="151" r="6" fill="#ff5656"/>`,
 
-    /* ЛАЗЕРНАЯ ОЧИСТКА */
+    /* 04 — ОЧИСТКА */
 
-    `<path d="M72 48 L106 29 H191 L217 47 L185 66 Z"
+    `<path d="M72 48L106 29H191L217 47L185 66Z"
            fill="#dbe9ef"/>
-
-     <path d="M185 66 L217 47 V139 L185 160 Z"
+     <path d="M185 66L217 47V139L185 160Z"
            fill="#48616e"/>
-
      <rect x="72" y="48" width="113" height="112"
            rx="7" fill="${dark}"/>
-
      <rect x="82" y="58" width="93" height="90"
            rx="4" fill="${metal}"/>
-
      <rect x="92" y="68" width="73" height="33"
            rx="3" fill="#15313c"/>
-
      <rect x="100" y="75" width="42" height="18"
            fill="#00a994"/>
-
      <circle cx="155" cy="84" r="6" fill="#ff554e"/>
-
-     <path d="M98 112 H160 M98 120 H160
-              M98 128 H160 M98 136 H160"
+     <path d="M98 112H160M98 120H160M98 128H160M98 136H160"
            stroke="#385364" stroke-width="4"/>
-
      <circle cx="90" cy="162" r="10" fill="#263d49"/>
-
      <circle cx="167" cy="162" r="10" fill="#263d49"/>
-
-     <path d="M216 112 C285 163 294 82 246 58"
+     <path d="M216 112C285 163 294 82 246 58"
            stroke="#3b5765" stroke-width="6" fill="none"/>
-
      <g transform="rotate(24 242 60)">
-
-         <rect x="219" y="41" width="48" height="24"
-               rx="5" fill="${metal}"/>
-
-         <rect x="230" y="61" width="15" height="24"
-               fill="#24404a"/>
-
-         <path d="M267 44 L282 48 V60 L267 64 Z"
-               fill="#708d9b"/>
-
-         <path d="M282 50 L307 39 V70 L282 58 Z"
-               fill="#00ffcb55"/>
-
+        <rect x="219" y="41" width="48" height="24"
+              rx="5" fill="${metal}"/>
+        <rect x="230" y="61" width="15" height="24"
+              fill="#24404a"/>
+        <path d="M267 44L282 48V60L267 64Z" fill="#708d9b"/>
+        <path d="M282 50L307 39V70L282 58Z" fill="#00ffcb55"/>
      </g>`,
 
-    /* ТРУБОРЕЗ */
+    /* 05 — ТРУБОРЕЗ */
 
-    `<path d="M20 97 L66 70 H281 L240 98 Z"
+    `<path d="M20 97L66 70H281L240 98Z"
            fill="#adc3cc"/>
-
-     <path d="M240 98 L281 70 V124 L240 153 Z"
+     <path d="M240 98L281 70V124L240 153Z"
            fill="#536c7a"/>
-
      <rect x="20" y="97" width="220" height="56"
            fill="${metal}"/>
-
      <rect x="30" y="110" width="200" height="28"
            fill="${dark}"/>
-
-     <path d="M42 118 H216 M42 126 H216"
+     <path d="M42 118H216M42 126H216"
            stroke="#4b6877" stroke-width="3"/>
-
      <rect x="34" y="56" width="58" height="49"
            rx="6" fill="${dark}"/>
-
      <ellipse cx="89" cy="79" rx="16" ry="26"
               fill="#72909d"/>
-
      <ellipse cx="89" cy="79" rx="10" ry="18"
               fill="#182e3a"/>
-
-     <path d="M89 70 H256 V88 H89 Z"
-           fill="${metal}"/>
-
+     <path d="M89 70H256V88H89Z" fill="${metal}"/>
      <ellipse cx="256" cy="79" rx="7" ry="9"
-              fill="#253e4a"
-              stroke="#daf0fa" stroke-width="3"/>
-
+              fill="#253e4a" stroke="#daf0fa" stroke-width="3"/>
      <rect x="150" y="28" width="64" height="32"
            rx="4" fill="${metal}"/>
-
      <rect x="166" y="56" width="18" height="13"
            fill="#223b46"/>
+     <path d="M175 68V79" stroke="#00ffda" stroke-width="3"/>
+     <circle cx="175" cy="79" r="5" fill="#94fff3"/>`,
 
-     <path d="M175 68 V79"
-           stroke="#00ffda" stroke-width="3"/>
+    /* 06 — ГРАВИРОВКА */
 
-     <circle cx="175" cy="79" r="5" fill="#94fff3"/>
-
-     <rect x="218" y="45" width="22" height="57"
-           fill="#526c79"/>`,
-
-    /* ГРАВИРОВКА */
-
-    `<path d="M35 83 L71 47 H260 L230 83 Z"
+    `<path d="M35 83L71 47H260L230 83Z"
            fill="#bcd5e0"/>
-
-     <path d="M230 83 L260 47 V127 L230 159 Z"
+     <path d="M230 83L260 47V127L230 159Z"
            fill="#536e7e"/>
-
      <rect x="35" y="83" width="195" height="76"
            rx="5" fill="${metal}"/>
-
-     <path d="M50 78 L80 52 H239 L218 78 Z"
-           fill="${glass}"
-           stroke="#00bda8" stroke-width="2"/>
-
+     <path d="M50 78L80 52H239L218 78Z"
+           fill="${glass}" stroke="#00bda8" stroke-width="2"/>
      <rect x="48" y="95" width="125" height="43"
            rx="4" fill="${dark}"/>
-
      <rect x="56" y="100" width="109" height="30"
            fill="#123e42"/>
-
-     <path d="M64 123 H156 M64 117 H156 M64 111 H156"
+     <path d="M64 123H156M64 117H156M64 111H156"
            stroke="#16847e" stroke-width="2"/>
-
-     <path d="M107 102 V122"
+     <path d="M107 102V122"
            stroke="#00ffe1" stroke-width="3"/>
-
      <circle cx="107" cy="122" r="4" fill="#baffed"/>
-
      <rect x="183" y="96" width="36" height="28"
            fill="#14313d"/>
-
      <rect x="188" y="101" width="26" height="12"
            fill="#009d8d"/>
-
      <circle cx="201" cy="136" r="7" fill="#ff564c"/>
-
      <rect x="35" y="148" width="195" height="11"
            fill="#23404e"/>`
-
     ];
 
     return `
-
-    <svg viewBox="0 0 300 190"
+    <svg viewBox="0 0 310 190"
          xmlns="http://www.w3.org/2000/svg"
          aria-hidden="true">
 
@@ -3519,50 +3544,37 @@ function machine(type,id){
 
             <linearGradient id="metal${id}"
                             x1="0" y1="0" x2=".3" y2="1">
-
                 <stop stop-color="#eef8ff"/>
-
                 <stop offset=".55" stop-color="#b0c4ce"/>
-
                 <stop offset="1" stop-color="#718e9d"/>
-
             </linearGradient>
 
             <linearGradient id="dark${id}"
                             x1="0" y1="0" x2="1" y2="1">
-
                 <stop stop-color="#384f5e"/>
-
                 <stop offset="1" stop-color="#10222e"/>
-
             </linearGradient>
 
             <linearGradient id="glass${id}"
                             x1="0" y1="0" x2="1" y2="1">
-
                 <stop stop-color="#00665e"/>
-
                 <stop offset=".6" stop-color="#003c41"/>
-
                 <stop offset="1" stop-color="#0a202c"/>
-
             </linearGradient>
 
         </defs>
 
-        <ellipse cx="150" cy="165"
-                 rx="120" ry="14"
-                 fill="#00000055"/>
+        <ellipse cx="150" cy="165" rx="120"
+                 ry="14" fill="#00000055"/>
 
-        ${drawings[type]}
+        ${drawings[index]}
 
     </svg>`;
-
 }
 
-/* ==========================================
-   СПИСОК ОБОРУДОВАНИЯ
-   ========================================== */
+/* ==============================================
+   ОБОРУДОВАНИЕ
+   ============================================== */
 
 const products=[
 
@@ -3625,32 +3637,254 @@ const products=[
         x:90,
         y:-360
     }
-
 ];
 
 const cube=$("cube");
-
 const scene=$("scene");
-
 const dots=$("dots");
-
 const catalog=$("catalogGrid");
 
 let current=0;
-
-let currentY=0;
-
+let angleX=0;
+let angleY=0;
 let playing=!reducedMotion.matches;
-
-let timer;
-
 let dragging=false;
-
 let cubeVisible=true;
+let timer=null;
+let animationFrame=0;
+let flashTimer=null;
 
-/* ==========================================
-   СОЗДАНИЕ ГРАНЕЙ КУБА И КАРТОЧЕК
-   ========================================== */
+/* ==============================================
+   ЗВУК СЕРВОПРИВОДА КУБА
+   ============================================== */
+
+const CubeAudio=(()=>{
+
+    const key="vsemLaserCubeSoundV7";
+
+    let enabled=readLocal(key,"off")==="on";
+
+    let ctx=null;
+    let motor=null;
+    let harmonic=null;
+    let volume=null;
+    let harmonicVolume=null;
+    let silenceTimer=null;
+
+    const button=$("cubeSound");
+
+    function updateButton(){
+
+        button.textContent=enabled
+            ?"🔊 Звук вкл."
+            :"🔇 Звук выкл.";
+
+        button.classList.toggle("active",enabled);
+
+        button.setAttribute(
+            "aria-pressed",String(enabled)
+        );
+    }
+
+    function prepare(){
+
+        if(!enabled)return;
+
+        try{
+
+            const Audio=
+                window.AudioContext ||
+                window.webkitAudioContext;
+
+            if(!Audio){
+                enabled=false;
+                updateButton();
+                button.textContent="Звук недоступен";
+                button.disabled=true;
+                return;
+            }
+
+            if(!ctx){
+
+                ctx=new Audio();
+
+                motor=ctx.createOscillator();
+                harmonic=ctx.createOscillator();
+
+                volume=ctx.createGain();
+                harmonicVolume=ctx.createGain();
+
+                motor.type="triangle";
+                harmonic.type="sine";
+
+                motor.frequency.value=90;
+                harmonic.frequency.value=290;
+
+                volume.gain.value=0;
+                harmonicVolume.gain.value=0;
+
+                motor.connect(volume);
+                harmonic.connect(harmonicVolume);
+
+                volume.connect(ctx.destination);
+                harmonicVolume.connect(ctx.destination);
+
+                motor.start();
+                harmonic.start();
+            }
+
+            if(ctx.state==="suspended"){
+                ctx.resume().catch(()=>{});
+            }
+
+        }catch{
+
+            enabled=false;
+            updateButton();
+        }
+    }
+
+    function available(){
+
+        return enabled &&
+               ctx &&
+               ctx.state==="running" &&
+               !document.hidden &&
+               cubeVisible &&
+               !overlayOpen();
+    }
+
+    function stop(){
+
+        clearTimeout(silenceTimer);
+
+        if(!ctx || !volume)return;
+
+        const t=ctx.currentTime;
+
+        volume.gain.cancelScheduledValues(t);
+        harmonicVolume.gain.cancelScheduledValues(t);
+
+        volume.gain.setTargetAtTime(0,t,.035);
+
+        harmonicVolume.gain.setTargetAtTime(
+            0,t,.035
+        );
+    }
+
+    function drive(speed){
+
+        if(!available())return;
+
+        const power=Math.min(
+            1,Math.max(0,Math.abs(speed)/300)
+        );
+
+        if(power<.015){
+            stop();
+            return;
+        }
+
+        const t=ctx.currentTime;
+
+        motor.frequency.setTargetAtTime(
+            65+power*120,t,.035
+        );
+
+        harmonic.frequency.setTargetAtTime(
+            220+power*380,t,.03
+        );
+
+        volume.gain.setTargetAtTime(
+            .012+power*.025,t,.025
+        );
+
+        harmonicVolume.gain.setTargetAtTime(
+            .003+power*.009,t,.03
+        );
+
+        clearTimeout(silenceTimer);
+
+        silenceTimer=setTimeout(stop,100);
+    }
+
+    function click(){
+
+        if(!available())return;
+
+        try{
+
+            const t=ctx.currentTime;
+
+            const oscillator=ctx.createOscillator();
+            const gain=ctx.createGain();
+
+            oscillator.type="triangle";
+
+            oscillator.frequency.setValueAtTime(
+                660,t
+            );
+
+            oscillator.frequency.exponentialRampToValueAtTime(
+                115,t+.075
+            );
+
+            gain.gain.setValueAtTime(.0001,t);
+
+            gain.gain.exponentialRampToValueAtTime(
+                .035,t+.007
+            );
+
+            gain.gain.exponentialRampToValueAtTime(
+                .0001,t+.095
+            );
+
+            oscillator.connect(gain);
+            gain.connect(ctx.destination);
+
+            oscillator.start(t);
+            oscillator.stop(t+.11);
+
+        }catch{}
+    }
+
+    button.onclick=()=>{
+
+        enabled=!enabled;
+
+        writeLocal(key,enabled?"on":"off");
+
+        updateButton();
+
+        if(enabled){
+
+            prepare();
+
+            setTimeout(click,100);
+
+        }else{
+
+            stop();
+        }
+    };
+
+    document.addEventListener(
+        "pointerdown",
+        prepare,
+        {passive:true}
+    );
+
+    document.addEventListener("keydown",prepare);
+
+    updateButton();
+
+    return {prepare,drive,stop,click};
+
+})();
+
+/* ==============================================
+   СОЗДАНИЕ КУБА И КАТАЛОГА
+   ============================================== */
 
 products.forEach((product,index)=>{
 
@@ -3659,29 +3893,19 @@ products.forEach((product,index)=>{
     const face=element("div","face "+product.face);
 
     face.innerHTML=`
-
         <div class="face-header">
-
             <span>ВСЕМ ЛАЗЕР</span>
-
             <span>LT — ${number}</span>
-
         </div>
 
         <div class="machine">
-
             ${machine(index,"cube"+index)}
-
         </div>
 
         <div>
-
             <h3>${product.title}</h3>
-
             <p>${product.subtitle}</p>
-
         </div>
-
     `;
 
     cube.appendChild(face);
@@ -3695,9 +3919,7 @@ products.forEach((product,index)=>{
     dot.onclick=()=>{
 
         showProduct(index);
-
         restartTimer();
-
     };
 
     dots.appendChild(dot);
@@ -3708,12 +3930,13 @@ products.forEach((product,index)=>{
         encodeURIComponent(product.type);
 
     card.innerHTML=`
-
         <div class="card-index">
             LT — ${number}
         </div>
 
-        ${machine(index,"catalog"+index)}
+        <div class="machine">
+            ${machine(index,"catalog"+index)}
+        </div>
 
         <h3>${product.title}</h3>
 
@@ -3722,41 +3945,53 @@ products.forEach((product,index)=>{
         <span class="card-link">
             Открыть конфигуратор →
         </span>
-
     `;
 
     catalog.appendChild(card);
 
+    /*
+       Реальная фотография оборудования.
+       Если её нет, SVG остаётся на странице.
+    */
+
+    findPicture(
+        "./images/equipment/"+product.type
+    ).then(image=>{
+
+        if(!image)return;
+
+        const cubeImage=image.cloneNode();
+
+        cubeImage.alt=product.title;
+        cubeImage.draggable=false;
+
+        const catalogImage=image.cloneNode();
+
+        catalogImage.alt=product.title;
+        catalogImage.draggable=false;
+
+        face.querySelector(".machine")
+            .replaceChildren(cubeImage);
+
+        card.querySelector(".machine")
+            .replaceChildren(catalogImage);
+    });
+
 });
 
-/* ==========================================
-   ВРАЩЕНИЕ КУБА
-   ========================================== */
+/* ==============================================
+   АНИМАЦИЯ ВРАЩЕНИЯ КУБА
+   ============================================== */
 
-function showProduct(index){
-
-    current=(index+products.length)%products.length;
-
-    const product=products[current];
-
-    let angleY=product.y;
-
-    while(angleY-currentY>180){
-
-        angleY-=360;
-
-    }
-
-    while(angleY-currentY<-180){
-
-        angleY+=360;
-
-    }
-
-    currentY=angleY;
+function drawCube(){
 
     cube.style.transform=
-        `rotateX(${product.x}deg) rotateY(${angleY}deg)`;
+        `rotateX(${angleX}deg) rotateY(${angleY}deg)`;
+}
+
+function updateProductInfo(){
+
+    const product=products[current];
 
     $("title").textContent=product.title;
 
@@ -3765,54 +4000,191 @@ function showProduct(index){
     $("number").textContent=
         String(current+1).padStart(2,"0")+" / 06";
 
+    /*
+       Передаём выбранный тип оборудования
+       во вторую страницу.
+    */
+
+    const target="./configurator.html?machine="+
+        encodeURIComponent(product.type);
+
+    scene.href=target;
+
+    $("cubeLink").href=target;
+
+    scene.setAttribute(
+        "aria-label",
+        "Настроить оборудование: "+product.title
+    );
+
     [...dots.children].forEach((dot,index)=>{
 
-        dot.classList.toggle("active",index===current);
+        dot.classList.toggle(
+            "active",index===current
+        );
 
         dot.setAttribute(
             "aria-pressed",
             String(index===current)
         );
-
     });
+}
 
+function finishRotation(withSound=true){
+
+    scene.classList.remove("moving");
+
+    CubeAudio.stop();
+
+    if(withSound){
+
+        CubeAudio.click();
+
+        if(!reducedMotion.matches){
+
+            clearTimeout(flashTimer);
+
+            scene.classList.add("flash");
+
+            flashTimer=setTimeout(()=>{
+
+                scene.classList.remove("flash");
+
+            },150);
+        }
+    }
+}
+
+function showProduct(index,instant=false){
+
+    cancelAnimationFrame(animationFrame);
+
+    current=(index%products.length+products.length)
+        %products.length;
+
+    const product=products[current];
+
+    const fromX=angleX;
+    const fromY=angleY;
+
+    let targetX=product.x;
+    let targetY=product.y;
+
+    while(targetY-fromY>180)targetY-=360;
+    while(targetY-fromY<-180)targetY+=360;
+
+    while(targetX-fromX>180)targetX-=360;
+    while(targetX-fromX<-180)targetX+=360;
+
+    updateProductInfo();
+
+    const distance=Math.hypot(
+        targetX-fromX,
+        targetY-fromY
+    );
+
+    if(
+        instant ||
+        reducedMotion.matches ||
+        distance<.1
+    ){
+
+        angleX=targetX;
+        angleY=targetY;
+
+        drawCube();
+
+        finishRotation(false);
+
+        return;
+    }
+
+    const duration=Math.min(
+        1350,
+        600+distance*5
+    );
+
+    const start=performance.now();
+
+    scene.classList.add("moving");
+
+    function frame(now){
+
+        const progress=Math.min(
+            1,(now-start)/duration
+        );
+
+        const smooth=
+            progress*progress*(3-2*progress);
+
+        angleX=fromX+(targetX-fromX)*smooth;
+
+        angleY=fromY+(targetY-fromY)*smooth;
+
+        drawCube();
+
+        const speed=
+            distance*6*progress*(1-progress)
+            *1000/duration;
+
+        CubeAudio.drive(speed);
+
+        if(progress<1){
+
+            animationFrame=requestAnimationFrame(frame);
+
+        }else{
+
+            angleX=targetX;
+            angleY=targetY;
+
+            drawCube();
+
+            finishRotation();
+        }
+    }
+
+    animationFrame=requestAnimationFrame(frame);
 }
 
 function restartTimer(){
 
     clearInterval(timer);
 
+    timer=null;
+
     if(
         playing &&
         !document.hidden &&
         !dragging &&
-        cubeVisible
+        cubeVisible &&
+        !overlayOpen()
     ){
 
         timer=setInterval(()=>{
 
-            showProduct(current+1);
+            if(!overlayOpen()){
+                showProduct(current+1);
+            }
 
-        },4000);
+        },4500);
 
+    }else{
+
+        CubeAudio.stop();
     }
-
 }
 
 $("next").onclick=()=>{
 
     showProduct(current+1);
-
     restartTimer();
-
 };
 
 $("prev").onclick=()=>{
 
     showProduct(current-1);
-
     restartTimer();
-
 };
 
 function updatePlayButton(){
@@ -3821,9 +4193,9 @@ function updatePlayButton(){
         ?"Ⅱ Пауза"
         :"▶ Автовращение";
 
-    document.querySelector(".float").style.animationPlayState=
-        playing?"running":"paused";
-
+    document.querySelector(".float")
+        .style.animationPlayState=
+            playing?"running":"paused";
 }
 
 $("play").onclick=()=>{
@@ -3834,28 +4206,30 @@ $("play").onclick=()=>{
 
     restartTimer();
 
+    if(!playing){
+
+        showProduct(current,true);
+
+        CubeAudio.stop();
+    }
 };
 
-/* ==========================================
-   КЛИК ПО КУБУ — ПЕРЕХОД НА ВТОРУЮ СТРАНИЦУ
-
-   ПЕРЕТАСКИВАНИЕ — ВРАЩЕНИЕ БЕЗ ПЕРЕХОДА
-   ========================================== */
+/* ==============================================
+   РУЧНОЕ ВРАЩЕНИЕ КУБА
+   ============================================== */
 
 let startX=0;
-
 let startY=0;
-
+let dragAngle=0;
 let deltaX=0;
-
 let moved=false;
-
 let pointerId=null;
+let lastMoveX=0;
+let lastMoveTime=0;
 
 scene.addEventListener("dragstart",event=>{
 
     event.preventDefault();
-
 });
 
 scene.addEventListener("pointerdown",event=>{
@@ -3863,28 +4237,34 @@ scene.addEventListener("pointerdown",event=>{
     if(!event.isPrimary || event.button!==0)return;
 
     dragging=true;
-
     moved=false;
+    deltaX=0;
 
     startX=event.clientX;
-
     startY=event.clientY;
 
-    deltaX=0;
+    lastMoveX=startX;
+    lastMoveTime=performance.now();
 
     pointerId=event.pointerId;
 
     clearInterval(timer);
 
-    scene.setPointerCapture(event.pointerId);
+    cancelAnimationFrame(animationFrame);
 
-    cube.style.transition="none";
+    dragAngle=angleY;
 
+    CubeAudio.stop();
+
+    scene.setPointerCapture(pointerId);
 });
 
 scene.addEventListener("pointermove",event=>{
 
-    if(!dragging || event.pointerId!==pointerId)return;
+    if(
+        !dragging ||
+        event.pointerId!==pointerId
+    )return;
 
     deltaX=event.clientX-startX;
 
@@ -3893,17 +4273,28 @@ scene.addEventListener("pointermove",event=>{
     if(Math.hypot(deltaX,deltaY)>8){
 
         moved=true;
-
     }
 
     if(!moved)return;
 
-    const rotation=currentY+deltaX*.45;
+    angleY=dragAngle+deltaX*.45;
 
-    cube.style.transform=
-        `rotateX(${products[current].x}deg)
-         rotateY(${rotation}deg)`;
+    drawCube();
 
+    scene.classList.add("moving");
+
+    const now=performance.now();
+
+    const dt=Math.max(8,now-lastMoveTime);
+
+    const speed=
+        Math.abs(event.clientX-lastMoveX)
+        *.45*1000/dt;
+
+    CubeAudio.drive(speed);
+
+    lastMoveX=event.clientX;
+    lastMoveTime=now;
 });
 
 function stopDrag(cancelled=false){
@@ -3911,10 +4302,9 @@ function stopDrag(cancelled=false){
     if(!dragging)return;
 
     dragging=false;
-
     pointerId=null;
 
-    cube.style.transition="";
+    CubeAudio.stop();
 
     if(cancelled){
 
@@ -3933,21 +4323,24 @@ function stopDrag(cancelled=false){
     }else{
 
         showProduct(current);
-
     }
 
     restartTimer();
-
 }
 
-scene.addEventListener("pointerup",()=>stopDrag(false));
+scene.addEventListener("pointerup",event=>{
 
-scene.addEventListener("pointercancel",()=>stopDrag(true));
+    if(event.pointerId===pointerId)stopDrag();
+});
+
+scene.addEventListener("pointercancel",event=>{
+
+    if(event.pointerId===pointerId)stopDrag(true);
+});
 
 scene.addEventListener("lostpointercapture",()=>{
 
     if(dragging)stopDrag(true);
-
 });
 
 scene.addEventListener("click",event=>{
@@ -3956,19 +4349,19 @@ scene.addEventListener("click",event=>{
 
         event.preventDefault();
 
+    }else{
+
+        CubeAudio.click();
     }
 
     moved=false;
-
 });
 
 document.addEventListener("keydown",event=>{
 
-    if(!cubeVisible)return;
+    if(event.key==="Escape")closeMenu();
 
-    if($("supportWindow").classList.contains("open"))return;
-
-    if($("imageViewer").open)return;
+    if(!cubeVisible || overlayOpen())return;
 
     if(event.target.closest(
         "input,textarea,select,.support-widget"
@@ -3977,19 +4370,14 @@ document.addEventListener("keydown",event=>{
     if(event.key==="ArrowRight"){
 
         showProduct(current+1);
-
         restartTimer();
-
     }
 
     if(event.key==="ArrowLeft"){
 
         showProduct(current-1);
-
         restartTimer();
-
     }
-
 });
 
 if("IntersectionObserver" in window){
@@ -4001,22 +4389,32 @@ if("IntersectionObserver" in window){
         restartTimer();
 
     }).observe(scene);
-
 }
 
-document.addEventListener("visibilitychange",restartTimer);
+document.addEventListener(
+    "visibilitychange",restartTimer
+);
 
-showProduct(0);
+window.addEventListener("pagehide",()=>{
+
+    CubeAudio.stop();
+
+    clearInterval(timer);
+});
+
+window.addEventListener("pageshow",restartTimer);
+
+showProduct(0,true);
 
 updatePlayButton();
 
 restartTimer();
 
-/* ==========================================
-   ФОНОВЫЕ ЧАСТИЦЫ
-   ========================================== */
+/* ==============================================
+   АНИМИРОВАННЫЙ ФОН
+   ============================================== */
 
-(function(){
+(()=>{
 
     const canvas=$("particles");
 
@@ -4025,81 +4423,86 @@ restartTimer();
     if(!ctx)return;
 
     let particles=[];
+    let frameId=0;
 
     function resize(){
 
-        canvas.width=window.innerWidth;
-
-        canvas.height=window.innerHeight;
+        canvas.width=innerWidth;
+        canvas.height=innerHeight;
 
         particles=Array.from({
 
             length:Math.min(
-                100,
-                Math.floor(innerWidth/13)
+                100,Math.floor(innerWidth/13)
             )
 
         },()=>({
 
             x:Math.random()*canvas.width,
-
             y:Math.random()*canvas.height,
-
             size:Math.random()*1.5+.3,
-
             speed:Math.random()*.35+.08,
-
             opacity:Math.random()*.45+.08
-
         }));
-
     }
 
     function animate(){
 
-        ctx.clearRect(0,0,canvas.width,canvas.height);
+        ctx.clearRect(
+            0,0,canvas.width,canvas.height
+        );
 
         particles.forEach(p=>{
 
             if(!reducedMotion.matches){
 
                 p.y-=p.speed;
-
             }
 
             if(p.y<0){
 
                 p.y=canvas.height;
-
                 p.x=Math.random()*canvas.width;
-
             }
 
             ctx.beginPath();
 
-            ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
+            ctx.arc(
+                p.x,p.y,p.size,0,Math.PI*2
+            );
 
-            ctx.fillStyle=`rgba(0,245,212,${p.opacity})`;
+            ctx.fillStyle=
+                `rgba(0,245,212,${p.opacity})`;
 
             ctx.fill();
-
         });
 
-        if(!reducedMotion.matches){
+        if(!reducedMotion.matches && !document.hidden){
 
-            requestAnimationFrame(animate);
-
+            frameId=requestAnimationFrame(animate);
         }
+    }
 
+    function restart(){
+
+        cancelAnimationFrame(frameId);
+
+        animate();
     }
 
     window.addEventListener("resize",()=>{
 
         resize();
-
-        if(reducedMotion.matches)animate();
-
+        restart();
     });
+
+    document.addEventListener(
+        "visibilitychange",restart
+    );
+
+    reducedMotion.addEventListener?.(
+        "change",restart
+    );
 
     resize();
 
@@ -4107,254 +4510,165 @@ restartTimer();
 
 })();
 
-/* ==========================================
-   ПРОСМОТР ИЗОБРАЖЕНИЙ
-   ========================================== */
-
-function openImage(src,title){
-
-    $("viewerImage").src=src;
-
-    $("viewerImage").alt=title;
-
-    $("viewerTitle").textContent=title;
-
-    if(typeof $("imageViewer").showModal==="function"){
-
-        $("imageViewer").showModal();
-
-    }else{
-
-        window.open(src,"_blank","noopener");
-
-    }
-
-}
-
-$("viewerClose").onclick=()=>{
-
-    $("imageViewer").close();
-
-};
-
-$("imageViewer").addEventListener("click",event=>{
-
-    if(event.target===$("imageViewer")){
-
-        $("imageViewer").close();
-
-    }
-
-});
-
-/* ==========================================
-   ИЛЛЮСТРАЦИИ ПРОЕКТОВ
-   ПОКА НЕ ЗАГРУЖЕНЫ РЕАЛЬНЫЕ ФОТОГРАФИИ
-   ========================================== */
-
-function projectIllustration(index){
-
-    const drawings=[
-
-    /* РОБОТ-СБОРЩИК */
-
-    `<ellipse cx="170" cy="183" rx="130" ry="15"
-              fill="#001217" opacity=".7"/>
-
-     <rect x="45" y="126" width="210" height="44"
-           rx="12" fill="#a7c0cc"/>
-
-     <rect x="53" y="132" width="194" height="23"
-           rx="5" fill="#155b72"/>
-
-     <circle cx="82" cy="170" r="23" fill="#152833"/>
-     <circle cx="82" cy="170" r="11" fill="#829fac"/>
-
-     <circle cx="217" cy="170" r="23" fill="#152833"/>
-     <circle cx="217" cy="170" r="11" fill="#829fac"/>
-
-     <rect x="70" y="109" width="58" height="21"
-           rx="5" fill="#f1a133"/>
-
-     <path d="M98 110L133 54L208 72"
-           fill="none" stroke="#f4a62c"
-           stroke-width="24" stroke-linecap="round"/>
-
-     <circle cx="98" cy="110" r="13" fill="#294252"/>
-     <circle cx="133" cy="54" r="15" fill="#294252"/>
-     <circle cx="208" cy="72" r="13" fill="#294252"/>
-
-     <path d="M208 72L235 104"
-           stroke="#9eb5c1" stroke-width="13"
-           stroke-linecap="round"/>
-
-     <path d="M235 104L253 110L249 124
-              M235 104L226 120L235 128"
-           fill="none" stroke="#00f5d4"
-           stroke-width="6" stroke-linecap="round"/>
-
-     <rect x="152" y="95" width="59" height="32"
-           rx="4" fill="#10776f"/>
-
-     <path d="M147 94H216"
-           stroke="#00f5d4" stroke-width="5"/>`,
-
-    /* ЛАЗЕРНОЕ УДАЛЕНИЕ ПРЕПЯТСТВИЙ */
-
-    `<ellipse cx="160" cy="183" rx="125" ry="13"
-              fill="#001217" opacity=".7"/>
-
-     <rect x="45" y="135" width="115" height="40"
-           rx="9" fill="#92aebb"/>
-
-     <rect x="54" y="143" width="97" height="21"
-           rx="4" fill="#155675"/>
-
-     <rect x="85" y="99" width="30" height="38"
-           rx="5" fill="#607d8c"/>
-
-     <g transform="rotate(-25 110 95)">
-
-        <rect x="53" y="71" width="120" height="47"
-              rx="11" fill="#bed1dc"/>
-
-        <rect x="61" y="80" width="82" height="29"
-              rx="5" fill="#233e4c"/>
-
-        <rect x="169" y="79" width="23" height="31"
-              rx="6" fill="#476679"/>
-
-        <rect x="190" y="86" width="11" height="17"
-              rx="3" fill="#00f5d4"/>
-
-     </g>
-
-     <path d="M35 24H288"
-           stroke="#70909f" stroke-width="16"/>
-
-     <path d="M208 31L219 67L230 31
-              M239 31L248 86L263 31
-              M269 31L278 57L286 31"
-           fill="#b4e9ff" stroke="#deffff" stroke-width="2"/>
-
-     <path d="M192 57L233 48"
-           stroke="#00f5d4" stroke-width="3"/>
-
-     <circle cx="233" cy="48" r="7"
-             fill="#8effeb"/>
-
-     <path d="M232 34V25M245 46L254 44M239 60L247 70"
-           stroke="#00f5d4" stroke-width="2"/>`,
-
-    /* SMD-СБОРЩИК */
-
-    `<ellipse cx="160" cy="188" rx="135" ry="13"
-              fill="#001217" opacity=".7"/>
-
-     <rect x="34" y="129" width="251" height="50"
-           rx="8" fill="#9ab4c2"/>
-
-     <rect x="40" y="143" width="238" height="24"
-           rx="4" fill="#254c60"/>
-
-     <rect x="47" y="41" width="19" height="98"
-           fill="#8da7b7"/>
-
-     <rect x="251" y="41" width="19" height="98"
-           fill="#8da7b7"/>
-
-     <rect x="42" y="30" width="232" height="22"
-           rx="5" fill="#c6d9e2"/>
-
-     <rect x="117" y="26" width="72" height="40"
-           rx="7" fill="#007ca1"/>
-
-     <rect x="129" y="61" width="48" height="34"
-           rx="5" fill="#adc4cf"/>
-
-     <path d="M139 95V115M152 95V115M165 95V115"
-           stroke="#d1e6ed" stroke-width="5"/>
-
-     <rect x="83" y="119" width="146" height="21"
-           rx="3" fill="#009673"/>
-
-     <path d="M92 124H219M92 133H219"
-           stroke="#00f5d4" stroke-width="2"/>
-
-     <rect x="120" y="120" width="22" height="15"
-           fill="#152e3a"/>
-
-     <rect x="168" y="120" width="22" height="15"
-           fill="#152e3a"/>
-
-     <circle cx="257" cy="155" r="6" fill="#ff5353"/>`
-
-    ];
-
-    return `
-
-        <svg viewBox="0 0 320 210"
-             xmlns="http://www.w3.org/2000/svg"
-             aria-hidden="true">
-
-            ${drawings[index]}
-
-        </svg>
-
-    `;
-
-}
-
-/* ==========================================
-   НАШИ ПРОЕКТЫ
-   ========================================== */
+/* ==============================================
+   ПРОЕКТЫ КОМПАНИИ
+   ============================================== */
 
 const projects=[
 
     {
+        id:"robot-cleaner",
 
         title:"Робо-сборщик мусора",
 
         category:"Робототехника",
 
-        photo:"images/projects/robot-cleaner.jpg",
-
         description:
             "Роботизированная рука на колёсной платформе "+
-            "для сбора мусора, захвата и перемещения объектов."
+            "для сбора мусора, захвата и перемещения объектов.",
 
+        technical:[
+            "Мобильная колёсная платформа.",
+            "Роботизированный манипулятор.",
+            "Захват и перемещение объектов.",
+            "Назначение — автоматизация операций по сбору мусора."
+        ]
     },
 
     {
+        id:"laser-removal",
 
         title:"Лазерное удаление препятствий",
 
         category:"Лазерные технологии",
 
-        photo:"images/projects/laser-removal.jpg",
-
         description:
-            "Проект роботизированной системы для удаления "+
+            "Проект роботизированной системы удаления "+
             "ледяных образований и других препятствий "+
-            "с применением лазерных технологий."
+            "с применением лазерных технологий.",
 
+        technical:[
+            "Роботизированная система.",
+            "Применение лазерных технологий.",
+            "Назначение — удаление ледяных образований.",
+            "Условия применения и требования безопасности "+
+            "уточняются при обсуждении проекта."
+        ]
     },
 
     {
+        id:"smd-assembler",
 
         title:"SMD-сборщик",
 
         category:"Автоматизация производства",
 
-        photo:"images/projects/smd-assembler.jpg",
-
         description:
             "Автоматизированная установка для размещения "+
-            "электронных SMD-компонентов на печатных платах."
+            "электронных SMD-компонентов на печатных платах.",
 
+        technical:[
+            "Работа с электронными SMD-компонентами.",
+            "Размещение компонентов на печатных платах.",
+            "Автоматизация операций сборки электроники.",
+            "Требования к комплектации обсуждаются "+
+            "с учётом производственной задачи."
+        ]
     }
-
 ];
+
+function projectPhotoPath(project,n=1){
+
+    const suffix=n===1?"":"-"+n;
+
+    return "./images/projects/"+
+        project.id+suffix+".jpg";
+}
+
+function projectVideoPath(project){
+
+    return "./videos/projects/"+
+        project.id+".mp4";
+}
+
+/* Резервная иллюстрация проекта */
+
+function projectDrawing(index){
+
+    const pictures=[
+
+    `<rect x="45" y="125" width="220" height="42"
+           rx="12" fill="#a7c0cc"/>
+     <rect x="55" y="132" width="200" height="22"
+           rx="5" fill="#155b72"/>
+     <circle cx="80" cy="170" r="23" fill="#152833"/>
+     <circle cx="80" cy="170" r="11" fill="#829fac"/>
+     <circle cx="222" cy="170" r="23" fill="#152833"/>
+     <circle cx="222" cy="170" r="11" fill="#829fac"/>
+     <path d="M98 120L133 54L208 72"
+           fill="none" stroke="#f4a62c"
+           stroke-width="24" stroke-linecap="round"/>
+     <circle cx="133" cy="54" r="15" fill="#294252"/>
+     <circle cx="208" cy="72" r="13" fill="#294252"/>
+     <path d="M208 72L235 104"
+           stroke="#9eb5c1" stroke-width="13"/>
+     <path d="M235 104L253 110L249 124
+              M235 104L226 120L235 128"
+           fill="none" stroke="#00f5d4" stroke-width="6"/>`,
+
+    `<rect x="45" y="135" width="115" height="40"
+           rx="9" fill="#92aebb"/>
+     <rect x="54" y="143" width="97" height="21"
+           rx="4" fill="#155675"/>
+     <rect x="85" y="99" width="30" height="38"
+           rx="5" fill="#607d8c"/>
+     <g transform="rotate(-25 110 95)">
+        <rect x="53" y="71" width="120" height="47"
+              rx="11" fill="#bed1dc"/>
+        <rect x="61" y="80" width="82" height="29"
+              rx="5" fill="#233e4c"/>
+     </g>
+     <path d="M35 24H288" stroke="#70909f" stroke-width="16"/>
+     <path d="M208 31L219 67L230 31
+              M239 31L248 86L263 31
+              M269 31L278 57L286 31"
+           fill="#b4e9ff" stroke="#deffff" stroke-width="2"/>`,
+
+    `<rect x="34" y="129" width="251" height="50"
+           rx="8" fill="#9ab4c2"/>
+     <rect x="40" y="143" width="238" height="24"
+           rx="4" fill="#254c60"/>
+     <rect x="47" y="41" width="19" height="98"
+           fill="#8da7b7"/>
+     <rect x="251" y="41" width="19" height="98"
+           fill="#8da7b7"/>
+     <rect x="42" y="30" width="232" height="22"
+           rx="5" fill="#c6d9e2"/>
+     <rect x="117" y="26" width="72" height="40"
+           rx="7" fill="#007ca1"/>
+     <rect x="129" y="61" width="48" height="34"
+           rx="5" fill="#adc4cf"/>
+     <path d="M139 95V115M152 95V115M165 95V115"
+           stroke="#d1e6ed" stroke-width="5"/>
+     <rect x="83" y="119" width="146" height="21"
+           rx="3" fill="#009673"/>
+     <path d="M92 124H219M92 133H219"
+           stroke="#00f5d4" stroke-width="2"/>`
+    ];
+
+    return `
+    <svg viewBox="0 0 320 210"
+         xmlns="http://www.w3.org/2000/svg"
+         aria-hidden="true">
+
+        ${pictures[index]}
+
+    </svg>`;
+}
+
+/* ==============================================
+   КАРТОЧКИ ПРОЕКТОВ
+   ============================================== */
 
 projects.forEach((project,index)=>{
 
@@ -4364,65 +4678,60 @@ projects.forEach((project,index)=>{
 
     photo.type="button";
 
-    photo.disabled=true;
-
     photo.setAttribute(
         "aria-label",
-        "Увеличить фотографию: "+project.title
+        "Открыть галерею: "+project.title
     );
 
     const placeholder=element(
-        "div",
-        "project-placeholder"
+        "div","project-placeholder"
     );
 
     placeholder.innerHTML=
-        projectIllustration(index)+
-        "<small>Иллюстрация проекта</small>";
+        projectDrawing(index)+
+        "<div>Иллюстрация проекта</div>";
+
+    const badge=element(
+        "span","gallery-badge","Открыть галерею ↗"
+    );
+
+    photo.append(placeholder,badge);
+
+    /*
+       Основные фотографии загружаются сразу.
+       Нет скрытой lazy-загрузки.
+    */
 
     const img=new Image();
 
     img.alt=project.title;
-
-    img.loading="lazy";
-
-    img.hidden=true;
+    img.decoding="async";
+    img.loading="eager";
 
     img.onload=()=>{
 
-        img.hidden=false;
+        placeholder.remove();
 
-        placeholder.hidden=true;
+        photo.prepend(img);
 
-        photo.disabled=false;
-
+        project.cover=img.src;
     };
 
     img.onerror=()=>{
 
-        img.remove();
-
         placeholder.hidden=false;
-
     };
 
-    photo.append(placeholder,img);
+    img.src=projectPhotoPath(project);
 
-    photo.onclick=()=>openImage(
-        project.photo,
-        project.title
-    );
+    photo.onclick=()=>openGallery(project);
 
     const body=element("div","project-body");
 
     const category=element(
-
         "div",
-
         "project-number",
-
         "0"+(index+1)+" / "+project.category
-
     );
 
     const title=element("h3","",project.title);
@@ -4431,91 +4740,588 @@ projects.forEach((project,index)=>{
         "p","",project.description
     );
 
-    const discuss=element(
-
-        "button",
-
-        "text-button",
-
-        "Обсудить проект →"
-
+    const details=element(
+        "button","text-button","Подробнее о проекте →"
     );
 
-    discuss.type="button";
+    details.type="button";
 
-    discuss.onclick=()=>{
+    details.onclick=()=>openGallery(project);
 
-        window.VLOpenDraft(
-
-            "Здравствуйте!\n\n"+
-            "Меня интересует проект:\n"+
-            project.title+
-            "\n\nПрошу предоставить дополнительную информацию "+
-            "о проекте и возможностях сотрудничества."
-
-        );
-
-    };
-
-    body.append(category,title,description,discuss);
+    body.append(
+        category,title,description,details
+    );
 
     card.append(photo,body);
 
     $("projectsGrid").appendChild(card);
 
-    img.src=project.photo;
-
 });
 
-/* ==========================================
-   НАШИ СЕРТИФИКАТЫ
+/* ==============================================
+   ФОТО- И ВИДЕОГАЛЕРЕЯ
+   ============================================== */
 
-   Загружайте реальные документы под именами:
-   certificate-1.jpg
-   certificate-2.jpg
-   certificate-3.jpg
-   certificate-4.jpg
+const gallery=$("gallery");
 
-   Отсутствующие файлы не отображаются.
-   ========================================== */
+let galleryItems=[];
+let galleryIndex=0;
+let galleryProject=null;
+let galleryGeneration=0;
+let galleryAbort=null;
 
-const certificates=[
+function stopGalleryVideo(){
 
-    {
+    const video=$("galleryVideo");
 
-        title:"Сертификат № 1",
+    video.pause();
 
-        image:"images/certificates/certificate-1.jpg"
+    if(video.hasAttribute("src")){
 
-    },
+        video.removeAttribute("src");
 
-    {
-
-        title:"Сертификат № 2",
-
-        image:"images/certificates/certificate-2.jpg"
-
-    },
-
-    {
-
-        title:"Сертификат № 3",
-
-        image:"images/certificates/certificate-3.jpg"
-
-    },
-
-    {
-
-        title:"Сертификат № 4",
-
-        image:"images/certificates/certificate-4.jpg"
-
+        video.load();
     }
 
-];
+    video.hidden=true;
+}
 
-certificates.forEach(cert=>{
+function showGalleryItem(index){
+
+    if(!galleryItems.length)return;
+
+    galleryIndex=
+        (index%galleryItems.length+galleryItems.length)
+        %galleryItems.length;
+
+    const item=galleryItems[galleryIndex];
+
+    const photo=$("galleryPhoto");
+    const video=$("galleryVideo");
+
+    stopGalleryVideo();
+
+    photo.hidden=true;
+    photo.classList.remove("zoomed");
+
+    $("galleryMessage").hidden=true;
+
+    if(item.type==="photo"){
+
+        photo.alt=galleryProject.title+
+            " — фото "+item.number;
+
+        photo.src=item.src;
+
+        photo.hidden=false;
+
+    }else{
+
+        video.src=item.src;
+
+        video.hidden=false;
+
+        video.load();
+    }
+
+    $("galleryCount").textContent=
+        `${galleryIndex+1} / ${galleryItems.length}`+
+        (item.type==="video"?" · Видео":" · Фото");
+
+    const multiple=galleryItems.length>1;
+
+    $("galleryPrev").hidden=!multiple;
+
+    $("galleryNext").hidden=!multiple;
+
+    [...$("galleryThumbs").children].forEach(
+        (thumb,i)=>{
+
+            thumb.classList.toggle(
+                "selected",i===galleryIndex
+            );
+
+            thumb.setAttribute(
+                "aria-pressed",
+                String(i===galleryIndex)
+            );
+        }
+    );
+
+    const active=$("galleryThumbs").children[galleryIndex];
+
+    if(active){
+
+        const thumbs=$("galleryThumbs");
+
+        thumbs.scrollLeft=
+            active.offsetLeft-
+            thumbs.offsetLeft-
+            thumbs.clientWidth/2+
+            active.clientWidth/2;
+    }
+}
+
+function rebuildThumbnails(){
+
+    const thumbs=$("galleryThumbs");
+
+    thumbs.replaceChildren();
+
+    galleryItems.forEach((item,index)=>{
+
+        const button=element(
+            "button","gallery-thumb"
+        );
+
+        button.type="button";
+
+        if(item.type==="photo"){
+
+            const img=new Image();
+
+            img.alt="Фото "+item.number;
+
+            img.src=item.src;
+
+            button.appendChild(img);
+
+        }else{
+
+            button.textContent="▶ Видео";
+        }
+
+        button.onclick=()=>showGalleryItem(index);
+
+        thumbs.appendChild(button);
+    });
+
+    thumbs.hidden=galleryItems.length<2;
+}
+
+/*
+   Проверяем наличие отдельных дополнительных
+   фотографий и видео без скачивания видео целиком.
+*/
+
+async function mediaExists(src,signal){
+
+    try{
+
+        const response=await fetch(src,{
+
+            method:"HEAD",
+            signal,
+            credentials:"same-origin"
+        });
+
+        if(!response.ok)return false;
+
+        const type=
+            response.headers.get("content-type")||"";
+
+        return !type.includes("text/html");
+
+    }catch{
+
+        return false;
+    }
+}
+
+async function openGallery(project){
+
+    if($("supportWindow").open){
+        window.closeSupport();
+    }
+
+    galleryGeneration++;
+
+    const generation=galleryGeneration;
+
+    galleryAbort?.abort();
+
+    galleryAbort=new AbortController();
+
+    const signal=galleryAbort.signal;
+
+    galleryProject=project;
+    galleryIndex=0;
+    galleryItems=[];
+
+    stopGalleryVideo();
+
+    $("galleryPhoto").hidden=true;
+    $("galleryPhoto").classList.remove("zoomed");
+
+    $("galleryMessage").hidden=false;
+
+    $("galleryMessage").textContent=
+        "Загружаем материалы проекта...";
+
+    $("galleryPrev").hidden=true;
+    $("galleryNext").hidden=true;
+
+    $("galleryCount").textContent="";
+
+    $("galleryThumbs").replaceChildren();
+
+    $("galleryTitle").textContent=project.title;
+
+    $("galleryDescription").textContent=
+        project.description;
+
+    const list=$("galleryTechnical");
+
+    list.replaceChildren();
+
+    project.technical.forEach(text=>{
+
+        list.appendChild(
+            element("li","",text)
+        );
+    });
+
+    if(!gallery.open){
+
+        gallery.showModal();
+    }
+
+    gallery.scrollTop=0;
+
+    updatePageLock();
+
+    restartTimer();
+
+    const first=project.cover ||
+        projectPhotoPath(project);
+
+    const mainImage=await loadPicture(first);
+
+    if(
+        generation!==galleryGeneration ||
+        !gallery.open
+    )return;
+
+    if(mainImage){
+
+        galleryItems.push({
+
+            type:"photo",
+            src:first,
+            number:1
+        });
+
+        rebuildThumbnails();
+
+        showGalleryItem(0);
+    }
+
+    const checks=[];
+
+    /* Дополнительные фотографии со 2-й по 10-ю */
+
+    for(let n=2;n<=10;n++){
+
+        const src=projectPhotoPath(project,n);
+
+        checks.push(
+
+            mediaExists(src,signal).then(ok=>{
+
+                return ok
+                    ?{type:"photo",src,number:n}
+                    :null;
+            })
+        );
+    }
+
+    const videoPath=projectVideoPath(project);
+
+    checks.push(
+
+        mediaExists(videoPath,signal).then(ok=>{
+
+            return ok
+                ?{type:"video",src:videoPath}
+                :null;
+        })
+    );
+
+    const stopWaiting=setTimeout(()=>{
+
+        if(generation===galleryGeneration){
+
+            galleryAbort?.abort();
+        }
+
+    },10000);
+
+    const extra=await Promise.all(checks);
+
+    clearTimeout(stopWaiting);
+
+    if(
+        generation!==galleryGeneration ||
+        !gallery.open
+    )return;
+
+    galleryItems.push(...extra.filter(Boolean));
+
+    if(galleryItems.length){
+
+        rebuildThumbnails();
+
+        showGalleryItem(0);
+
+    }else{
+
+        $("galleryMessage").hidden=false;
+
+        $("galleryMessage").textContent=
+            "Фото и видео проекта пока недоступны.";
+    }
+}
+
+function closeGallery(){
+
+    galleryGeneration++;
+
+    galleryAbort?.abort();
+
+    stopGalleryVideo();
+
+    if(gallery.open)gallery.close();
+
+    updatePageLock();
+
+    restartTimer();
+}
+
+$("galleryPrev").onclick=()=>{
+
+    showGalleryItem(galleryIndex-1);
+};
+
+$("galleryNext").onclick=()=>{
+
+    showGalleryItem(galleryIndex+1);
+};
+
+$("galleryClose").onclick=closeGallery;
+
+gallery.addEventListener("cancel",event=>{
+
+    event.preventDefault();
+
+    closeGallery();
+});
+
+gallery.addEventListener("close",()=>{
+
+    stopGalleryVideo();
+
+    updatePageLock();
+
+    restartTimer();
+});
+
+gallery.addEventListener("click",event=>{
+
+    if(event.target===gallery){
+
+        const r=gallery.getBoundingClientRect();
+
+        if(
+            event.clientX<r.left ||
+            event.clientX>r.right ||
+            event.clientY<r.top ||
+            event.clientY>r.bottom
+        ){
+
+            closeGallery();
+        }
+    }
+});
+
+document.addEventListener("keydown",event=>{
+
+    if(!gallery.open)return;
+
+    if(event.target.tagName==="VIDEO")return;
+
+    if(event.key==="ArrowRight"){
+
+        event.preventDefault();
+
+        showGalleryItem(galleryIndex+1);
+    }
+
+    if(event.key==="ArrowLeft"){
+
+        event.preventDefault();
+
+        showGalleryItem(galleryIndex-1);
+    }
+});
+
+/* Свайпы для фотографий */
+
+let galleryTouchX=0;
+let galleryTouchY=0;
+let gallerySwiped=false;
+
+$("galleryPhoto").addEventListener(
+    "touchstart",event=>{
+
+        if(event.touches.length!==1)return;
+
+        gallerySwiped=false;
+
+        galleryTouchX=event.touches[0].clientX;
+
+        galleryTouchY=event.touches[0].clientY;
+
+    },{passive:true}
+);
+
+$("galleryPhoto").addEventListener(
+    "touchend",event=>{
+
+        if(!event.changedTouches.length)return;
+
+        const dx=
+            event.changedTouches[0].clientX-galleryTouchX;
+
+        const dy=
+            event.changedTouches[0].clientY-galleryTouchY;
+
+        if(Math.abs(dx)>50 && Math.abs(dx)>Math.abs(dy)){
+
+            gallerySwiped=true;
+
+            showGalleryItem(
+                galleryIndex+(dx<0?1:-1)
+            );
+        }
+
+    },{passive:true}
+);
+
+$("galleryPhoto").onclick=()=>{
+
+    if(gallerySwiped){
+
+        gallerySwiped=false;
+
+        return;
+    }
+
+    $("galleryPhoto").classList.toggle("zoomed");
+};
+
+$("galleryPhoto").onerror=()=>{
+
+    if(!gallery.open)return;
+
+    $("galleryPhoto").hidden=true;
+
+    $("galleryMessage").hidden=false;
+
+    $("galleryMessage").textContent=
+        "Не удалось открыть фотографию.";
+};
+
+$("galleryVideo").onerror=()=>{
+
+    if(
+        !gallery.open ||
+        !$("galleryVideo").hasAttribute("src")
+    )return;
+
+    $("galleryMessage").hidden=false;
+
+    $("galleryMessage").textContent=
+        "Не удалось воспроизвести видео.";
+};
+
+/* Передача выбранного проекта в чат */
+
+$("galleryDiscuss").onclick=()=>{
+
+    if(!galleryProject)return;
+
+    const title=galleryProject.title;
+
+    closeGallery();
+
+    window.VLOpenDraft([
+
+        "Здравствуйте!",
+        "",
+        `Меня заинтересовал ваш проект «${title}».`,
+        "",
+        "Прошу предоставить дополнительную информацию "+
+        "о возможности разработки аналогичного "+
+        "оборудования для нашей компании.",
+        "",
+        "Интересуют возможные варианты исполнения, "+
+        "стоимость разработки и сроки реализации.",
+        "",
+        "Моя задача: "
+
+    ].join("\n"));
+};
+
+/* ==============================================
+   СЕРТИФИКАТЫ
+   ============================================== */
+
+function openImage(src,title){
+
+    if($("supportWindow").open){
+
+        window.closeSupport();
+    }
+
+    $("viewerImage").src=src;
+
+    $("viewerImage").alt=title;
+
+    $("viewerTitle").textContent=title;
+
+    $("imageViewer").showModal();
+
+    updatePageLock();
+
+    restartTimer();
+}
+
+$("viewerClose").onclick=()=>{
+
+    $("imageViewer").close();
+};
+
+$("imageViewer").addEventListener("close",()=>{
+
+    updatePageLock();
+
+    restartTimer();
+});
+
+$("imageViewer").addEventListener("click",event=>{
+
+    if(event.target===$("imageViewer")){
+
+        $("imageViewer").close();
+    }
+});
+
+for(let n=1;n<=4;n++){
+
+    const src=
+        `./images/certificates/certificate-${n}.jpg`;
+
+    const title="Сертификат № "+n;
 
     const card=element("button","cert-card");
 
@@ -4523,40 +5329,35 @@ certificates.forEach(cert=>{
 
     card.hidden=true;
 
-    const image=new Image();
-
-    image.alt=cert.title;
-
-    const title=element("h3","",cert.title);
-
-    const zoom=element("span","","Увеличить документ ↗");
-
-    card.append(image,title,zoom);
-
     $("certGrid").appendChild(card);
 
-    image.onload=()=>{
+    loadPicture(src).then(image=>{
+
+        if(!image){
+
+            card.remove();
+
+            return;
+        }
+
+        image.alt=title;
+
+        card.append(
+
+            image,
+
+            element("h3","",title),
+
+            element("span","","Увеличить документ ↗")
+        );
 
         card.hidden=false;
 
         $("certEmpty").hidden=true;
 
-    };
-
-    image.onerror=()=>{
-
-        card.remove();
-
-    };
-
-    image.src=cert.image;
-
-    card.onclick=()=>openImage(
-        cert.image,
-        cert.title
-    );
-
-});
+        card.onclick=()=>openImage(src,title);
+    });
+}
 
 $("requestCertificates").onclick=()=>{
 
@@ -4567,39 +5368,36 @@ $("requestCertificates").onclick=()=>{
         "сертификатов и технической документации "+
         "на оборудование.\n\n"+
         "Интересующая модель: "
-
     );
-
 };
 
-/* ==========================================
-   РЕАЛЬНЫЕ ОТЗЫВЫ КОМПАНИЙ
+/* ==============================================
+   ОТЗЫВЫ КОМПАНИЙ
+   ============================================== */
 
-   Сюда добавляются согласованные отзывы.
+/*
+   Сюда добавляются реальные согласованные отзывы.
 
-   Пример структуры объекта:
+   Пример структуры:
 
    {
        company:"Название компании",
-       logo:"images/reviews/company-1.png",
+       logo:"./images/reviews/company-1.png",
        author:"Имя представителя",
        position:"Должность",
        rating:5,
-       text:"Текст реального отзыва",
+       text:"Согласованный текст отзыва",
        date:"2026"
    }
-   ========================================== */
+*/
 
-const companyReviews=[
-
-];
+const companyReviews=[];
 
 if(companyReviews.length){
 
     $("reviewsEmpty").hidden=true;
 
     $("reviewAction").hidden=false;
-
 }
 
 companyReviews.forEach(review=>{
@@ -4611,23 +5409,20 @@ companyReviews.forEach(review=>{
     const logo=element(
 
         "div",
-
         "review-logo",
-
         String(review.company||"ВЛ").slice(0,2).toUpperCase()
-
     );
 
     if(review.logo){
 
-        const image=new Image();
+        loadPicture(review.logo).then(image=>{
 
-        image.alt=review.company;
+            if(!image)return;
 
-        image.onload=()=>logo.replaceChildren(image);
+            image.alt=review.company;
 
-        image.src=review.logo;
-
+            logo.replaceChildren(image);
+        });
     }
 
     const company=element("div");
@@ -4637,48 +5432,46 @@ companyReviews.forEach(review=>{
         element("h3","",review.company),
 
         element("small","",review.date||"")
-
     );
 
     head.append(logo,company);
 
     const rating=Math.max(
+
         0,
+
         Math.min(5,Math.round(Number(review.rating)||0))
     );
 
     const stars=element(
 
         "div",
-
         "review-stars",
-
         "★".repeat(rating)+"☆".repeat(5-rating)
-
     );
-
-    const text=element("p","",review.text);
 
     const author=element(
 
-        "div",
-
-        "review-author",
-
-        review.author||""
-
+        "div","review-author",review.author||""
     );
 
     author.appendChild(
 
         element("small","",review.position||"")
-
     );
 
-    card.append(head,stars,text,author);
+    card.append(
+
+        head,
+
+        stars,
+
+        element("p","",review.text),
+
+        author
+    );
 
     $("reviewGrid").appendChild(card);
-
 });
 
 function leaveReview(){
@@ -4686,31 +5479,19 @@ function leaveReview(){
     window.VLOpenDraft([
 
         "Здравствуйте! Хочу оставить отзыв о компании Всем Лазер.",
-
         "",
-
         "Название компании: ",
-
         "Имя представителя: ",
-
         "Должность: ",
-
         "Оборудование или проект: ",
-
         "Оценка от 1 до 5: ",
-
         "",
-
         "Текст отзыва:",
-
         "",
-
         "",
-
         "Разрешаю публикацию отзыва и указанных данных: Да / Нет"
 
     ].join("\n"));
-
 }
 
 $("leaveReview").onclick=leaveReview;
@@ -4720,12 +5501,11 @@ $("leaveReviewSecond").onclick=leaveReview;
 </script>
 
 <!-- ==========================================
-     TELEGRAM + CLOUDFLARE D1
-     ДВУСТОРОННИЙ ОНЛАЙН-ЧАТ
+     ДВУСТОРОННИЙ ЧАТ
+     TELEGRAM + CLOUDFLARE WORKER + D1
      ========================================== -->
 
 <script>
-
 (()=>{
 
     "use strict";
@@ -4738,104 +5518,73 @@ $("leaveReviewSecond").onclick=leaveReview;
     const SOUND_KEY="vsemLaserChatSoundV3";
 
     const OPEN_INTERVAL=3000;
-
     const CLOSED_INTERVAL=15000;
-
     const BACKGROUND_INTERVAL=30000;
-
     const TIMEOUT=30000;
 
-    const $=id=>document.getElementById(id);
-
     const panel=$("supportWindow");
-
+    const widget=$("supportWidget");
     const toggle=$("supportToggle");
-
     const closeButton=$("supportClose");
-
     const subtitle=$("chatSubtitle");
-
     const firstScreen=$("supportBody");
-
     const form=$("supportForm");
-
     const startButton=$("supportSend");
-
     const requestButton=$("vlRequest");
-
     const startStatus=$("supportStatus");
-
     const chat=$("vlChat");
-
     const messages=$("vlMessages");
-
     const input=$("vlInput");
-
     const compose=$("vlCompose");
-
     const sendButton=$("vlSend");
-
     const connection=$("vlConnection");
-
     const soundButton=$("vlSound");
-
     const newChatButton=$("vlNewChat");
-
     const unreadBadge=$("vlUnread");
-
     const toast=$("vlToast");
-
     const firstMessage=form.elements.message;
 
     let session="";
-
     let lastId=0;
-
     let unread=0;
-
     let pollTimer=null;
-
     let toastTimer=null;
-
     let reading=false;
-
     let sending=false;
-
     let starting=false;
-
     let firstLoad=true;
-
     let closed=false;
-
     let inactive=false;
 
-    let soundEnabled=true;
+    let soundEnabled=
+        readLocal(SOUND_KEY,"on")!=="off";
 
     let audioContext=null;
-
     let generation=0;
-
     let failures=0;
-
     let sendError="";
-
     let sessionSaved=true;
-
     let pendingRefresh=false;
-
     let retryAfter=0;
+    let viewportFrame=0;
+    let returnFocus=null;
 
     const originalTitle=document.title;
 
-    /* Восстановление сессии */
+    /* ==========================================
+       ВОССТАНОВЛЕНИЕ СЕССИИ
+       ========================================== */
 
     function storedSession(){
 
         try{
 
-            const saved=sessionStorage.getItem(SESSION_KEY);
+            const saved=sessionStorage.getItem(
+                SESSION_KEY
+            );
 
-            return saved && /^[a-f0-9]{64}$/.test(saved)
+            return saved &&
+                /^[a-f0-9]{64}$/.test(saved)
                 ?saved
                 :"";
 
@@ -4844,21 +5593,14 @@ $("leaveReviewSecond").onclick=leaveReview;
             sessionSaved=false;
 
             return "";
-
         }
-
     }
 
     session=storedSession();
 
-    try{
-
-        soundEnabled=
-            localStorage.getItem(SOUND_KEY)!=="off";
-
-    }catch{}
-
-    /* Запрос к серверу */
+    /* ==========================================
+       СВЯЗЬ С CLOUDFLARE WORKER
+       ========================================== */
 
     async function api(path,options={}){
 
@@ -4867,19 +5609,18 @@ $("leaveReviewSecond").onclick=leaveReview;
         if(options.body){
 
             headers["Content-Type"]="application/json";
-
         }
 
         if(options.auth){
 
             if(!session){
 
-                throw new Error("Не найден текущий диалог.");
-
+                throw new Error(
+                    "Не найден текущий диалог."
+                );
             }
 
             headers.Authorization="Bearer "+session;
-
         }
 
         const controller=new AbortController();
@@ -4907,7 +5648,6 @@ $("leaveReviewSecond").onclick=leaveReview;
                 credentials:"omit",
 
                 signal:controller.signal
-
             });
 
             let result;
@@ -4916,16 +5656,18 @@ $("leaveReviewSecond").onclick=leaveReview;
 
                 result=await response.json();
 
-            }catch{
+            }catch(error){
 
-                const error=new Error(
+                if(error.name==="AbortError")throw error;
+
+                const invalid=new Error(
+
                     "Сервер вернул некорректный ответ."
                 );
 
-                error.status=response.status;
+                invalid.status=response.status;
 
-                throw error;
-
+                throw invalid;
             }
 
             if(!response.ok || !result?.success){
@@ -4934,13 +5676,11 @@ $("leaveReviewSecond").onclick=leaveReview;
 
                     result?.error ||
                     "Не удалось выполнить запрос."
-
                 );
 
                 error.status=response.status;
 
                 throw error;
-
             }
 
             return result;
@@ -4953,9 +5693,7 @@ $("leaveReviewSecond").onclick=leaveReview;
 
                     "Сервер долго не отвечает. "+
                     "Проверьте переписку перед повторной отправкой."
-
                 );
-
             }
 
             if(error instanceof TypeError){
@@ -4964,9 +5702,7 @@ $("leaveReviewSecond").onclick=leaveReview;
 
                     "Нет соединения с сервером. "+
                     "Проверьте подключение к интернету."
-
                 );
-
             }
 
             throw error;
@@ -4974,9 +5710,7 @@ $("leaveReviewSecond").onclick=leaveReview;
         }finally{
 
             clearTimeout(timeout);
-
         }
-
     }
 
     function formStatus(text,type=""){
@@ -4984,7 +5718,6 @@ $("leaveReviewSecond").onclick=leaveReview;
         startStatus.className="support-status "+type;
 
         startStatus.textContent=text;
-
     }
 
     function chatStatus(text,type=""){
@@ -4992,22 +5725,133 @@ $("leaveReviewSecond").onclick=leaveReview;
         connection.className="vl-connection "+type;
 
         connection.textContent=text;
-
     }
 
     function scrollBottom(){
 
         messages.scrollTop=messages.scrollHeight;
-
     }
 
     function isOpen(){
 
-        return panel.classList.contains("open");
-
+        return panel.open;
     }
 
-    /* Звуковые уведомления */
+    /* ==========================================
+       МОБИЛЬНОЕ ОКНО И КЛАВИАТУРА
+       ========================================== */
+
+    function updateViewport(){
+
+        if(!isOpen() || !mobileChat.matches)return;
+
+        const viewport=window.visualViewport;
+
+        const height=viewport
+            ?viewport.height
+            :window.innerHeight;
+
+        const width=viewport
+            ?viewport.width
+            :window.innerWidth;
+
+        const top=viewport
+            ?viewport.offsetTop
+            :0;
+
+        const left=viewport
+            ?viewport.offsetLeft
+            :0;
+
+        const nearBottom=
+            messages.scrollHeight-
+            messages.scrollTop-
+            messages.clientHeight<100;
+
+        panel.style.setProperty(
+            "--vh",Math.round(height)+"px"
+        );
+
+        panel.style.setProperty(
+            "--vw",Math.round(width)+"px"
+        );
+
+        panel.style.setProperty(
+            "--vt",Math.round(top)+"px"
+        );
+
+        panel.style.setProperty(
+            "--vl",Math.round(left)+"px"
+        );
+
+        if(session && nearBottom){
+
+            scrollBottom();
+        }
+    }
+
+    function scheduleViewport(){
+
+        cancelAnimationFrame(viewportFrame);
+
+        viewportFrame=requestAnimationFrame(
+            updateViewport
+        );
+    }
+
+    window.visualViewport?.addEventListener(
+
+        "resize",scheduleViewport
+    );
+
+    window.visualViewport?.addEventListener(
+
+        "scroll",scheduleViewport
+    );
+
+    window.addEventListener(
+
+        "resize",scheduleViewport
+    );
+
+    window.addEventListener(
+
+        "orientationchange",scheduleViewport
+    );
+
+    mobileChat.addEventListener?.("change",()=>{
+
+        if(!isOpen())return;
+
+        const active=document.activeElement;
+
+        panel.close();
+
+        if(mobileChat.matches){
+
+            panel.showModal();
+
+        }else{
+
+            panel.show();
+        }
+
+        widget.hidden=mobileChat.matches;
+
+        updatePageLock();
+
+        updateViewport();
+
+        if(active && panel.contains(active)){
+
+            active.focus({preventScroll:true});
+        }
+    });
+
+    /* ==========================================
+       ЗВУК УВЕДОМЛЕНИЙ ЧАТА
+       Независим от звука куба
+       ========================================== */
 
     function prepareAudio(){
 
@@ -5016,7 +5860,7 @@ $("leaveReviewSecond").onclick=leaveReview;
         try{
 
             const Audio=
-                window.AudioContext||
+                window.AudioContext ||
                 window.webkitAudioContext;
 
             if(!Audio)return;
@@ -5024,17 +5868,14 @@ $("leaveReviewSecond").onclick=leaveReview;
             if(!audioContext){
 
                 audioContext=new Audio();
-
             }
 
             if(audioContext.state==="suspended"){
 
                 audioContext.resume().catch(()=>{});
-
             }
 
         }catch{}
-
     }
 
     function playNotification(){
@@ -5043,11 +5884,7 @@ $("leaveReviewSecond").onclick=leaveReview;
             !soundEnabled ||
             !audioContext ||
             audioContext.state!=="running"
-        ){
-
-            return;
-
-        }
+        )return;
 
         try{
 
@@ -5055,7 +5892,8 @@ $("leaveReviewSecond").onclick=leaveReview;
 
             [660,880].forEach((frequency,index)=>{
 
-                const oscillator=audioContext.createOscillator();
+                const oscillator=
+                    audioContext.createOscillator();
 
                 const gain=audioContext.createGain();
 
@@ -5072,21 +5910,21 @@ $("leaveReviewSecond").onclick=leaveReview;
                 gain.gain.setValueAtTime(.001,start);
 
                 gain.gain.exponentialRampToValueAtTime(
+
                     .07,start+.025
                 );
 
                 gain.gain.exponentialRampToValueAtTime(
+
                     .001,start+.23
                 );
 
                 oscillator.start(start);
 
                 oscillator.stop(start+.25);
-
             });
 
         }catch{}
-
     }
 
     function updateSoundButton(){
@@ -5096,24 +5934,19 @@ $("leaveReviewSecond").onclick=leaveReview;
             :"♫ Звук выкл.";
 
         soundButton.setAttribute(
-            "aria-pressed",
-            String(soundEnabled)
-        );
 
+            "aria-pressed",String(soundEnabled)
+        );
     }
 
     soundButton.onclick=()=>{
 
         soundEnabled=!soundEnabled;
 
-        try{
+        writeLocal(
 
-            localStorage.setItem(
-                SOUND_KEY,
-                soundEnabled?"on":"off"
-            );
-
-        }catch{}
+            SOUND_KEY,soundEnabled?"on":"off"
+        );
 
         updateSoundButton();
 
@@ -5122,12 +5955,12 @@ $("leaveReviewSecond").onclick=leaveReview;
             prepareAudio();
 
             setTimeout(playNotification,150);
-
         }
-
     };
 
-    /* Непрочитанные сообщения */
+    /* ==========================================
+       НЕПРОЧИТАННЫЕ СООБЩЕНИЯ
+       ========================================== */
 
     function markRead(){
 
@@ -5140,7 +5973,6 @@ $("leaveReviewSecond").onclick=leaveReview;
         document.title=originalTitle;
 
         clearTimeout(toastTimer);
-
     }
 
     function notify(count){
@@ -5172,12 +6004,12 @@ $("leaveReviewSecond").onclick=leaveReview;
                 toast.hidden=true;
 
             },10000);
-
         }
-
     }
 
-    /* Дата сообщения */
+    /* ==========================================
+       ОТОБРАЖЕНИЕ ПЕРЕПИСКИ
+       ========================================== */
 
     function parseDate(value){
 
@@ -5190,6 +6022,7 @@ $("leaveReviewSecond").onclick=leaveReview;
             const number=Number(value);
 
             date=new Date(
+
                 number<1000000000000
                     ?number*1000
                     :number
@@ -5201,65 +6034,67 @@ $("leaveReviewSecond").onclick=leaveReview;
 
             if(
                 /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/
-                    .test(normalized)
+                .test(normalized)
             ){
 
-                normalized=normalized.replace(" ","T")+"Z";
-
+                normalized=
+                    normalized.replace(" ","T")+"Z";
             }
 
             date=new Date(normalized);
-
         }
 
-        return Number.isNaN(date.getTime())?null:date;
-
+        return Number.isNaN(date.getTime())
+            ?null
+            :date;
     }
-
-    /* Отображение сообщения */
 
     function renderMessage(item){
 
         const manager=item.sender==="manager";
 
-        const row=document.createElement("div");
+        const row=element(
 
-        row.className=manager
-            ?"vl-row manager"
-            :"vl-row client";
+            "div",
+
+            manager
+                ?"vl-row manager"
+                :"vl-row client"
+        );
 
         row.dataset.messageId=String(item.id);
 
         if(manager){
 
-            const author=document.createElement("div");
+            row.appendChild(
 
-            author.className="vl-author";
-
-            author.textContent="Всем Лазер";
-
-            row.appendChild(author);
-
+                element(
+                    "div","vl-author","Всем Лазер"
+                )
+            );
         }
 
-        const bubble=document.createElement("div");
+        const bubble=element(
 
-        bubble.className="vl-bubble";
+            "div",
 
-        bubble.textContent=String(item.message??"");
+            "vl-bubble",
+
+            String(item.message??"")
+        );
 
         row.appendChild(bubble);
 
-        const time=document.createElement("div");
-
-        time.className="vl-time";
+        const time=element("div","vl-time");
 
         const date=parseDate(item.created_at);
 
         if(date){
 
             time.textContent=date.toLocaleTimeString(
+
                 "ru-RU",
+
                 {
                     hour:"2-digit",
                     minute:"2-digit"
@@ -5267,22 +6102,17 @@ $("leaveReviewSecond").onclick=leaveReview;
             );
 
             time.title=date.toLocaleString("ru-RU");
-
         }
 
         if(!manager){
 
             time.textContent+=" ✓";
-
         }
 
         row.appendChild(time);
 
         messages.appendChild(row);
-
     }
-
-    /* Состояние интерфейса */
 
     function updateSendState(){
 
@@ -5298,7 +6128,6 @@ $("leaveReviewSecond").onclick=leaveReview;
             !navigator.onLine;
 
         newChatButton.disabled=sending||starting;
-
     }
 
     function showChat(id=null){
@@ -5312,7 +6141,6 @@ $("leaveReviewSecond").onclick=leaveReview;
             :"Загрузка переписки...";
 
         updateSendState();
-
     }
 
     function showForm(){
@@ -5321,37 +6149,75 @@ $("leaveReviewSecond").onclick=leaveReview;
 
         firstScreen.hidden=false;
 
-        subtitle.textContent="Консультация специалиста";
-
+        subtitle.textContent=
+            "Консультация специалиста";
     }
 
     function resizeInput(){
 
         input.style.height="auto";
 
-        input.style.height=
-            Math.max(46,Math.min(180,input.scrollHeight))+"px";
+        const maxHeight=mobileChat.matches
 
+            ?Math.max(
+                46,
+                Math.min(
+                    140,
+                    (window.visualViewport?.height||
+                    innerHeight)*.25
+                )
+            )
+
+            :160;
+
+        input.style.height=
+
+            Math.max(
+                46,
+                Math.min(maxHeight,input.scrollHeight)
+            )+"px";
     }
 
-    /* Открытие и закрытие */
+    /* ==========================================
+       ОТКРЫТИЕ И ЗАКРЫТИЕ ЧАТА
+       ========================================== */
 
     function openSupport(){
 
         prepareAudio();
 
-        panel.removeAttribute("inert");
+        closeMenu();
 
-        panel.classList.add("open");
+        if(!isOpen()){
+
+            returnFocus=document.activeElement;
+
+            if(mobileChat.matches){
+
+                panel.showModal();
+
+                widget.hidden=true;
+
+            }else{
+
+                panel.show();
+            }
+        }
 
         toggle.setAttribute("aria-expanded","true");
 
         toggle.setAttribute(
-            "aria-label",
-            "Закрыть чат поддержки"
+
+            "aria-label","Закрыть чат поддержки"
         );
 
         markRead();
+
+        updatePageLock();
+
+        updateViewport();
+
+        restartTimer();
 
         if(session){
 
@@ -5362,54 +6228,79 @@ $("leaveReviewSecond").onclick=leaveReview;
                 resizeInput();
 
                 scrollBottom();
-
             });
-
         }
 
-        setTimeout(()=>{
+        if(!mobileChat.matches){
 
-            if(!isOpen())return;
+            requestAnimationFrame(()=>{
 
-            if(session){
+                if(!isOpen())return;
 
-                if(!input.disabled){
+                if(session){
 
-                    input.focus({preventScroll:true});
+                    if(!input.disabled){
 
+                        input.focus({
+                            preventScroll:true
+                        });
+                    }
+
+                }else{
+
+                    form.elements.name.focus({
+                        preventScroll:true
+                    });
                 }
-
-            }else{
-
-                form.elements.name.focus({
-                    preventScroll:true
-                });
-
-            }
-
-        },350);
-
+            });
+        }
     }
 
     function closeSupport(){
 
         if(!isOpen())return;
 
-        panel.classList.remove("open");
+        if(
+            document.activeElement &&
+            panel.contains(document.activeElement)
+        ){
+
+            document.activeElement.blur();
+        }
+
+        panel.close();
+
+        widget.hidden=false;
 
         toggle.setAttribute("aria-expanded","false");
 
         toggle.setAttribute(
-            "aria-label",
-            "Открыть чат поддержки"
+
+            "aria-label","Открыть чат поддержки"
         );
 
-        toggle.focus({preventScroll:true});
+        updatePageLock();
 
-        panel.setAttribute("inert","");
+        restartTimer();
+
+        if(
+            returnFocus &&
+            returnFocus.isConnected &&
+            !returnFocus.closest("dialog:not([open])")
+        ){
+
+            returnFocus.focus({
+                preventScroll:true
+            });
+
+        }else{
+
+            toggle.focus({
+                preventScroll:true
+            });
+        }
 
         schedulePoll(CLOSED_INTERVAL);
-
     }
 
     window.openSupport=openSupport;
@@ -5425,26 +6316,35 @@ $("leaveReviewSecond").onclick=leaveReview;
         }else{
 
             openSupport();
-
         }
-
     };
 
     closeButton.onclick=closeSupport;
 
     toast.onclick=openSupport;
 
-    document.addEventListener("keydown",event=>{
+    panel.addEventListener("cancel",event=>{
 
-        if(event.key==="Escape" && isOpen()){
+        event.preventDefault();
 
-            closeSupport();
-
-        }
-
+        closeSupport();
     });
 
-    /* Подстановка обращений из разделов сайта */
+    document.addEventListener("keydown",event=>{
+
+        if(
+            event.key==="Escape" &&
+            isOpen() &&
+            !mobileChat.matches
+        ){
+
+            closeSupport();
+        }
+    });
+
+    /* ==========================================
+       ПОДГОТОВКА ОБРАЩЕНИЯ ПО ПРОЕКТУ
+       ========================================== */
 
     window.VLOpenDraft=function(text){
 
@@ -5454,18 +6354,20 @@ $("leaveReviewSecond").onclick=leaveReview;
 
             openSupport();
 
-            alert("Дождитесь завершения отправки сообщения.");
+            alert(
+                "Дождитесь завершения отправки сообщения."
+            );
 
             return false;
-
         }
 
         if(text.length>1500){
 
-            alert("Максимальная длина сообщения — 1500 символов.");
+            alert(
+                "Максимальная длина сообщения — 1500 символов."
+            );
 
             return false;
-
         }
 
         const target=session?input:firstMessage;
@@ -5476,13 +6378,12 @@ $("leaveReviewSecond").onclick=leaveReview;
         ){
 
             if(!confirm(
+
                 "Заменить текущий неотправленный текст?"
             )){
 
                 return false;
-
             }
-
         }
 
         target.value=text;
@@ -5503,7 +6404,6 @@ $("leaveReviewSecond").onclick=leaveReview;
                     "Подготовленный текст сохранится.",
 
                     "error"
-
                 );
 
             }else{
@@ -5511,9 +6411,9 @@ $("leaveReviewSecond").onclick=leaveReview;
                 sendError="";
 
                 chatStatus(
+
                     "Проверьте сообщение и нажмите кнопку отправки."
                 );
-
             }
 
         }else{
@@ -5523,43 +6423,50 @@ $("leaveReviewSecond").onclick=leaveReview;
             firstMessage.scrollTop=0;
 
             formStatus(
+
                 "Сообщение подготовлено. Подтвердите отправку."
             );
-
         }
 
         return true;
-
     };
 
-    /* Автоматическое обновление */
+    window.VLRequestKP=text=>window.VLOpenDraft(text);
+
+    /* ==========================================
+       ПЕРИОДИЧЕСКАЯ ПРОВЕРКА СООБЩЕНИЙ
+       ========================================== */
 
     function interval(){
 
         if(document.hidden)return BACKGROUND_INTERVAL;
 
-        return isOpen()?OPEN_INTERVAL:CLOSED_INTERVAL;
-
+        return isOpen()
+            ?OPEN_INTERVAL
+            :CLOSED_INTERVAL;
     }
 
     function schedulePoll(delay=interval()){
 
         clearTimeout(pollTimer);
 
-        if(!session || closed || inactive || !navigator.onLine){
-
-            return;
-
-        }
+        if(
+            !session ||
+            closed ||
+            inactive ||
+            !navigator.onLine
+        )return;
 
         const wait=Math.max(
+
             delay,
+
             retryAfter-Date.now(),
+
             0
         );
 
         pollTimer=setTimeout(loadMessages,wait);
-
     }
 
     function refreshMessages(){
@@ -5571,29 +6478,25 @@ $("leaveReviewSecond").onclick=leaveReview;
             pendingRefresh=true;
 
             return;
-
         }
 
         schedulePoll(0);
-
     }
-
-    /* Получение сообщений из Telegram через Worker */
 
     async function loadMessages(){
 
-        if(!session || closed || inactive || !navigator.onLine){
-
-            return;
-
-        }
+        if(
+            !session ||
+            closed ||
+            inactive ||
+            !navigator.onLine
+        )return;
 
         if(reading){
 
             pendingRefresh=true;
 
             return;
-
         }
 
         if(retryAfter>Date.now()){
@@ -5601,7 +6504,6 @@ $("leaveReviewSecond").onclick=leaveReview;
             schedulePoll(0);
 
             return;
-
         }
 
         clearTimeout(pollTimer);
@@ -5611,15 +6513,10 @@ $("leaveReviewSecond").onclick=leaveReview;
         const currentGeneration=generation;
 
         let nextDelay=null;
-
         let managerCount=0;
-
         let addedCount=0;
-
         let more=true;
-
         let pages=0;
-
         let status="open";
 
         const nearBottom=
@@ -5636,7 +6533,6 @@ $("leaveReviewSecond").onclick=leaveReview;
                     "/api/chat/messages?after="+lastId,
 
                     {auth:true}
-
                 );
 
                 if(currentGeneration!==generation)return;
@@ -5644,12 +6540,13 @@ $("leaveReviewSecond").onclick=leaveReview;
                 if(!Array.isArray(result.messages)){
 
                     throw new Error(
+
                         "Не удалось прочитать историю."
                     );
-
                 }
 
                 subtitle.textContent=
+
                     "Диалог № "+result.conversationId;
 
                 status=result.status;
@@ -5657,6 +6554,7 @@ $("leaveReviewSecond").onclick=leaveReview;
                 const previousId=lastId;
 
                 const list=[...result.messages].sort(
+
                     (a,b)=>Number(a.id)-Number(b.id)
                 );
 
@@ -5667,11 +6565,7 @@ $("leaveReviewSecond").onclick=leaveReview;
                     if(
                         !Number.isSafeInteger(id) ||
                         id<=lastId
-                    ){
-
-                        continue;
-
-                    }
+                    )continue;
 
                     renderMessage(item);
 
@@ -5682,9 +6576,7 @@ $("leaveReviewSecond").onclick=leaveReview;
                     if(item.sender==="manager"){
 
                         managerCount++;
-
                     }
-
                 }
 
                 more=
@@ -5692,7 +6584,6 @@ $("leaveReviewSecond").onclick=leaveReview;
                     lastId>previousId;
 
                 pages++;
-
             }
 
             failures=0;
@@ -5700,7 +6591,6 @@ $("leaveReviewSecond").onclick=leaveReview;
             if(retryAfter<=Date.now()){
 
                 retryAfter=0;
-
             }
 
             if(more)nextDelay=1500;
@@ -5711,13 +6601,11 @@ $("leaveReviewSecond").onclick=leaveReview;
             ){
 
                 scrollBottom();
-
             }
 
             if(!firstLoad && managerCount>0){
 
                 notify(managerCount);
-
             }
 
             if(!more){
@@ -5725,7 +6613,6 @@ $("leaveReviewSecond").onclick=leaveReview;
                 firstLoad=false;
 
                 closed=closed||status!=="open";
-
             }
 
             updateSendState();
@@ -5737,7 +6624,6 @@ $("leaveReviewSecond").onclick=leaveReview;
                     "Диалог закрыт. Вы можете начать новый.",
 
                     "error"
-
                 );
 
             }else if(inactive){
@@ -5747,7 +6633,6 @@ $("leaveReviewSecond").onclick=leaveReview;
                     "Доступ к диалогу потерян. Начните новый.",
 
                     "error"
-
                 );
 
             }else if(sendError){
@@ -5760,7 +6645,6 @@ $("leaveReviewSecond").onclick=leaveReview;
 
                     "Не закрывайте вкладку: браузер "+
                     "не сохранил доступ к диалогу."
-
                 );
 
             }else if(!sending){
@@ -5772,17 +6656,15 @@ $("leaveReviewSecond").onclick=leaveReview;
                         "✓ Ответ менеджера получен",
 
                         "success"
-
                     );
 
-                }else{
+                }else if(!input.value.trim()){
 
                     chatStatus(
+
                         "Ответ менеджера появится здесь"
                     );
-
                 }
-
             }
 
         }catch(error){
@@ -5801,7 +6683,6 @@ $("leaveReviewSecond").onclick=leaveReview;
                     "Начните новый диалог.",
 
                     "error"
-
                 );
 
             }else if(error.status===409){
@@ -5813,26 +6694,28 @@ $("leaveReviewSecond").onclick=leaveReview;
                     "Диалог закрыт. Начните новый.",
 
                     "error"
-
                 );
 
             }else{
 
                 nextDelay=error.status===429
+
                     ?60000
+
                     :Math.min(
 
                         60000,
 
                         5000*Math.pow(
-                            2,
-                            Math.min(failures-1,4)
-                        )
 
+                            2,Math.min(failures-1,4)
+                        )
                     );
 
                 retryAfter=Math.max(
+
                     retryAfter,
+
                     Date.now()+nextDelay
                 );
 
@@ -5842,9 +6725,7 @@ $("leaveReviewSecond").onclick=leaveReview;
                     " Повторим подключение автоматически.",
 
                     "error"
-
                 );
-
             }
 
             updateSendState();
@@ -5863,17 +6744,18 @@ $("leaveReviewSecond").onclick=leaveReview;
 
                 }else{
 
-                    schedulePoll(nextDelay??interval());
+                    schedulePoll(
 
+                        nextDelay??interval()
+                    );
                 }
-
             }
-
         }
-
     }
 
-    /* Начало нового обращения */
+    /* ==========================================
+       НАЧАЛО ОБРАЩЕНИЯ
+       ========================================== */
 
     form.addEventListener("submit",async event=>{
 
@@ -5890,22 +6772,29 @@ $("leaveReviewSecond").onclick=leaveReview;
 
         const data={
 
-            name:String(formData.get("name")||"").trim(),
+            name:String(
+                formData.get("name")||""
+            ).trim(),
 
-            phone:String(formData.get("phone")||"").trim(),
+            phone:String(
+                formData.get("phone")||""
+            ).trim(),
 
-            message:String(formData.get("message")||"").trim()
-
+            message:String(
+                formData.get("message")||""
+            ).trim()
         };
 
         const digits=data.phone.replace(/\D/g,"");
 
         if(!data.name || !data.message){
 
-            formStatus("Введите имя и сообщение.","error");
+            formStatus(
+
+                "Введите имя и сообщение.","error"
+            );
 
             return;
-
         }
 
         if(
@@ -5915,34 +6804,37 @@ $("leaveReviewSecond").onclick=leaveReview;
         ){
 
             formStatus(
+
                 "Введите корректный номер телефона.",
+
                 "error"
             );
 
             return;
-
         }
 
         if(data.message.length>1500){
 
             formStatus(
+
                 "Максимальная длина сообщения — 1500 символов.",
+
                 "error"
             );
 
             return;
-
         }
 
         if(!navigator.onLine){
 
             formStatus(
+
                 "Нет подключения к интернету.",
+
                 "error"
             );
 
             return;
-
         }
 
         if(
@@ -5959,11 +6851,9 @@ $("leaveReviewSecond").onclick=leaveReview;
                 "официальный сайт https://vsemlaser.pro",
 
                 "error"
-
             );
 
             return;
-
         }
 
         starting=true;
@@ -5982,22 +6872,36 @@ $("leaveReviewSecond").onclick=leaveReview;
 
         requestButton.disabled=true;
 
-        const fields=form.querySelectorAll("input,textarea");
+        const fields=form.querySelectorAll(
 
-        fields.forEach(field=>field.readOnly=true);
+            "input,textarea"
+        );
+
+        fields.forEach(field=>{
+
+            field.readOnly=true;
+        });
+
+        const requestGeneration=generation;
 
         try{
 
             if(ordinaryRequest){
 
-                await api("/api/support",{body:data});
+                await api(
+
+                    "/api/support",
+
+                    {body:data}
+                );
+
+                if(requestGeneration!==generation)return;
 
                 formStatus(
 
                     "✓ Заявка отправлена! Мы свяжемся с вами.",
 
                     "success"
-
                 );
 
                 form.reset();
@@ -6005,13 +6909,16 @@ $("leaveReviewSecond").onclick=leaveReview;
                 firstMessage.rows=3;
 
                 return;
-
             }
 
             const result=await api(
+
                 "/api/chat/start",
+
                 {body:data}
             );
+
+            if(requestGeneration!==generation)return;
 
             if(
                 typeof result.session!=="string" ||
@@ -6019,9 +6926,9 @@ $("leaveReviewSecond").onclick=leaveReview;
             ){
 
                 throw new Error(
+
                     "Сервер не вернул ключ диалога."
                 );
-
             }
 
             generation++;
@@ -6029,36 +6936,26 @@ $("leaveReviewSecond").onclick=leaveReview;
             session=result.session;
 
             lastId=0;
-
             closed=false;
-
             inactive=false;
-
             firstLoad=false;
-
             failures=0;
-
             sendError="";
-
             sessionSaved=true;
-
             pendingRefresh=false;
-
             retryAfter=0;
-
             reading=false;
 
             try{
 
                 sessionStorage.setItem(
-                    SESSION_KEY,
-                    session
+
+                    SESSION_KEY,session
                 );
 
             }catch{
 
                 sessionSaved=false;
-
             }
 
             messages.replaceChildren();
@@ -6087,26 +6984,28 @@ $("leaveReviewSecond").onclick=leaveReview;
                     message:data.message,
 
                     created_at:Date.now()
-
                 });
 
                 lastId=messageId;
-
             }
 
             scrollBottom();
 
             chatStatus(
+
                 "✓ Сообщение передано менеджеру.",
+
                 "success"
             );
 
             refreshMessages();
 
-            if(isOpen()){
+            if(isOpen() && !mobileChat.matches){
 
-                input.focus({preventScroll:true});
+                input.focus({
 
+                    preventScroll:true
+                });
             }
 
         }catch(error){
@@ -6118,7 +7017,6 @@ $("leaveReviewSecond").onclick=leaveReview;
                 "или написать на почту.",
 
                 "error"
-
             );
 
         }finally{
@@ -6131,15 +7029,20 @@ $("leaveReviewSecond").onclick=leaveReview;
 
             activeButton.textContent=originalText;
 
-            fields.forEach(field=>field.readOnly=false);
+            fields.forEach(field=>{
+
+                field.readOnly=false;
+            });
 
             updateSendState();
 
+            scheduleViewport();
         }
-
     });
 
-    /* Продолжение переписки */
+    /* ==========================================
+       ПРОДОЛЖЕНИЕ ПЕРЕПИСКИ
+       ========================================== */
 
     compose.addEventListener("submit",async event=>{
 
@@ -6152,11 +7055,7 @@ $("leaveReviewSecond").onclick=leaveReview;
             inactive ||
             !navigator.onLine ||
             Date.now()<retryAfter
-        ){
-
-            return;
-
-        }
+        )return;
 
         const text=input.value.trim();
 
@@ -6164,10 +7063,12 @@ $("leaveReviewSecond").onclick=leaveReview;
 
         if(text.length>1500){
 
-            chatStatus("Максимум 1500 символов.","error");
+            chatStatus(
+
+                "Максимум 1500 символов.","error"
+            );
 
             return;
-
         }
 
         prepareAudio();
@@ -6189,13 +7090,10 @@ $("leaveReviewSecond").onclick=leaveReview;
                 "/api/chat/send",
 
                 {
-
                     auth:true,
 
                     body:{message:text}
-
                 }
-
             );
 
             if(currentGeneration!==generation)return;
@@ -6205,7 +7103,9 @@ $("leaveReviewSecond").onclick=leaveReview;
             input.style.height="46px";
 
             chatStatus(
+
                 "✓ Сообщение отправлено",
+
                 "success"
             );
 
@@ -6226,15 +7126,14 @@ $("leaveReviewSecond").onclick=leaveReview;
                 sendError=
                     "Доступ к диалогу потерян. "+
                     "Начните новый диалог.";
-
             }
 
             if(error.status===409){
 
                 closed=true;
 
-                sendError="Диалог закрыт. Начните новый.";
-
+                sendError=
+                    "Диалог закрыт. Начните новый.";
             }
 
             if(error.status===429){
@@ -6246,7 +7145,6 @@ $("leaveReviewSecond").onclick=leaveReview;
                     "Повторите через минуту.";
 
                 schedulePoll(60000);
-
             }
 
             chatStatus(sendError,"error");
@@ -6259,16 +7157,19 @@ $("leaveReviewSecond").onclick=leaveReview;
 
                 updateSendState();
 
-                if(isOpen() && !input.disabled){
+                if(
+                    isOpen() &&
+                    !input.disabled &&
+                    !mobileChat.matches
+                ){
 
-                    input.focus({preventScroll:true});
+                    input.focus({
 
+                        preventScroll:true
+                    });
                 }
-
             }
-
         }
-
     });
 
     input.addEventListener("input",()=>{
@@ -6276,7 +7177,6 @@ $("leaveReviewSecond").onclick=leaveReview;
         resizeInput();
 
         sendError="";
-
     });
 
     input.addEventListener("keydown",event=>{
@@ -6284,18 +7184,49 @@ $("leaveReviewSecond").onclick=leaveReview;
         if(
             event.key==="Enter" &&
             !event.shiftKey &&
-            !event.isComposing
+            !event.isComposing &&
+            !mobileChat.matches
         ){
 
             event.preventDefault();
 
             compose.requestSubmit();
-
         }
-
     });
 
-    /* Новый диалог */
+    /* ==========================================
+       НОВЫЙ ДИАЛОГ
+       ========================================== */
+
+    function resetConversation(nextSession=""){
+
+        generation++;
+
+        clearTimeout(pollTimer);
+
+        session=nextSession;
+        lastId=0;
+        unread=0;
+        firstLoad=true;
+        closed=false;
+        inactive=false;
+        failures=0;
+        sendError="";
+        pendingRefresh=false;
+        sessionSaved=true;
+        retryAfter=0;
+        reading=false;
+        sending=false;
+        starting=false;
+
+        messages.replaceChildren();
+
+        markRead();
+
+        formStatus("");
+
+        chatStatus("");
+    }
 
     newChatButton.onclick=()=>{
 
@@ -6309,50 +7240,20 @@ $("leaveReviewSecond").onclick=leaveReview;
             "Текущая переписка больше не будет "+
             "доступна в этой вкладке.\n\n"+
             "Сообщения на сервере не удаляются."+
-
             (draft.trim()
                 ?"\n\nНеотправленный текст будет сохранён."
                 :"")
-
         );
 
         if(!accepted)return;
 
-        generation++;
-
-        clearTimeout(pollTimer);
-
-        session="";
-
-        lastId=0;
-
-        unread=0;
-
-        firstLoad=true;
-
-        closed=false;
-
-        inactive=false;
-
-        failures=0;
-
-        sendError="";
-
-        pendingRefresh=false;
-
-        sessionSaved=true;
-
-        retryAfter=0;
-
-        reading=false;
+        resetConversation();
 
         try{
 
             sessionStorage.removeItem(SESSION_KEY);
 
         }catch{}
-
-        messages.replaceChildren();
 
         input.value="";
 
@@ -6364,21 +7265,24 @@ $("leaveReviewSecond").onclick=leaveReview;
 
         firstMessage.rows=draft.length>180?9:3;
 
-        formStatus("");
-
-        chatStatus("");
-
-        markRead();
-
         showForm();
 
         updateSendState();
 
-        form.elements.name.focus();
+        firstScreen.scrollTop=0;
 
+        if(!mobileChat.matches){
+
+            form.elements.name.focus({
+
+                preventScroll:true
+            });
+        }
     };
 
-    /* Возвращение на страницу */
+    /* ==========================================
+       СОЕДИНЕНИЕ И ВОЗВРАТ НА СТРАНИЦУ
+       ========================================== */
 
     document.addEventListener("visibilitychange",()=>{
 
@@ -6393,9 +7297,7 @@ $("leaveReviewSecond").onclick=leaveReview;
         }else{
 
             schedulePoll(BACKGROUND_INTERVAL);
-
         }
-
     });
 
     window.addEventListener("online",()=>{
@@ -6406,12 +7308,13 @@ $("leaveReviewSecond").onclick=leaveReview;
 
         if(session){
 
-            chatStatus("Восстанавливаем соединение...");
+            chatStatus(
+
+                "Восстанавливаем соединение..."
+            );
 
             refreshMessages();
-
         }
-
     });
 
     window.addEventListener("offline",()=>{
@@ -6423,16 +7326,13 @@ $("leaveReviewSecond").onclick=leaveReview;
         if(session){
 
             chatStatus(
+
                 "Нет подключения к интернету.",
+
                 "error"
             );
-
         }
-
     });
-
-    /* Синхронизация сессии после возврата
-       со страницы конфигуратора */
 
     window.addEventListener("pageshow",event=>{
 
@@ -6442,57 +7342,46 @@ $("leaveReviewSecond").onclick=leaveReview;
 
         if(sessionSaved && saved!==session){
 
-            generation++;
+            const draft=session
+                ?input.value
+                :firstMessage.value;
 
-            clearTimeout(pollTimer);
-
-            session=saved;
-
-            lastId=0;
-
-            reading=false;
-
-            sending=false;
-
-            starting=false;
-
-            closed=false;
-
-            inactive=false;
-
-            firstLoad=true;
-
-            pendingRefresh=false;
-
-            failures=0;
-
-            retryAfter=0;
-
-            sendError="";
-
-            messages.replaceChildren();
+            resetConversation(saved);
 
             input.value="";
-
-            markRead();
+            firstMessage.value="";
 
             if(session){
 
                 showChat();
 
+                input.value=draft;
+
+                resizeInput();
+
             }else{
 
                 showForm();
 
+                firstMessage.value=draft;
+
+                firstMessage.rows=
+                    draft.length>180?9:3;
             }
 
+            updateSendState();
         }
 
-        if(session)refreshMessages();
+        updatePageLock();
 
+        scheduleViewport();
+
+        if(session)refreshMessages();
     });
 
-    /* Запуск */
+    /* ==========================================
+       ЗАПУСК ЧАТА
+       ========================================== */
 
     updateSoundButton();
 
@@ -6500,18 +7389,19 @@ $("leaveReviewSecond").onclick=leaveReview;
 
         showChat();
 
-        chatStatus("Восстанавливаем переписку...");
+        chatStatus(
+
+            "Восстанавливаем переписку..."
+        );
 
         loadMessages();
 
     }else{
 
         showForm();
-
     }
 
 })();
-
 </script>
 
 </body>
