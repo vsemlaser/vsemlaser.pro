@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
-
-<urlset
-    xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-
-    <!-- Главная страница -->
-
-    <url>
-        <loc>https://vsemlaser.pro/</loc>
-    </url>
-
-    <!-- Интерактивный конфигуратор оборудования -->
-
-    <url>
-        <loc>https://vsemlaser.pro/configurator.html</loc>
-    </url>
-
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <!-- Главная страница -->
+  <url>
+    <loc>https://vsemlaser.pro/</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <!-- Интерактивный конфигуратор оборудования -->
+  <url>
+    <loc>https://vsemlaser.pro/configurator.html</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <!-- Симулятор лазерного оборудования -->
+  <url>
+    <loc>https://vsemlaser.pro/LaserSimulator.html</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
 </urlset>
