@@ -7000,72 +7000,66 @@ $("requestCertificates").onclick=()=>{
   }
 */
 
-const companyReviews=[];
-
+const companyReviews=[
+{
+    company:"Имплантик",
+    scan:"./images/reviews/company-1.png",
+    logo:"",
+    author:"Смирнов А.В.",
+    position:"Генеральный директор, ООО «Имплантик»",
+    rating:0,
+    text:"",
+    date:"15.11.2024"
+  }
+];
 companyReviews.forEach(review=>{
-
   const card=element("article","card");
-
   const body=element("div","card-body");
-
   const head=element("div","review-head");
-
   const logo=element(
     "div",
     "review-logo",
     review.company.slice(0,2).toUpperCase()
   );
-
   if(review.logo){
-
     loadPicture(review.logo).then(image=>{
-
       if(image){
-
         image.alt=review.company;
-
         logo.replaceChildren(image);
-
       }
-
     });
-
   }
-
-  head.append(
-    logo,
-    element("h3","",review.company)
-  );
-
+  head.append(logo, element("h3","",review.company));
+  body.append(head);
+  if(review.scan){
+    const link=document.createElement("a");
+    link.href=review.scan;
+    link.target="_blank";
+    link.rel="noopener";
+    link.title="Открыть отзыв в полном размере";
+    const img=document.createElement("img");
+    img.src=review.scan;
+    img.alt="Отзыв: "+review.company;
+    img.loading="lazy";
+    img.style.cssText=
+      "width:100%;height:auto;display:block;border-radius:12px;background:#fff;";
+    link.append(img);
+    body.append(link);
+  }
   const rating=Math.max(
     0,
     Math.min(5,Math.round(Number(review.rating)||0))
   );
-
-  body.append(
-
-    head,
-
-    element("div","stars","★".repeat(rating)),
-
-    element("p","",review.text),
-
-    element("strong","",review.author),
-
-    element(
-      "small",
-      "muted",
-      [review.position,review.date].filter(Boolean).join(" · ")
-    )
-
-  );
-
+  if(rating) body.append(element("div","stars","★".repeat(rating)));
+  if(review.text) body.append(element("p","",review.text));
+  if(review.author) body.append(element("strong","",review.author));
+  const meta=[review.position,review.date].filter(Boolean).join(" · ");
+  if(meta) body.append(element("small","muted",meta));
   card.append(body);
-
   $("reviewGrid").append(card);
-
 });
 
+      
 if(companyReviews.length){
 
   $("reviewsEmpty").hidden=true;
