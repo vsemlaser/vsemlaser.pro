@@ -2373,7 +2373,66 @@ dialog::backdrop{
   }
 
 }
-
+/* ========================================
+   ВИДЕО ОБОРУДОВАНИЯ В КАТАЛОГЕ
+======================================== */
+.catalog-video{
+  max-width:460px;
+  margin:28px auto 0;
+  padding:14px;
+  border:1px solid #00f5d459;
+  border-radius:18px;
+  background:#0b1118f0;
+  box-shadow:0 15px 45px #0008;
+}
+.catalog-video-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:10px;
+  color:var(--accent);
+  font-weight:700;
+  font-size:14px;
+}
+.catalog-video-head button{
+  color:var(--accent);
+  font-size:26px;
+  line-height:1;
+  padding:0 6px;
+}
+.catalog-video video{
+  display:block;
+  width:100%;
+  max-height:520px;
+  border-radius:12px;
+  background:#000;
+}
+.catalog-video-note{
+  padding:20px 10px;
+  text-align:center;
+  color:var(--muted);
+  font-size:14px;
+}
+#catalogGrid .card{
+  -webkit-touch-callout:none;
+  user-select:none;
+  -webkit-user-select:none;
+}
+@media(max-width:760px){
+  .catalog-video{
+    position:fixed;
+    left:12px;
+    right:12px;
+    bottom:12px;
+    max-width:none;
+    margin:0;
+    z-index:9999;
+  }
+  .catalog-video-head button{
+    display:none;
+  }
+}
 </style>
 
 </head>
@@ -2866,6 +2925,16 @@ dialog::backdrop{
     </div>
 
     <div class="grid" id="catalogGrid"></div>
+        <div id="catalogVideo" class="catalog-video" hidden>
+  <div class="catalog-video-head">
+    <span id="catalogVideoTitle">Видео работы оборудования</span>
+    <button type="button" id="catalogVideoClose" aria-label="Закрыть">×</button>
+  </div>
+  <video id="catalogVideoPlayer" muted playsinline preload="none" controls></video>
+  <div id="catalogVideoNote" class="catalog-video-note" hidden>
+    Видео по этому оборудованию скоро появится.
+  </div>
+</div>
 
     <div class="center">
 
@@ -5393,14 +5462,13 @@ scheduleCube();
 ================================================== */
 
 function createProductCard(product,index){
-
   const card=link("",
     categoryURL(product),
     "card"
   );
-
+  card.dataset.video="./videos/equipment/"+product.type+".mp4";
+  card.dataset.title=product.title;
   const media=element("div","card-media");
-
   media.append(
     element(
       "span",
@@ -5409,9 +5477,7 @@ function createProductCard(product,index){
     ),
     machine(product)
   );
-
   const body=element("div","card-body");
-
   body.append(
     element("h3","",product.title),
     element("p","",product.description),
@@ -5421,11 +5487,8 @@ function createProductCard(product,index){
       "Подробнее об оборудовании →"
     )
   );
-
   card.append(media,body);
-
   return card;
-
 }
 
 products.forEach((product,index)=>{
@@ -5435,6 +5498,110 @@ products.forEach((product,index)=>{
   );
 
 });
+
+/* ==================================================
+   ВИДЕО ОБОРУДОВАНИЯ В КАТАЛОГЕ
+   Мышь: при наведении. Телефон: пока палец на карточке.
+================================================== */
+(function(){
+  const grid=$("catalogGrid");
+  const panel=$("catalogVideo");
+  const player=$("catalogVideoPlayer");
+  const titleBox=$("catalogVideoTitle");
+  const note=$("catalogVideoNote");
+  let hideTimer=0;
+  let holdTimer=0;
+  let holding=false;
+  let holdShown=false;
+  let suppressClick=false;
+
+  function showNote(){
+    player.hidden=true;
+    note.hidden=false;
+  }
+  function show(card){
+    clearTimeout(hideTimer);
+    const src=card.dataset.video;
+    titleBox.textContent=
+      card.dataset.title||"Видео работы оборудования";
+    panel.hidden=false;
+    if(player.dataset.src!==src){
+      player.dataset.src=src;
+      player.hidden=false;
+      note.hidden=true;
+      player.src=src;
+    }
+    if(player.error){
+      showNote();
+      return;
+    }
+    player.muted=true;
+    const playing=player.play();
+    if(playing&&playing.catch) playing.catch(()=>{});
+  }
+  function hide(){
+    clearTimeout(hideTimer);
+    clearTimeout(holdTimer);
+    panel.hidden=true;
+    player.pause();
+  }
+  player.addEventListener("error",()=>{
+    if(!player.getAttribute("src")) return;
+    showNote();
+  });
+  $("catalogVideoClose").addEventListener("click",hide);
+
+  /* Мышь: показ при наведении, скрытие при уходе */
+  grid.addEventListener("pointerover",event=>{
+    if(event.pointerType!=="mouse") return;
+    const card=event.target.closest(".card");
+    if(!card) return;
+    show(card);
+  });
+  grid.addEventListener("pointerout",event=>{
+    if(event.pointerType!=="mouse") return;
+    const card=event.target.closest(".card");
+    if(!card) return;
+    if(card.contains(event.relatedTarget)) return;
+    clearTimeout(hideTimer);
+    hideTimer=setTimeout(hide,400);
+  });
+
+  /* Телефон: показ, пока палец на карточке */
+  grid.addEventListener("pointerdown",event=>{
+    if(event.pointerType==="mouse") return;
+    const card=event.target.closest(".card");
+    if(!card) return;
+    holding=true;
+    holdShown=false;
+    suppressClick=false;
+    clearTimeout(holdTimer);
+    holdTimer=setTimeout(()=>{
+      if(holding){
+        holdShown=true;
+        show(card);
+      }
+    },150);
+  });
+  function endHold(event){
+    if(event.pointerType==="mouse") return;
+    holding=false;
+    suppressClick=holdShown;
+    holdShown=false;
+    hide();
+  }
+  grid.addEventListener("pointerup",endHold);
+  grid.addEventListener("pointercancel",endHold);
+  grid.addEventListener("click",event=>{
+    if(suppressClick){
+      event.preventDefault();
+      suppressClick=false;
+    }
+  });
+  grid.addEventListener("contextmenu",event=>{
+    if(holding) event.preventDefault();
+  });
+})();
 
 /* ==================================================
    НАШИ ПРОЕКТЫ
