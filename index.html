@@ -2433,6 +2433,14 @@ dialog::backdrop{
     display:none;
   }
 }
+#catalogGrid .card-media{position:relative;}
+#catalogVideo.in-card{position:absolute;inset:0;width:auto;max-width:none;margin:0;padding:0;border:0;border-radius:inherit;background:#000;box-shadow:none;z-index:5;pointer-events:none;overflow:hidden;}
+#catalogVideo.in-card[hidden]{display:none;}
+#catalogVideo.in-card .catalog-video-head{display:none;}
+#catalogVideo.in-card video{width:100%;height:100%;max-height:none;object-fit:cover;border-radius:0;}
+#catalogVideo.in-card video[hidden]{display:none;}
+#catalogVideo.in-card .catalog-video-note{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:8px;font-size:11px;}
+#catalogVideo.in-card .catalog-video-note[hidden]{display:none;}
 </style>
 
 </head>
@@ -5507,99 +5515,102 @@ products.forEach((product,index)=>{
   const grid=$("catalogGrid");
   const panel=$("catalogVideo");
   const player=$("catalogVideoPlayer");
-  const titleBox=$("catalogVideoTitle");
   const note=$("catalogVideoNote");
-  let hideTimer=0;
-  let holdTimer=0;
-  let holding=false;
-  let holdShown=false;
-  let suppressClick=false;
+  const home=panel.parentNode;
+  const homeNext=panel.nextSibling;
+  let activeCard=null,hoverTimer=null,holdTimer=null,holdShown=false,suppressClick=false;
+
+  player.removeAttribute("controls");
+  player.muted=true;
+  player.addEventListener("error",showNote);
 
   function showNote(){
+    player.pause();
     player.hidden=true;
     note.hidden=false;
   }
-  function show(card){
-    clearTimeout(hideTimer);
-    const src=card.dataset.video;
-    titleBox.textContent=
-      card.dataset.title||"Видео работы оборудования";
-    panel.hidden=false;
-    if(player.dataset.src!==src){
-      player.dataset.src=src;
-      player.hidden=false;
-      note.hidden=true;
-      player.src=src;
-    }
-    if(player.error){
-      showNote();
-      return;
-    }
-    player.muted=true;
-    const playing=player.play();
-    if(playing&&playing.catch) playing.catch(()=>{});
-  }
-  function hide(){
-    clearTimeout(hideTimer);
-    clearTimeout(holdTimer);
-    panel.hidden=true;
-    player.pause();
-  }
-  player.addEventListener("error",()=>{
-    if(!player.getAttribute("src")) return;
-    showNote();
-  });
-  $("catalogVideoClose").addEventListener("click",hide);
 
-  /* Мышь: показ при наведении, скрытие при уходе */
-  grid.addEventListener("pointerover",event=>{
-    if(event.pointerType!=="mouse") return;
-    const card=event.target.closest(".card");
-    if(!card) return;
+  function place(card){
+    const media=card.querySelector(".card-media")||card;
+    media.appendChild(panel);
+    panel.classList.add("in-card");
+    panel.hidden=false;
+  }
+
+  function show(card){
+    clearTimeout(hoverTimer);
+    if(activeCard===card)return;
+    activeCard=card;
+    place(card);
+    note.hidden=true;
+    player.hidden=false;
+    const src=card.dataset.video||"";
+    if(src){
+      player.src=src;
+      player.play().catch(()=>{});
+    }else{
+      player.removeAttribute("src");
+      player.load();
+      showNote();
+    }
+  }
+
+  function hide(){
+    clearTimeout(hoverTimer);
+    clearTimeout(holdTimer);
+    player.pause();
+    panel.hidden=true;
+    panel.classList.remove("in-card");
+    home.insertBefore(panel,homeNext&&homeNext.parentNode===home?homeNext:null);
+    activeCard=null;
+  }
+
+  // Компьютер: наведение и уход мыши
+  grid.addEventListener("pointerover",e=>{
+    if(e.pointerType==="touch")return;
+    const card=e.target.closest(".card");
+    if(!card)return;
     show(card);
   });
-  grid.addEventListener("pointerout",event=>{
-    if(event.pointerType!=="mouse") return;
-    const card=event.target.closest(".card");
-    if(!card) return;
-    if(card.contains(event.relatedTarget)) return;
-    clearTimeout(hideTimer);
-    hideTimer=setTimeout(hide,400);
+  grid.addEventListener("pointerout",e=>{
+    if(e.pointerType==="touch")return;
+    const card=e.target.closest(".card");
+    if(!card||(e.relatedTarget&&card.contains(e.relatedTarget)))return;
+    clearTimeout(hoverTimer);
+    hoverTimer=setTimeout(hide,300);
   });
 
-  /* Телефон: показ, пока палец на карточке */
-  grid.addEventListener("pointerdown",event=>{
-    if(event.pointerType==="mouse") return;
-    const card=event.target.closest(".card");
-    if(!card) return;
-    holding=true;
+  // Телефон: удержание карточки
+  grid.addEventListener("pointerdown",e=>{
+    if(e.pointerType!=="touch")return;
+    const card=e.target.closest(".card");
+    if(!card)return;
     holdShown=false;
     suppressClick=false;
     clearTimeout(holdTimer);
-    holdTimer=setTimeout(()=>{
-      if(holding){
-        holdShown=true;
-        show(card);
-      }
-    },150);
+    holdTimer=setTimeout(()=>{holdShown=true;show(card);},150);
   });
-  function endHold(event){
-    if(event.pointerType==="mouse") return;
-    holding=false;
-    suppressClick=holdShown;
-    holdShown=false;
-    hide();
+  function endHold(){
+    clearTimeout(holdTimer);
+    if(holdShown){
+      holdShown=false;
+      suppressClick=true;
+      hide();
+    }
   }
   grid.addEventListener("pointerup",endHold);
   grid.addEventListener("pointercancel",endHold);
-  grid.addEventListener("click",event=>{
+
+  // Короткое нажатие открывает категорию, при удержании переход отменяется
+  grid.addEventListener("click",e=>{
     if(suppressClick){
-      event.preventDefault();
+      e.preventDefault();
+      e.stopPropagation();
       suppressClick=false;
     }
-  });
-  grid.addEventListener("contextmenu",event=>{
-    if(holding) event.preventDefault();
+  },true);
+  grid.addEventListener("contextmenu",e=>{
+    if(holdShown)e.preventDefault();
   });
 })();
 
