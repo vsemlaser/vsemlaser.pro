@@ -5518,10 +5518,13 @@ products.forEach((product,index)=>{
   const note=$("catalogVideoNote");
   const home=panel.parentNode;
   const homeNext=panel.nextSibling;
-  let activeCard=null,hoverTimer=null,holdTimer=null,holdShown=false,suppressClick=false;
+  const cards=[...grid.querySelectorAll(".card")];
+  const touchMode=window.matchMedia("(hover: none) and (pointer: coarse)").matches;
+  let activeCard=null,hoverTimer=null,ticking=false;
 
   player.removeAttribute("controls");
   player.muted=true;
+  player.setAttribute("playsinline","");
   player.addEventListener("error",showNote);
 
   function showNote(){
@@ -5557,7 +5560,6 @@ products.forEach((product,index)=>{
 
   function hide(){
     clearTimeout(hoverTimer);
-    clearTimeout(holdTimer);
     player.pause();
     panel.hidden=true;
     panel.classList.remove("in-card");
@@ -5565,53 +5567,46 @@ products.forEach((product,index)=>{
     activeCard=null;
   }
 
-  // Компьютер: наведение и уход мыши
-  grid.addEventListener("pointerover",e=>{
-    if(e.pointerType==="touch")return;
-    const card=e.target.closest(".card");
-    if(!card)return;
-    show(card);
-  });
-  grid.addEventListener("pointerout",e=>{
-    if(e.pointerType==="touch")return;
-    const card=e.target.closest(".card");
-    if(!card||(e.relatedTarget&&card.contains(e.relatedTarget)))return;
-    clearTimeout(hoverTimer);
-    hoverTimer=setTimeout(hide,300);
-  });
-
-  // Телефон: удержание карточки
-  grid.addEventListener("pointerdown",e=>{
-    if(e.pointerType!=="touch")return;
-    const card=e.target.closest(".card");
-    if(!card)return;
-    holdShown=false;
-    suppressClick=false;
-    clearTimeout(holdTimer);
-    holdTimer=setTimeout(()=>{holdShown=true;show(card);},150);
-  });
-  function endHold(){
-    clearTimeout(holdTimer);
-    if(holdShown){
-      holdShown=false;
-      suppressClick=true;
-      hide();
+  if(touchMode){
+    // Телефон: видео играет у карточки, которая находится в центре экрана
+    function update(){
+      ticking=false;
+      const mid=window.innerHeight/2;
+      let best=null,bestDist=Infinity;
+      cards.forEach(card=>{
+        const r=card.getBoundingClientRect();
+        const dist=Math.abs((r.top+r.bottom)/2-mid);
+        if(dist<bestDist){bestDist=dist;best=card;}
+      });
+      if(best&&bestDist<window.innerHeight*0.25){
+        if(best!==activeCard)show(best);
+      }else if(activeCard){
+        hide();
+      }
     }
+    function onScroll(){
+      if(!ticking){
+        ticking=true;
+        requestAnimationFrame(update);
+      }
+    }
+    window.addEventListener("scroll",onScroll,{passive:true});
+    window.addEventListener("resize",onScroll);
+    update();
+  }else{
+    // Компьютер: наведение и уход мыши
+    grid.addEventListener("pointerover",e=>{
+      const card=e.target.closest(".card");
+      if(!card)return;
+      show(card);
+    });
+    grid.addEventListener("pointerout",e=>{
+      const card=e.target.closest(".card");
+      if(!card||(e.relatedTarget&&card.contains(e.relatedTarget)))return;
+      clearTimeout(hoverTimer);
+      hoverTimer=setTimeout(hide,300);
+    });
   }
-  grid.addEventListener("pointerup",endHold);
-  grid.addEventListener("pointercancel",endHold);
-
-  // Короткое нажатие открывает категорию, при удержании переход отменяется
-  grid.addEventListener("click",e=>{
-    if(suppressClick){
-      e.preventDefault();
-      e.stopPropagation();
-      suppressClick=false;
-    }
-  },true);
-  grid.addEventListener("contextmenu",e=>{
-    if(holdShown)e.preventDefault();
-  });
 })();
 
 /* ==================================================
