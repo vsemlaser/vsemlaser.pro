@@ -3528,17 +3528,17 @@ dialog::backdrop{
 
       <label>
 
-        Ваше имя
+        Как к Вам обращаться
 
         <input name="name"
                autocomplete="name"
-               placeholder="Введите имя"
+               placeholder="Например: Ваше имя"
                maxlength="80"
-               required>
-
+               >
+      <small style="color:#8a9bb0;font-size:12px;">Можно просто имя</small>
       </label>
 
-      <label>
+    <!--  <label>
 
         Номер телефона
 
@@ -3550,7 +3550,7 @@ dialog::backdrop{
                maxlength="30"
                required>
 
-      </label>
+      </label> -->
 
       <label>
 
@@ -3669,6 +3669,8 @@ dialog::backdrop{
 
     </form>
 
+        <p style="font-size:11px;color:#8a9bb0;margin:8px 0 0;line-height:1.4;">Отправляя сообщение, вы соглашаетесь с обработкой 
+              персональных данных согласно <a href="./politika.html" style="color:#00f5d4;">Политике</a>.</p>
     <div class="chat-tools">
 
       <button id="vlSound" type="button">
@@ -8228,51 +8230,20 @@ function addMessage(item,shouldNotify=false){
 /* ==================================================
    НАЧАЛО ДИАЛОГА И ЗАЯВКА
 ================================================== */
-
 form.addEventListener("submit",async event=>{
-
   event.preventDefault();
-
   if(starting||session) return;
-
   const requestOnly=event.submitter===requestButton;
-
   const name=form.elements.name.value.trim();
-
-  const phone=form.elements.phone.value.trim();
-
   const message=messageField.value.trim();
-
-  const digits=phone.replace(/\D/g,"");
-
-  if(!name||!phone||!message){
-
-    setStatus("Заполните имя, телефон и сообщение.");
-
+  if(!message){
+    setStatus("Напишите сообщение.");
     return;
-
   }
-
-  if(
-    !/^[+\d ().-]+$/.test(phone)||
-    digits.length<10||
-    digits.length>15
-  ){
-
-    setStatus("Проверьте номер телефона.");
-
-    return;
-
-  }
-
   if(message.length>1500){
-
     setStatus("Максимальная длина сообщения — 1500 символов.");
-
     return;
-
   }
-
   if(
     !requestOnly&&
     ![
@@ -8280,143 +8251,81 @@ form.addEventListener("submit",async event=>{
       "https://www.vsemlaser.pro"
     ].includes(location.origin)
   ){
-
     setStatus(
       "Онлайн-чат запускается на официальном сайте "+
       "https://vsemlaser.pro/"
     );
-
     return;
-
   }
-
   starting=true;
-
   startButton.disabled=true;
-
   requestButton.disabled=true;
-
   const fields=[
     form.elements.name,
-    form.elements.phone,
     messageField
   ];
-
   fields.forEach(field=>field.readOnly=true);
-
   setStatus("Отправляем обращение…");
-
   const currentGeneration=generation;
-
   try{
-
     const result=await api(
-
       requestOnly?"/api/support":"/api/chat/start",
-
       {
-        body:{name,phone,message}
+        body:{name,message}
       }
-
     );
-
     if(currentGeneration!==generation) return;
-
     if(requestOnly){
-
       setStatus(
         "Заявка отправлена. Менеджер получил обращение.",
         true
       );
-
       messageField.value="";
-
       messageField.rows=5;
-
       return;
-
     }
-
     if(!validSession(result.session)){
-
       throw new Error(
         "Сервер не вернул корректные данные диалога."
       );
-
     }
-
     session=result.session;
-
     sessionSaved=saveSession(session);
-
     generation++;
-
     lastId=0;
-
     firstLoad=false;
-
     closed=false;
-
     inactive=false;
-
     failures=0;
-
     sendError="";
-
     messages.replaceChildren();
-
     if(Number(result.messageId)>0){
-
       addMessage({
-
         id:Number(result.messageId),
-
         sender:"client",
-
         message,
-
         created_at:Date.now()
-
       });
-
     }
-
     messageField.value="";
-
     input.value="";
-
     updateMode();
-
     resizeInput();
-
     connection.textContent=sessionSaved
       ?"Запрос отправлен. Ожидайте ответа менеджера."
       :"Переписка доступна до закрытия этой страницы.";
-
     schedulePoll(0);
-
   }catch(error){
-
     if(currentGeneration===generation){
-
       setStatus(error.message);
-
     }
-
   }finally{
-
     starting=false;
-
     startButton.disabled=false;
-
     requestButton.disabled=false;
-
     fields.forEach(field=>field.readOnly=false);
-
     updateMode();
-
   }
-
 });
 
 /* ==================================================
