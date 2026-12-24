@@ -33,8 +33,8 @@
 <meta property="og:url" content="https://vsemlaser.pro/">
 <meta property="og:image" content="https://vsemlaser.pro/images/logo/logo.png">
 
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://vsemlaser.pro/images/logo/logo.png">
+<meta "twitter:card" content="summary_large_image">
+<meta "twitter:image" content="https://vsemlaser.pro/images/logo/logo.png">
 
 <link rel="icon" type="image/png" href="https://vsemlaser.pro/images/logo/favicon.png">
 <link rel="apple-touch-icon" href="https://vsemlaser.pro/images/logo/favicon.png">
@@ -3519,77 +3519,44 @@ dialog::backdrop{
 
   <div class="support-body" id="supportBody">
 
-    <form class="support-form" id="supportForm">
-
+      <form class="support-form" id="supportForm">
+      <input type="hidden" name="telegram" value="">
       <p>
         Здравствуйте! Оставьте свои контакты и напишите,
         какое оборудование вас интересует.
       </p>
-
       <label>
-
-        Как к Вам обращаться
-
+        Как к Вам обращаться?
         <input name="name"
                autocomplete="name"
                placeholder="Например: Ваше имя"
-               maxlength="80"
-               >
-      <small style="color:#8a9bb0;font-size:12px;">Можно просто имя</small>
+               maxlength="80">
+        <small style="color:#8a9bb0;font-size:12px;">Можно просто имя</small>
       </label>
-
-    <!--  <label>
-
-        Номер телефона
-
-        <input name="phone"
-               type="tel"
-               inputmode="tel"
-               autocomplete="tel"
-               placeholder="+7 (___) ___-__-__"
-               maxlength="30"
-               required>
-
-      </label> -->
-
       <label>
-
         Ваше сообщение
-
         <textarea name="message"
                   rows="5"
                   maxlength="1500"
                   placeholder="Расскажите о вашей задаче"
                   required></textarea>
-
       </label>
-
       <button class="primary"
               type="submit"
               id="supportSend">
-
         Начать онлайн-чат →
-
       </button>
-
       <button class="secondary"
-              type="submit"
+              type="button"
               id="vlRequest">
-
         Оставить заявку без чата
-
       </button>
-
       <div class="support-status"
            id="supportStatus"
            role="status"></div>
-
       <div class="privacy">
         Отправляя сообщение, вы соглашаетесь с обработкой персональных данных согласно <a href="./politika.html" target="_blank" rel="noopener" style="color:#00f5d4;">Политике</a>.
       </div>
-
-      </div>
-
     </form>
 
     <div class="support-alternatives">
