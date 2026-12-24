@@ -3554,6 +3554,15 @@ body{
     color:#5ffbe9 !important;
 }
 
+.first-status{
+    margin:6px 0 10px;
+    font-size:13px;
+    color:#ffb020;
+}
+.first-status:empty{
+    display:none;
+}
+
 </style>
 </head>
 
@@ -4217,6 +4226,8 @@ body{
             rows="7"
             aria-label="Ваш вопрос"
             placeholder="Ваш вопрос"></textarea>
+			
+			<div id="firstStatus" class="first-status" role="alert"></div>
 
         <button class="primary" id="start">
             Отправить и начать чат
@@ -10809,12 +10820,14 @@ let refreshAgain=false;
 $("localNotice").hidden=official;
 
 function setChatStatus(text){
-
     $("status").textContent=text;
+    $("firstStatus").textContent=text;
 }
 
 function syncChat(){
 
+	$("status").hidden=!session;
+	
     $("first").hidden=!!session;
     $("active").hidden=!session;
 
@@ -11150,14 +11163,13 @@ async function refreshMessages(){
 
 function validateFirst(name,message){
     if(name.length>80||/[\r\n]/.test(name)){
-        throw new Error(
-            "Имя слишком длинное."
-        );
+        throw new Error("Имя слишком длинное.");
     }
-    if(!message||message.length>1500){
-        throw new Error(
-            "Введите сообщение до 1500 символов."
-        );
+    if(!message){
+        throw new Error("Напишите сообщение, чтобы начать чат.");
+    }
+    if(message.length>1500){
+        throw new Error("Введите сообщение до 1500 символов.");
     }
 }
 
@@ -11237,6 +11249,8 @@ async function submitFirst(chatMode){
         }
 
     }catch(e){
+	
+	        if(!message)$("question").focus();
 
         setChatStatus(
 
@@ -11263,6 +11277,7 @@ function askConfirm(){
     const message=($("question")?.value||"").trim();
     if(!message){
         setChatStatus("Напишите сообщение, чтобы отправить заявку.");
+		$("question").focus();
         return;
     }
     setChatStatus("");
@@ -11295,12 +11310,14 @@ async function sendReply(){
 
     const message=$("reply").value.trim();
 
-    if(!message||message.length>1500){
-
-        setChatStatus(
-            "Введите сообщение до 1500 символов."
-        );
-
+       if(!message){
+        setChatStatus("Напишите сообщение, чтобы отправить.");
+        $("reply").focus();
+        return;
+    }
+    if(message.length>1500){
+        setChatStatus("Напишите сообщение, чтобы отправить.");
+        $("reply").focus();
         return;
     }
 
