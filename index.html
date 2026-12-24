@@ -8759,5 +8759,116 @@ if(session){
 
 </script>
 
+<script>
+(function(){
+  const form=document.getElementById("supportForm");
+  const requestButton=document.getElementById("vlRequest");
+  const sendButton=document.getElementById("supportSend");
+  const status=document.getElementById("supportStatus");
+  const API="https://vsem-laser-server.vsemlaser.workers.dev/api/support";
+
+
+  function setStatus(text,success=false){
+    status.textContent=text;
+    status.className="support-status"+(success?" success":"");
+  }
+
+
+  async function send(){
+    const name=form.elements.name.value.trim();
+    const message=form.elements.message.value.trim();
+
+
+    requestButton.disabled=true;
+    setStatus("Отправляем заявку…");
+
+
+    try{
+      const response=await fetch(API,{
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({name,message})
+      });
+      const data=await response.json().catch(()=>({}));
+
+
+      if(response.ok&&data.success){
+        setStatus(data.message||"Заявка отправлена. Мы свяжемся с вами.",true);
+        form.elements.message.value="";
+      }else{
+        setStatus(data.error||"Не удалось отправить заявку. Попробуйте позже.");
+      }
+    }catch{
+      setStatus("Нет связи с сервером. Попробуйте позже.");
+    }finally{
+      requestButton.disabled=false;
+    }
+  }
+
+
+  function askConfirm(){
+    const old=document.getElementById("vlConfirm");
+    if(old) old.remove();
+
+
+    const box=document.createElement("div");
+    box.id="vlConfirm";
+    box.style.cssText="padding:14px;border:1px solid #00f5d455;border-radius:12px;background:#0d1c26;";
+
+
+    const question=document.createElement("p");
+    question.textContent="Вы указали данные для обратной связи?";
+    question.style.cssText="color:#f3f9fc;margin-bottom:12px;";
+
+
+    const row=document.createElement("div");
+    row.style.cssText="display:flex;gap:10px;";
+
+
+    const yes=document.createElement("button");
+    yes.type="button";
+    yes.className="primary";
+    yes.textContent="Да";
+    yes.style.flex="1";
+
+
+    const no=document.createElement("button");
+    no.type="button";
+    no.className="secondary";
+    no.textContent="Нет";
+    no.style.flex="1";
+
+
+    yes.addEventListener("click",()=>{
+      box.remove();
+      send();
+    });
+
+
+    no.addEventListener("click",()=>{
+      box.remove();
+      setStatus("Заявка не отправлена. Открываем чат.");
+      sendButton.click();
+    });
+
+
+    row.append(yes,no);
+    box.append(question,row);
+    form.insertBefore(box,status);
+  }
+
+
+  requestButton.addEventListener("click",()=>{
+    const message=form.elements.message.value.trim();
+    if(!message){
+      setStatus("Напишите сообщение, чтобы отправить заявку.");
+      form.elements.message.focus();
+      return;
+    }
+    askConfirm();
+  });
+})();
+</script>
+
 </body>
 </html>
