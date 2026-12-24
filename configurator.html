@@ -3563,6 +3563,12 @@ body{
     display:none;
 }
 
+#start
+{
+    font-size:16px !important;
+    font-weight:800 !important;
+}
+
 </style>
 </head>
 
@@ -11082,7 +11088,7 @@ async function refreshMessages(){
             if(gen!==generation)return;
 
             $("chatTitle").textContent=
-                "Диалог № "+r.conversationId;
+                "Ответ инженера";
 
             const messages=Array.isArray(r.messages)
                 ?r.messages:[];
@@ -11216,7 +11222,7 @@ async function submitFirst(chatMode){
             $("messages").replaceChildren();
 
             $("chatTitle").textContent=
-                "Диалог № "+r.conversationId;
+                "Ответ инженера;
 
             appendMessage({
 
