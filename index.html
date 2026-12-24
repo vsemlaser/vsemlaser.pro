@@ -8807,6 +8807,7 @@ if(session){
 
 
   function askConfirm(){
+      setStatus("");
     const old=document.getElementById("vlConfirm");
     if(old) old.remove();
 
@@ -8845,10 +8846,10 @@ if(session){
     });
 
 
-    no.addEventListener("click",()=>{
+        no.addEventListener("click",()=>{
       box.remove();
-      setStatus("Заявка не отправлена. Открываем чат.");
-      sendButton.click();
+      setStatus("Дополните сообщение и снова нажмите «Оставить заявку без чата».");
+      form.elements.message.focus();
     });
 
 
