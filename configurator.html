@@ -3529,6 +3529,30 @@ body{
 
 }
 
+.confirm-box{
+    margin:10px 0;
+    padding:12px;
+    border:1px solid rgba(0,245,212,.35);
+    border-radius:10px;
+}
+.confirm-box p{
+    margin:0 0 10px;
+}
+.confirm-actions{
+    display:flex;
+    gap:10px;
+}
+.confirm-actions button{
+    flex:1;
+}
+
+.policy-link{
+    color:#00f5d4 !important;
+    text-decoration:underline !important;
+}
+.policy-link:hover{
+    color:#5ffbe9 !important;
+}
 
 </style>
 </head>
@@ -4201,10 +4225,19 @@ body{
         <button class="chat-link" id="request">
             Оставить заявку без чата
         </button>
+		
+		<div id="confirmBox" class="confirm-box" hidden>
+    <p>Вы указали данные для обратной связи?</p>
+    <div class="confirm-actions">
+        <button type="button" id="confirmYes" class="primary">Да</button>
+        <button type="button" id="confirmNo" class="chat-link">Нет</button>
+    </div>
+</div>
 
-        <small>
+
+      <small>
     Отправляя сообщение, вы соглашаетесь с
-    <a href="./politika.html">Политикой</a>
+    <a class="policy-link" href="./politika.html" target="_blank" rel="noopener">Политикой</a>
     обработки персональных данных.
 </small>
 
@@ -10787,6 +10820,9 @@ function syncChat(){
 
     $("start").disabled=sending||!official;
     $("request").disabled=sending||!official;
+	
+	$("confirmYes").disabled=sending||!official;
+$("confirmNo").disabled=sending;
 
     $("send").disabled=
         sending||blocked||!official;
@@ -11222,7 +11258,29 @@ async function submitFirst(chatMode){
 
 $("start").onclick=()=>submitFirst(true);
 
-$("request").onclick=()=>submitFirst(false);
+function askConfirm(){
+    if(sending||!official)return;
+    const message=($("question")?.value||"").trim();
+    if(!message){
+        setChatStatus("Напишите сообщение, чтобы отправить заявку.");
+        return;
+    }
+    setChatStatus("");
+    $("confirmBox").hidden=false;
+}
+function hideConfirm(){
+    $("confirmBox").hidden=true;
+}
+$("request").onclick=askConfirm;
+$("confirmYes").onclick=()=>{
+    hideConfirm();
+    submitFirst(false);
+};
+$("confirmNo").onclick=()=>{
+    hideConfirm();
+    setChatStatus("");
+    $("question").focus();
+};
 
 async function sendReply(){
 
