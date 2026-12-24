@@ -4185,15 +4185,7 @@ body{
             maxlength="80"
             autocomplete="name"
             aria-label="Ваше имя"
-            placeholder="Ваше имя">
-
-        <input
-            id="phone"
-            maxlength="30"
-            type="tel"
-            autocomplete="tel"
-            aria-label="Ваш телефон"
-            placeholder="Ваш телефон">
+            placeholder="Как к Вам обращаться? Можно просто имя">
 
         <textarea
             id="question"
@@ -4211,9 +4203,10 @@ body{
         </button>
 
         <small>
-            При отправке ваши контакты и сообщение
-            передаются менеджеру.
-        </small>
+    Отправляя сообщение, вы соглашаетесь с
+    <a href="./politika.html">Политикой</a>
+    обработки персональных данных.
+</small>
 
     </div>
 
@@ -11119,34 +11112,13 @@ async function refreshMessages(){
     }
 }
 
-function validateFirst(name,phone,message){
-
-    const digits=phone.replace(/\D/g,"");
-
-    if(
-        !name||
-        name.length>80||
-        /[\r\n]/.test(name)
-    ){
-
+function validateFirst(name,message){
+    if(name.length>80||/[\r\n]/.test(name)){
         throw new Error(
-            "Введите ваше имя."
+            "Имя слишком длинное."
         );
     }
-
-    if(
-        !/^[+\d ().-]+$/.test(phone)||
-        digits.length<10||
-        digits.length>15
-    ){
-
-        throw new Error(
-            "Проверьте номер телефона."
-        );
-    }
-
     if(!message||message.length>1500){
-
         throw new Error(
             "Введите сообщение до 1500 символов."
         );
@@ -11154,34 +11126,20 @@ function validateFirst(name,phone,message){
 }
 
 async function submitFirst(chatMode){
-
     if(sending||!official)return;
-
-    const name=$("name").value.trim();
-
-    const phone=$("phone").value.trim();
-
-    const message=$("question").value.trim();
-
+    const name=($("name")?.value||"").trim();
+    const message=($("question")?.value||"").trim();
     try{
-
-        validateFirst(name,phone,message);
-
+        validateFirst(name,message);
         sending=true;
-
         syncChat();
-
         setChatStatus("Отправляем сообщение…");
-
         const r=await api(
-
             chatMode
                 ?"/api/chat/start"
                 :"/api/support",
-
-            {name,phone,message}
+            {name,message}
         );
-
         if(chatMode){
 
             if(!/^[a-f0-9]{64}$/.test(r.session)){
@@ -11238,7 +11196,7 @@ async function submitFirst(chatMode){
 
             setChatStatus(
                 "✓ Заявка отправлена. "+
-                "Менеджер свяжется с вами по телефону."
+                "Менеджер свяжется с Вами."
             );
         }
 
