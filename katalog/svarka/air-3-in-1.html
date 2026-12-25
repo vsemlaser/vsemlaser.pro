@@ -15,10 +15,10 @@
 {"@type":"ListItem","position":1,"name":"Главная","item":"https://vsemlaser.pro/"},
 {"@type":"ListItem","position":2,"name":"Каталог","item":"https://vsemlaser.pro/#catalog"},
 {"@type":"ListItem","position":3,"name":"Лазерная сварка","item":"https://vsemlaser.pro/#catalog"},
-{"@type":"ListItem","position":4,"name":"Лазерная сварка с воздушным охлаждением 3 в 1"}]}
+{"@type":"ListItem","position":4,"name":"Сварочный аппарат Dynalasers M-70"}]}
 </script>
 <style>
-:root{--bg:#05090e;--panel:#0c1822;--accent:#00f5d4;--text:#f3f9fc;--muted:#9aafbd;--border:rgba(255,255,255,.1)}
+:root{--bg:#05090e;--panel:#0c1822;--accent:#00f5d4;--red:#e53935;--text:#f3f9fc;--muted:#9aafbd;--border:rgba(255,255,255,.1)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif;line-height:1.5}
 a{color:inherit;text-decoration:none}
@@ -30,8 +30,9 @@ a{color:inherit;text-decoration:none}
 .wrap{max-width:1200px;margin:0 auto;padding:30px 24px 60px}
 .crumbs{font-size:14px;color:var(--muted);margin-bottom:24px}
 .crumbs a{color:var(--accent)}
-.layout{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
-.photo{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:20px}
+.layout{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:start}
+.photo{position:relative;background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:20px}
+.badge{position:absolute;top:30px;left:30px;z-index:2;background:var(--red);color:#fff;font-weight:700;font-size:13px;padding:4px 10px;border-radius:6px}
 .viewer{position:relative;aspect-ratio:4/3;background:#fff;border-radius:12px;overflow:hidden;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:pan-y}
 .viewer:active{cursor:grabbing}
 .viewer img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none}
@@ -43,19 +44,44 @@ a{color:inherit;text-decoration:none}
 .thumbs button{padding:0;border:2px solid transparent;border-radius:8px;background:#fff;overflow:hidden;cursor:pointer;aspect-ratio:4/3}
 .thumbs button.active{border-color:var(--accent)}
 .thumbs img{width:100%;height:100%;object-fit:contain;display:block}
-.eyebrow{color:var(--accent);font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 10px}
-h1{font-size:36px;line-height:1.15;margin:0 0 16px}
-.lead{color:var(--muted);font-size:18px}
-.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
-.primary,.secondary{padding:14px 22px;border-radius:10px;font-weight:700}
-.primary{background:var(--accent);color:#03110f}
-.secondary{border:1px solid var(--accent);color:var(--accent)}
-section{margin-top:40px}
-h2{font-size:24px}
-li{margin:6px 0}
+.tag{color:var(--accent);font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 10px}
+h1{font-size:34px;line-height:1.15;margin:0 0 6px}
+.specs{list-style:none;padding:0;margin:22px 0 0}
+.specs li{display:flex;align-items:baseline;gap:8px;margin:12px 0;font-size:16px}
+.specs .k{color:var(--muted);white-space:nowrap}
+.specs .dots{flex:1;border-bottom:1px dotted var(--muted);transform:translateY(-4px)}
+.specs .v{white-space:nowrap;font-weight:700}
+.price-box{margin-top:30px}
+.price-tab{display:inline-block;margin:0;font-size:14px;color:var(--text);border-bottom:2px solid var(--accent);padding-bottom:4px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#2ecc71;margin-right:6px}
+.price-old{margin:14px 0 0;font-size:18px;color:var(--muted)}
+.price-old s{text-decoration:line-through}
+.price{font-size:30px;font-weight:700;margin:4px 0 0;color:var(--red)}
+.buy{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.buy a{padding:14px 22px;border-radius:10px;font-weight:700;font-size:16px}
+.buy .order{background:var(--accent);color:#03110f}
+.buy .leasing{border:1px solid var(--accent);color:var(--accent)}
+.test{margin-top:26px;background:#0a2a26;border:1px solid var(--accent);border-radius:12px;padding:20px 22px}
+.test h3{margin:0 0 14px;font-size:20px}
+.demo-btn{display:inline-block;background:var(--red);color:#fff;padding:14px 24px;border-radius:10px;font-weight:700;font-size:16px;border:0;cursor:pointer}
+.demo-btn:hover{opacity:.9}
+section{margin-top:48px}
+.about h2{font-size:26px;margin:0 0 14px}
+.about h3{font-size:19px;margin:24px 0 8px;color:var(--accent)}
+.about p{color:#cfdbe3;margin:0 0 10px}
+.specs-table{width:100%;border-collapse:collapse;margin-top:14px;background:var(--panel);border-radius:12px;overflow:hidden}
+.specs-table th,.specs-table td{padding:12px 16px;border-bottom:1px solid var(--border);text-align:left;font-size:15px;vertical-align:top}
+.specs-table th{width:45%;color:var(--muted);font-weight:400}
+.specs-table td{font-weight:700}
+.specs-table tr:last-child th,.specs-table tr:last-child td{border-bottom:0}
+.table-note{font-size:13px;color:var(--muted);margin-top:10px}
+.gallery2{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:20px}
+.gallery2 figure{margin:0;background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:16px}
+.gallery2 img{width:100%;height:auto;display:block;border-radius:8px;background:#fff}
+.gallery2 figcaption{color:var(--muted);font-size:14px;margin-top:10px}
 .notice{margin-top:40px;background:#0a2a26;border-left:4px solid var(--accent);padding:18px 22px;border-radius:10px;color:#dffcf7}
 footer{border-top:1px solid var(--border);padding:24px 40px;color:var(--muted);font-size:14px;text-align:center}
-@media(max-width:800px){.layout{grid-template-columns:1fr}h1{font-size:28px}.top{padding:14px 20px}}
+@media(max-width:800px){.layout{grid-template-columns:1fr}h1{font-size:28px}.top{padding:14px 20px}.specs-table th{width:40%}.gallery2{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -75,12 +101,13 @@ footer{border-top:1px solid var(--border);padding:24px 40px;color:var(--muted);f
 </header>
 <main class="wrap">
   <nav class="crumbs" aria-label="Хлебные крошки">
-    <a href="/">Главная</a> → <a href="/#catalog">Каталог</a> → <a href="/#catalog">Лазерная сварка</a> → <span>Лазерная сварка с воздушным охлаждением 3 в 1</span>
+    <a href="/">Главная</a> → <a href="/#catalog">Каталог</a> → <a href="/#catalog">Лазерная сварка</a> → <span>Сварочный аппарат Dynalasers M-70</span>
   </nav>
   <div class="layout">
     <div class="photo">
+      <span class="badge">NEW</span>
       <div class="viewer" id="viewer">
-        <img id="mainImg" src="/images/equipment/svarka/air-3-in-1/angle-1.jpg" alt="Лазерная сварка с воздушным охлаждением 3 в 1">
+        <img id="mainImg" src="/images/equipment/svarka/air-3-in-1/angle-1.jpg" alt="Сварочный аппарат Dynalasers M-70">
         <div class="hint">Потяните влево или вправо, чтобы повернуть</div>
       </div>
       <div class="ctrl">
@@ -91,24 +118,80 @@ footer{border-top:1px solid var(--border);padding:24px 40px;color:var(--muted);f
       <div class="thumbs" id="thumbs"></div>
     </div>
     <div>
-      <p class="eyebrow">Лазерная сварка с воздушным &amp; водяным охлаждением</p>
-      <h1>Лазерная сварка с воздушным охлаждением 3 в 1</h1>
-      <p class="lead">Исполнение с воздушным охлаждением для ручной обработки металлических деталей.</p>
-      <div class="btns">
-        <a class="primary" href="/#contacts">Запросить цену</a>
-        <a class="secondary" href="/configurator.html?machine=welding">Подобрать в конфигураторе</a>
+      <p class="tag">Новое оборудование</p>
+      <h1>Сварочный аппарат Dynalasers M-70</h1>
+      <ul class="specs">
+        <li><span class="k">Мощность излучателя</span><span class="dots"></span><span class="v">1800 Вт</span></li>
+        <li><span class="k">Лазерный излучатель</span><span class="dots"></span><span class="v">Dynalasers</span></li>
+        <li><span class="k">Вес</span><span class="dots"></span><span class="v">42 кг</span></li>
+        <li><span class="k">Габариты (ДхШхВ)</span><span class="dots"></span><span class="v">675×580×310 мм</span></li>
+        <li><span class="k">Охлаждение</span><span class="dots"></span><span class="v">Воздушное/Фреонное</span></li>
+      </ul>
+      <div class="price-box">
+        <p class="price-tab"><span class="dot"></span>из наличия</p>
+        <p class="price-old"><s>970 000 ₽</s></p>
+        <p class="price">830 000 ₽</p>
+        <div class="buy">
+          <a class="order" href="/#contacts">Оформить</a>
+          <a class="leasing" href="/#contacts">В лизинг</a>
+        </div>
+      </div>
+      <div class="test">
+        <h3>Тест-драйв станка</h3>
+        <a class="demo-btn" href="/#contacts">Записаться на демо</a>
       </div>
     </div>
   </div>
-  <section>
-    <h2>Варианты мощности</h2>
-    <ul>
-      <li>1200 Вт</li>
-      <li>1500 Вт</li>
-      <li>1800 Вт</li>
-    </ul>
-    <p>Возможность обсуждения роботизации.</p>
+
+  <section class="about">
+    <h2>О станке</h2>
+    <p>Лазерная сварочная система Dynalasers серии M — это высокопроизводительная ручная система лазерной сварки, разработанная для современных мастерских. Сочетая легкую конструкцию, интеллектуальное управление и многофункциональность, она помогает пользователям добиваться эффективных, чистых и стабильных результатов сварки в широком диапазоне металлообрабатывающих работ.</p>
+
+    <h3>Серия M для эффективной и точной обработки металлов</h3>
+    <p>Ручной волоконно-лазерный сварочный аппарат серии M объединяет сварку, резку и очистку в единую компактную систему. Он разработан для повышения производительности, снижения трудозатрат и обеспечения высококачественных сварных швов в реальных промышленных условиях.</p>
+
+    <h3>Сверхлегкий сварочный пистолет</h3>
+    <p>Эргономичный ручной лазерный сварочный аппарат весит менее 0,48 кг, что снижает утомляемость оператора и позволяет работать в течение длительного времени с лучшим контролем и точностью.</p>
+
+    <h3>Интеллектуальная система управления</h3>
+    <p>Благодаря интуитивно понятному пользовательскому интерфейсу, предустановленным режимам и настраиваемым параметрам этот ручной лазерный сварочный аппарат обеспечивает быструю настройку и стабильную работу даже для неопытных операторов.</p>
+
+    <h2 style="margin-top:36px">Характеристики M-70</h2>
+    <table class="specs-table">
+      <tbody>
+        <tr><th>Мощность лазера</th><td>1800 Вт</td></tr>
+        <tr><th>Режим работы</th><td>Непрерывный / точечный / импульсный / турбо</td></tr>
+        <tr><th>Вес сварочного пистолета</th><td>менее 0,48 кг</td></tr>
+        <tr><th>Масса станка</th><td>менее 45 кг</td></tr>
+        <tr><th>Размеры машины</th><td>654 × 574 × 286 мм</td></tr>
+        <tr><th>Входное напряжение</th><td>180–264 В переменного тока, 50/60 Гц</td></tr>
+        <tr><th>Способ охлаждения</th><td>Принудительное воздушное</td></tr>
+        <tr><th>Функции</th><td>Сварка / резка / очистка</td></tr>
+        <tr><th>Макс. глубина сварки, нержавеющая сталь</th><td>7 мм</td></tr>
+        <tr><th>Макс. глубина сварки, углеродистая сталь</th><td>7 мм</td></tr>
+        <tr><th>Макс. глубина сварки, оцинкованная сталь</th><td>7 мм</td></tr>
+        <tr><th>Макс. глубина сварки, алюминий</th><td>5,5 мм</td></tr>
+        <tr><th>Макс. глубина сварки, латунь</th><td>6 мм</td></tr>
+        <tr><th>Макс. глубина сварки, медь</th><td>2,5 мм</td></tr>
+      </tbody>
+    </table>
+    <p class="table-note">Фактические характеристики зависят от марки материала, конфигурации соединения и условий сварки.</p>
   </section>
+
+  <section>
+    <h2>Интерфейс и сварочный пистолет</h2>
+    <div class="gallery2">
+      <figure>
+        <img src="/images/equipment/svarka/air-3-in-1/menu.jpg" alt="Меню управления сварочного аппарата Dynalasers M-70" loading="lazy">
+        <figcaption>Меню управления: режимы Basic и Expert, мощность лазера, ширина и частота колебаний, скорость подачи проволоки.</figcaption>
+      </figure>
+      <figure>
+        <img src="/images/equipment/svarka/air-3-in-1/gun.jpg" alt="Сварочный пистолет Dynalasers серии M" loading="lazy">
+        <figcaption>Сварочный пистолет весом менее 0,48 кг, с кнопкой запуска и подачей проволоки.</figcaption>
+      </figure>
+    </div>
+  </section>
+
   <div class="notice">Гарантия 2 года. Пусконаладка с выездом и обучением на месте. Доставка по всей России. Тест вашей детали в Москве и Химках.</div>
   <p style="margin-top:30px"><a href="/#catalog" style="color:var(--accent)">← Все исполнения лазерной сварки</a></p>
 </main>
@@ -144,7 +227,7 @@ footer{border-top:1px solid var(--border);padding:24px 40px;color:var(--muted);f
     mode = "frame";
     idx = (i + FRAME_COUNT) % FRAME_COUNT;
     img.src = frames[idx];
-    img.alt = "Лазерная сварка с воздушным охлаждением 3 в 1, ракурс " + (idx + 1);
+    img.alt = "Сварочный аппарат Dynalasers M-70, ракурс " + (idx + 1);
     counter.textContent = (idx + 1) + " / " + FRAME_COUNT;
     if (firstBtn) setActive(firstBtn);
   }
