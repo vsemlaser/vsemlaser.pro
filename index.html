@@ -6384,8 +6384,7 @@ function renderCategory(product){
 
       machine(
         product,
-        "./images/equipment/"+
-        product.type+"/"+variant.id
+        variantPhotos[product.type+"/"+variant.id]||""
       )
 
     );
@@ -6681,8 +6680,7 @@ function renderModel(product,variant){
 
 async function loadModelMedia(product,variant,box){
 
-  const base="./images/equipment/"+
-             product.type+"/"+variant.id+"/";
+  const base="./images/equipment/"+product.type+"/"+variant.id+"/";
 
   const groups=[
     {
