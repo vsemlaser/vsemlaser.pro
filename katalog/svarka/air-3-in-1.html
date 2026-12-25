@@ -32,7 +32,17 @@ a{color:inherit;text-decoration:none}
 .crumbs a{color:var(--accent)}
 .layout{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
 .photo{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:20px}
-.photo img{width:100%;height:auto;display:block}
+.viewer{position:relative;aspect-ratio:4/3;background:#fff;border-radius:12px;overflow:hidden;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:pan-y}
+.viewer:active{cursor:grabbing}
+.viewer img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none}
+.hint{position:absolute;left:0;right:0;bottom:8px;text-align:center;font-size:13px;color:#555;pointer-events:none}
+.ctrl{display:flex;justify-content:center;align-items:center;gap:16px;margin-top:12px;color:var(--muted);font-size:14px}
+.ctrl button{background:transparent;border:1px solid var(--border);color:var(--text);width:38px;height:38px;border-radius:50%;font-size:20px;cursor:pointer}
+.ctrl button:hover{border-color:var(--accent);color:var(--accent)}
+.thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.thumbs button{padding:0;border:2px solid transparent;border-radius:8px;background:#fff;overflow:hidden;cursor:pointer;aspect-ratio:4/3}
+.thumbs button.active{border-color:var(--accent)}
+.thumbs img{width:100%;height:100%;object-fit:contain;display:block}
 .eyebrow{color:var(--accent);font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 10px}
 h1{font-size:36px;line-height:1.15;margin:0 0 16px}
 .lead{color:var(--muted);font-size:18px}
@@ -63,15 +73,22 @@ footer{border-top:1px solid var(--border);padding:24px 40px;color:var(--muted);f
   </nav>
   <a class="phone" href="tel:+79260008018">+7 (926) 000-80-18</a>
 </header>
-
 <main class="wrap">
   <nav class="crumbs" aria-label="Хлебные крошки">
     <a href="/">Главная</a> → <a href="/#catalog">Каталог</a> → <a href="/#catalog">Лазерная сварка</a> → <span>Лазерная сварка с воздушным охлаждением 3 в 1</span>
   </nav>
-
   <div class="layout">
     <div class="photo">
-      <img src="/images/equipment/svarka/3v1_M-70.jpg" alt="Лазерная сварка с воздушным охлаждением 3 в 1">
+      <div class="viewer" id="viewer">
+        <img id="mainImg" src="/images/equipment/svarka/air-3-in-1/angle-1.jpg" alt="Лазерная сварка с воздушным охлаждением 3 в 1">
+        <div class="hint">Потяните влево или вправо, чтобы повернуть</div>
+      </div>
+      <div class="ctrl">
+        <button type="button" id="prev" aria-label="Предыдущий ракурс">‹</button>
+        <span id="counter">1 / 8</span>
+        <button type="button" id="next" aria-label="Следующий ракурс">›</button>
+      </div>
+      <div class="thumbs" id="thumbs"></div>
     </div>
     <div>
       <p class="eyebrow">Лазерная сварка с воздушным &amp; водяным охлаждением</p>
@@ -83,7 +100,6 @@ footer{border-top:1px solid var(--border);padding:24px 40px;color:var(--muted);f
       </div>
     </div>
   </div>
-
   <section>
     <h2>Варианты мощности</h2>
     <ul>
@@ -93,14 +109,96 @@ footer{border-top:1px solid var(--border);padding:24px 40px;color:var(--muted);f
     </ul>
     <p>Возможность обсуждения роботизации.</p>
   </section>
-
   <div class="notice">Гарантия 2 года. Пусконаладка с выездом и обучением на месте. Доставка по всей России. Тест вашей детали в Москве и Химках.</div>
-
   <p style="margin-top:30px"><a href="/#catalog" style="color:var(--accent)">← Все исполнения лазерной сварки</a></p>
 </main>
-
 <footer>
   © 2026 ВСЕМ ЛАЗЕР. Тел. +7 (926) 000-80-18, vsemlaser@gmail.com
 </footer>
+<script>
+(function(){
+  var FRAME_COUNT = 8;
+  var FRAME_PATH = "/images/equipment/svarka/air-3-in-1/angle-";
+  var detailPhotos = [
+    {src:"/images/equipment/svarka/air-3-in-1/photo-1.jpg", title:"Деталь 1"},
+    {src:"/images/equipment/svarka/air-3-in-1/photo-2.jpg", title:"Деталь 2"},
+    {src:"/images/equipment/svarka/air-3-in-1/photo-3.jpg", title:"Деталь 3"}
+  ];
+  var frames = [];
+  for (var n = 1; n <= FRAME_COUNT; n++) frames.push(FRAME_PATH + n + ".jpg");
+  frames.forEach(function(s){ var p = new Image(); p.src = s; });
+
+  var img = document.getElementById("mainImg");
+  var viewer = document.getElementById("viewer");
+  var counter = document.getElementById("counter");
+  var thumbs = document.getElementById("thumbs");
+  var idx = 0, mode = "frame", drag = null, firstBtn = null;
+
+  function setActive(btn){
+    thumbs.querySelectorAll("button").forEach(function(b){
+      b.classList.toggle("active", b === btn);
+    });
+  }
+
+  function showFrame(i){
+    mode = "frame";
+    idx = (i + FRAME_COUNT) % FRAME_COUNT;
+    img.src = frames[idx];
+    img.alt = "Лазерная сварка с воздушным охлаждением 3 в 1, ракурс " + (idx + 1);
+    counter.textContent = (idx + 1) + " / " + FRAME_COUNT;
+    if (firstBtn) setActive(firstBtn);
+  }
+
+  function showDetail(d){
+    mode = "detail";
+    img.src = d.src;
+    img.alt = d.title;
+    counter.textContent = d.title;
+  }
+
+  function addThumb(src, label, onClick){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.setAttribute("aria-label", label);
+    var im = document.createElement("img");
+    im.src = src;
+    im.alt = label;
+    b.appendChild(im);
+    b.addEventListener("click", function(){ onClick(); setActive(b); });
+    thumbs.appendChild(b);
+    return b;
+  }
+
+  firstBtn = addThumb(frames[0], "Вращение", function(){ showFrame(0); });
+  detailPhotos.forEach(function(d){
+    addThumb(d.src, d.title, function(){ showDetail(d); });
+  });
+
+  document.getElementById("prev").addEventListener("click", function(){
+    showFrame((mode === "detail" ? 0 : idx) - 1);
+  });
+  document.getElementById("next").addEventListener("click", function(){
+    showFrame((mode === "detail" ? 0 : idx) + 1);
+  });
+
+  viewer.addEventListener("pointerdown", function(e){
+    if (mode !== "frame") return;
+    drag = {x: e.clientX, start: idx};
+    viewer.setPointerCapture(e.pointerId);
+  });
+  viewer.addEventListener("pointermove", function(e){
+    if (!drag) return;
+    var steps = Math.round((e.clientX - drag.x) / 40);
+    var target = drag.start - steps;
+    var wrapped = ((target % FRAME_COUNT) + FRAME_COUNT) % FRAME_COUNT;
+    if (wrapped !== idx) showFrame(target);
+  });
+  function endDrag(){ drag = null; }
+  viewer.addEventListener("pointerup", endDrag);
+  viewer.addEventListener("pointercancel", endDrag);
+
+  showFrame(0);
+})();
+</script>
 </body>
 </html>
