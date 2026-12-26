@@ -16,21 +16,23 @@ nav{min-height:70px;display:flex;align-items:center;justify-content:space-betwee
 h1{font-size:clamp(34px,5vw,62px);line-height:1.04;margin:12px 0 16px;text-transform:uppercase;letter-spacing:-.04em}h1 span{color:var(--accent)}
 .lead{max-width:760px;color:var(--muted);margin:0 0 36px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:8px;row-gap:22px;padding-bottom:70px}
-.card{position:relative;display:flex;flex-direction:column;min-width:0;overflow:hidden;background:linear-gradient(145deg,#122532,#09151e);border:1px solid var(--line);border-radius:20px;transition:.3s}
+.card{position:relative;display:flex;flex-direction:column;min-width:0;overflow:hidden;background:linear-gradient(145deg,#122532,#09151e);border:1px solid var(--line);border-radius:20px;transition:transform .38s ease,border-color .38s ease,box-shadow .38s ease}
 .card:hover{transform:translateY(-5px);border-color:#00f5d488;box-shadow:0 16px 42px #0007,0 0 26px #00f5d414}
 .visual{height:420px;display:grid;place-items:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 70%,#00f5d421,transparent 68%),linear-gradient(135deg,#142b38,#09151e)}
-.visual img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;padding:8px;transition:transform .45s}
-.card:hover .visual img{transform:scale(1.04)}
-.placeholder{width:76%;height:70%;border:1px dashed #00f5d466;border-radius:16px;display:grid;place-items:center;text-align:center;color:#8da8b7;background:linear-gradient(145deg,#19303b,#0b1821)}
-.placeholder b{display:block;color:var(--accent);font-size:clamp(32px,5vw,54px);letter-spacing:.05em}
-.body{padding:22px 25px 25px;display:flex;flex-direction:column;gap:7px;flex:1}
+.visual img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;padding:8px;transition:transform .55s cubic-bezier(.2,.7,.2,1),filter .55s}
+.card:hover .visual img{transform:scale(1.075) translateY(-9px);filter:drop-shadow(0 14px 18px #0008)}
+.new-badge{position:absolute;z-index:2;top:18px;left:18px;padding:7px 13px;border-radius:6px;background:#ed2929;color:#fff;font-size:13px;font-weight:900;letter-spacing:.12em;box-shadow:0 5px 16px #0006;transition:transform .35s ease,box-shadow .35s ease}
+.card:hover .new-badge{transform:translateY(-3px) scale(1.04);box-shadow:0 8px 20px #ed292955}
+.body{padding:22px 25px 25px;display:flex;flex-direction:column;gap:7px;flex:1;position:relative;z-index:1;background:linear-gradient(180deg,#122532 0%,#0b1922 100%);transition:transform .45s cubic-bezier(.2,.7,.2,1),background .45s}
+.card:hover .body{transform:translateY(-7px);background:linear-gradient(180deg,#17313e 0%,#0b1922 100%)}
 h2{font-size:clamp(21px,2.4vw,29px);line-height:1.2;margin:0}.body p{margin:0;color:var(--muted)}
 .tag{align-self:flex-start;border:1px solid #00f5d444;background:#00f5d40c;color:var(--accent);padding:6px 10px;border-radius:7px;font-size:11px;text-transform:uppercase;letter-spacing:.08em}
-.btn{display:inline-flex;align-items:center;justify-content:center;align-self:flex-start;margin-top:auto;padding:13px 18px;border-radius:10px;background:linear-gradient(115deg,#00ffda,#00d7bd);color:#002a24;font-weight:800}
-.btn:hover{filter:brightness(1.08)}
+.btn{display:inline-flex;align-items:center;justify-content:center;align-self:flex-start;margin-top:auto;padding:13px 18px;border-radius:10px;background:linear-gradient(115deg,#00ffda,#00d7bd);color:#002a24;font-weight:800;transition:transform .3s ease,filter .3s ease}
+.card:hover .btn{transform:translateX(4px)}.btn:hover{filter:brightness(1.08)}
 .source-note{margin-top:0!important;color:#ff4545!important;font-weight:800;letter-spacing:.02em}
 footer{border-top:1px solid var(--line);padding:25px 0 40px;color:var(--muted);font-size:13px}
 @media(max-width:700px){.grid{grid-template-columns:1fr}.visual{height:360px}nav{min-height:60px}}
+@media(prefers-reduced-motion:reduce){.card,.visual img,.body,.new-badge,.btn{transition:none!important}.card:hover,.card:hover .visual img,.card:hover .body,.card:hover .new-badge,.card:hover .btn{transform:none!important}}
 </style>
 </head>
 <body>
@@ -41,7 +43,7 @@ footer{border-top:1px solid var(--line);padding:25px 0 40px;color:var(--muted);f
 <p class="lead">Выберите линейку сварочного оборудования. В каталоге собраны аппараты Dynalasers, а также решения с воздушным и водяным охлаждением.</p>
 <section class="grid" aria-label="Каталог сварочного оборудования">
 <a class="card" href="/katalog/svarka/dynalasers.html">
-<div class="visual"><img src="/images/equipment/svarka/air_dunalaser.jpg" alt="Лазерный сварочный аппарат Dynalasers" loading="lazy"></div>
+<div class="visual"><img src="/images/equipment/svarka/air_dunalaser.jpg" alt="Лазерный сварочный аппарат Dynalasers" loading="lazy"><span class="new-badge">NEW</span></div>
 <div class="body"><span class="tag">Пять моделей</span><h2>Сварочные аппараты Dynalasers</h2><p>Модели M30, M50, M70, D50 и D70. Сварка, резка и очистка металла, воздушное охлаждение.</p><p class="source-note">Одномодовый источник</p><span class="btn">Открыть каталог Dynalasers →</span></div>
 </a>
 <a class="card" href="/katalog/svarka/air-3-in-1.html">
