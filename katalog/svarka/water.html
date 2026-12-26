@@ -26,7 +26,7 @@
         const dist=Math.abs((r.top+r.bottom)/2-mid);
         if(dist<bestDist){bestDist=dist;best=card;}
       });
-      if(best&&bestDist<window.innerHeight*0.25){
+      if(best&&bestDist<window.innerHeight*0.08){
         if(best!==activeCard){
           if(activeCard)activeCard.classList.remove("open");
           activeCard=best;
