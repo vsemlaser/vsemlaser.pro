@@ -3248,7 +3248,7 @@ dialog::backdrop{
         <div class="footer-links">
 
           <a href="#catalog/rezka">Станки лазерной резки</a>
-          <a href="#catalog/svarka">Лазерная сварка</a>
+          <a href="/katalog/svarka/dynalasers.html">Сварочные аппараты Dynalasers</a>
           <a href="#catalog/markery">Лазерные маркеры</a>
           <a href="#catalog/ochistka">Лазерная чистка</a>
           <a href="#catalog/truborezy">Лазерные труборезы</a>
@@ -4277,7 +4277,7 @@ const cubeProducts=products.slice(0,6);
   "markery":"/catalog/markery/"
 */
 
-const publishedCategories={};
+const publishedCategories={svarka:"/katalog/svarka/dynalasers.html"};
 
 const publishedModels = {"svarka/air-3-in-1": "/katalog/svarka/air-3-in-1.html"};
 const variantPhotos = {"welding/air-3-in-1": "./images/equipment/svarka/3v1_M-70", "welding/air-5-in-1": "./images/equipment/svarka/5v1_Raycus", "welding/water": "./images/equipment/svarka/vodyanoe"};
@@ -7979,6 +7979,12 @@ window.VLOpenDraft=function(text){
 };
 
 window.VLRequestKP=text=>window.VLOpenDraft(text);
+
+/* Открытие формы с данными товара из ссылки каталога Dynalasers */
+const initialProductDraft=new URLSearchParams(location.search).get("vlDraft");
+if(initialProductDraft){
+  window.VLOpenDraft(initialProductDraft);
+}
 
 /* ==================================================
    СВЯЗЬ С СЕРВЕРОМ
