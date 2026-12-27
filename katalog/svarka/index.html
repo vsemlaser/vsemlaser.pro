@@ -90,6 +90,29 @@ footer{border-top:1px solid var(--line);padding:25px 0 40px;color:var(--muted);f
 @media(max-width:700px){.card{min-height:420px}.card.motion-open .body,.card:hover .body{padding:18px}.card.motion-open .body h2,.card:hover .body h2{font-size:22px}.card.motion-open .body p,.card:hover .body p{font-size:17px}}
 @media(prefers-reduced-motion:reduce){.card,.card *{transition:none!important}}
 
+
+/* Dynalasers: крупная презентация преимуществ */
+.dynalasers-card{min-height:590px}
+.dynalasers-card .dynalasers-body{gap:10px}
+.dynalasers-card .dynalasers-body h2{font-size:clamp(25px,2.7vw,34px);line-height:1.08;max-width:72%}
+.dynalasers-features{display:grid;grid-template-columns:1fr 1fr;gap:9px 16px;margin-top:3px}
+.dyn-feature{display:flex;align-items:center;gap:10px;min-width:0;color:#173e58;font-size:clamp(15px,1.35vw,18px);line-height:1.18}
+.dyn-feature b{font-weight:800}
+.dyn-icon{width:42px;height:42px;min-width:42px;border-radius:12px;background:linear-gradient(145deg,#fff,#d7edfa);border:1px solid #b9d9eb;display:grid;place-items:center;color:#087db6;box-shadow:0 4px 12px #39799a20}
+.dyn-icon svg{width:32px;height:32px;filter:drop-shadow(0 2px 2px #4c87a522)}
+.dynalasers-models{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:3px;color:#234e68}
+.dynalasers-models span{font-size:11px;font-weight:900;letter-spacing:.08em;margin-right:3px}
+.dynalasers-models b{background:#fff;border:1px solid #b8d7e8;border-radius:7px;padding:5px 10px;font-size:14px;color:#145477}
+.dynalasers-card.motion-open .body,.dynalasers-card:hover .body{padding:17px 18px 16px}
+.dynalasers-card.motion-open .body h2,.dynalasers-card:hover .body h2{font-size:clamp(23px,2.3vw,30px);margin:0 29% 0 0}
+.dynalasers-card.motion-open .dynalasers-features,.dynalasers-card:hover .dynalasers-features{gap:7px 12px}
+.dynalasers-card.motion-open .dyn-feature,.dynalasers-card:hover .dyn-feature{font-size:clamp(14px,1.2vw,17px);line-height:1.15}
+.dynalasers-card.motion-open .dyn-icon,.dynalasers-card:hover .dyn-icon{width:38px;height:38px;min-width:38px}
+.dynalasers-card.motion-open .dyn-icon svg,.dynalasers-card:hover .dyn-icon svg{width:29px;height:29px}
+.dynalasers-card.motion-open .dynalasers-models,.dynalasers-card:hover .dynalasers-models{margin-top:0}
+.dynalasers-card.motion-open .btn,.dynalasers-card:hover .btn{min-height:44px;padding:9px 14px}
+@media(max-width:700px){.dynalasers-card{min-height:680px}.dynalasers-features{grid-template-columns:1fr;gap:8px}.dyn-feature{font-size:17px}.dynalasers-card.motion-open .body,.dynalasers-card:hover .body{padding:15px}.dynalasers-card.motion-open .body h2,.dynalasers-card:hover .body h2{font-size:23px}.dynalasers-card.motion-open .dyn-feature,.dynalasers-card:hover .dyn-feature{font-size:16px}.dynalasers-card.motion-open .dyn-icon,.dynalasers-card:hover .dyn-icon{width:36px;height:36px;min-width:36px}}
+
 </style>
 </head>
 <body>
@@ -99,9 +122,25 @@ footer{border-top:1px solid var(--line);padding:25px 0 40px;color:var(--muted);f
 <h1>Каталог <span>лазерной сварки</span></h1>
 <p class="lead">Выберите линейку сварочного оборудования. В каталоге собраны аппараты Dynalasers, а также решения с воздушным и водяным охлаждением.</p>
 <section class="grid" aria-label="Каталог сварочного оборудования">
-<a class="card" href="/katalog/svarka/dynalasers.html">
+<a class="card dynalasers-card" href="/katalog/svarka/dynalasers.html">
 <div class="visual"><img src="/images/equipment/svarka/air_dunalaser.jpg" alt="Лазерный сварочный аппарат Dynalasers" loading="lazy"><span class="new-badge">NEW</span></div>
-<div class="body"><span class="tag">Пять моделей</span><h2>Сварочные аппараты Dynalasers</h2><p>Модели M30, M50, M70, D50 и D70. Сварка, резка и очистка металла, воздушное охлаждение.</p><p class="source-note">Одномодовый источник</p><span class="btn">Открыть каталог Dynalasers →</span></div>
+<div class="body dynalasers-body">
+<span class="tag">Пять моделей · профессиональная серия</span>
+<h2>Сварочные аппараты Dynalasers</h2>
+<div class="dynalasers-features">
+<div class="dyn-feature"><span class="dyn-icon"><svg viewBox="0 0 48 48"><path d="M27 3 10 27h12l-2 18 18-26H26z" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round"/><path d="M31 8 22 22" stroke="#f04b42" stroke-width="3" stroke-linecap="round"/></svg></span><span><b>Одномодовый источник = 3000W многомоду</b></span></div>
+<div class="dyn-feature"><span class="dyn-icon"><svg viewBox="0 0 48 48"><path d="M7 36h34M11 31l7-14 7 9 6-16 7 21" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 9h8M12 5v8" stroke="#f04b42" stroke-width="2.8" stroke-linecap="round"/></svg></span><span><b>Сварка стали толщиной до 7 мм</b></span></div>
+<div class="dyn-feature"><span class="dyn-icon"><svg viewBox="0 0 48 48"><path d="M24 5v8m0 22v8M5 24h8m22 0h8M10.5 10.5l5.7 5.7m15.6 15.6 5.7 5.7m0-27-5.7 5.7m-15.6 15.6-5.7 5.7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M24 15v18M15 24h18" stroke="#f04b42" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="24" r="8" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></span><span><b>Работа от −15 до +40 °C</b></span></div>
+<div class="dyn-feature"><span class="dyn-icon"><svg viewBox="0 0 48 48"><circle cx="24" cy="25" r="17" fill="none" stroke="currentColor" stroke-width="2.8"/><path d="M24 14v12l8 5M18 4h12" fill="none" stroke="#f04b42" stroke-width="2.8" stroke-linecap="round"/></svg></span><span><b>Непрерывная работа 24/7</b></span></div>
+<div class="dyn-feature"><span class="dyn-icon"><svg viewBox="0 0 48 48"><path d="M8 18c5-7 10 7 16 0s11 7 16 0M8 27c5-7 10 7 16 0s11 7 16 0M8 36c5-7 10 7 16 0s11 7 16 0" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/><path d="M24 4v7" stroke="#f04b42" stroke-width="3" stroke-linecap="round"/></svg></span><span><b>Воздушное / фреонное охлаждение — без отдельного чиллера</b></span></div>
+<div class="dyn-feature"><span class="dyn-icon"><svg viewBox="0 0 48 48"><path d="M24 4 39 10v12c0 10-6 17-15 22C15 39 9 32 9 22V10z" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round"/><path d="m17 24 5 5 10-12" fill="none" stroke="#f04b42" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Защита от отражённого излучения для сварки меди и бронзы</b></span></div>
+<div class="dyn-feature"><span class="dyn-icon"><svg viewBox="0 0 48 48"><path d="M8 13h32v23H8zM15 8h18M18 19l-5 5 5 5m12-10 5 5-5 5m-8 3 4-16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="m22 11 4-5" stroke="#f04b42" stroke-width="2.8" stroke-linecap="round"/></svg></span><span><b>Три функции: сварка, резка и очистка металла</b></span></div>
+<div class="dyn-feature"><span class="dyn-icon"><svg viewBox="0 0 48 48"><rect x="5" y="9" width="38" height="25" rx="4" fill="none" stroke="currentColor" stroke-width="2.8"/><path d="M15 40h18M24 34v6M12 17h8m-8 6h15" stroke="#f04b42" stroke-width="2.8" stroke-linecap="round"/></svg></span><span><b>Сварочный пистолет с ЖК-дисплеем</b></span></div>
+<div class="dyn-feature"><span class="dyn-icon"><svg viewBox="0 0 48 48"><path d="M24 5 28 9l6-1 2 6 6 3-2 6 2 6-6 3-2 6-6-1-4 4-4-4-6 1-2-6-6-3 2-6-2-6 6-3 2-6 6 1z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><circle cx="24" cy="24" r="7" fill="none" stroke="#f04b42" stroke-width="2.8"/><path d="m21 24 2 2 4-5" fill="none" stroke="#f04b42" stroke-width="2.4" stroke-linecap="round"/></svg></span><span><b>Умный интерфейс с автоматическими режимами управления сваркой</b></span></div>
+</div>
+<div class="dynalasers-models"><span>МОДЕЛЬНЫЙ РЯД</span><b>M30</b><b>M50</b><b>M70</b><b>D50</b><b>D70</b></div>
+<span class="btn">Открыть каталог Dynalasers →</span>
+</div>
 </a>
 <a class="card" href="/katalog/svarka/air-3-in-1.html">
 <div class="visual"><img src="/images/equipment/svarka/air_3v1.jpg" alt="Аппарат лазерной сварки с воздушным охлаждением" loading="lazy"></div>
