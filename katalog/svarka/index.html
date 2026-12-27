@@ -20,7 +20,7 @@ h1{font-size:clamp(34px,5vw,62px);line-height:1.04;margin:12px 0 16px;text-trans
 .card.is-hovered{transform:translateY(-5px);border-color:#00f5d488;box-shadow:0 16px 42px #0007,0 0 26px #00f5d414}
 .visual{height:auto;aspect-ratio:16/10;margin:16px 16px 0;border-radius:12px;display:grid;place-items:center;position:relative;overflow:hidden;background:#EEF5FA;border:1px solid #DCE8F0;cursor:pointer}
 .visual img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;padding:8px;transition:transform .65s cubic-bezier(.2,.7,.2,1),filter .65s}
-.card.is-hovered .visual img{transform:scale(1.09) translateY(-10px);filter:drop-shadow(0 14px 18px #0008)}
+.visual:hover img,.card.is-hovered .visual img{transform:scale(1.09) translateY(-10px);filter:drop-shadow(0 14px 18px #0008)}
 .new-badge{position:absolute;z-index:2;top:18px;left:18px;padding:7px 13px;border-radius:6px;background:#ed2929;color:#fff;font-size:13px;font-weight:900;letter-spacing:.12em;box-shadow:0 5px 16px #0006;transition:transform .45s ease,box-shadow .45s ease}
 .card.is-hovered .new-badge{transform:translateY(-3px) scale(1.04);box-shadow:0 8px 20px #ed292955}
 .body{padding:22px 25px 25px;display:flex;flex-direction:column;gap:7px;flex:1;position:relative;z-index:1;background:linear-gradient(180deg,#122532 0%,#0b1922 100%);transition:transform .55s cubic-bezier(.2,.7,.2,1),background .45s}
@@ -70,7 +70,7 @@ footer{border-top:1px solid var(--line);padding:25px 0 40px;color:var(--muted);f
 <script>
 (function(){
   const cards=[...document.querySelectorAll(".card")];
-  const touchMode=window.matchMedia("(hover: none) and (pointer: coarse)").matches;
+  const touchMode=window.matchMedia("(hover: none), (pointer: coarse), (max-width: 700px)").matches;
   if(touchMode){
     let activeCard=null;
     let ticking=false;
@@ -79,11 +79,13 @@ footer{border-top:1px solid var(--line);padding:25px 0 40px;color:var(--muted);f
       const mid=window.innerHeight/2;
       let best=null,bestDist=Infinity;
       cards.forEach(card=>{
-        const r=card.getBoundingClientRect();
+        const visual=card.querySelector(".visual");
+        if(!visual)return;
+        const r=visual.getBoundingClientRect();
         const dist=Math.abs((r.top+r.bottom)/2-mid);
         if(dist<bestDist){bestDist=dist;best=card;}
       });
-      if(best&&bestDist<window.innerHeight*0.08){
+      if(best&&bestDist<window.innerHeight*0.35){
         if(best!==activeCard){
           if(activeCard)activeCard.classList.remove("open");
           activeCard=best;
@@ -102,14 +104,19 @@ footer{border-top:1px solid var(--line);padding:25px 0 40px;color:var(--muted);f
     }
     window.addEventListener("scroll",scheduleUpdate,{passive:true});
     window.addEventListener("resize",scheduleUpdate);
-    update();
+    window.addEventListener("orientationchange",scheduleUpdate);
+    window.addEventListener("pageshow",scheduleUpdate);
+    window.addEventListener("load",scheduleUpdate);
+    scheduleUpdate();
   }
   if(window.matchMedia("(hover: hover) and (pointer: fine)").matches){
     cards.forEach(card=>{
       const visual=card.querySelector(".visual");
       if(!visual)return;
-      visual.addEventListener("pointerenter",()=>card.classList.add("is-hovered"));
-      visual.addEventListener("pointerleave",()=>card.classList.remove("is-hovered"));
+      visual.addEventListener("mouseenter",()=>card.classList.add("is-hovered"));
+      visual.addEventListener("mouseleave",()=>card.classList.remove("is-hovered"));
+      visual.addEventListener("pointerdown",()=>card.classList.add("is-hovered"));
+      visual.addEventListener("pointerup",()=>card.classList.remove("is-hovered"));
       visual.addEventListener("pointercancel",()=>card.classList.remove("is-hovered"));
     });
   }
