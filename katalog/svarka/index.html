@@ -42,6 +42,31 @@ footer{border-top:1px solid var(--line);padding:25px 0 40px;color:var(--muted);f
 }
 @media(max-width:700px){.grid{grid-template-columns:1fr}.visual{aspect-ratio:16/10;margin:12px 12px 0}nav{min-height:60px}}
 @media(prefers-reduced-motion:reduce){.card,.visual img,.body,.new-badge,.btn{transition:none!important}.card:hover,.card:hover .visual img,.card:hover .body,.card:hover .new-badge,.card:hover .btn,.card.open,.card.open .visual img,.card.open .body,.card.open .new-badge,.card.open .btn{transform:none!important}}
+
+/* Unified photo-to-description motion */
+.card,.hero .photo{transition:transform .7s cubic-bezier(.2,.7,.2,1),box-shadow .7s,border-color .7s}
+.card .visual img{transform-origin:center;transition:transform .85s cubic-bezier(.2,.7,.2,1),filter .85s}
+.card .overlay{transition:opacity .65s ease,transform .75s cubic-bezier(.2,.7,.2,1)}
+.card .body{position:relative;z-index:1;transition:transform .75s cubic-bezier(.2,.7,.2,1),background .75s,box-shadow .75s}
+.card.motion-open{transform:translateY(-5px);border-color:#00f5d488;box-shadow:0 18px 48px #0008,0 0 25px #00f5d414}
+.card.motion-open .visual img{transform:translate(78%,-54%) scale(.38);filter:drop-shadow(0 10px 16px #0009)}
+.card.motion-open .overlay{opacity:1;transform:translateY(0)}
+.card.motion-open .body{transform:translateY(-30px);background:linear-gradient(180deg,#17313e 0%,#0b1922 100%);box-shadow:0 -16px 28px #06131e55}
+.card.motion-open .new-badge{transform:translateY(-3px) scale(1.04)}
+@media(hover:hover) and (pointer:fine){
+.card:hover{transform:translateY(-5px);border-color:#00f5d488;box-shadow:0 18px 48px #0008,0 0 25px #00f5d414}
+.card:hover .visual img{transform:translate(78%,-54%) scale(.38);filter:drop-shadow(0 10px 16px #0009)}
+.card:hover .overlay{opacity:1;transform:translateY(0)}
+.card:hover .body{transform:translateY(-30px);background:linear-gradient(180deg,#17313e 0%,#0b1922 100%);box-shadow:0 -16px 28px #06131e55}
+}
+.card:has(.overlay) .overlay{inset:10px;padding:18px;background:linear-gradient(135deg,#07151fee,#0a2029f5);border:1px solid #00f5d433;border-radius:12px;justify-content:center;z-index:2}
+.hero .photo{transform-origin:top right}
+.hero.motion-open .photo{transform:translate(18px,-8px) scale(.88);box-shadow:0 18px 45px #0008}
+.hero.motion-open>div:nth-child(2){transform:translateX(-12px)}
+.hero>div:nth-child(2){transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+@media(max-width:720px){.hero.motion-open .photo{transform:scale(.94)}.hero.motion-open>div:nth-child(2){transform:translateY(-8px)}}
+@media(prefers-reduced-motion:reduce){.card,.card *,.hero .photo,.hero>div:nth-child(2){transition:none!important}}
+
 </style>
 </head>
 <body>
@@ -72,53 +97,46 @@ footer{border-top:1px solid var(--line);padding:25px 0 40px;color:var(--muted);f
 <footer><div class="wrap"><a href="/">ВСЕМ ЛАЗЕР</a> · Каталог сварочного оборудования</div></footer>
 <script>
 (function(){
-  const cards=[...document.querySelectorAll(".card")];
-  const touchMode=window.matchMedia("(hover: none) and (pointer: coarse)").matches;
-  if(touchMode){
-    let activeCard=null;
-    let ticking=false;
-    function update(){
-      ticking=false;
-      const mid=window.innerHeight/2;
-      let best=null,bestDist=Infinity;
-      cards.forEach(card=>{
-        const r=card.getBoundingClientRect();
-        const dist=Math.abs((r.top+r.bottom)/2-mid);
-        if(dist<bestDist){bestDist=dist;best=card;}
-      });
-      if(best&&bestDist<window.innerHeight*0.08){
-        if(best!==activeCard){
-          if(activeCard)activeCard.classList.remove("open");
-          activeCard=best;
-          activeCard.classList.add("open");
-        }
-      }else if(activeCard){
-        activeCard.classList.remove("open");
-        activeCard=null;
-      }
-    }
-    function scheduleUpdate(){
-      if(!ticking){
-        ticking=true;
-        requestAnimationFrame(update);
-      }
-    }
-    window.addEventListener("scroll",scheduleUpdate,{passive:true});
-    window.addEventListener("resize",scheduleUpdate);
-    window.addEventListener("orientationchange",scheduleUpdate);
-    window.addEventListener("pageshow",scheduleUpdate);
-    window.addEventListener("load",scheduleUpdate);
-    scheduleUpdate();
-  }
-
-  cards.forEach(card=>{
-    card.addEventListener("keydown",e=>{
-      if((e.key==="Enter"||e.key===" ")&&e.target===card){
-        e.preventDefault();
-        if(!touchMode)card.classList.toggle("open");
-      }
-    });
-  });
+ const touch=window.matchMedia("(hover:none) and (pointer:coarse)").matches;
+ const cards=[...document.querySelectorAll(".card")];
+ const hero=document.querySelector(".hero");
+ if(!touch){
+   cards.forEach(card=>{
+     card.addEventListener("focusin",()=>card.classList.add("motion-open"));
+     card.addEventListener("focusout",e=>{if(!card.contains(e.relatedTarget))card.classList.remove("motion-open")});
+   });
+   if(hero){
+     const photo=hero.querySelector(".photo");
+     if(photo){
+       photo.addEventListener("mouseenter",()=>hero.classList.add("motion-open"));
+       photo.addEventListener("mouseleave",()=>hero.classList.remove("motion-open"));
+     }
+   }
+   return;
+ }
+ let active=null,raf=false;
+ function update(){
+   raf=false;
+   const mid=innerHeight*.5;
+   let best=null,dist=Infinity;
+   cards.forEach(card=>{
+     const r=card.getBoundingClientRect();
+     const d=Math.abs((r.top+r.bottom)*.5-mid);
+     if(d<dist){dist=d;best=card;}
+   });
+   if(best&&dist<innerHeight*.38){
+     if(active!==best){if(active)active.classList.remove("motion-open");active=best;active.classList.add("motion-open")}
+   }else if(active){active.classList.remove("motion-open");active=null}
+   if(hero){
+     const r=hero.getBoundingClientRect();
+     const d=Math.abs((r.top+r.bottom)*.5-mid);
+     hero.classList.toggle("motion-open",d<innerHeight*.4);
+   }
+ }
+ function schedule(){if(!raf){raf=true;requestAnimationFrame(update)}}
+ addEventListener("scroll",schedule,{passive:true});
+ addEventListener("resize",schedule);
+ update();
 })();
 </script>
 </body></html>
