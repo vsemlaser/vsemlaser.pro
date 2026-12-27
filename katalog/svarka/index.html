@@ -98,10 +98,10 @@ footer{border-top:1px solid var(--line);padding:25px 0 40px;color:var(--muted);f
 .dynalasers-summary strong{color:#f04444;font-size:clamp(17px,1.55vw,21px);font-weight:900;line-height:1.15}
 .dynalasers-summary p{color:#234e68;font-size:clamp(15px,1.35vw,18px);font-weight:700;line-height:1.25;margin:0}
 .dynalasers-card .dynalasers-features{display:none}
-.dynalasers-card.motion-open .dynalasers-summary,.dynalasers-card:hover .dynalasers-summary{display:none}
-.dynalasers-card.motion-open .dynalasers-features,.dynalasers-card:hover .dynalasers-features{display:grid}
+.dynalasers-card.motion-open .dynalasers-summary{display:none}
+.dynalasers-card.motion-open .dynalasers-features{display:grid}
 .dynalasers-card .dynalasers-models{display:none}
-.dynalasers-card.motion-open .dynalasers-models,.dynalasers-card:hover .dynalasers-models{display:flex;grid-column:1/-1}
+.dynalasers-card.motion-open .dynalasers-models{display:flex;grid-column:1/-1}
 .dynalasers-card .dynalasers-body h2{font-size:clamp(25px,2.7vw,34px);line-height:1.08;max-width:72%}
 .dynalasers-features{display:grid;grid-template-columns:1fr 1fr;gap:9px 16px;margin-top:3px}
 .dyn-feature{display:flex;align-items:center;gap:10px;min-width:0;color:#173e58;font-size:clamp(15px,1.35vw,18px);line-height:1.18}
@@ -111,15 +111,15 @@ footer{border-top:1px solid var(--line);padding:25px 0 40px;color:var(--muted);f
 .dynalasers-models{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:3px;color:#234e68}
 .dynalasers-models span{font-size:11px;font-weight:900;letter-spacing:.08em;margin-right:3px}
 .dynalasers-models b{background:#fff;border:1px solid #b8d7e8;border-radius:7px;padding:5px 10px;font-size:14px;color:#145477}
-.dynalasers-card.motion-open .body,.dynalasers-card:hover .body{padding:17px 18px 16px}
-.dynalasers-card.motion-open .body h2,.dynalasers-card:hover .body h2{font-size:clamp(23px,2.3vw,30px);margin:0 29% 0 0}
-.dynalasers-card.motion-open .dynalasers-features,.dynalasers-card:hover .dynalasers-features{gap:7px 12px}
-.dynalasers-card.motion-open .dyn-feature,.dynalasers-card:hover .dyn-feature{font-size:clamp(14px,1.2vw,17px);line-height:1.15}
-.dynalasers-card.motion-open .dyn-icon,.dynalasers-card:hover .dyn-icon{width:38px;height:38px;min-width:38px}
-.dynalasers-card.motion-open .dyn-icon svg,.dynalasers-card:hover .dyn-icon svg{width:29px;height:29px}
-.dynalasers-card.motion-open .dynalasers-models,.dynalasers-card:hover .dynalasers-models{margin-top:0}
-.dynalasers-card.motion-open .btn,.dynalasers-card:hover .btn{min-height:44px;padding:9px 14px}
-@media(max-width:700px){.dynalasers-card{min-height:680px}.dynalasers-features{grid-template-columns:1fr;gap:8px}.dyn-feature{font-size:17px}.dynalasers-card.motion-open .body,.dynalasers-card:hover .body{padding:15px}.dynalasers-card.motion-open .body h2,.dynalasers-card:hover .body h2{font-size:23px}.dynalasers-card.motion-open .dyn-feature,.dynalasers-card:hover .dyn-feature{font-size:16px}.dynalasers-card.motion-open .dyn-icon,.dynalasers-card:hover .dyn-icon{width:36px;height:36px;min-width:36px}}
+.dynalasers-card.motion-open .body{padding:17px 18px 16px}
+.dynalasers-card.motion-open .body h2{font-size:clamp(23px,2.3vw,30px);margin:0 29% 0 0}
+.dynalasers-card.motion-open .dynalasers-features{gap:7px 12px}
+.dynalasers-card.motion-open .dyn-feature{font-size:clamp(14px,1.2vw,17px);line-height:1.15}
+.dynalasers-card.motion-open .dyn-icon{width:38px;height:38px;min-width:38px}
+.dynalasers-card.motion-open .dyn-icon svg{width:29px;height:29px}
+.dynalasers-card.motion-open .dynalasers-models{margin-top:0}
+.dynalasers-card.motion-open .btn{min-height:44px;padding:9px 14px}
+@media(max-width:700px){.dynalasers-card{min-height:680px}.dynalasers-features{grid-template-columns:1fr;gap:8px}.dyn-feature{font-size:17px}.dynalasers-card.motion-open .body{padding:15px}.dynalasers-card.motion-open .body h2{font-size:23px}.dynalasers-card.motion-open .dyn-feature{font-size:16px}.dynalasers-card.motion-open .dyn-icon{width:36px;height:36px;min-width:36px}}
 
 </style>
 </head>
@@ -191,9 +191,10 @@ footer{border-top:1px solid var(--line);padding:25px 0 40px;color:var(--muted);f
    }
    return;
  }
- let active=null,raf=false;
+ let active=null,raf=false,hasUserScrolled=false;
  function update(){
    raf=false;
+   if(!hasUserScrolled)return;
    const mid=innerHeight*.5;
    let best=null,dist=Infinity;
    cards.forEach(card=>{
@@ -221,7 +222,7 @@ footer{border-top:1px solid var(--line);padding:25px 0 40px;color:var(--muted);f
    }
  }
  function schedule(){if(!raf){raf=true;requestAnimationFrame(update)}}
- addEventListener("scroll",schedule,{passive:true});
+ addEventListener("scroll",()=>{hasUserScrolled=true;schedule()},{passive:true});
  addEventListener("resize",schedule);
  update();
 })();
