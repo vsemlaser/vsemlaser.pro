@@ -33,17 +33,17 @@ h1{font-size:clamp(34px,5vw,62px);line-height:1.04;margin:12px 0 16px;text-trans
 
 /* Unified photo-to-description motion */
 .card,.hero .photo{transition:transform .7s cubic-bezier(.2,.7,.2,1),box-shadow .7s,border-color .7s}
-.card .visual img{position:relative;z-index:4;transform-origin:center;transition:transform .85s cubic-bezier(.2,.7,.2,1),filter .85s}
+.card .visual img{position:relative;z-index:4;transform-origin:center;transition:width .85s cubic-bezier(.2,.7,.2,1),height .85s cubic-bezier(.2,.7,.2,1),top .85s,right .85s,transform .85s cubic-bezier(.2,.7,.2,1),filter .85s}
 .card .overlay{transition:opacity .65s ease,transform .75s cubic-bezier(.2,.7,.2,1)}
 .card .body{position:relative;z-index:1;transition:transform .75s cubic-bezier(.2,.7,.2,1),background .75s,box-shadow .75s}
 .card.motion-open{transform:translateY(-5px);border-color:#00f5d488;box-shadow:0 18px 48px #0008,0 0 25px #00f5d414}
-.card.motion-open .visual img{transform:translate(55%,-56%) scale(.36);filter:drop-shadow(0 10px 16px #0009)}
+.card.motion-open .visual img{position:absolute;top:12px;right:12px;width:34%;height:34%;transform:translate(0,0) scale(1);filter:drop-shadow(0 10px 16px #0009)}
 .card.motion-open .overlay{opacity:1;transform:translateY(0)}
 .card.motion-open .body{transform:translateY(-30px);background:linear-gradient(180deg,#17313e 0%,#0b1922 100%);box-shadow:0 -16px 28px #06131e55}
 .card.motion-open .new-badge{transform:translateY(-3px) scale(1.04)}
 @media(hover:hover) and (pointer:fine){
 .card:hover{transform:translateY(-5px);border-color:#00f5d488;box-shadow:0 18px 48px #0008,0 0 25px #00f5d414}
-.card:hover .visual img{transform:translate(55%,-56%) scale(.36);filter:drop-shadow(0 10px 16px #0009)}
+.card:hover .visual img{position:absolute;top:12px;right:12px;width:34%;height:34%;transform:translate(0,0) scale(1);filter:drop-shadow(0 10px 16px #0009)}
 .card:hover .overlay{opacity:1;transform:translateY(0)}
 .card:hover .body{transform:translateY(-30px);background:linear-gradient(180deg,#17313e 0%,#0b1922 100%);box-shadow:0 -16px 28px #06131e55}
 }
