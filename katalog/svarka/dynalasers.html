@@ -15,7 +15,7 @@ h1{font-size:clamp(34px,5vw,62px);line-height:1.04;margin:12px 0 16px;text-trans
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;padding-bottom:70px}
 .card{position:relative;display:flex;flex-direction:column;min-width:0;background:linear-gradient(145deg,#122532,#09151e);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:.3s}
 .card:hover{transform:translateY(-5px);border-color:#00f5d477;box-shadow:0 18px 48px #0008}
-.visual{height:285px;position:relative;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 70%,#00f5d41c,transparent 65%)}
+.visual{height:285px;position:relative;display:grid;place-items:center;overflow:hidden;transition:height .8s cubic-bezier(.2,.7,.2,1);background:radial-gradient(ellipse at 50% 70%,#00f5d41c,transparent 65%)}
 .visual img{width:88%;height:88%;object-fit:contain;transition:transform .55s}
 .card:hover .visual img{transform:scale(1.07)}
 .placeholder{width:80%;height:76%;border:1px dashed #00f5d477;border-radius:14px;display:grid;place-items:center;text-align:center;padding:25px;color:#8da7b4;background:linear-gradient(135deg,#10232e,#09141d)}
@@ -37,17 +37,17 @@ h1{font-size:clamp(34px,5vw,62px);line-height:1.04;margin:12px 0 16px;text-trans
 .card .overlay{transition:opacity .65s ease,transform .75s cubic-bezier(.2,.7,.2,1)}
 .card .body{position:relative;z-index:1;transition:transform .75s cubic-bezier(.2,.7,.2,1),background .75s,box-shadow .75s}
 .card.motion-open{transform:translateY(-5px);border-color:#00f5d488;box-shadow:0 18px 48px #0008,0 0 25px #00f5d414}
-.card.motion-open .visual img{position:absolute;top:12px;right:12px;width:30%;height:34%;transform:translate(0,0) scale(1);z-index:6;filter:drop-shadow(0 10px 16px #0009)}
+.card.motion-open .visual{height:390px}.card.motion-open .visual img{position:absolute;top:12px;right:12px;width:30%;height:34%;transform:translate(0,0) scale(1);z-index:6;filter:drop-shadow(0 10px 16px #0009)}
 .card.motion-open .overlay{opacity:1;transform:translateY(0)}
-.card.motion-open .body{transform:translateY(-30px);background:linear-gradient(180deg,#17313e 0%,#0b1922 100%);box-shadow:0 -16px 28px #06131e55}
+.card.motion-open .body{transform:translateY(0);background:linear-gradient(180deg,#17313e 0%,#0b1922 100%);box-shadow:0 -16px 28px #06131e55}
 .card.motion-open .new-badge{transform:translateY(-3px) scale(1.04)}
 @media(hover:hover) and (pointer:fine){
 .card:hover{transform:translateY(-5px);border-color:#00f5d488;box-shadow:0 18px 48px #0008,0 0 25px #00f5d414}
-.card:hover .visual img{position:absolute;top:12px;right:12px;width:30%;height:34%;transform:translate(0,0) scale(1);z-index:6;filter:drop-shadow(0 10px 16px #0009)}
+.card:hover .visual{height:390px}.card:hover .visual img{position:absolute;top:12px;right:12px;width:30%;height:34%;transform:translate(0,0) scale(1);z-index:6;filter:drop-shadow(0 10px 16px #0009)}
 .card:hover .overlay{opacity:1;transform:translateY(0)}
-.card:hover .body{transform:translateY(-30px);background:linear-gradient(180deg,#17313e 0%,#0b1922 100%);box-shadow:0 -16px 28px #06131e55}
+.card:hover .body{transform:translateY(0);background:linear-gradient(180deg,#17313e 0%,#0b1922 100%);box-shadow:0 -16px 28px #06131e55}
 }
-.card:has(.overlay) .overlay{inset:8px;padding:12px;background:linear-gradient(135deg,#07151ff2,#0a2029f5);border:1px solid #00f5d455;border-radius:12px;justify-content:flex-start;z-index:2;gap:8px;overflow-y:auto}
+.card:has(.overlay) .overlay{inset:8px;padding:12px;background:linear-gradient(135deg,#07151ff2,#0a2029f5);border:1px solid #00f5d455;border-radius:12px;justify-content:flex-start;z-index:2;gap:8px;overflow:hidden}
 .hero .photo{transform-origin:top right}
 .hero.motion-open .photo{transform:translate(18px,-8px) scale(.88);box-shadow:0 18px 45px #0008}
 .hero.motion-open>div:nth-child(2){transform:translateX(-12px)}
