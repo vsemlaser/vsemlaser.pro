@@ -192,6 +192,61 @@ body{
 .new-badge{display:none!important}
 @media(prefers-reduced-motion:reduce){.corner-ribbon b{animation:none}}
 
+
+/* Approved spring reveal: the machine releases the text as it rises */
+.card .visual img{
+  position:absolute;left:6%;top:6%;right:auto;
+  width:88%;height:88%;object-fit:contain;
+}
+.card.motion-open .visual img,.card:hover .visual img{
+  animation:dynMachineSpring 1.35s cubic-bezier(.18,.82,.22,1) both;
+}
+@keyframes dynMachineSpring{
+  0%{left:6%;top:6%;width:88%;height:88%;transform:translateY(12px) scale(.96);filter:drop-shadow(0 5px 8px #0002)}
+  58%{left:43%;top:0;width:45%;height:48%;transform:translateY(-8px) scale(1.02)}
+  100%{left:calc(100% - 32% - 14px);top:14px;width:32%;height:34%;transform:translateY(0) scale(.96);filter:drop-shadow(0 20px 20px rgba(0,0,0,.32))}
+}
+.card .overlay h3,.card .overlay p,.card .overlay .price{
+  position:relative;overflow:hidden;
+}
+.card .overlay h3:after,.card .overlay p:after{
+  content:"";position:absolute;left:0;bottom:1px;width:100%;height:1.5px;
+  background:linear-gradient(90deg,#48dff2,#b5f7ff);
+  transform:scaleX(0);transform-origin:left center;opacity:0;
+}
+.card.motion-open .overlay h3,.card:hover .overlay h3{animation:dynTextRise .72s .48s both}
+.card.motion-open .overlay p:nth-of-type(1),.card:hover .overlay p:nth-of-type(1){animation:dynTextRise .72s .78s both}
+.card.motion-open .overlay p:nth-of-type(2),.card:hover .overlay p:nth-of-type(2){animation:dynTextRise .72s 1.08s both}
+.card.motion-open .overlay p:nth-of-type(3),.card:hover .overlay p:nth-of-type(3){animation:dynTextRise .72s 1.38s both}
+.card.motion-open .overlay p:nth-of-type(4),.card:hover .overlay p:nth-of-type(4){animation:dynTextRise .72s 1.68s both}
+.card.motion-open .overlay h3:after,.card:hover .overlay h3:after{animation:dynUnderline .72s .48s both}
+.card.motion-open .overlay p:nth-of-type(1):after,.card:hover .overlay p:nth-of-type(1):after{animation:dynUnderline .72s .78s both}
+.card.motion-open .overlay p:nth-of-type(2):after,.card:hover .overlay p:nth-of-type(2):after{animation:dynUnderline .72s 1.08s both}
+.card.motion-open .overlay p:nth-of-type(3):after,.card:hover .overlay p:nth-of-type(3):after{animation:dynUnderline .72s 1.38s both}
+.card.motion-open .overlay p:nth-of-type(4):after,.card:hover .overlay p:nth-of-type(4):after{animation:dynUnderline .72s 1.68s both}
+.card.motion-open .overlay .price,.card:hover .overlay .price{animation:dynTextRise .72s 1.98s both}
+.card.motion-open .overlay .btn,.card:hover .overlay .btn{animation:dynTextRise .72s 2.2s both}
+@keyframes dynTextRise{
+  0%{opacity:0;clip-path:inset(100% 0 0 0);transform:translateY(22px)}
+  65%{opacity:1;clip-path:inset(0 0 0 0);transform:translateY(-2px)}
+  100%{opacity:1;clip-path:inset(0 0 0 0);transform:translateY(0)}
+}
+@keyframes dynUnderline{
+  0%{transform:scaleX(0);opacity:1}
+  65%{transform:scaleX(1);opacity:1}
+  100%{transform:scaleX(1);opacity:0}
+}
+@media(hover:none){
+  .card.motion-open .visual img{animation:dynMachineSpring 1.35s cubic-bezier(.18,.82,.22,1) both}
+}
+@media(prefers-reduced-motion:reduce){
+  .card.motion-open .visual img,.card:hover .visual img,
+  .card.motion-open .overlay h3,.card:hover .overlay h3,
+  .card.motion-open .overlay p,.card:hover .overlay p,
+  .card.motion-open .overlay .price,.card:hover .overlay .price,
+  .card.motion-open .overlay .btn,.card:hover .overlay .btn{animation:none}
+}
+
 </style></head><body>
 <header><nav class="wrap"><a href="/">ВСЕМ <span>ЛАЗЕР</span></a><a href="/">← На главную</a></nav></header>
 <main class="wrap"><div class="breadcrumb"><a href="/">Главная</a>　/　<a href="/#catalog">Каталог</a>　/　<a href="/katalog/svarka/index.html">Сварочное оборудование</a>　/　Сварочные аппараты Dynalasers</div>
