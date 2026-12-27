@@ -22,7 +22,7 @@ h1{font-size:clamp(34px,5vw,62px);line-height:1.04;margin:12px 0 16px;text-trans
 .placeholder b{display:block;color:var(--accent);font-size:27px;margin-bottom:8px}
 .overlay{position:absolute;inset:0;padding:24px;display:flex;flex-direction:column;justify-content:center;gap:12px;background:#06131eef;opacity:0;transform:translateY(12px);transition:.35s}
 .card:hover .overlay,.card:focus-within .overlay,.card.open .overlay{opacity:1;transform:none}
-.overlay h3{margin:0;color:var(--accent);font-size:23px}.overlay p{margin:0;color:#d7e3e9;font-size:14px}.overlay .price{font-size:22px;font-weight:800;color:white}
+.overlay h3{margin:0;color:var(--accent);font-size:23px}.new-badge{display:inline-flex;align-self:flex-start;background:#ed2929;color:#fff;font-size:11px;font-weight:900;letter-spacing:.08em;padding:4px 8px;border-radius:5px;box-shadow:0 4px 14px #ed292955}.overlay p{margin:0;color:#d7e3e9;font-size:14px}.overlay .price{font-size:22px;font-weight:800;color:white}
 .body{padding:22px;display:flex;flex-direction:column;gap:12px}.body h2{margin:0;font-size:23px}.body p{margin:0;color:var(--muted);font-size:14px}.price{color:var(--accent);font-size:20px;font-weight:800}
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:5px}.btn{display:inline-flex;justify-content:center;align-items:center;padding:12px 17px;border-radius:9px;font-weight:700;font-size:13px;background:var(--accent);color:#00241e}.btn.ghost{background:transparent;color:var(--accent);border:1px solid #00f5d466}
 .source-note{margin:0 0 16px;color:#ff4545;font-size:18px;font-weight:800;letter-spacing:.02em}
@@ -33,21 +33,21 @@ h1{font-size:clamp(34px,5vw,62px);line-height:1.04;margin:12px 0 16px;text-trans
 
 /* Unified photo-to-description motion */
 .card,.hero .photo{transition:transform .7s cubic-bezier(.2,.7,.2,1),box-shadow .7s,border-color .7s}
-.card .visual img{transform-origin:center;transition:transform .85s cubic-bezier(.2,.7,.2,1),filter .85s}
+.card .visual img{position:relative;z-index:4;transform-origin:center;transition:transform .85s cubic-bezier(.2,.7,.2,1),filter .85s}
 .card .overlay{transition:opacity .65s ease,transform .75s cubic-bezier(.2,.7,.2,1)}
 .card .body{position:relative;z-index:1;transition:transform .75s cubic-bezier(.2,.7,.2,1),background .75s,box-shadow .75s}
 .card.motion-open{transform:translateY(-5px);border-color:#00f5d488;box-shadow:0 18px 48px #0008,0 0 25px #00f5d414}
-.card.motion-open .visual img{transform:translate(78%,-54%) scale(.38);filter:drop-shadow(0 10px 16px #0009)}
+.card.motion-open .visual img{transform:translate(55%,-56%) scale(.36);filter:drop-shadow(0 10px 16px #0009)}
 .card.motion-open .overlay{opacity:1;transform:translateY(0)}
 .card.motion-open .body{transform:translateY(-30px);background:linear-gradient(180deg,#17313e 0%,#0b1922 100%);box-shadow:0 -16px 28px #06131e55}
 .card.motion-open .new-badge{transform:translateY(-3px) scale(1.04)}
 @media(hover:hover) and (pointer:fine){
 .card:hover{transform:translateY(-5px);border-color:#00f5d488;box-shadow:0 18px 48px #0008,0 0 25px #00f5d414}
-.card:hover .visual img{transform:translate(78%,-54%) scale(.38);filter:drop-shadow(0 10px 16px #0009)}
+.card:hover .visual img{transform:translate(55%,-56%) scale(.36);filter:drop-shadow(0 10px 16px #0009)}
 .card:hover .overlay{opacity:1;transform:translateY(0)}
 .card:hover .body{transform:translateY(-30px);background:linear-gradient(180deg,#17313e 0%,#0b1922 100%);box-shadow:0 -16px 28px #06131e55}
 }
-.card:has(.overlay) .overlay{inset:10px;padding:18px;background:linear-gradient(135deg,#07151fee,#0a2029f5);border:1px solid #00f5d433;border-radius:12px;justify-content:center;z-index:2}
+.card:has(.overlay) .overlay{inset:10px;padding:18px 108px 18px 18px;background:linear-gradient(135deg,#07151fee,#0a2029f5);border:1px solid #00f5d433;border-radius:12px;justify-content:center;z-index:2;gap:9px}
 .hero .photo{transform-origin:top right}
 .hero.motion-open .photo{transform:translate(18px,-8px) scale(.88);box-shadow:0 18px 45px #0008}
 .hero.motion-open>div:nth-child(2){transform:translateX(-12px)}
@@ -63,19 +63,19 @@ h1{font-size:clamp(34px,5vw,62px);line-height:1.04;margin:12px 0 16px;text-trans
 <section class="grid" aria-label="Модели Dynalasers">
 <article class="card" tabindex="0">
 <div class="visual"><img src="/images/equipment/svarka-dynalasers/m30/m30.webp" alt="Dynalasers M30" loading="lazy" onload="this.nextElementSibling.hidden=true" onerror="this.hidden=true"><div class="placeholder"><div><b>M30</b>Фото аппарата будет добавлено</div></div>
-<div class="overlay"><h3>Dynalasers M30</h3><p>800 Вт · воздушное охлаждение</p><p>Режимы: Непрерывный / точечный / импульсный</p><p>Сварка / резка / очистка · подача проволоки</p><div class="price">396 000 ₽</div><a class="btn" href="./dynalasers-m30.html">Подробнее о модели →</a></div></div>
+<div class="overlay"><span class="new-badge">NEW</span><h3>Dynalasers M30</h3><p>Одномодовый источник · 800 Вт</p><p>Воздушно-фреонное охлаждение</p><p>Пластиковый корпус · встроенный податчик проволоки</p><p>Пистолет с ЖК-экраном · автосменные сопла</p><div class="price">396 000 ₽</div><a class="btn" href="./dynalasers-m30.html">Подробнее о модели →</a></div></div>
 <div class="body"><h2>Dynalasers M30</h2><p>800 Вт · аппарат до 37 кг · пистолет < 0,48 кг</p><div class="price">396 000 ₽</div><div class="actions"><a class="btn ghost" href="./dynalasers-m30.html">Подробнее →</a></div></div></article><article class="card" tabindex="0">
 <div class="visual"><img src="/images/equipment/svarka-dynalasers/m50/m50.webp" alt="Dynalasers M50" loading="lazy" onload="this.nextElementSibling.hidden=true" onerror="this.hidden=true"><div class="placeholder"><div><b>M50</b>Файл изображения: /images/equipment/svarka-dynalasers/m50.webp</div></div>
-<div class="overlay"><h3>Dynalasers M50</h3><p>1200 Вт · воздушное охлаждение</p><p>Режимы: Непрерывный / точечный / импульсный</p><p>Сварка / резка / очистка · подача проволоки</p><div class="price">506 000 ₽</div><a class="btn" href="./dynalasers-m50.html">Подробнее о модели →</a></div></div>
+<div class="overlay"><span class="new-badge">NEW</span><h3>Dynalasers M50</h3><p>Одномодовый источник · 1200 Вт</p><p>Воздушно-фреонное охлаждение</p><p>Пластиковый корпус · встроенный податчик проволоки</p><p>Пистолет с ЖК-экраном · автосменные сопла</p><div class="price">506 000 ₽</div><a class="btn" href="./dynalasers-m50.html">Подробнее о модели →</a></div></div>
 <div class="body"><h2>Dynalasers M50</h2><p>1200 Вт · аппарат до 42 кг · пистолет < 0,48 кг</p><div class="price">506 000 ₽</div><div class="actions"><a class="btn ghost" href="./dynalasers-m50.html">Подробнее →</a></div></div></article><article class="card" tabindex="0">
 <div class="visual"><img src="/images/equipment/svarka-dynalasers/m70/m70.webp" alt="Dynalasers M70" loading="lazy" onload="this.nextElementSibling.hidden=true" onerror="this.hidden=true"><div class="placeholder"><div><b>M70</b>Фото аппарата будет добавлено</div></div>
-<div class="overlay"><h3>Dynalasers M70</h3><p>1800 Вт · воздушное охлаждение</p><p>Режимы: Непрерывный / точечный / импульсный / турбо</p><p>Сварка / резка / очистка · подача проволоки</p><div class="price">880 000 ₽</div><a class="btn" href="./dynalasers-m70.html">Подробнее о модели →</a></div></div>
+<div class="overlay"><span class="new-badge">NEW</span><h3>Dynalasers M70</h3><p>Одномодовый источник · 1800 Вт</p><p>Воздушно-фреонное охлаждение</p><p>Пластиковый корпус · встроенный податчик проволоки</p><p>Пистолет с ЖК-экраном · автосменные сопла</p><div class="price">880 000 ₽</div><a class="btn" href="./dynalasers-m70.html">Подробнее о модели →</a></div></div>
 <div class="body"><h2>Dynalasers M70</h2><p>1800 Вт · аппарат до 45 кг · пистолет < 0,48 кг</p><div class="price">880 000 ₽</div><div class="actions"><a class="btn ghost" href="./dynalasers-m70.html">Подробнее →</a></div></div></article><article class="card" tabindex="0">
 <div class="visual"><img src="/images/equipment/svarka-dynalasers/d50/d50.webp" alt="Dynalasers D50" loading="lazy" onload="this.nextElementSibling.hidden=true" onerror="this.hidden=true"><div class="placeholder"><div><b>D50</b>Файл изображения: /images/equipment/svarka-dynalasers/d50.webp</div></div>
-<div class="overlay"><h3>Dynalasers D50</h3><p>1200 Вт · воздушное охлаждение</p><p>Режимы: Непрерывный / точечный / импульсный</p><p>Сварка / резка / очистка · подача проволоки</p><div class="price">539 000 ₽</div><a class="btn" href="./dynalasers-d50.html">Подробнее о модели →</a></div></div>
+<div class="overlay"><span class="new-badge">NEW</span><h3>Dynalasers D50</h3><p>Одномодовый источник · 1200 Вт</p><p>Воздушно-фреонное охлаждение</p><p>Пластиковый корпус · встроенный податчик проволоки</p><p>Пистолет с ЖК-экраном · автосменные сопла</p><div class="price">539 000 ₽</div><a class="btn" href="./dynalasers-d50.html">Подробнее о модели →</a></div></div>
 <div class="body"><h2>Dynalasers D50</h2><p>1200 Вт · аппарат до 41 кг · пистолет < 0,48 кг</p><div class="price">539 000 ₽</div><div class="actions"><a class="btn ghost" href="./dynalasers-d50.html">Подробнее →</a></div></div></article><article class="card" tabindex="0">
 <div class="visual"><img src="/images/equipment/svarka-dynalasers/d70/d70.webp" alt="Dynalasers D70" loading="lazy" onload="this.nextElementSibling.hidden=true" onerror="this.hidden=true"><div class="placeholder"><div><b>D70</b>Файл изображения: /images/equipment/svarka-dynalasers/d70.webp</div></div>
-<div class="overlay"><h3>Dynalasers D70</h3><p>1800 Вт · воздушное охлаждение</p><p>Режимы: Непрерывный / точечный / импульсный</p><p>Сварка / резка / очистка · подача проволоки</p><div class="price">715 000 ₽</div><a class="btn" href="./dynalasers-d70.html">Подробнее о модели →</a></div></div>
+<div class="overlay"><span class="new-badge">NEW</span><h3>Dynalasers D70</h3><p>Одномодовый источник · 1800 Вт</p><p>Воздушно-фреонное охлаждение</p><p>Пластиковый корпус · встроенный податчик проволоки</p><p>Пистолет с ЖК-экраном · автосменные сопла</p><div class="price">715 000 ₽</div><a class="btn" href="./dynalasers-d70.html">Подробнее о модели →</a></div></div>
 <div class="body"><h2>Dynalasers D70</h2><p>1800 Вт · аппарат до 43 кг · пистолет < 0,48 кг</p><div class="price">715 000 ₽</div><div class="actions"><a class="btn ghost" href="./dynalasers-d70.html">Подробнее →</a></div></div></article>
 </section>
 <p class="source-note">Одномодовый источник</p>
