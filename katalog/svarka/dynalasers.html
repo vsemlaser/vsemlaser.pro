@@ -217,6 +217,69 @@ body{
  box-shadow:none;
 }
 
+
+/* Final approved full-card reveal for every Dynalasers model.
+   The overlay covers the entire card, including the former lower text area. */
+.card{position:relative;min-height:445px;background:linear-gradient(145deg,#eaf7ff 0%,#d1eaff 58%,#c5e3f7 100%);overflow:hidden}
+.card .visual{background:linear-gradient(145deg,#eaf7ff 0%,#d1eaff 58%,#c5e3f7 100%)}
+.card .body{background:linear-gradient(145deg,#eaf7ff 0%,#d1eaff 58%,#c5e3f7 100%)}
+.card.motion-open,.card:hover{
+ background:linear-gradient(145deg,#eaf7ff 0%,#d1eaff 58%,#c5e3f7 100%);
+ border-color:rgba(86,164,205,.5);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 16px 34px rgba(48,112,150,.16);
+ transform:translateY(-5px);
+}
+.card.motion-open .visual,.card:hover .visual{
+ position:static;height:0;min-height:0;overflow:visible;
+ background:transparent;z-index:auto;
+}
+.card.motion-open .visual:after,.card:hover .visual:after{display:none}
+.card.motion-open .visual img,.card:hover .visual img{
+ position:absolute;top:16px;right:18px;width:29%;height:31%;
+ object-fit:contain;z-index:8;transform:none;
+ filter:drop-shadow(0 10px 14px rgba(48,91,117,.22));
+}
+.card.motion-open .visual .placeholder,.card:hover .visual .placeholder{display:none!important}
+.card.motion-open .overlay,.card:hover .overlay{
+ position:absolute;inset:0;z-index:6;
+ display:flex;flex-direction:column;justify-content:flex-start;gap:10px;
+ padding:22px 20px 20px;
+ opacity:1;transform:none;
+ background:linear-gradient(145deg,#eaf7ff 0%,#d1eaff 58%,#c5e3f7 100%);
+ border:1px solid rgba(86,164,205,.28);border-radius:0;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.85);
+ backdrop-filter:none;overflow:hidden;
+}
+.card.motion-open .overlay h3,.card:hover .overlay h3{
+ color:#087eaa;font-size:25px;line-height:1.2;margin:0 31% 4px 0;text-shadow:none;
+}
+.card.motion-open .overlay p,.card:hover .overlay p{
+ color:#294a62;font-size:16px;line-height:1.35;text-shadow:none;margin:0;max-width:100%;
+}
+.card.motion-open .overlay .price,.card:hover .overlay .price{
+ color:#e51b2a;font-size:27px;font-weight:900;
+ background:linear-gradient(180deg,#ffb0b5 0%,#ff3848 28%,#d50019 62%,#9f0015 100%);
+ -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+ filter:drop-shadow(0 1px 0 rgba(255,255,255,.85)) drop-shadow(0 3px 5px rgba(190,0,25,.22));
+}
+.card.motion-open .overlay .btn,.card:hover .overlay .btn{
+ position:relative;z-index:9;margin-top:auto;align-self:stretch;min-height:50px;
+ color:#032b1b;background:linear-gradient(110deg,#48f18a,#10d968 60%,#23e879);
+ border:1px solid rgba(255,255,255,.65);box-shadow:0 7px 18px rgba(0,190,92,.22);
+}
+.card.motion-open .body,.card:hover .body{display:none}
+.card.motion-open .corner-ribbon,.card:hover .corner-ribbon{z-index:12}
+@media(hover:none){
+ .card.motion-open{min-height:445px}
+ .card.motion-open .visual{position:static;height:0;min-height:0;overflow:visible}
+ .card.motion-open .visual img{position:absolute;top:16px;right:18px;width:29%;height:31%}
+ .card.motion-open .visual .placeholder{display:none!important}
+ .card.motion-open .overlay{position:absolute;inset:0;z-index:6;opacity:1;transform:none;
+  background:linear-gradient(145deg,#eaf7ff 0%,#d1eaff 58%,#c5e3f7 100%);
+  border:0;border-radius:0;box-shadow:none;backdrop-filter:none}
+ .card.motion-open .body{display:none}
+}
+
 </style></head><body>
 <header><nav class="wrap"><a href="/">ВСЕМ <span>ЛАЗЕР</span></a><a href="/">← На главную</a></nav></header>
 <main class="wrap"><div class="breadcrumb"><a href="/">Главная</a>　/　<a href="/#catalog">Каталог</a>　/　<a href="/katalog/svarka/index.html">Сварочное оборудование</a>　/　Сварочные аппараты Dynalasers</div>
