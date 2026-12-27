@@ -29,6 +29,12 @@ h2{font-size:clamp(21px,2.4vw,29px);line-height:1.2;margin:0}.body p{margin:0;co
 .tag{align-self:flex-start;border:1px solid #00f5d444;background:#00f5d40c;color:var(--accent);padding:6px 10px;border-radius:7px;font-size:11px;text-transform:uppercase;letter-spacing:.08em}
 .btn{display:inline-flex;align-items:center;justify-content:center;align-self:flex-start;margin-top:auto;padding:13px 18px;border-radius:10px;background:linear-gradient(115deg,#00ffda,#00d7bd);color:#002a24;font-weight:800;transition:transform .3s ease,filter .3s ease}
 .card:has(.visual:hover) .btn{transform:translateX(4px)}.btn:hover{filter:brightness(1.08)}
+.card.open{transform:translateY(-5px);border-color:#00f5d488;box-shadow:0 16px 42px #0007,0 0 26px #00f5d414}
+.card.open .visual img{transform:scale(1.09) translateY(-10px);filter:drop-shadow(0 14px 18px #0008)}
+.card.open .new-badge{transform:translateY(-3px) scale(1.04);box-shadow:0 8px 20px #ed292955}
+.card.open .body{transform:translateY(-10px);background:linear-gradient(180deg,#17313e 0%,#0b1922 100%)}
+.card.open .btn{transform:translateX(4px)}
+
 .source-note{margin-top:0!important;color:#ff4545!important;font-weight:800;letter-spacing:.02em}
 footer{border-top:1px solid var(--line);padding:25px 0 40px;color:var(--muted);font-size:13px}
 @media(max-width:700px){.grid{grid-template-columns:1fr}.visual{aspect-ratio:16/10;margin:12px 12px 0}nav{min-height:60px}}
@@ -61,4 +67,51 @@ footer{border-top:1px solid var(--line);padding:25px 0 40px;color:var(--muted);f
 </section>
 </main>
 <footer><div class="wrap"><a href="/">ВСЕМ ЛАЗЕР</a> · Каталог сварочного оборудования</div></footer>
+<script>
+(function(){
+  const cards=[...document.querySelectorAll(".card")];
+  const touchMode=window.matchMedia("(hover: none) and (pointer: coarse)").matches;
+  if(touchMode){
+    let activeCard=null;
+    let ticking=false;
+    function update(){
+      ticking=false;
+      const mid=window.innerHeight/2;
+      let best=null,bestDist=Infinity;
+      cards.forEach(card=>{
+        const r=card.getBoundingClientRect();
+        const dist=Math.abs((r.top+r.bottom)/2-mid);
+        if(dist<bestDist){bestDist=dist;best=card;}
+      });
+      if(best&&bestDist<window.innerHeight*0.08){
+        if(best!==activeCard){
+          if(activeCard)activeCard.classList.remove("open");
+          activeCard=best;
+          activeCard.classList.add("open");
+        }
+      }else if(activeCard){
+        activeCard.classList.remove("open");
+        activeCard=null;
+      }
+    }
+    function scheduleUpdate(){
+      if(!ticking){
+        ticking=true;
+        requestAnimationFrame(update);
+      }
+    }
+    window.addEventListener("scroll",scheduleUpdate,{passive:true});
+    window.addEventListener("resize",scheduleUpdate);
+    update();
+  }
+  cards.forEach(card=>{
+    card.addEventListener("keydown",e=>{
+      if((e.key==="Enter"||e.key===" ")&&e.target===card){
+        e.preventDefault();
+        if(!touchMode)card.classList.toggle("open");
+      }
+    });
+  });
+})();
+</script>
 </body></html>
