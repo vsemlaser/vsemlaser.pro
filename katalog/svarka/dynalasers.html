@@ -322,7 +322,22 @@ body{
   color:#a9c3d6!important;
 }
 
-</style></head><body>
+</style><style id="welding-card-motion">
+.card{position:relative!important;overflow:hidden!important;isolation:isolate}
+.card .visual{position:static!important;height:0!important;min-height:0!important;overflow:visible!important;background:transparent!important;transition:none!important}
+.card .visual img{position:absolute!important;left:50%!important;top:14px!important;width:88%!important;height:250px!important;max-width:88%!important;object-fit:contain!important;z-index:5!important;transform:translate3d(-50%,0,0) scale(1)!important;transform-origin:center center!important;filter:none!important;transition:none!important;will-change:transform}
+.card .visual .placeholder{display:none!important}
+.card .overlay{position:absolute!important;inset:0!important;z-index:4!important;display:flex!important;flex-direction:column!important;justify-content:flex-start!important;gap:10px!important;padding:22px 20px!important;margin:0!important;opacity:0!important;visibility:hidden!important;transform:translate3d(0,34px,0)!important;transition:none!important;backdrop-filter:none!important;overflow:hidden!important}
+.card .body{position:relative;z-index:1;transition:none!important}
+.card.is-open{transform:none!important}
+.card.is-open .visual img{z-index:7!important}
+.card.is-open .overlay{opacity:1!important;visibility:visible!important;transform:translate3d(0,0,0)!important}
+.card.is-open .body{visibility:hidden!important}
+.card.is-open .overlay .btn{position:relative;z-index:9;margin-top:auto;flex-shrink:0}
+@media(max-width:700px){.card .visual img{top:12px!important;height:210px!important;width:90%!important;max-width:90%!important}.card .overlay{padding:18px!important}}
+@media(prefers-reduced-motion:reduce){.card .visual img,.card .overlay{will-change:auto!important}}
+</style>
+</head><body>
 <header><nav class="wrap"><a href="/">ВСЕМ <span>ЛАЗЕР</span></a><a href="/">← На главную</a></nav></header>
 <main class="wrap"><div class="breadcrumb"><a href="/">Главная</a>　/　<a href="/#catalog">Каталог</a>　/　<a href="/katalog/svarka/index.html">Сварочное оборудование</a>　/　Сварочные аппараты Dynalasers</div>
 <h1>Сварочные аппараты <span>Dynalasers</span></h1>
@@ -348,46 +363,27 @@ body{
 <p class="source-note">Одномодовый источник</p>
 <p class="note">Цены предварительные, ориентировочные для ознакомления и требуют подтверждения менеджером. Максимальная глубина сварки зависит от материала, подготовки кромок и условий работы.</p></main>
 <script>
-(function(){
- const touch=window.matchMedia("(hover:none) and (pointer:coarse)").matches;
- const cards=[...document.querySelectorAll(".card")];
- const hero=document.querySelector(".hero");
- if(!touch){
-   cards.forEach(card=>{
-     card.addEventListener("focusin",()=>card.classList.add("motion-open"));
-     card.addEventListener("focusout",e=>{if(!card.contains(e.relatedTarget))card.classList.remove("motion-open")});
-   });
-   if(hero){
-     const photo=hero.querySelector(".photo");
-     if(photo){
-       photo.addEventListener("mouseenter",()=>hero.classList.add("motion-open"));
-       photo.addEventListener("mouseleave",()=>hero.classList.remove("motion-open"));
-     }
-   }
-   return;
+(()=> {
+ const cards=[...document.querySelectorAll(".card")],touch=matchMedia("(hover:none) and (pointer:coarse)").matches,reduced=matchMedia("(prefers-reduced-motion:reduce)").matches,active=new WeakMap(),duration=420,easing="cubic-bezier(.22,.72,.24,1)";
+ function openCard(card){
+  if(reduced){card.classList.add("is-open");return}
+  const state=active.get(card);
+  if(state){if(state.closing){state.closing=false;state.photo.onfinish=null;state.photo.reverse();state.text.reverse()}return}
+  const img=card.querySelector(".visual img"),overlay=card.querySelector(".overlay");if(!img||!overlay)return;
+  card.classList.add("is-open");
+  const frames=[{transform:"translate3d(-50%,0,0) scale(1)"},{transform:touch?"translate3d(-50%,-88px,0) scale(.68)":"translate3d(-50%,-102px,0) scale(.68)",offset:.52},{transform:touch?"translate3d(calc(-50% + 92px),-128px,0) scale(.38)":"translate3d(calc(-50% + 118px),-148px,0) scale(.38)"}];
+  const photo=img.animate(frames,{duration,easing,fill:"forwards"}),text=overlay.animate([{transform:"translate3d(0,34px,0)",opacity:0},{transform:"translate3d(0,0,0)",opacity:1}],{duration,easing,fill:"forwards"});
+  active.set(card,{photo,text,closing:false});
  }
- let active=null,raf=false;
- function update(){
-   raf=false;
-   const mid=innerHeight*.5;
-   let best=null,dist=Infinity;
-   cards.forEach(card=>{
-     const r=card.getBoundingClientRect();
-     const d=Math.abs((r.top+r.bottom)*.5-mid);
-     if(d<dist){dist=d;best=card;}
-   });
-   if(best&&dist<innerHeight*.38){
-     if(active!==best){if(active)active.classList.remove("motion-open");active=best;active.classList.add("motion-open")}
-   }else if(active){active.classList.remove("motion-open");active=null}
-   if(hero){
-     const r=hero.getBoundingClientRect();
-     const d=Math.abs((r.top+r.bottom)*.5-mid);
-     hero.classList.toggle("motion-open",d<innerHeight*.4);
-   }
+ function closeCard(card){
+  if(reduced){card.classList.remove("is-open");return}
+  const s=active.get(card);if(!s){card.classList.remove("is-open");return}if(s.closing)return;s.closing=true;
+  s.photo.onfinish=()=>{if(!s.closing)return;s.photo.cancel();s.text.cancel();card.classList.remove("is-open");active.delete(card)};
+  s.photo.reverse();s.text.reverse();
  }
- function schedule(){if(!raf){raf=true;requestAnimationFrame(update)}}
- addEventListener("scroll",schedule,{passive:true});
- addEventListener("resize",schedule);
- update();
+ if(!touch){cards.forEach(card=>{card.addEventListener("mouseenter",()=>openCard(card));card.addEventListener("mouseleave",()=>closeCard(card));card.addEventListener("focusin",()=>openCard(card));card.addEventListener("focusout",e=>{if(!card.contains(e.relatedTarget))closeCard(card)})});return}
+ const observer=new IntersectionObserver(entries=>{const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio),next=visible.length?visible[0].target:null;cards.forEach(card=>{if(card!==next&&active.has(card))closeCard(card)});if(next)openCard(next)},{threshold:[.45,.65]});
+ cards.forEach(card=>observer.observe(card));
 })();
-</script></body></html>
+</script>
+</body></html>
