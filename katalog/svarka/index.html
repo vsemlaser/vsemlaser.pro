@@ -321,38 +321,6 @@ footer{border-top:1px solid var(--line);padding:25px 0 40px;color:var(--muted);f
   .dynalasers-card.motion-open .dyn-professional{margin-top:46px}
 }
 
-
-/* Адаптивная сетка главного каталога:
-   на широких экранах — четыре карточки, на обычных — две. */
-@media(min-width:1500px){
-  .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-  .grid>.card,.grid>.dynalasers-card{width:100%;height:500px;min-height:500px;max-height:500px}
-  .card:not(.dynalasers-card) .visual{margin:13px 13px 0}
-  .card:not(.dynalasers-card) .body{padding:18px 17px 18px;gap:10px}
-  .card:not(.dynalasers-card) .body h2{font-size:clamp(19px,1.35vw,23px);line-height:1.15}
-  .card:not(.dynalasers-card) .body p{font-size:15px;line-height:1.28}
-  .card:not(.dynalasers-card) .body .tag{font-size:10px;padding:5px 8px}
-  .card:not(.dynalasers-card) .body .btn{min-height:46px;padding:10px 12px;font-size:13px}
-  .card:not(.dynalasers-card).motion-open .body,
-  .card:not(.dynalasers-card):hover .body{padding:17px 15px 16px}
-  .card:not(.dynalasers-card).motion-open .body h2,
-  .card:not(.dynalasers-card):hover .body h2{font-size:21px;line-height:1.13;margin:0 29% 5px 0}
-  .card:not(.dynalasers-card).motion-open .body p,
-  .card:not(.dynalasers-card):hover .body p{font-size:15px;line-height:1.25}
-  .card:not(.dynalasers-card).motion-open .visual img,
-  .card:not(.dynalasers-card):hover .visual img{top:14px;right:14px;width:29%;height:30%}
-  .dynalasers-card .visual{margin:13px 13px 0}
-  .dynalasers-card .dynalasers-body{padding:18px 17px}
-  .dynalasers-card .dyn-professional{font-size:16px}
-  .dynalasers-card .dynalasers-body h2{font-size:23px;margin-bottom:20px}
-  .dynalasers-card.motion-open .dynalasers-body h2,
-  .dynalasers-card:hover .dynalasers-body h2{font-size:20px;margin:0 27% 18px 0}
-  .dynalasers-card.motion-open .body{padding:13px 14px}
-  .dynalasers-card.motion-open .dynalasers-specs .dyn-feature{font-size:12px;gap:7px;padding:5px 0}
-  .dynalasers-card.motion-open .dynalasers-features{gap:2px}
-  .dynalasers-card.motion-open .btn{min-height:38px;padding:7px 9px;font-size:12px}
-}
-
 </style>
 </head>
 <body>
