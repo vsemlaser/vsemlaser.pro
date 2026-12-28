@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Управление ценами — ВСЕМ ЛАЗЕР</title>
+<style>
+:root{color-scheme:dark;--bg:#071018;--panel:#101f2b;--panel2:#142735;--line:#ffffff1c;--text:#f2f7fa;--muted:#9eb0bc;--cyan:#49dce8;--green:#76e2a2}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% 0%,#07505a55,transparent 38%),var(--bg);color:var(--text);font:16px/1.5 Arial,sans-serif}
+.wrap{width:min(1180px,94%);margin:auto}header{border-bottom:1px solid var(--line);background:#071018eF;position:sticky;top:0;z-index:5;backdrop-filter:blur(14px)}
+nav{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:14px}nav a{color:var(--cyan);text-decoration:none;font-weight:700}.brand{font-weight:900;letter-spacing:.04em}.brand span{color:var(--cyan)}
+main{padding:30px 0 70px}h1{font-size:clamp(30px,5vw,48px);line-height:1.08;margin:12px 0} .intro{color:var(--muted);max-width:760px;margin:0 0 22px}
+.notice{padding:15px 18px;border:1px solid #e6b84a55;background:#8b64151c;border-radius:13px;color:#f3d99b;margin:20px 0 28px;font-size:14px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 26px}.btn{border:0;border-radius:10px;padding:12px 16px;font-weight:800;cursor:pointer;background:var(--cyan);color:#052026}.btn.secondary{background:#1b3443;color:var(--text);border:1px solid var(--line)}.btn.danger{background:#54232b;color:#ffd9dd}
+.group{margin:28px 0}.group h2{font-size:22px;margin:0 0 13px}.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.item{display:grid;grid-template-columns:112px minmax(0,1fr);gap:15px;align-items:center;background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:15px;padding:12px;min-width:0}
+.item img{width:112px;height:90px;object-fit:contain;background:#fff;border-radius:10px;padding:5px}.name{font-weight:800;margin-bottom:4px}.meta{font-size:12px;color:var(--muted);margin-bottom:9px}
+.price-wrap{display:flex;align-items:center;gap:8px}.price{width:min(190px,100%);background:#07131c;border:1px solid #49dce866;border-radius:9px;color:#fff;padding:10px 12px;font-size:18px;font-weight:800;outline:none}.price:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #49dce822}.rub{color:var(--muted);font-weight:700}
+.status{color:var(--green);font-size:13px;min-height:20px;margin-top:12px}.foot{color:var(--muted);font-size:12px;margin-top:30px}
+@media(max-width:700px){.list{grid-template-columns:1fr}.item{grid-template-columns:90px minmax(0,1fr);gap:12px}.item img{width:90px;height:82px}.price{font-size:17px}nav{min-height:60px}}
+</style></head>
+<body>
+<header><nav class="wrap"><div class="brand">ВСЕМ <span>ЛАЗЕР</span> · ЦЕНЫ</div><a href="./index.html">← Каталог сварки</a></nav></header>
+<main class="wrap">
+<div style="color:var(--muted);font-size:13px"><a href="/" style="color:var(--cyan)">Главная</a>　/　<a href="./index.html" style="color:var(--cyan)">Сварочное оборудование</a>　/　Управление ценами</div>
+<h1>Управление ценами</h1>
+<p class="intro">Все сварочные аппараты собраны в одном месте. Изменяй сумму в поле рядом с моделью — редактор запоминает правки в этом браузере.</p>
+<div class="notice"><b>Важно:</b> эта страница — локальный редактор. Изменения сохраняются в браузере на этом устройстве, но сами по себе не публикуются на сайте и не меняют цены в каталоге. Для публикации нужно отдельно внести подготовленные значения в файлы сайта через GitHub. Не вводи здесь пароли или токены GitHub.</div>
+<div class="toolbar">
+<button class="btn" id="exportJson">Скачать новые цены (JSON)</button>
+<button class="btn secondary" id="exportCsv">Скачать таблицу (CSV)</button>
+<button class="btn secondary" id="copy">Скопировать цены</button>
+<button class="btn danger" id="reset">Сбросить изменения</button>
+</div>
+<div id="catalog"></div><div class="status" id="status" aria-live="polite"></div>
+<p class="foot">Цены показаны по текущим значениям страниц каталога на момент создания редактора. Редактор не изменяет опубликованные страницы автоматически.</p>
+</main>
+<script>
+const groups=[
+{title:"Воздушная лазерная сварка 3в1",items:[
+["3в1 · Raycus · 1500 Вт","1500 Вт · SUP","/images/equipment/svarka/air_3v1.jpg",286000],
+["3в1 · Raycus · 2000 Вт","2000 Вт · SUP","/images/equipment/svarka/air_3v1.jpg",385000]]},
+{title:"Воздушная лазерная сварка 5в1",items:[
+["5в1 · Raycus · 1500 Вт","1500 Вт · воздушное охлаждение","/images/equipment/svarka/air_5v1.jpg",396000],
+["5в1 · Raycus · 2000 Вт","2000 Вт · воздушное охлаждение","/images/equipment/svarka/air_5v1.jpg",495000]]},
+{title:"Сварка с водяным охлаждением",items:[
+["BFL-CW15","1500 Вт · водяное охлаждение","/images/equipment/svarka/water_welding.jpg",131472],
+["BFL-CW20","2000 Вт · водяное охлаждение","/images/equipment/svarka/water_welding.jpg",269280],
+["BFL-CW30","3000 Вт · водяное охлаждение","/images/equipment/svarka/water_welding.jpg",522720],
+["Maxphotonics MFSC-1500","1500 Вт · источник Maxphotonics","/images/equipment/svarka/water_welding.jpg",190080],
+["Maxphotonics MFSC-2000","2000 Вт · источник Maxphotonics","/images/equipment/svarka/water_welding.jpg",308880],
+["Maxphotonics MFSC-3000","3000 Вт · источник Maxphotonics","/images/equipment/svarka/water_welding.jpg",388080],
+["Raycus RFL C-1500","1500 Вт · источник Raycus","/images/equipment/svarka/water_welding.jpg",185328],
+["Raycus RFL C-2000","2000 Вт · источник Raycus","/images/equipment/svarka/water_welding.jpg",340560],
+["Raycus RFL C-3000","3000 Вт · источник Raycus","/images/equipment/svarka/water_welding.jpg",388080],
+["Raycus + Relfar 5в1 · 1500 Вт · чиллер 10 л","1500 Вт · Relfar 5в1 · 10 л","/images/equipment/svarka/water_welding.jpg",375408],
+["Raycus + Relfar 5в1 · 2000 Вт · чиллер 10 л","2000 Вт · Relfar 5в1 · 10 л","/images/equipment/svarka/water_welding.jpg",435600],
+["Raycus + Relfar 5в1 · 2000 Вт · чиллер 16 л","2000 Вт · Relfar 5в1 · 16 л","/images/equipment/svarka/water_welding.jpg",467280],
+["Raycus + Relfar 5в1 · 3000 Вт · чиллер 16 л","3000 Вт · Relfar 5в1 · 16 л","/images/equipment/svarka/water_welding.jpg",554400]]},
+{title:"Dynalasers",items:[
+["Dynalasers M30","800 Вт","/images/equipment/svarka-dynalasers/m30/m30.webp",396000],
+["Dynalasers M50","1200 Вт","/images/equipment/svarka-dynalasers/m50/m50.webp",506000],
+["Dynalasers M70","1800 Вт","/images/equipment/svarka-dynalasers/m70/m70.webp",880000],
+["Dynalasers D50","1200 Вт","/images/equipment/svarka-dynalasers/d50/d50.webp",539000],
+["Dynalasers D70","1800 Вт","/images/equipment/svarka-dynalasers/d70/d70.webp",715000]]}
+];
+const key="vsemlaser-welding-price-editor-v1";
+const defaults={};groups.forEach((g,gi)=>g.items.forEach((x,i)=>defaults[gi+"-"+i]=x[3]));
+let prices={...defaults};try{const saved=JSON.parse(localStorage.getItem(key)||"{}");prices={...prices,...saved}}catch(e){}
+const root=document.getElementById("catalog");
+const fmt=n=>Number(n||0).toLocaleString("ru-RU");
+groups.forEach((g,gi)=>{const section=document.createElement("section");section.className="group";const heading=document.createElement("h2");heading.textContent=g.title;section.appendChild(heading);const list=document.createElement("div");list.className="list";
+g.items.forEach((x,i)=>{const id=gi+"-"+i;const card=document.createElement("article");card.className="item";const img=document.createElement("img");img.src=x[2];img.alt=x[0];img.loading="lazy";const info=document.createElement("div");const name=document.createElement("div");name.className="name";name.textContent=x[0];const meta=document.createElement("div");meta.className="meta";meta.textContent=x[1];const wrap=document.createElement("div");wrap.className="price-wrap";const input=document.createElement("input");input.className="price";input.type="number";input.min="0";input.step="1000";input.inputMode="numeric";input.setAttribute("aria-label","Цена "+x[0]);input.value=prices[id];input.dataset.id=id;input.addEventListener("input",()=>{prices[id]=Math.max(0,Math.round(Number(input.value)||0));localStorage.setItem(key,JSON.stringify(prices));setStatus("Изменения сохранены в этом браузере.");});const rub=document.createElement("span");rub.className="rub";rub.textContent="₽";wrap.append(input,rub);info.append(name,meta,wrap);card.append(img,info);list.appendChild(card)});section.appendChild(list);root.appendChild(section)});
+function rows(){return groups.flatMap((g,gi)=>g.items.map((x,i)=>({category:g.title,model:x[0],specification:x[1],image:x[2],price:Number(prices[gi+"-"+i]||0),currency:"RUB"})))}
+function setStatus(s){document.getElementById("status").textContent=s}
+function download(name,data,type){const blob=new Blob([data],{type});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}
+document.getElementById("exportJson").onclick=()=>{download("vsemlaser-welding-prices.json",JSON.stringify({updatedAt:new Date().toISOString(),prices:rows()},null,2),"application/json");setStatus("Файл JSON подготовлен.")};
+document.getElementById("exportCsv").onclick=()=>{const r=rows();const q=v=>'"'+String(v).replace(/"/g,'""')+'"';download("vsemlaser-welding-prices.csv","Категория;Модель;Характеристики;Цена RUB\n"+r.map(x=>[x.category,x.model,x.specification,x.price].map(q).join(";")).join("\n"),"text/csv;charset=utf-8");setStatus("Таблица CSV подготовлена.")};
+document.getElementById("copy").onclick=async()=>{const txt=rows().map(x=>x.category+" — "+x.model+": "+fmt(x.price)+" ₽").join("\n");try{await navigator.clipboard.writeText(txt);setStatus("Список цен скопирован.")}catch(e){setStatus("Браузер запретил копирование. Скачай JSON или CSV.")}};
+document.getElementById("reset").onclick=()=>{if(!confirm("Сбросить все изменения к ценам, которые были на страницах сайта при создании редактора?"))return;prices={...defaults};localStorage.removeItem(key);document.querySelectorAll(".price").forEach(i=>i.value=prices[i.dataset.id]);setStatus("Цены восстановлены к исходным значениям.")};
+</script></body></html>
