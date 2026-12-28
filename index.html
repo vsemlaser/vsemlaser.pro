@@ -618,9 +618,22 @@ header{
 
 .hero-links{
   display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:14px;
+  margin-top:18px;
+  width:100%;
+}
+.hero-links .laser-game-btn{
+  margin-top:0;
+}
+.hero-links-actions{
+  display:flex;
   flex-wrap:wrap;
+  align-items:center;
+  justify-content:flex-start;
   gap:25px;
-  margin-top:25px;
+  width:100%;
 }
 
 .advantages{
@@ -3059,15 +3072,17 @@ dialog::backdrop{
 </a>
 
 <!-- КОНЕЦ КНОПКИ СИМУЛЯТОРА -->
-      <a class="text-link" href="#catalog">
-        Смотреть каталог ↗
-      </a>
+      <div class="hero-links-actions">
+        <a class="text-link" href="#catalog">
+          Смотреть каталог ↗
+        </a>
 
-      <button class="text-link"
-              type="button"
-              data-support>
-        Консультация
-      </button>
+        <button class="text-link"
+                type="button"
+                data-support>
+          Консультация
+        </button>
+      </div>
 
     </div>
 
