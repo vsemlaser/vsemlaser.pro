@@ -2599,18 +2599,14 @@ dialog::backdrop{
 
     <a class="build-button" href="./configurator.html">
 
-      <svg viewBox="0 0 48 48"
-           fill="none"
-           stroke="currentColor"
-           stroke-width="2.5"
-           stroke-linejoin="round"
-           aria-hidden="true">
-
-        <path d="M24 3 43 14 43 35 24 45 5 35 5 14Z"/>
-        <path d="M5 14 24 25 43 14M24 25V45"/>
-        <path d="M14 9 33 20M14 30 19 33"/>
-
-      </svg>
+      <span class="build-animation" aria-hidden="true">
+        <span class="build-crate"></span>
+        <span class="build-lid"></span>
+        <span class="build-module module-one"></span>
+        <span class="build-module module-two"></span>
+        <span class="build-module module-three"></span>
+        <span class="build-finished"></span>
+      </span>
 
       <span>
         <strong>Собрать станок</strong>
@@ -2742,6 +2738,116 @@ dialog::backdrop{
     100% { left: 150%; }
 }
 
+/* Кинематографичная мини-анимация распаковки и модульной сборки */
+.build-animation{
+  position:relative;
+  display:block;
+  width:42px;
+  height:42px;
+  flex:0 0 42px;
+  perspective:100px;
+}
+.build-crate{
+  position:absolute;
+  left:7px; bottom:5px;
+  width:28px; height:23px;
+  border:2px solid currentColor;
+  background:linear-gradient(145deg,#00f5d455,#00bfa855);
+  clip-path:polygon(0 0,50% 25%,100% 0,100% 72%,50% 100%,0 72%);
+  animation:crateBase 5.8s ease-in-out infinite;
+}
+.build-lid{
+  position:absolute;
+  left:7px; top:7px;
+  width:28px; height:13px;
+  border:2px solid currentColor;
+  background:#00cdbb;
+  clip-path:polygon(0 0,50% 45%,100% 0,100% 55%,50% 100%,0 55%);
+  transform-origin:50% 100%;
+  animation:crateLid 5.8s ease-in-out infinite;
+}
+.build-module{
+  position:absolute;
+  width:9px; height:9px;
+  border:1.5px solid currentColor;
+  border-radius:2px;
+  background:#d9fff9;
+  opacity:0;
+  box-shadow:0 0 8px #00f5d4;
+}
+.module-one{left:5px;top:17px;animation:moduleOne 5.8s ease-in-out infinite}
+.module-two{right:5px;top:17px;animation:moduleTwo 5.8s ease-in-out infinite}
+.module-three{left:16px;top:2px;animation:moduleThree 5.8s ease-in-out infinite}
+.build-finished{
+  position:absolute;
+  left:9px;top:10px;
+  width:24px;height:26px;
+  border:2px solid #dffffa;
+  border-radius:3px;
+  background:linear-gradient(135deg,#00f5d455,#008eaa55);
+  opacity:0;
+  box-shadow:0 0 12px #00f5d4;
+  animation:finishedMachine 5.8s ease-in-out infinite;
+}
+.build-finished::before,.build-finished::after{
+  content:"";position:absolute;background:#dffffa;
+}
+.build-finished::before{width:14px;height:2px;left:3px;top:7px}
+.build-finished::after{width:2px;height:12px;left:10px;top:12px}
+@keyframes crateBase{0%,30%{opacity:1;transform:translateY(0)}38%,100%{opacity:0;transform:translateY(8px)}}
+@keyframes crateLid{0%,19%{transform:rotateX(0) translateY(0)}32%{transform:rotateX(75deg) translateY(-10px)}42%,100%{opacity:0;transform:rotateX(90deg) translateY(-13px)}}
+@keyframes moduleOne{0%,29%{opacity:0;transform:translate(8px,8px)}42%{opacity:1;transform:translate(-1px,-10px)}68%{opacity:1;transform:translate(5px,0)}78%,100%{opacity:0;transform:translate(5px,0)}}
+@keyframes moduleTwo{0%,32%{opacity:0;transform:translate(-8px,8px)}45%{opacity:1;transform:translate(1px,-10px)}68%{opacity:1;transform:translate(-5px,0)}78%,100%{opacity:0;transform:translate(-5px,0)}}
+@keyframes moduleThree{0%,35%{opacity:0;transform:translateY(8px)}48%{opacity:1;transform:translateY(-8px)}68%{opacity:1;transform:translateY(7px)}78%,100%{opacity:0;transform:translateY(7px)}}
+@keyframes finishedMachine{0%,67%{opacity:0;transform:scale(.65)}80%,94%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.9)}}
+
+/* Лазер проходит по ржавой поверхности, оставляя зеркальный блеск */
+.laser-clean-animation{
+  position:relative;
+  display:grid;
+  place-items:center;
+  width:46px;height:46px;
+  flex:0 0 46px;
+  overflow:hidden;
+  border-radius:8px;
+}
+.laser-clean-animation .laser-game-icon{
+  filter:sepia(.9) saturate(2.4) hue-rotate(335deg) brightness(.78);
+  animation:rustToMirror 5.4s ease-in-out infinite;
+}
+.laser-clean-animation::after{
+  content:"";
+  position:absolute;
+  left:-15%;right:-15%;
+  top:-5%;
+  height:3px;
+  background:linear-gradient(90deg,transparent,#79f7ff 35%,#fff 50%,#79f7ff 65%,transparent);
+  box-shadow:0 0 8px 3px #42eaff,0 0 18px #42eaff;
+  animation:laserCleaningPass 5.4s ease-in-out infinite;
+}
+@keyframes rustToMirror{
+  0%,12%{filter:sepia(.95) saturate(2.8) hue-rotate(335deg) brightness(.72)}
+  48%{filter:sepia(.2) saturate(1.5) brightness(1.15)}
+  65%,90%{filter:sepia(0) saturate(.35) brightness(1.55) contrast(1.2) drop-shadow(0 0 7px #dfffff)}
+  100%{filter:sepia(.95) saturate(2.8) hue-rotate(335deg) brightness(.72)}
+}
+@keyframes laserCleaningPass{
+  0%,12%{top:-5%;opacity:0}
+  18%{opacity:1}
+  58%{top:105%;opacity:1}
+  68%,100%{top:105%;opacity:0}
+}
+
+@media (prefers-reduced-motion: reduce){
+  .build-animation *, .laser-clean-animation *, .laser-clean-animation::after{
+    animation:none!important;
+  }
+  .build-crate{opacity:0}
+  .build-finished{opacity:1}
+  .laser-clean-animation .laser-game-icon{filter:none}
+  .laser-clean-animation::after{display:none}
+}
+
 @media (max-width: 600px) {
     .laser-game-btn {
         padding: 22px 14px 16px;
@@ -2798,6 +2904,7 @@ dialog::backdrop{
 
 <a href="LaserSimulator.html" class="laser-game-btn">
 
+    <span class="laser-clean-animation" aria-hidden="true">
     <svg class="laser-game-icon"
          viewBox="0 0 48 48"
          fill="none"
@@ -2826,6 +2933,7 @@ dialog::backdrop{
         <path d="M30 37 H34"/>
 
     </svg>
+    </span>
 
     <span class="laser-game-text">
 
