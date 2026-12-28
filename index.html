@@ -2969,6 +2969,20 @@ dialog::backdrop{
     linear-gradient(135deg,#b96e3e 0%,#61351f 34%,#321d16 58%,#a65d34 100%);
   box-shadow:inset 0 0 22px #1a0c08aa,0 0 25px #9b4c2830;
 }
+/* Направление следующего прохода очистки поворачивается на 17° после каждого цикла */
+.laser-game-btn{
+  --clean-angle:0deg;
+}
+.laser-game-btn::before{
+  transform:skewX(-18deg) rotate(var(--clean-angle));
+}
+.laser-game-btn .laser-clean-sparks{
+  transform:rotate(var(--clean-angle));
+  transform-origin:center;
+}
+.laser-game-btn .laser-clean-sparks::before{
+  transform:skewX(-18deg) rotate(var(--clean-angle));
+}
 .laser-game-btn::before{
   content:"";
   position:absolute;
@@ -9247,5 +9261,18 @@ if(session){
 })();
 </script>
 
+<script>
+/* Каждый новый проход лазерной очистки меняет угол на 17 градусов */
+(function(){
+  const button=document.querySelector(".laser-game-btn");
+  if(!button)return;
+  let angle=0;
+  button.addEventListener("animationiteration",function(event){
+    if(event.animationName!=="wholeButtonLaser")return;
+    angle=(angle+17)%360;
+    button.style.setProperty("--clean-angle",angle+"deg");
+  });
+})();
+</script>
 </body>
 </html>
