@@ -25,26 +25,32 @@ main{padding:38px 0 70px}.eyebrow{color:var(--cyan);font-size:11px;font-weight:8
 </div><button class="primary" id="calc">РАССЧИТАТЬ И ПОДОБРАТЬ ЛИНЗУ</button>
 <div class="beam-illustration" aria-label="Интерактивная схема фокусировки лазерного пучка">
 <h3>Схема фокусировки лазерного пучка</h3>
-<svg viewBox="0 0 900 300" role="img" aria-labelledby="beamTitle beamDesc">
+<svg viewBox="0 0 600 360" role="img" aria-labelledby="beamTitle beamDesc">
 <title id="beamTitle">Интерактивная схема гауссова лазерного пучка</title>
 <desc id="beamDesc">Схема автоматически обновляется по рассчитанному диаметру пятна и длине Рэлея.</desc>
 <defs>
-<linearGradient id="beamFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#00e6cc" stop-opacity=".03"/><stop offset=".5" stop-color="#00e6cc" stop-opacity=".2"/><stop offset="1" stop-color="#00e6cc" stop-opacity=".03"/></linearGradient>
-<marker id="beamArrow" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto-start-reverse"><path d="M0 0L6 3L0 6" fill="none" stroke="#b9d8e2" stroke-width="1"/></marker>
+<linearGradient id="beamFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#00e6cc" stop-opacity=".02"/><stop offset=".5" stop-color="#00e6cc" stop-opacity=".22"/><stop offset="1" stop-color="#00e6cc" stop-opacity=".02"/></linearGradient>
+<marker id="beamArrow" markerWidth="8" markerHeight="8" refX="5" refY="3" orient="auto-start-reverse"><path d="M0 0L6 3L0 6" fill="none" stroke="#d8f4f4" stroke-width="1.2"/></marker>
 </defs>
 <path id="beamArea" fill="url(#beamFill)"/>
-<path id="beamUpper" fill="none" stroke="#ff7777" stroke-width="3" stroke-linecap="round"/>
-<path id="beamLower" fill="none" stroke="#ff7777" stroke-width="3" stroke-linecap="round"/>
-<line x1="35" y1="150" x2="865" y2="150" stroke="#91acb8" stroke-width="1.5"/><path d="M855 145L867 150L855 155" fill="none" stroke="#91acb8" stroke-width="1.5"/>
-<text x="875" y="156" fill="#d9edf3" font-size="16">ось пучка</text>
-<line x1="450" y1="18" x2="450" y2="270" stroke="#4aa9c3" stroke-width="1.5" stroke-dasharray="6 6"/>
-<line id="waistArrow" x1="450" y1="150" x2="450" y2="135" stroke="#b9d8e2" stroke-width="1.5" marker-start="url(#beamArrow)" marker-end="url(#beamArrow)"/>
-<text id="waistLabel" x="463" y="137" fill="#eaffff" font-size="15">Радиус перетяжки w₀</text>
-<line id="rayleighLine" x1="550" y1="150" x2="550" y2="100" stroke="#b9d8e2" stroke-width="1.5" marker-start="url(#beamArrow)" marker-end="url(#beamArrow)"/>
-<text id="rayleighLabel" x="565" y="105" fill="#d9edf3" font-size="15">Радиус на расстоянии zR</text>
-<line x1="450" y1="245" x2="550" y2="245" stroke="#b9d8e2" stroke-width="1.5" marker-start="url(#beamArrow)" marker-end="url(#beamArrow)"/>
-<text id="zRLabel" x="500" y="235" text-anchor="middle" fill="#d9edf3" font-size="15">Длина Рэлея zR</text>
-<text x="450" y="286" text-anchor="middle" fill="#00e6cc" font-size="14">Перетяжка — минимальный диаметр лазерного пучка</text>
+<path id="beamUpper" fill="none" stroke="#ff8585" stroke-width="3.5" stroke-linecap="round"/>
+<path id="beamLower" fill="none" stroke="#ff8585" stroke-width="3.5" stroke-linecap="round"/>
+<line x1="28" y1="170" x2="570" y2="170" stroke="#91acb8" stroke-width="1.5"/>
+<path d="M560 164L572 170L560 176" fill="none" stroke="#91acb8" stroke-width="1.5"/>
+<text x="500" y="195" fill="#d9edf3" font-size="16">Ось пучка</text>
+<line x1="300" y1="34" x2="300" y2="275" stroke="#4aa9c3" stroke-width="1.5" stroke-dasharray="6 6"/>
+<line id="waistArrow" x1="300" y1="170" x2="300" y2="150" stroke="#eaffff" stroke-width="2" marker-start="url(#beamArrow)" marker-end="url(#beamArrow)"/>
+<rect x="310" y="82" width="250" height="48" rx="8" fill="#071a25" stroke="#287080"/>
+<text id="waistLabel" x="322" y="112" fill="#eaffff" font-size="20" font-weight="700">Радиус перетяжки w₀</text>
+<line id="rayleighLine" x1="410" y1="170" x2="410" y2="130" stroke="#d8f4f4" stroke-width="2" marker-start="url(#beamArrow)" marker-end="url(#beamArrow)"/>
+<rect x="420" y="205" width="165" height="52" rx="8" fill="#071a25" stroke="#287080"/>
+<text id="rayleighLabel" x="432" y="227" fill="#d9edf3" font-size="17" font-weight="700">Радиус при zR</text>
+<text x="432" y="247" fill="#91acb8" font-size="15">равен √2 · w₀</text>
+<line x1="300" y1="285" x2="410" y2="285" stroke="#d8f4f4" stroke-width="2" marker-start="url(#beamArrow)" marker-end="url(#beamArrow)"/>
+<rect x="300" y="295" width="285" height="38" rx="8" fill="#071a25" stroke="#287080"/>
+<text id="zRLabel" x="312" y="320" fill="#00e6cc" font-size="19" font-weight="700">Длина Рэлея zR</text>
+<text x="28" y="320" fill="#91acb8" font-size="15">До фокуса</text>
+<text x="28" y="342" fill="#91acb8" font-size="15">пучок сужается</text>
 </svg>
 <p class="beam-note">Форма пучка и обозначения обновляются после каждого изменения параметров. На расстоянии одной длины Рэлея радиус пучка равен √2 от радиуса в перетяжке.</p>
 </div>
@@ -73,27 +79,24 @@ document.querySelectorAll("[data-model]").forEach(b=>b.addEventListener("click",
 function fmt(v,n=3){return Number.isFinite(v)?v.toLocaleString("ru-RU",{maximumSignificantDigits:n}):"—"}
 function result(f,lam,D,M){const d=factor*M*lam*f/D;const zr=Math.PI*d*d/(4*lam*M*M);return {d,zr}}
 function updateBeamDiagram(r){
-const cx=450,cy=150,scaleX=100,waist=Math.max(7,Math.min(27,r.d/2));
+const cx=300,cy=170,scaleX=110,waist=Math.max(12,Math.min(24,r.d/2));
 const upper=[],lower=[];
 for(let i=0;i<=160;i++){
-const x=35+i*(830/160),z=(x-cx)/scaleX,rad=waist*Math.sqrt(1+z*z);
+const x=28+i*(544/160),z=(x-cx)/scaleX,rad=waist*Math.sqrt(1+z*z);
 upper.push((i?"L":"M")+x.toFixed(1)+" "+(cy-rad).toFixed(1));
 lower.push((i?"L":"M")+x.toFixed(1)+" "+(cy+rad).toFixed(1));
 }
 const up=upper.join(" "),lo=lower.join(" ");
 $("beamUpper").setAttribute("d",up);$("beamLower").setAttribute("d",lo);
-$("beamArea").setAttribute("d",up+" "+lower.slice().reverse().join(" ").replace(/^L/,"L")+" Z");
+$("beamArea").setAttribute("d",up+" "+lower.slice().reverse().join(" ")+" Z");
 const zX=cx+scaleX,atZ=waist*Math.sqrt(2);
 $("waistArrow").setAttribute("y2",cy-waist);
-$("waistLabel").setAttribute("y",cy-waist-8);
-$("waistLabel").textContent="w₀ = "+fmt(r.d/2,4)+" мкм";
+$("waistLabel").textContent="w₀ = "+fmt(r.d/2,2)+" мкм";
 $("rayleighLine").setAttribute("x1",zX);$("rayleighLine").setAttribute("x2",zX);
 $("rayleighLine").setAttribute("y2",cy-atZ);
-$("rayleighLabel").setAttribute("x",Math.min(zX+15,650));$("rayleighLabel").setAttribute("y",cy-atZ-8);
 $("rayleighLabel").textContent="w(zR) = √2 · w₀";
 $("zRLabel").textContent="zR = "+fmt(r.zr/1000,4)+" мм";
-$("zRLabel").setAttribute("x",zX);
-$("beamDesc").textContent="Рассчитанный диаметр фокального пятна "+fmt(r.d,4)+" микрометра; длина Рэлея "+fmt(r.zr/1000,4)+" миллиметра. График обновлён по текущим параметрам.";
+$("beamDesc").textContent="Рассчитанный диаметр фокального пятна "+fmt(r.d,4)+" микрометра; радиус перетяжки "+fmt(r.d/2,4)+" микрометра; длина Рэлея "+fmt(r.zr/1000,4)+" миллиметра.";
 }
 function calculate(){const lam=Number($("lambda").value)/1000,D=Number($("beam").value),M=Number($("m2").value),f=Number($("focal").value);if(!(lam>0&&D>0&&M>=1&&f>0)){ $("error").textContent="Проверьте значения: λ, D и F должны быть больше нуля, M² не меньше 1.";return} $("error").textContent="";const r=result(f,lam,D,M),base=result(100,lam,D,M),density=(base.d/r.d)**2;$("spot").textContent=fmt(r.d,4);$("rayleigh").textContent=fmt(r.zr/1000,4);$("depth").textContent=fmt(2*r.zr/1000,4);$("beamResult").textContent=fmt(D,4);$("density").textContent=fmt(density,3)+"×";
 const s=specs.find(x=>x[0]===f);const laser=$("laser").value;let warning=laser==="355"?"UV 355 нм: нужна линза с UV-совместимыми материалами и покрытием.":laser==="10600"?"CO₂ 10,6 мкм: используйте отдельную линзу из ZnSe или другого подходящего ИК-материала с покрытием 10,6 мкм.":"Проверьте диаметр пучка на апертуре и паспорт F-Theta линзы.";
