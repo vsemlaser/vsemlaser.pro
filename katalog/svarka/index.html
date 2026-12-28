@@ -859,6 +859,205 @@ h1{
  .card .visual{margin-top:52px!important}
  .card.motion-open .body,.card:hover .body{padding-top:60px!important}
 }
+
+/* FINAL REBUILD — fixed four-category cards with photo-to-corner reveal.
+   This block intentionally overrides the legacy experimental card rules above. */
+.grid{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  gap:20px!important;
+  align-items:stretch!important;
+  padding-bottom:70px!important;
+}
+.card,.card:not(.dynalasers-card),.dynalasers-card{
+  position:relative!important;
+  display:block!important;
+  width:100%!important;
+  min-width:0!important;
+  height:500px!important;
+  min-height:500px!important;
+  max-height:500px!important;
+  flex:none!important;
+  overflow:hidden!important;
+  border:1px solid #28516b!important;
+  border-radius:18px!important;
+  background:linear-gradient(145deg,#10283a 0%,#0b1c2d 62%,#071523 100%)!important;
+  box-shadow:inset 0 1px 0 #ffffff0b,0 12px 28px #0004!important;
+  transform:none!important;
+  transition:border-color .2s ease!important;
+  isolation:isolate;
+}
+.card .source-heading-top{
+  position:absolute!important;
+  top:15px!important;left:16px!important;right:16px!important;
+  z-index:12!important;
+  display:block!important;
+  margin:0!important;padding:0!important;
+  color:#68d8f6!important;
+  font-size:clamp(17px,1.35vw,22px)!important;
+  font-weight:900!important;line-height:1.12!important;
+  letter-spacing:-.02em!important;
+  pointer-events:none;
+}
+.card .visual,.card.motion-open .visual,.card:hover .visual{
+  position:absolute!important;
+  top:58px!important;left:12px!important;right:12px!important;
+  width:auto!important;height:245px!important;min-height:0!important;
+  margin:0!important;padding:0!important;
+  overflow:visible!important;
+  border:0!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;
+}
+.card .visual img{
+  position:relative!important;
+  display:block!important;
+  width:100%!important;height:100%!important;
+  max-width:none!important;
+  object-fit:contain!important;object-position:center!important;
+  padding:0!important;margin:0!important;
+  opacity:1!important;filter:none!important;
+  transform:none!important;
+  transform-origin:top right!important;
+  transition:transform 1.2s cubic-bezier(.22,.72,.2,1)!important;
+  will-change:transform;
+}
+.card .new-badge{z-index:13!important}
+.card .body,.card.motion-open .body,.card:hover .body{
+  position:absolute!important;
+  left:0!important;right:0!important;top:auto!important;bottom:0!important;
+  width:auto!important;height:132px!important;
+  min-height:0!important;margin:0!important;
+  padding:10px 16px 15px!important;
+  display:flex!important;flex-direction:column!important;
+  overflow:hidden!important;
+  background:transparent!important;
+  border:0!important;box-shadow:none!important;
+  color:#f2f8ff!important;
+  opacity:1!important;clip-path:none;
+  transform:none!important;
+  transition:opacity .28s ease,clip-path .28s ease!important;
+  z-index:6!important;
+}
+.card .card-preview{
+  display:flex!important;flex-direction:column!important;
+  align-items:stretch!important;gap:7px!important;
+  min-height:0!important;height:100%!important;
+}
+.card .card-preview p{
+  margin:0!important;color:#b9d0df!important;
+  font-size:14px!important;line-height:1.25!important;font-weight:650!important;
+}
+.card .card-preview .source-note{color:#65d5f5!important}
+.card .card-preview .dyn-professional{color:#ed5964!important;font-weight:900!important}
+.card .card-preview .btn{
+  margin-top:auto!important;align-self:stretch!important;
+  min-height:42px!important;padding:8px 10px!important;
+  color:#032b1b!important;
+  background:linear-gradient(110deg,#48f18a,#10d968 60%,#23e879)!important;
+  border:1px solid #ffffff88!important;border-radius:10px!important;
+  box-shadow:none!important;font-size:13px!important;
+}
+.card .card-details{display:none!important}
+.card.motion-open .visual,.card:hover .visual{
+  position:static!important;height:0!important;min-height:0!important;
+  margin:0!important;padding:0!important;overflow:visible!important;
+}
+.card.motion-open .visual img,.card:hover .visual img{
+  position:absolute!important;
+  top:66px!important;right:14px!important;left:auto!important;
+  width:31%!important;height:118px!important;
+  object-fit:contain!important;object-position:center!important;
+  z-index:10!important;opacity:1!important;filter:none!important;
+  transform:none!important;
+}
+.card.motion-open .body,.card:hover .body{
+  top:65px!important;bottom:12px!important;left:0!important;right:0!important;
+  width:auto!important;height:auto!important;
+  padding:0 15px 0!important;
+  background:transparent!important;
+  z-index:7!important;
+  opacity:1!important;
+  clip-path:inset(0 0 0 0);
+}
+.card.motion-open .card-preview,.card:hover .card-preview{display:none!important}
+.card.motion-open .card-details,.card:hover .card-details{
+  display:flex!important;flex-direction:column!important;
+  gap:5px!important;width:100%!important;height:100%!important;
+  min-height:0!important;overflow:hidden!important;
+}
+.card.motion-open .card-details h2,.card:hover .card-details h2{
+  display:block!important;flex:0 0 auto!important;
+  width:65%!important;max-width:65%!important;
+  margin:0 0 2px 0!important;padding:0!important;
+  color:#f2f8ff!important;
+  font-size:17px!important;line-height:1.12!important;font-weight:850!important;
+}
+.card.motion-open .spec-list,.card:hover .spec-list{
+  display:grid!important;grid-template-columns:1fr!important;
+  gap:0!important;width:100%!important;min-width:0!important;
+}
+.card.motion-open .spec-list p,.card:hover .spec-list p{
+  display:grid!important;grid-template-columns:minmax(0,43%) minmax(0,57%)!important;
+  align-items:center!important;gap:6px!important;
+  margin:0!important;padding:4px 0!important;
+  border-bottom:1px solid #ffffff20!important;
+  color:#d5e5ee!important;font-size:11px!important;line-height:1.12!important;
+}
+.card.motion-open .spec-list p b,.card:hover .spec-list p b{
+  color:#9eb9ca!important;font-size:11px!important;font-weight:600!important;
+  overflow-wrap:anywhere;
+}
+.card.motion-open .spec-list p span,.card:hover .spec-list p span{
+  color:#f2f8ff!important;font-size:11px!important;font-weight:750!important;
+  text-align:right!important;overflow-wrap:anywhere;
+}
+.card.motion-open .card-details>.btn,.card:hover .card-details>.btn{
+  display:inline-flex!important;flex:0 0 38px!important;
+  min-height:38px!important;height:38px!important;
+  margin-top:auto!important;align-self:stretch!important;
+  padding:7px 10px!important;border-radius:9px!important;
+  color:#032b1b!important;
+  background:linear-gradient(110deg,#48f18a,#10d968 60%,#23e879)!important;
+  border:1px solid #ffffff88!important;box-shadow:none!important;
+  font-size:12px!important;
+}
+.card.motion-open,.card:hover{
+  border-color:#39728f!important;
+  box-shadow:inset 0 1px 0 #ffffff0b,0 12px 28px #0004!important;
+}
+@media(max-width:1250px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:700px){
+  .grid{grid-template-columns:minmax(0,1fr)!important;gap:16px!important}
+  .card,.card:not(.dynalasers-card),.dynalasers-card,
+  .card.motion-open,.card:hover{
+    width:100%!important;height:481px!important;
+    min-height:481px!important;max-height:481px!important;
+  }
+  .card .source-heading-top{top:13px!important;left:14px!important;right:14px!important;font-size:20px!important}
+  .card .visual,.card.motion-open .visual,.card:hover .visual{
+    top:56px!important;left:10px!important;right:10px!important;height:235px!important;
+  }
+  .card .visual img{width:100%!important;height:100%!important}
+  .card.motion-open .visual,.card:hover .visual{height:0!important}
+  .card.motion-open .visual img,.card:hover .visual img{
+    top:62px!important;right:12px!important;width:32%!important;height:112px!important;
+  }
+  .card .body{height:130px!important;padding:8px 14px 13px!important}
+  .card.motion-open .body,.card:hover .body{
+    top:62px!important;bottom:10px!important;padding:0 13px 0!important;
+  }
+  .card.motion-open .card-details h2,.card:hover .card-details h2{font-size:17px!important}
+  .card.motion-open .spec-list p,.card:hover .spec-list p,
+  .card.motion-open .spec-list p b,.card:hover .spec-list p b,
+  .card.motion-open .spec-list p span,.card:hover .spec-list p span{
+    font-size:11px!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .card .visual img,.card .body{transition:none!important}
+}
 </style>
 </head>
 <body>
