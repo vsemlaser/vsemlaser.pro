@@ -488,6 +488,43 @@ h1{
   }
 }
 
+
+/* Typography refinement — preserve card dimensions and animation geometry. */
+.dynalasers-card .dyn-professional,
+.dynalasers-card.motion-open .dyn-professional,
+.dynalasers-card:hover .dyn-professional{
+  color:#ed2929!important;
+}
+.dynalasers-card .dynalasers-summary strong,
+.dynalasers-card.motion-open .dynalasers-specs .dyn-feature b strong{
+  color:#ed2929!important;
+}
+.dynalasers-card .dynalasers-body h2,
+.dynalasers-card.motion-open .dynalasers-body h2,
+.dynalasers-card:hover .dynalasers-body h2{
+  font-size:clamp(20px,2vw,24px);
+  line-height:1.16;
+  letter-spacing:-.025em;
+}
+.card:not(.dynalasers-card) .body h2,
+.card:not(.dynalasers-card).motion-open .body h2,
+.card:not(.dynalasers-card):hover .body h2{
+  font-size:clamp(20px,2vw,24px);
+  line-height:1.16;
+  letter-spacing:-.025em;
+  justify-content:flex-start;
+  text-align:left;
+}
+.card:not(.dynalasers-card) .body h2 .mode-count,
+.card:not(.dynalasers-card).motion-open .body h2 .mode-count,
+.card:not(.dynalasers-card):hover .body h2 .mode-count{
+  margin-left:0;
+  text-align:left;
+  align-self:flex-start;
+  font-size:14px!important;
+  line-height:1.2;
+}
+
 </style>
 </head>
 <body>
