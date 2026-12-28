@@ -28,7 +28,7 @@ h1{margin:0 0 14px;font-size:clamp(34px,5vw,66px);line-height:1.02;letter-spacin
 .new{position:absolute;z-index:10;top:58px;left:18px;padding:7px 12px;border-radius:6px;background:#ed2929;color:#fff;font-size:12px;font-weight:900;letter-spacing:.1em;box-shadow:0 4px 12px #0005}
 .preview{position:absolute;z-index:3;left:19px;right:19px;bottom:17px;display:flex;flex-direction:column;gap:6px;transition:opacity .2s}
 .preview p{margin:0;color:#bdd0dd;font-size:15px;font-weight:700;line-height:1.28}.preview .redline{color:var(--red);font-weight:900}
-.content{position:absolute;z-index:6;left:0;right:0;top:166px;bottom:10px;padding:8px 17px 0;display:flex;flex-direction:column;gap:7px;opacity:1;visibility:visible;transform:translateY(0);clip-path:inset(100% 0 0 0);transition:clip-path 1.2s cubic-bezier(.2,.72,.18,1);}
+.content{position:absolute;z-index:6;left:0;right:0;top:166px;bottom:10px;padding:8px 17px 0;display:flex;flex-direction:column;gap:7px;opacity:0;visibility:hidden;transform:translate3d(0,30px,0);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.72,.18,1),visibility 0s linear .9s;}
 .content h2{margin:0 0 1px;font-size:21px;line-height:1.15;font-weight:900;max-width:67%;color:#f5f9fc}
 .specs{display:grid;grid-template-columns:1fr;gap:0;min-height:0}
 .specs p{display:grid;grid-template-columns:minmax(0,44%) minmax(0,56%);gap:8px;align-items:center;margin:0;padding:5px 0;border-bottom:1px solid #ffffff20;font-size:12px;line-height:1.15}
@@ -37,7 +37,7 @@ h1{margin:0 0 14px;font-size:clamp(34px,5vw,66px);line-height:1.02;letter-spacin
 .card:is(:hover,:focus-within,.is-open){border-color:#4b91b2;box-shadow:inset 0 1px 0 #ffffff12,0 16px 36px #0006,0 0 20px #36c7f01a}
 .card:is(:hover,:focus-within,.is-open) .photo-flight{animation:frog-leap 1.2s cubic-bezier(.2,.72,.2,1) .12s both}
 .card:is(:hover,:focus-within,.is-open) .preview{opacity:0;transition:opacity .35s ease 0s}
-.card:is(:hover,:focus-within,.is-open) .content{clip-path:inset(0 0 0 0);transition:clip-path 1.2s cubic-bezier(.2,.72,.18,1) 0s}
+.card:is(:hover,:focus-within,.is-open) .content{opacity:1;visibility:visible;transform:translate3d(0,0,0);transition:opacity .9s ease .12s,transform .9s cubic-bezier(.2,.72,.18,1) .12s,visibility 0s .12s}
 .card:is(:hover,:focus-within,.is-open) .content h2{max-width:66%}
 @keyframes frog-leap{
   0%{transform:translate3d(0,0,0) scale(1)}
