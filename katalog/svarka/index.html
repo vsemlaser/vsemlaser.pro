@@ -192,9 +192,10 @@ footer{border-top:1px solid var(--line);padding:25px 0 40px;color:var(--muted);f
 
 /* Карточки главного каталога — визуальный стиль страницы Dynalasers,
    габариты увеличены примерно на 10%. */
-.grid{column-gap:20px;row-gap:24px}
+.grid{grid-template-columns:repeat(2,420px);justify-content:center;column-gap:24px;row-gap:24px}
 .card:not(.dynalasers-card){
- min-height:510px;
+ width:420px;
+ min-height:500px;
  border-radius:20px;
  border:1px solid rgba(133,215,255,.55);
  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 14px 34px rgba(0,0,0,.24);
@@ -251,14 +252,17 @@ footer{border-top:1px solid var(--line);padding:25px 0 40px;color:var(--muted);f
  height:32%;
 }
 .dynalasers-card{
- min-height:520px;
+ width:420px;
+ min-height:500px;
  border-radius:20px;
 }
 .dynalasers-card .visual{margin:19px 19px 0;border-radius:14px}
 .dynalasers-card .dynalasers-body{padding:25px 28px 28px}
 .dynalasers-card.motion-open .body{padding:16px 18px 15px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,420px))}}
 @media(max-width:700px){
- .grid{row-gap:20px}
+ .grid{grid-template-columns:minmax(0,420px);justify-content:center;row-gap:20px}
+ .card:not(.dynalasers-card),.dynalasers-card{width:100%;min-height:500px}
  .card:not(.dynalasers-card){min-height:481px}
  .card:not(.dynalasers-card) .visual{margin:15px 15px 0}
  .card:not(.dynalasers-card) .body{padding:21px 21px 23px}
