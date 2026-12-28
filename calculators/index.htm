@@ -21,6 +21,54 @@
     .panel p{margin:0;color:#a9bdc8;line-height:1.6}
     .back{display:inline-flex;margin-top:28px;padding:13px 18px;border:1px solid #00e6cc;border-radius:10px;color:#00e6cc;text-decoration:none;font-weight:700}
     .back:hover{box-shadow:0 0 24px #00e6cc55}
+
+    .lens-launch{
+      position:relative;display:grid;place-items:center;
+      width:min(340px,78vw);aspect-ratio:1;border:1px solid #6df9f0;
+      border-radius:50%;margin:42px auto 0;padding:30px;
+      color:#eaffff;text-align:center;cursor:pointer;overflow:hidden;
+      background:
+        radial-gradient(ellipse at 32% 24%,rgba(191,255,255,.95) 0 2%,rgba(80,224,255,.55) 5%,transparent 17%),
+        radial-gradient(ellipse at 65% 72%,rgba(0,244,218,.35),transparent 30%),
+        radial-gradient(circle at 50% 50%,#16758a 0,#07394f 28%,#061a2b 49%,#020912 63%,#173b4a 70%,#02080e 78%,#0a1a24 100%);
+      box-shadow:inset 0 0 0 8px #081923,inset 0 0 0 10px #72eaff88,
+        inset 0 0 34px 12px #00d9ff55,0 0 28px #00e6cc33;
+      transition:box-shadow .25s ease,border-color .25s ease;
+    }
+    .lens-launch::before{
+      content:"";position:absolute;inset:9%;border-radius:50%;
+      border:1px solid #a8fff477;box-shadow:inset 0 0 26px #00dfff33;
+      pointer-events:none;
+    }
+    .lens-launch::after{
+      content:"";position:absolute;top:14%;left:18%;width:48%;height:17%;
+      border-radius:50%;transform:rotate(-32deg);
+      background:linear-gradient(90deg,transparent,rgba(240,255,255,.78),rgba(145,246,255,.12),transparent);
+      filter:blur(5px);pointer-events:none;
+    }
+    .lens-launch:hover,.lens-launch:focus-visible{
+      border-color:#d6ffff;
+      box-shadow:inset 0 0 0 8px #081923,inset 0 0 0 10px #c5ffff,
+        inset 0 0 44px 15px #00eaff77,0 0 22px #00f5e0aa,0 0 54px #00e6cc66;
+      outline:none;
+    }
+    .lens-launch-label{
+      position:relative;z-index:1;max-width:245px;
+      font-size:clamp(18px,2.7vw,25px);font-weight:800;line-height:1.2;
+      text-shadow:0 2px 12px #00131f,0 0 18px #00dfff99;
+    }
+    .lens-launch-caption{
+      display:block;margin-top:12px;font-size:12px;font-weight:600;
+      letter-spacing:.12em;text-transform:uppercase;color:#b9fff6;
+    }
+    @keyframes lensSurfaceShimmer{
+      0%,100%{background-position:0 0,0 0,0 0}
+      50%{background-position:8px -5px,-6px 7px,0 0}
+    }
+    @media(prefers-reduced-motion:no-preference){
+      .lens-launch{animation:lensSurfaceShimmer 7s ease-in-out infinite}
+    }
+    @media(max-width:520px){.lens-launch{margin-top:30px}}
   </style>
 </head>
 <body>
@@ -29,10 +77,12 @@
     <div class="eyebrow">Инструменты · Оптика</div>
     <h1>Оптический <span>калькулятор</span></h1>
     <p class="intro">Инструмент для подбора и расчёта оптических компонентов лазерного оборудования.</p>
-    <section class="panel">
-      <h2>Рабочая страница создана</h2>
-      <p>Здесь будет размещён сам калькулятор. Состав расчётов и исходные параметры пока не заданы — поэтому я не стал добавлять неподтверждённые формулы и характеристики.</p>
-    </section>
+    <button class="lens-launch" type="button" aria-label="Калькулятор параметров лазерного пучка">
+      <span class="lens-launch-label">
+        Калькулятор параметров лазерного пучка
+        <span class="lens-launch-caption">Открыть расчёт →</span>
+      </span>
+    </button>
     <a class="back" href="../index.html">Вернуться на главную</a>
   </main>
 </body>
