@@ -36,8 +36,8 @@ h1{margin:0 0 14px;font-size:clamp(34px,5vw,66px);line-height:1.02;letter-spacin
 .btn{display:flex;align-items:center;justify-content:center;min-height:43px;margin-top:auto;padding:9px 12px;border:1px solid #baffd8;border-radius:10px;background:linear-gradient(110deg,#6bffad 0%,#19db80 48%,var(--green) 100%);color:#042a1a;font-size:13px;font-weight:900;text-align:center;box-shadow:inset 0 1px 0 #ffffff9c,0 5px 13px #00a95b25}
 .card:is(:hover,:focus-within,.is-open){border-color:#4b91b2;box-shadow:inset 0 1px 0 #ffffff12,0 16px 36px #0006,0 0 20px #36c7f01a}
 .card:is(:hover,:focus-within,.is-open) .photo-flight{animation:frog-leap 1.2s cubic-bezier(.2,.72,.2,1) both}
-.card:is(:hover,:focus-within,.is-open) .preview{opacity:0;transition:opacity .28s ease .18s}
-.card:is(:hover,:focus-within,.is-open) .content{opacity:1;visibility:visible;transform:translateY(0);transition:opacity .82s ease .18s,transform .82s cubic-bezier(.2,.72,.2,1) .18s,visibility 0s .18s}
+.card:is(:hover,:focus-within,.is-open) .preview{opacity:0;transition:opacity 1.2s ease 0s}
+.card:is(:hover,:focus-within,.is-open) .content{opacity:1;visibility:visible;transform:translateY(0);transition:opacity 1.2s ease 0s,transform 1.2s cubic-bezier(.2,.72,.2,1) 0s,visibility 0s 0s}
 .card:is(:hover,:focus-within,.is-open) .content h2{max-width:66%}
 @keyframes frog-leap{
   0%{transform:translate3d(0,0,0) scale(1)}
