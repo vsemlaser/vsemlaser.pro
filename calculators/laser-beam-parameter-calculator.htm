@@ -32,7 +32,7 @@ main{padding:42px 0 70px}.eyebrow{color:var(--cyan);font-size:11px;font-weight:8
 </div>
 <div class="fields">
 <div class="field"><label for="wavelength">Длина волны λ</label><div class="control"><input id="wavelength" type="number" min="0.001" step="any" value="1064"><select id="waveUnit"><option value="nm">нм</option><option value="um">мкм</option></select></div></div>
-<div class="field"><label for="diameter">Входной диаметр D</label><div class="control"><input id="diameter" type="number" min="0.001" step="any" value="2"><select id="diameterUnit"><option value="mm">мм</option><option value="um">мкм</option></option></select></div></div>
+<div class="field"><label for="diameter">Входной диаметр D</label><div class="control"><input id="diameter" type="number" min="0.001" step="any" value="2"><select id="diameterUnit"><option value="mm">мм</option><option value="um">мкм</option></select></div></div>
 <div class="field"><label for="expansion">Расширитель пучка</label><select id="expansion"><option value="1">1× — без расширителя</option><option value="2">2×</option><option value="3">3×</option><option value="4">4×</option><option value="5">5×</option><option value="6">6×</option><option value="8" selected>8×</option><option value="10">10×</option><option value="custom">Другое…</option></select></div>
 <div class="field" id="customExpansionWrap" hidden><label for="customExpansion">Коэффициент расширения</label><input id="customExpansion" class="control" type="number" min=".01" step="any" value="8"></div>
 <div class="field"><label for="focal">Фокусное расстояние f</label><div class="control"><input id="focal" type="number" min="0.001" step="any" value="100"><select id="focalUnit"><option value="mm">мм</option><option value="um">мкм</option></select></div></div>
@@ -94,8 +94,8 @@ function drawBeam(zr,w0){const c=$("beamPlot"),ctx=c.getContext("2d"),w=c.width,
 function drawProfile(w0){const c=$("profilePlot"),ctx=c.getContext("2d"),w=c.width,h=c.height;canvasGrid(ctx,w,h);const mid=h-30,top=20,center=w/2,span=w*.43;ctx.strokeStyle="#43cfff";ctx.lineWidth=3;ctx.beginPath();for(let i=0;i<=240;i++){const x=-3+6*i/240;const intensity=Math.exp(-2*x*x);const px=center+x*span,py=mid-intensity*(mid-top);i?ctx.lineTo(px,py):ctx.moveTo(px,py)}ctx.stroke();ctx.strokeStyle="#00e6cc";ctx.setLineDash([5,5]);ctx.beginPath();ctx.moveTo(center-span/3,top);ctx.lineTo(center-span/3,mid);ctx.moveTo(center+span/3,top);ctx.lineTo(center+span/3,mid);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle="#a9bdc8";ctx.font="13px Arial";ctx.fillText("−3w₀",center-span,mid+20);ctx.fillText("0",center-4,mid+20);ctx.fillText("+3w₀",center+span-38,mid+20)}
 function calculate(){
  const lam=Number($("wavelength").value)*( $("waveUnit").value==="nm"?1e-6:1e-3);
- const din=Number($("diameter").value)*($("diameterUnit").value==="um"?.001:1);
- const focal=Number($("focal").value)*($("focalUnit").value==="um"?.001:1);
+ const din=Number($("diameter").value)*($("diameterUnit").value==="um" ? 0.001 : 1);
+ const focal=Number($("focal").value)*($("focalUnit").value==="um" ? 0.001 : 1);
  const exp=$("expansion").value==="custom"?Number($("customExpansion").value):Number($("expansion").value);
  const m2=$("useM2").checked?Number($("m2").value):1;
  const valid=[lam,din,focal,exp,m2].every(v=>Number.isFinite(v)&&v>0)&&m2>=1;
