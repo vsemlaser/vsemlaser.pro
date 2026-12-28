@@ -3203,14 +3203,7 @@ button,button:hover,
   animation:none!important;
   transition-property:box-shadow,border-color,background-color,color!important;
 }
-:is(a,button,[role="button"]):hover > *,
-:is(a,button,[role="button"]):focus > *,
-:is(a,button,[role="button"]):active > *{
-  transform:none!important;
-  translate:0 0!important;
-  animation:none!important;
-  transition:none!important;
-}
+/* Дочерние элементы кнопок не сбрасываем: у build-animation transform используется в keyframes. */
 .build-button:hover,.laser-game-btn:hover,.primary:hover,.secondary:hover{
   transform:none!important;
   translate:0 0!important;
