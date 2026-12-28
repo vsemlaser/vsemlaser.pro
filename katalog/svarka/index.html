@@ -111,11 +111,13 @@ footer{border-top:1px solid #294457;padding:24px 0 38px;color:#9eb4c3;font-size:
 (()=> {
  const cards=[...document.querySelectorAll(".card")];
  const touch=matchMedia("(hover:none) and (pointer:coarse)").matches;
+ const reduced=matchMedia("(prefers-reduced-motion:reduce)").matches;
  const active=new WeakMap();
  const duration=420;
  const easing="cubic-bezier(.22,.72,.24,1)";
  function openCard(card){
-   if(active.has(card))return;
+   if(active.has(card)||card.classList.contains("is-open"))return;
+   if(reduced){card.classList.add("is-open");return;}
    const photo=card.querySelector(".photo-flight");
    const content=card.querySelector(".content");
    if(!photo||!content)return;
@@ -133,6 +135,7 @@ footer{border-top:1px solid #294457;padding:24px 0 38px;color:#9eb4c3;font-size:
    active.set(card,{photoAnimation,textAnimation,photo,content});
  }
  function closeCard(card){
+   if(reduced){card.classList.remove("is-open");return}
    const state=active.get(card);
    if(!state){card.classList.remove("is-open");return}
    const photoFrom=getComputedStyle(state.photo).transform;
