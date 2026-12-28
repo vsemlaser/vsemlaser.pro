@@ -712,6 +712,55 @@ h1{
  .card.motion-open .body,.card:hover .body{max-height:190px}
 }
 @media(prefers-reduced-motion:reduce){.card .body{transition:none!important}}
+
+
+/* HOTFIX: keep every revealed description fully inside its fixed card. */
+.card .body,.card.motion-open .body,.card:hover .body{
+  min-width:0!important;
+  max-height:0;
+  overflow:hidden!important;
+}
+.card.motion-open .body,.card:hover .body,.card:focus-visible .body{
+  max-height:230px!important;
+  overflow:hidden!important;
+}
+.card .body .dynalasers-features{
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+  gap:4px 12px!important;
+  min-width:0;
+}
+.card .body .dyn-feature{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) auto!important;
+  align-items:center;
+  gap:5px!important;
+  min-width:0;
+  font-size:11px!important;
+  line-height:1.15!important;
+}
+.card .body .dyn-feature span{
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+.card .body .dyn-feature b{
+  min-width:0;
+  max-width:100%;
+  text-align:right;
+  overflow-wrap:anywhere;
+  font-size:11px!important;
+}
+.dynalasers-card .body .card-intro{
+  font-size:13px!important;
+  line-height:1.2!important;
+}
+@media(max-width:700px){
+  .card.motion-open .body,.card:hover .body,.card:focus-visible .body{
+    max-height:225px!important;
+  }
+  .card .body .dyn-feature,.card .body .dyn-feature b{
+    font-size:10.5px!important;
+  }
+}
 </style>
 </head>
 <body>
