@@ -279,6 +279,14 @@ footer{border-top:1px solid var(--line);padding:25px 0 40px;color:var(--muted);f
  .dynalasers-card.motion-open .body{padding:15px}
 }
 
+
+/* Характеристики Dynalasers: две ровные колонки «параметр — значение» */
+.dynalasers-card.motion-open .dynalasers-specs{display:grid;grid-template-columns:1fr;gap:0;margin-top:3px}
+.dynalasers-card.motion-open .dynalasers-specs .dyn-feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:12px;padding:7px 0;border-bottom:1px solid rgba(28,91,125,.18);font-size:clamp(13px,1.05vw,15px);line-height:1.15}
+.dynalasers-card.motion-open .dynalasers-specs .dyn-feature:last-child{border-bottom:0}
+.dynalasers-card.motion-open .dynalasers-specs .dyn-feature span{color:#31566d;font-weight:600}
+.dynalasers-card.motion-open .dynalasers-specs .dyn-feature b{text-align:right;color:#123e5b;font-weight:900}
+@media(max-width:700px){.dynalasers-card.motion-open .dynalasers-specs .dyn-feature{font-size:14px;padding:6px 0;gap:8px}}
 </style>
 </head>
 <body>
@@ -298,15 +306,14 @@ footer{border-top:1px solid var(--line);padding:25px 0 40px;color:var(--muted);f
 
 </div>
 
-<div class="dynalasers-features">
-<div class="dyn-feature"><span><b>Одномодовый источник = 3000W многомоду</b></span></div>
-<div class="dyn-feature"><span><b>Сварка стали толщиной до 7 мм</b></span></div>
-<div class="dyn-feature"><span><b>Работа от −15 до +40 °C</b></span></div>
-<div class="dyn-feature"><span><b>Непрерывная работа 24/7</b></span></div>
-<div class="dyn-feature"><span><b>Воздушное / фреонное охлаждение</b></span></div>
-<div class="dyn-feature"><span><b>Защита от отражённого излучения для сварки меди</b></span></div>
-<div class="dyn-feature"><span><b>Сварочный пистолет с ЖК-дисплеем</b></span></div>
-<div class="dyn-feature"><span><b>Умный интерфейс с автоматическими режимами управления сваркой</b></span></div>
+<div class="dynalasers-features dynalasers-specs">
+<div class="dyn-feature"><span>Вес</span><b>235 кг</b></div>
+<div class="dyn-feature"><span>Мощность излучателя</span><b>3000 Вт</b></div>
+<div class="dyn-feature"><span>Лазерный излучатель</span><b>JPT, Raycus</b></div>
+<div class="dyn-feature"><span>Кол-во зеркал</span><b>2 шт</b></div>
+<div class="dyn-feature"><span>Подача проволоки</span><b>Одинарная</b></div>
+<div class="dyn-feature"><span>Охлаждение</span><b>Водяное</b></div>
+<div class="dyn-feature"><span>Габариты (Д×Ш×В)</span><b>1075×664×1055 мм</b></div>
 </div>
 <div class="dynalasers-models"><span>МОДЕЛЬНЫЙ РЯД</span><b>M30</b><b>M50</b><b>M70</b><b>D50</b><b>D70</b></div>
 <span class="btn">Открыть каталог Dynalasers →</span>
