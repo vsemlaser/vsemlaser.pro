@@ -337,6 +337,42 @@ body{
 @media(max-width:700px){.card .visual img{top:12px!important;height:210px!important;width:90%!important;max-width:90%!important}.card .overlay{padding:18px!important}}
 @media(prefers-reduced-motion:reduce){.card .visual img,.card .overlay{will-change:auto!important}}
 </style>
+<style id="welding-catalog-card-theme">
+/* Един стиль карточек, как на главной странице каталога сварки */
+.card,.card.is-open,.card.motion-open,.card:hover{
+ background:linear-gradient(145deg,#10283a 0%,#0b1c2d 62%,#071523 100%)!important;
+ color:#f2f8ff!important;border:1px solid #31566d!important;
+ box-shadow:inset 0 1px 0 #ffffff0b,0 13px 30px #0004!important;
+}
+.card .visual,.card .visual:before,.card .visual:after{
+ background:linear-gradient(145deg,#10283a 0%,#0b1c2d 62%,#071523 100%)!important;
+}
+.card .body,.card .overlay,.card.is-open .overlay,.card.motion-open .overlay,.card:hover .overlay{
+ background:linear-gradient(145deg,#10283a 0%,#0b1c2d 62%,#071523 100%)!important;
+ color:#f2f8ff!important;border-color:#31566d!important;
+ box-shadow:none!important;backdrop-filter:none!important;
+}
+.card .body h2,.card .overlay h3,.card.is-open .overlay h3,.card.motion-open .overlay h3,.card:hover .overlay h3{
+ color:#f5f9fc!important;
+}
+.card .body p,.card .overlay p,.card.is-open .overlay p,.card.motion-open .overlay p,.card:hover .overlay p{
+ color:#bdd0dd!important;
+}
+.card .price,.card .body .price,.card .overlay .price{
+ color:#ff3548!important;background:none!important;
+ -webkit-background-clip:border-box!important;background-clip:border-box!important;
+ -webkit-text-fill-color:#ff3548!important;filter:none!important;
+}
+.card .btn,.card .btn.ghost,.card .overlay .btn,.card.is-open .overlay .btn,.card.motion-open .overlay .btn,.card:hover .overlay .btn{
+ color:#042a1a!important;
+ background:linear-gradient(110deg,#6bffad 0%,#19db80 48%,#00bd69 100%)!important;
+ border:1px solid #baffd8!important;
+ box-shadow:inset 0 1px 0 #ffffff9c,0 5px 13px #00a95b25!important;
+}
+.card .source,.card .source-note{color:#62d8f6!important}
+.card .new-badge,.card .corner-ribbon{background:#ed2929!important;color:#fff!important}
+.card:focus-visible{outline:2px solid #62d8f6!important;outline-offset:4px}
+</style>
 </head><body>
 <header><nav class="wrap"><a href="/">ВСЕМ <span>ЛАЗЕР</span></a><a href="/">← На главную</a></nav></header>
 <main class="wrap"><div class="breadcrumb"><a href="/">Главная</a>　/　<a href="/#catalog">Каталог</a>　/　<a href="/katalog/svarka/index.html">Сварочное оборудование</a>　/　Сварочные аппараты Dynalasers</div>
