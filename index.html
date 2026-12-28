@@ -3030,7 +3030,7 @@ dialog::backdrop{
   background:#fff;
   box-shadow:0 0 4px 2px #fff,0 0 9px 4px #ffe7a0,0 0 17px 5px #ff7b28;
   animation:cleaningSparkBurst 7s linear infinite;
-  animation-delay:var(--spark-delay);
+  animation-delay:calc(var(--spark-delay) - 1.26s);
 }
 .laser-clean-sparks i:nth-child(1){--spark-x:9%;--spark-y:24%;--spark-delay:1.28s;--spark-dx:13px;--spark-dy:-17px}
 .laser-clean-sparks i:nth-child(2){--spark-x:17%;--spark-y:63%;--spark-delay:1.52s;--spark-dx:-12px;--spark-dy:16px}
