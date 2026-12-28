@@ -322,66 +322,6 @@ footer{border-top:1px solid var(--line);padding:25px 0 40px;color:var(--muted);f
 }
 
 
-/* Адаптивная сетка главного каталога: 4 / 2 / 1 карточка */
-@media(min-width:1500px){
-  .grid{
-    grid-template-columns:repeat(4,minmax(0,1fr));
-    justify-content:stretch;
-    column-gap:16px;
-    row-gap:20px;
-  }
-  .card:not(.dynalasers-card),.dynalasers-card{
-    width:100%;
-    min-height:480px;
-  }
-  .card:not(.dynalasers-card) .visual,.dynalasers-card .visual{
-    margin:14px 14px 0;
-  }
-  .card:not(.dynalasers-card) .body,.dynalasers-card .dynalasers-body{
-    padding:19px 17px 19px;
-    gap:11px;
-  }
-  .card:not(.dynalasers-card) .body h2{font-size:clamp(21px,1.55vw,25px)}
-  .card:not(.dynalasers-card) .body p{font-size:16px;line-height:1.3}
-  .card:not(.dynalasers-card).motion-open .body,
-  .card:not(.dynalasers-card):hover .body{padding:18px 15px}
-  .card:not(.dynalasers-card).motion-open .body h2,
-  .card:not(.dynalasers-card):hover .body h2{
-    font-size:22px;
-    line-height:1.15;
-    margin:0 29% 5px 0;
-  }
-  .card:not(.dynalasers-card).motion-open .body p,
-  .card:not(.dynalasers-card):hover .body p{font-size:15px;line-height:1.28}
-  .card:not(.dynalasers-card) .body .btn{min-height:47px;font-size:14px;padding:10px 12px}
-  .dynalasers-card{min-height:480px}
-  .dynalasers-card .dynalasers-body{padding:18px 16px 18px;gap:8px}
-  .dynalasers-card .dyn-professional{font-size:16px;margin-top:42px}
-  .dynalasers-card .dynalasers-body h2{font-size:22px;line-height:1.12;margin-bottom:18px}
-  .dynalasers-card .dynalasers-summary strong{font-size:15px}
-  .dynalasers-card.motion-open .dynalasers-body h2,
-  .dynalasers-card:hover .dynalasers-body h2{font-size:20px;margin:0 28% 5px 0}
-  .dynalasers-card.motion-open .dynalasers-specs .dyn-feature,
-  .dynalasers-card:hover .dynalasers-specs .dyn-feature{
-    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
-    gap:5px;
-    padding:5px 0;
-    font-size:11px;
-    line-height:1.12;
-  }
-  .dynalasers-card.motion-open .dynalasers-body,
-  .dynalasers-card:hover .dynalasers-body{padding:13px 13px 12px;gap:6px}
-  .dynalasers-card .btn{font-size:13px;padding:9px 10px;min-height:42px}
-}
-@media(min-width:701px) and (max-width:1499px){
-  .grid{grid-template-columns:repeat(2,minmax(0,420px));justify-content:center;column-gap:24px}
-  .card:not(.dynalasers-card),.dynalasers-card{width:100%}
-}
-@media(max-width:700px){
-  .grid{grid-template-columns:minmax(0,420px);justify-content:center}
-  .card:not(.dynalasers-card),.dynalasers-card{width:100%}
-}
-
 </style>
 </head>
 <body>
