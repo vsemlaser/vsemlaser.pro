@@ -643,6 +643,15 @@ h1{
   border-color:transparent!important;
   box-shadow:none!important;
 }
+
+/* Remove only animated transitions of card shadow and border; keep the effects themselves. */
+.card,.card:hover,.card.motion-open,.card:focus-visible{
+  transition-property:transform!important;
+  transition-duration:.7s!important;
+  transition-timing-function:cubic-bezier(.2,.7,.2,1)!important;
+  border-color:inherit;
+  box-shadow:inherit;
+}
 </style>
 </head>
 <body>
