@@ -322,6 +322,19 @@ footer{border-top:1px solid var(--line);padding:25px 0 40px;color:var(--muted);f
 }
 
 
+
+/* На широких мониторах используем свободное место, не уменьшая карточки */
+@media(min-width:1900px){
+  .wrap{width:min(1800px,96%)}
+  .grid{
+    grid-template-columns:repeat(4,420px);
+    justify-content:center;
+    column-gap:24px;
+    row-gap:24px;
+  }
+  .card:not(.dynalasers-card),.dynalasers-card{width:420px}
+}
+
 </style>
 </head>
 <body>
