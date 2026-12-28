@@ -561,7 +561,11 @@ header{
   display:inline-flex;
   align-items:center;
   gap:18px;
-  padding:20px 25px;
+  width:100%;
+  max-width:480px;
+  min-height:88px;
+  box-sizing:border-box;
+  padding:20px 24px;
   color:#00251f;
   border-radius:15px;
   background:linear-gradient(115deg,#00ffda,#00e6c5,#00cbb4);
@@ -2176,9 +2180,17 @@ dialog::backdrop{
 
   .build-button{
     width:100%;
-    justify-content:center;
-    padding:19px 13px;
+    max-width:480px;
+    min-height:75px;
+    justify-content:flex-start;
+    box-sizing:border-box;
+    padding:16px 14px;
     gap:12px;
+  }
+  .build-animation{
+    transform:scale(.72);
+    transform-origin:left center;
+    margin-right:-18px;
   }
 
   .build-button strong{
