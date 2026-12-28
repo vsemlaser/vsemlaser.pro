@@ -3292,6 +3292,47 @@ button,button:hover,
   animation-play-state:running!important;
 }
 
+
+/* Стабильная геометрия кнопки сборки: не меняем ширину и отступ иконки при hover */
+.build-button,
+.build-button:hover,
+.build-button:focus,
+.build-button:active{
+  transform:none!important;
+  translate:0 0!important;
+  gap:12px!important;
+}
+.build-button .build-animation,
+.build-button:hover .build-animation,
+.build-button:focus .build-animation,
+.build-button:active .build-animation{
+  width:68px!important;
+  min-width:68px!important;
+  flex:0 0 68px!important;
+  height:54px!important;
+  margin:0!important;
+  transform:none!important;
+  translate:0 0!important;
+  transition:none!important;
+}
+/* Иконка сборки не исчезает между фазами коробки и готового станка */
+@keyframes machineReveal{
+  0%,42%{opacity:.82;transform:scale(.92) translateY(0)}
+  52%,90%{opacity:1;transform:scale(1) translateY(0)}
+  100%{opacity:.82;transform:scale(.92) translateY(0)}
+}
+.optics-calculator-btn,
+.optics-calculator-btn:hover,
+.optics-calculator-btn:focus,
+.optics-calculator-btn:active{
+  transform:none!important;
+  translate:0 0!important;
+  animation:none!important;
+  transition:box-shadow .25s ease,border-color .25s ease!important;
+  margin-top:10px!important;
+}
+.optics-lens-icon{width:48px!important;height:48px!important;flex:0 0 48px!important}
+
 </style>
 
 <a href="LaserSimulator.html" class="laser-game-btn">
