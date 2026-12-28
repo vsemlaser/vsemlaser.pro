@@ -2649,6 +2649,58 @@ dialog::backdrop{
 
     </a>
 
+    <style>
+      .optics-calculator-btn{
+        display:flex;align-items:center;gap:16px;width:100%;max-width:480px;
+        min-height:76px;margin-top:12px;padding:13px 20px;box-sizing:border-box;
+        border:1px solid #00efd3;border-radius:14px;
+        background:linear-gradient(110deg,#00e9ce,#00cbb5);
+        color:#03251f;text-decoration:none;cursor:pointer;
+        box-shadow:0 0 24px rgba(0,240,210,.16);
+        transition:box-shadow .25s ease,border-color .25s ease;
+      }
+      .optics-calculator-btn:hover{
+        transform:none!important;
+        box-shadow:0 0 38px rgba(0,240,210,.42);
+      }
+      .optics-lens-icon{width:48px;height:48px;flex:0 0 48px;position:relative;display:grid;place-items:center}
+      .optics-lens-ring{position:absolute;inset:2px;border:1px solid #eaffff99;border-radius:50%;animation:opticsRing 2.8s ease-out infinite}
+      .optics-lens-ring.second{animation-delay:1.4s}
+      .optics-lens-glass{
+        width:34px;height:34px;border-radius:50%;position:relative;
+        border:4px solid #152c35;
+        background:radial-gradient(circle at 38% 34%,#baffff 0 7%,#35a9c7 17%,#0b3550 36%,#020b15 57%,#356174 68%,#07121b 100%);
+        box-shadow:inset 0 0 0 2px #8aaeb8,0 2px 7px #004a49;
+        animation:opticsLensTurn 5s ease-in-out infinite;
+      }
+      .optics-lens-glass:after{
+        content:"";position:absolute;left:5px;top:5px;width:15px;height:5px;border-radius:50%;
+        background:linear-gradient(90deg,transparent,#fff,transparent);
+        transform:rotate(-35deg);animation:opticsGlint 2.4s ease-in-out infinite;
+      }
+      .optics-btn-copy{display:flex;flex-direction:column;gap:4px;text-align:left;flex:1}
+      .optics-btn-copy strong{font-size:20px;line-height:1.15;font-weight:800;color:#002820}
+      .optics-btn-copy small{font-size:12px;color:#064c43;font-weight:600}
+      .optics-btn-arrow{font-size:28px;color:#003d36}
+      @keyframes opticsLensTurn{0%,15%{transform:rotate(-18deg) scale(.96)}45%{transform:rotate(22deg) scale(1.04)}70%,100%{transform:rotate(0) scale(1)}}
+      @keyframes opticsGlint{0%,100%{opacity:.15;transform:translateX(-4px) rotate(-35deg)}45%{opacity:1;transform:translateX(7px) rotate(-35deg)}}
+      @keyframes opticsRing{0%{transform:scale(.78);opacity:0}25%{opacity:.8}100%{transform:scale(1.18);opacity:0}}
+      @media(prefers-reduced-motion:reduce){.optics-lens-ring,.optics-lens-glass,.optics-lens-glass:after{animation:none}}
+      @media(max-width:600px){.optics-calculator-btn{min-height:70px;padding:12px 14px;gap:12px}.optics-btn-copy strong{font-size:18px}}
+    </style>
+
+    <button class="optics-calculator-btn" type="button" aria-label="Оптический калькулятор">
+      <span class="optics-lens-icon" aria-hidden="true">
+        <span class="optics-lens-ring"></span><span class="optics-lens-ring second"></span>
+        <span class="optics-lens-glass"></span>
+      </span>
+      <span class="optics-btn-copy">
+        <strong>Оптический калькулятор</strong>
+        <small>Подбор и расчёт оптических компонентов</small>
+      </span>
+      <span class="optics-btn-arrow" aria-hidden="true">→</span>
+    </button>
+
     <div class="hero-links">
 
           <!-- КНОПКА СИМУЛЯТОРА ЛАЗЕРНОГО МАРКЕРА -->
