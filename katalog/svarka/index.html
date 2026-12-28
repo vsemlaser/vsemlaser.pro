@@ -664,6 +664,18 @@ h1{
   will-change:opacity,clip-path;
 }
 .card.motion-open{transform:none!important}
+
+/* Keep the reduced photo above the description panel and allow WAAPI transform animation. */
+.card.motion-open .visual img,
+.card:hover .visual img{
+  z-index:9!important;
+  opacity:1!important;
+  transform-origin:top left!important;
+  filter:none!important;
+  pointer-events:none;
+}
+.card.motion-open .body,
+.card:hover .body{z-index:6!important}
 </style>
 </head>
 <body>
