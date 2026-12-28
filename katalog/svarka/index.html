@@ -643,264 +643,7 @@ h1{
   border-color:transparent!important;
   box-shadow:none!important;
 }
-
-
-/* Product-card layout: heading above product, description revealed beneath; preserve brand palette. */
-.grid{align-items:stretch}
-.card,.card:not(.dynalasers-card),.dynalasers-card{
-  min-height:500px!important;height:500px!important;width:420px;display:grid;
-  grid-template-rows:auto minmax(0,1fr) auto;gap:0;overflow:hidden;
-  background:linear-gradient(145deg,#17364b 0%,#10283a 62%,#0b1d2c 100%)!important;
-  border:1px solid #35627d!important;border-radius:20px;
-  box-shadow:inset 0 1px 0 #ffffff12,0 14px 34px #0005!important;
-  transition:border-color .2s ease,box-shadow .2s ease!important;
-  transform:none!important;
-}
-.card-heading{padding:18px 20px 8px;min-height:76px;display:flex;flex-direction:column;justify-content:center;gap:4px}
-.card-heading h2{margin:0;color:#f2f8ff;font-size:clamp(20px,2vw,26px);line-height:1.15;font-weight:800;letter-spacing:-.025em}
-.card-heading .dyn-professional{color:#55c9ef;font-size:12px;font-weight:900;letter-spacing:.1em;text-transform:uppercase}
-.card .visual,.card.motion-open .visual,.card:hover .visual{
-  position:relative!important;height:auto!important;min-height:0!important;aspect-ratio:auto!important;
-  margin:0 12px!important;overflow:hidden!important;display:grid;place-items:center;
-  background:transparent!important;border:0!important;box-shadow:none!important;
-}
-.card .visual img,.card.motion-open .visual img,.card:hover .visual img{
-  position:relative!important;inset:auto!important;width:100%!important;height:100%!important;
-  max-height:100%!important;object-fit:contain;padding:5px!important;
-  transform:none!important;opacity:1!important;filter:drop-shadow(0 10px 14px #0005)!important;
-  transition:none!important;
-}
-.card .new-badge{top:10px;left:10px}
-.card .body,.card.motion-open .body,.card:hover .body{
-  position:relative!important;inset:auto!important;z-index:2;min-height:0;
-  display:flex;flex-direction:column;justify-content:flex-start;gap:7px;
-  padding:12px 20px 16px!important;margin:0;
-  color:#f2f8ff;background:linear-gradient(180deg,#193a50 0%,#10283a 100%)!important;
-  border-top:1px solid #3b6b85;box-shadow:none!important;transform:none!important;
-  opacity:0;max-height:0;overflow:hidden;clip-path:none!important;
-  transition:opacity .22s ease,max-height .22s ease!important;
-}
-.card.motion-open .body,.card:hover .body,.card:focus-visible .body{
-  opacity:1;max-height:210px;
-}
-.card .body .tag{font-size:11px;color:#75def8;background:#0d344a;border-color:#287ba0;padding:4px 8px}
-.card .body p,.card .body .card-intro{margin:0;color:#c0d5e3;font-size:14px;line-height:1.3;font-weight:600}
-.card .body .source-note{color:#ff6666!important;font-size:13px;font-weight:900}
-.card .body .dynalasers-features{display:grid;grid-template-columns:1fr 1fr;gap:5px 10px;margin:0}
-.card .body .dyn-feature{display:flex;justify-content:space-between;gap:6px;color:#c0d5e3;font-size:12px;line-height:1.2}
-.card .body .dyn-feature b{color:#fff;text-align:right}
-.card .body .btn,.card:hover .body .btn,.card.motion-open .body .btn{
-  align-self:stretch;margin-top:auto;min-height:38px;padding:8px 12px;
-  color:#032b1b!important;background:linear-gradient(110deg,#48f18a,#10d968 60%,#23e879)!important;
-  border:1px solid #a3ffd0!important;box-shadow:0 0 16px #10d96830!important;
-  font-size:14px;border-radius:9px;transform:none!important;
-}
-.card.motion-open,.card:hover,.card:focus-visible{
-  transform:none!important;border-color:#45c7ec!important;
-  box-shadow:inset 0 1px 0 #ffffff18,0 14px 34px #0006,0 0 20px #20bde51c!important;
-}
-@media(min-width:1900px){.grid{grid-template-columns:repeat(4,420px)}}
-@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,420px))}.card,.card:not(.dynalasers-card),.dynalasers-card{width:100%}}
-@media(max-width:700px){
- .grid{grid-template-columns:minmax(0,420px);justify-content:center;row-gap:20px}
- .card,.card:not(.dynalasers-card),.dynalasers-card{width:100%;height:481px!important;min-height:481px!important}
- .card-heading{padding:15px 16px 6px;min-height:68px}
- .card-heading h2{font-size:21px}
- .card .body,.card.motion-open .body{padding:10px 15px 13px!important}
- .card .body .card-intro{font-size:13px}
- .card .body .dyn-feature{font-size:11px}
- .card.motion-open .body,.card:hover .body{max-height:190px}
-}
-@media(prefers-reduced-motion:reduce){.card .body{transition:none!important}}
-
-
-/* HOTFIX: keep every revealed description fully inside its fixed card. */
-.card .body,.card.motion-open .body,.card:hover .body{
-  min-width:0!important;
-  max-height:0;
-  overflow:hidden!important;
-}
-.card.motion-open .body,.card:hover .body,.card:focus-visible .body{
-  max-height:230px!important;
-  overflow:hidden!important;
-}
-.card .body .dynalasers-features{
-  grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
-  gap:4px 12px!important;
-  min-width:0;
-}
-.card .body .dyn-feature{
-  display:grid!important;
-  grid-template-columns:minmax(0,1fr) auto!important;
-  align-items:center;
-  gap:5px!important;
-  min-width:0;
-  font-size:11px!important;
-  line-height:1.15!important;
-}
-.card .body .dyn-feature span{
-  min-width:0;
-  overflow-wrap:anywhere;
-}
-.card .body .dyn-feature b{
-  min-width:0;
-  max-width:100%;
-  text-align:right;
-  overflow-wrap:anywhere;
-  font-size:11px!important;
-}
-.dynalasers-card .body .card-intro{
-  font-size:13px!important;
-  line-height:1.2!important;
-}
-@media(max-width:700px){
-  .card.motion-open .body,.card:hover .body,.card:focus-visible .body{
-    max-height:225px!important;
-  }
-  .card .body .dyn-feature,.card .body .dyn-feature b{
-    font-size:10.5px!important;
-  }
-}
-
-/* FINAL CARD GEOMETRY FIX — fixed outer size, independent of photo and description */
-.grid{
-  display:grid!important;
-  grid-template-columns:repeat(2,420px)!important;
-  justify-content:center!important;
-  align-items:stretch!important;
-  gap:24px!important;
-  width:100%;
-}
-.card,.card:not(.dynalasers-card),.dynalasers-card{
-  position:relative!important;
-  display:block!important;
-  box-sizing:border-box!important;
-  width:420px!important;
-  height:500px!important;
-  min-height:500px!important;
-  max-height:500px!important;
-  padding:0!important;
-  overflow:hidden!important;
-  transform:none!important;
-  transition:border-color .2s ease,box-shadow .2s ease!important;
-}
-.card-heading{
-  position:absolute!important;
-  z-index:3!important;
-  top:0!important;left:0!important;right:0!important;
-  height:78px!important;min-height:78px!important;
-  box-sizing:border-box!important;
-  padding:14px 18px 8px!important;
-  overflow:hidden!important;
-}
-.card-heading h2{
-  margin:0!important;
-  font-size:23px!important;
-  line-height:1.12!important;
-  overflow-wrap:anywhere;
-}
-.card .visual,.card.motion-open .visual,.card:hover .visual{
-  position:absolute!important;
-  z-index:1!important;
-  top:78px!important;right:10px!important;bottom:8px!important;left:10px!important;
-  height:auto!important;min-height:0!important;
-  margin:0!important;padding:0!important;
-  display:flex!important;align-items:center!important;justify-content:center!important;
-  overflow:hidden!important;background:transparent!important;border:0!important;
-  transition:none!important;
-}
-.card .visual img,.card.motion-open .visual img,.card:hover .visual img{
-  position:relative!important;inset:auto!important;
-  display:block!important;width:100%!important;height:100%!important;
-  max-width:100%!important;max-height:100%!important;
-  object-fit:contain!important;padding:8px!important;margin:0!important;
-  opacity:1!important;transform:none!important;
-  filter:drop-shadow(0 12px 18px #0008)!important;
-  transition:none!important;
-}
-.card .new-badge{z-index:4!important}
-.card .body,.card.motion-open .body,.card:hover .body{
-  position:absolute!important;
-  z-index:5!important;
-  left:0!important;right:0!important;bottom:0!important;top:auto!important;
-  display:flex!important;flex-direction:column!important;justify-content:flex-end!important;
-  gap:6px!important;
-  box-sizing:border-box!important;
-  width:100%!important;height:auto!important;min-height:0!important;
-  max-height:0!important;
-  margin:0!important;padding:0 16px!important;
-  overflow:hidden!important;
-  opacity:0!important;visibility:hidden!important;
-  border:0!important;border-top:1px solid #34718d!important;
-  border-radius:0 0 18px 18px!important;
-  background:linear-gradient(180deg,rgba(13,39,57,.97),rgba(7,23,37,.99))!important;
-  box-shadow:none!important;transform:none!important;
-  transition:max-height .22s ease,opacity .18s ease,padding .22s ease!important;
-}
-.card.motion-open .body,.card:hover .body,.card:focus-visible .body{
-  max-height:224px!important;
-  padding:12px 16px 14px!important;
-  opacity:1!important;visibility:visible!important;
-}
-.card .body .card-intro,.card .body p{
-  margin:0!important;font-size:13px!important;line-height:1.25!important;
-  color:#c0d5e3!important;
-}
-.card .body .tag{align-self:flex-start!important;font-size:11px!important;padding:3px 8px!important}
-.card .body .source-note{color:#65d5f5!important;font-size:12px!important;font-weight:800!important}
-.card .body .dynalasers-features{
-  display:grid!important;grid-template-columns:1fr 1fr!important;
-  gap:3px 10px!important;margin:0!important;
-}
-.card .body .dyn-feature{
-  display:flex!important;justify-content:space-between!important;align-items:baseline!important;
-  gap:5px!important;font-size:11px!important;line-height:1.15!important;
-  padding:2px 0!important;min-width:0!important;
-}
-.card .body .dyn-feature span{color:#a9c3d6!important}
-.card .body .dyn-feature b{color:#f2f8ff!important;text-align:right!important;overflow-wrap:anywhere}
-.card .body .dyn-feature:last-child{grid-column:1/-1!important}
-.card .body .btn,.card.motion-open .body .btn,.card:hover .body .btn{
-  display:flex!important;align-items:center!important;justify-content:center!important;
-  flex:0 0 auto!important;align-self:stretch!important;
-  min-height:36px!important;height:36px!important;
-  margin:3px 0 0!important;padding:6px 12px!important;
-  box-sizing:border-box!important;white-space:normal!important;
-  transform:none!important;
-}
-.card:hover,.card.motion-open,.card:focus-visible{
-  transform:none!important;
-  border-color:#39bde8!important;
-  box-shadow:inset 0 1px 0 #ffffff12,0 16px 38px #0007,0 0 20px #16b8e422!important;
-}
-@media(min-width:1900px){
-  .grid{grid-template-columns:repeat(4,420px)!important}
-}
-@media(max-width:900px) and (min-width:701px){
-  .grid{grid-template-columns:repeat(2,minmax(0,420px))!important}
-  .card,.card:not(.dynalasers-card),.dynalasers-card{width:100%!important}
-}
-@media(max-width:700px){
-  .grid{grid-template-columns:minmax(0,420px)!important;justify-content:center!important;gap:20px!important}
-  .card,.card:not(.dynalasers-card),.dynalasers-card{
-    width:100%!important;height:481px!important;min-height:481px!important;max-height:481px!important;
-  }
-  .card-heading{height:70px!important;min-height:70px!important;padding:13px 15px 7px!important}
-  .card-heading h2{font-size:21px!important;line-height:1.12!important}
-  .card .visual,.card.motion-open .visual,.card:hover .visual{top:70px!important}
-  .card .body,.card.motion-open .body,.card:hover .body{
-    left:0!important;right:0!important;bottom:0!important;
-  }
-  .card.motion-open .body,.card:hover .body,.card:focus-visible .body{
-    max-height:218px!important;padding:10px 13px 12px!important;
-  }
-  .card .body .card-intro,.card .body p{font-size:12px!important}
-  .card .body .dyn-feature{font-size:10px!important;gap:4px!important}
-  .card .body .btn{min-height:34px!important;height:34px!important;font-size:13px!important}
-}
-@media(prefers-reduced-motion:reduce){
-  .card,.card .body{transition:none!important}
-}</style>
+</style>
 </head>
 <body>
 <header><div class="wrap"><nav><a href="/">ВСЕМ <span>ЛАЗЕР</span></a><a href="/#catalog">← Общий каталог</a></nav></div></header>
@@ -910,51 +653,39 @@ h1{
 <p class="lead">Выберите линейку сварочного оборудования. В каталоге собраны аппараты Dynalasers, а также решения с воздушным и водяным охлаждением.</p>
 <section class="grid" aria-label="Каталог сварочного оборудования">
 <a class="card dynalasers-card" href="/katalog/svarka/dynalasers.html">
-  <div class="card-heading"><span class="dyn-professional">Профессиональная серия</span><h2>Dynalasers</h2></div>
-  <div class="visual"><img src="/images/equipment/svarka/air_dunalaser.webp" alt="Лазерный сварочный аппарат Dynalasers" loading="lazy"><span class="new-badge">NEW</span></div>
-  <div class="body">
-    <p class="card-intro">Одномодовый источник · воздушное / фреонное охлаждение</p>
-    <div class="dynalasers-features dynalasers-specs">
-      <div class="dyn-feature"><span>Мощность лазера</span><b>800–3000 Вт</b></div>
-      <div class="dyn-feature"><span>Вес аппарата</span><b>От 37 кг</b></div>
-      <div class="dyn-feature"><span>Работа</span><b>24/7</b></div>
-      <div class="dyn-feature"><span>Температура</span><b>−15…+40 °C</b></div>
-      <div class="dyn-feature"><span>Сварка стали</span><b>До 7 мм</b></div>
-      <div class="dyn-feature"><span>Режимы</span><b>Непрерывный, точечный, импульсный, Turbo</b></div>
-    </div>
-    <span class="btn">Открыть каталог Dynalasers →</span>
-  </div>
+<div class="visual"><img src="/images/equipment/svarka/air_dunalaser.webp" alt="Лазерный сварочный аппарат Dynalasers" loading="lazy"><span class="new-badge">NEW</span></div>
+<div class="body dynalasers-body">
+<div class="dyn-professional">Профессиональная серия</div>
+<h2>Dynalasers</h2>
+<div class="dynalasers-summary">
+<strong>Одномодовый источник</strong>
+
+</div>
+
+<div class="dynalasers-features dynalasers-specs">
+<div class="dyn-feature"><span>Мощность лазера</span><b>800–3000 Вт</b></div>
+<div class="dyn-feature"><span>Источник</span><b><strong>Одномодовый</strong></b></div>
+<div class="dyn-feature"><span>Вес аппарата</span><b>От 37 кг</b></div>
+<div class="dyn-feature"><span>Габариты (Д×Ш×В)</span><b>От 637×274×574 мм</b></div>
+<div class="dyn-feature"><span>Охлаждение</span><b>Воздушное / фреонное</b></div>
+<div class="dyn-feature"><span>Вес сварочного пистолета</span><b>Менее 0,48 кг</b></div>
+<div class="dyn-feature"><span>Режимы работы</span><b>Непрерывный, точечный, импульсный, Turbo</b></div>
+<div class="dyn-feature"><span>Сварка стали</span><b>До 7 мм</b></div>
+</div>
+<span class="btn">Открыть каталог Dynalasers →</span>
+</div>
 </a>
 <a class="card" href="/katalog/svarka/air-3-in-1.html">
-  <div class="card-heading"><h2>Воздушная лазерная сварка 3в1</h2></div>
-  <div class="visual"><img src="/images/equipment/svarka/air_3v1.webp" alt="Аппарат лазерной сварки с воздушным охлаждением" loading="lazy"></div>
-  <div class="body">
-    <span class="tag">Воздушное охлаждение</span>
-    <p class="card-intro">Три функции: сварка, резка и очистка металла.</p>
-    <p class="source-note">Источники Raycus / BWT / Maxphotonics</p>
-    <span class="btn">Открыть каталог →</span>
-  </div>
+<div class="visual"><img src="/images/equipment/svarka/air_3v1.webp" alt="Аппарат лазерной сварки с воздушным охлаждением" loading="lazy"></div>
+<div class="body"><span class="tag">Воздушное охлаждение</span><h2><span>Воздушная лазерная сварка 3в1</span></h2><p class="source-note">Источники Raycus/BWT/Maxphotonics</p><span class="btn">Открыть каталог →</span></div>
 </a>
 <a class="card" href="/katalog/svarka/air-5-in-1.html">
-  <div class="card-heading"><h2>Воздушная лазерная сварка 5в1</h2></div>
-  <div class="visual"><img src="/images/equipment/svarka/air_5v1.webp" alt="Многофункциональный аппарат лазерной сварки 5 в 1" loading="lazy"></div>
-  <div class="body">
-    <span class="tag">Воздушное охлаждение</span>
-    <p class="card-intro">Пять функций пистолета для универсальной обработки металла.</p>
-    <p class="source-note">Источники Raycus / BWT</p>
-    <span class="btn">Подробнее в общем каталоге →</span>
-  </div>
+<div class="visual"><img src="/images/equipment/svarka/air_5v1.webp" alt="Многофункциональный аппарат лазерной сварки 5 в 1" loading="lazy"></div>
+<div class="body"><span class="tag">Воздушное охлаждение</span><h2><span>Воздушная лазерная сварка 5в1</span><span class="mode-count">9 режимов сварки/чистки</span></h2><p>Пять функций пистолета</p><p class="source-note">Источники Raycus/BWT</p><span class="btn">Подробнее в общем каталоге →</span></div>
 </a>
 <a class="card" href="/katalog/svarka/water.html">
-  <div class="card-heading"><h2>Лазерная сварка 3в1 / 4в1 / 5в1</h2></div>
-  <div class="visual"><img src="/images/equipment/svarka/water_welding.webp" alt="Аппарат лазерной сварки с водяным охлаждением" loading="lazy"></div>
-  <div class="body">
-    <span class="tag">Водяное охлаждение</span>
-    <p class="card-intro">Решения для продолжительной производственной работы.</p>
-    <p class="source-note">Источники Raycus / BWT / Maxphotonics</p>
-    <p class="card-intro">Сварочные пистолеты SUP21T / SUP33T</p>
-    <span class="btn">Подробнее в общем каталоге →</span>
-  </div>
+<div class="visual"><img src="/images/equipment/svarka/water_welding.webp" alt="Аппарат лазерной сварки с водяным охлаждением" loading="lazy"></div>
+<div class="body"><span class="tag">Водяное охлаждение</span><h2>Лазерная сварка 3в1/4в1/5в1</h2><p class="source-note">Источники Raycus/BWT/Maxphotonics</p><p>Сварочные пистолеты SUP21T / SUP33T</p><span class="btn">Подробнее в общем каталоге →</span></div>
 </a>
 </section>
 </main>
@@ -963,8 +694,36 @@ h1{
 (function(){
  const touch=window.matchMedia("(hover:none) and (pointer:coarse)").matches;
  const cards=[...document.querySelectorAll(".card")];
- function openCard(card){card.classList.add("motion-open")}
- function closeCard(card){card.classList.remove("motion-open")}
+ const duration=1300;
+ const states=new WeakMap();
+ function openCard(card){
+   const img=card.querySelector(".visual img");
+   const body=card.querySelector(".body");
+   if(!img||!body||card.classList.contains("motion-open"))return;
+   const from=img.getBoundingClientRect();
+   card.classList.add("motion-open");
+   const to=img.getBoundingClientRect();
+   const dx=from.left-to.left,dy=from.top-to.top;
+   const sx=from.width/Math.max(1,to.width),sy=from.height/Math.max(1,to.height);
+   const imgAnim=img.animate([
+     {transform:'translate('+dx+'px,'+dy+'px) scale('+sx+','+sy+')',opacity:1},
+     {transform:'translate(0,0) scale(1,1)',opacity:.6}
+   ],{duration,easing:'cubic-bezier(.22,.72,.2,1)',fill:'forwards'});
+   const bodyAnim=body.animate([
+     {clipPath:'inset(100% 0 0 0)',opacity:.98},
+     {clipPath:'inset(0 0 0 0)',opacity:1}
+   ],{duration,easing:'cubic-bezier(.18,.72,.2,1)',fill:'forwards'});
+   states.set(card,[imgAnim,bodyAnim]);
+ }
+ function closeCard(card){
+   const anims=states.get(card)||[];
+   anims.forEach(a=>a.cancel());
+   states.delete(card);
+   card.classList.remove("motion-open");
+   const img=card.querySelector(".visual img"),body=card.querySelector(".body");
+   if(img){img.getAnimations().forEach(a=>a.cancel());img.style.transform="";img.style.opacity=""}
+   if(body){body.getAnimations().forEach(a=>a.cancel());body.style.clipPath="";body.style.opacity=""}
+ }
  if(!touch){
    cards.forEach(card=>{
      card.addEventListener("mouseenter",()=>openCard(card));
@@ -976,10 +735,16 @@ h1{
  }
  let active=null,raf=false;
  function update(){
-   raf=false;const mid=innerHeight*.5;let best=null,dist=Infinity;
-   cards.forEach(card=>{const r=card.getBoundingClientRect(),d=Math.abs((r.top+r.bottom)*.5-mid);if(d<dist){dist=d;best=card}});
-   if(best&&dist<innerHeight*.38){if(active!==best){if(active)closeCard(active);active=best;openCard(active)}}
-   else if(active){closeCard(active);active=null}
+   raf=false;
+   const mid=innerHeight*.5;
+   let best=null,dist=Infinity;
+   cards.forEach(card=>{
+     const r=card.getBoundingClientRect(),d=Math.abs((r.top+r.bottom)*.5-mid);
+     if(d<dist){dist=d;best=card}
+   });
+   if(best&&dist<innerHeight*.38){
+     if(active!==best){if(active)closeCard(active);active=best;openCard(active)}
+   }else if(active){closeCard(active);active=null}
  }
  function schedule(){if(!raf){raf=true;requestAnimationFrame(update)}}
  addEventListener("scroll",schedule,{passive:true});addEventListener("resize",schedule);update();
