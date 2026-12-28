@@ -603,6 +603,37 @@ h1{
   .card,.card *{transition:none!important}
 }
 
+
+/* Selected arc motion: short upper arc, 1.3s; fixed card geometry */
+.card .visual img{
+  transform-origin:top left;
+  will-change:transform,opacity;
+}
+.card.motion-open .visual img{
+  z-index:5!important;
+  opacity:.6;
+  filter:none!important;
+}
+.card.motion-open .body{
+  z-index:6!important;
+  clip-path:inset(0 0 0 0);
+  background:linear-gradient(145deg,rgba(7,21,34,.78),rgba(8,28,44,.84))!important;
+}
+.card.motion-open .body h2,
+.card.motion-open .body p,
+.card.motion-open .body .tag,
+.card.motion-open .body .dyn-professional,
+.card.motion-open .body .dynalasers-summary,
+.card.motion-open .body .dynalasers-features,
+.card.motion-open .body .btn{
+  color:#f2f8ff;
+}
+.card.motion-open .body .tag{background:rgba(13,52,74,.72)}
+.card.motion-open .body .source-note{color:#65d5f5!important}
+@media(prefers-reduced-motion:reduce){
+  .card .visual img,.card .body{animation:none!important;transition:none!important}
+}
+
 </style>
 </head>
 <body>
@@ -654,12 +685,42 @@ h1{
 (function(){
  const touch=window.matchMedia("(hover:none) and (pointer:coarse)").matches;
  const cards=[...document.querySelectorAll(".card")];
+ const duration=1300;
+ const states=new WeakMap();
+ function openCard(card){
+   const img=card.querySelector(".visual img");
+   const body=card.querySelector(".body");
+   if(!img||!body||card.classList.contains("motion-open"))return;
+   const from=img.getBoundingClientRect();
+   card.classList.add("motion-open");
+   const to=img.getBoundingClientRect();
+   const dx=from.left-to.left,dy=from.top-to.top;
+   const sx=from.width/Math.max(1,to.width),sy=from.height/Math.max(1,to.height);
+   const imgAnim=img.animate([
+     {transform:'translate('+dx+'px,'+dy+'px) scale('+sx+','+sy+')',opacity:1},
+     {transform:'translate(0,0) scale(1,1)',opacity:.6}
+   ],{duration,easing:'cubic-bezier(.22,.72,.2,1)',fill:'forwards'});
+   const bodyAnim=body.animate([
+     {clipPath:'inset(100% 0 0 0)',opacity:.98},
+     {clipPath:'inset(0 0 0 0)',opacity:1}
+   ],{duration,easing:'cubic-bezier(.18,.72,.2,1)',fill:'forwards'});
+   states.set(card,[imgAnim,bodyAnim]);
+ }
+ function closeCard(card){
+   const anims=states.get(card)||[];
+   anims.forEach(a=>a.cancel());
+   states.delete(card);
+   card.classList.remove("motion-open");
+   const img=card.querySelector(".visual img"),body=card.querySelector(".body");
+   if(img){img.getAnimations().forEach(a=>a.cancel());img.style.transform="";img.style.opacity=""}
+   if(body){body.getAnimations().forEach(a=>a.cancel());body.style.clipPath="";body.style.opacity=""}
+ }
  if(!touch){
    cards.forEach(card=>{
-     card.addEventListener("mouseenter",()=>card.classList.add("motion-open"));
-     card.addEventListener("mouseleave",()=>card.classList.remove("motion-open"));
-     card.addEventListener("focusin",()=>card.classList.add("motion-open"));
-     card.addEventListener("focusout",e=>{if(!card.contains(e.relatedTarget))card.classList.remove("motion-open")});
+     card.addEventListener("mouseenter",()=>openCard(card));
+     card.addEventListener("mouseleave",()=>closeCard(card));
+     card.addEventListener("focusin",()=>openCard(card));
+     card.addEventListener("focusout",e=>{if(!card.contains(e.relatedTarget))closeCard(card)});
    });
    return;
  }
@@ -669,18 +730,15 @@ h1{
    const mid=innerHeight*.5;
    let best=null,dist=Infinity;
    cards.forEach(card=>{
-     const r=card.getBoundingClientRect();
-     const d=Math.abs((r.top+r.bottom)*.5-mid);
-     if(d<dist){dist=d;best=card;}
+     const r=card.getBoundingClientRect(),d=Math.abs((r.top+r.bottom)*.5-mid);
+     if(d<dist){dist=d;best=card}
    });
    if(best&&dist<innerHeight*.38){
-     if(active!==best){if(active)active.classList.remove("motion-open");active=best;active.classList.add("motion-open")}
-   }else if(active){active.classList.remove("motion-open");active=null}
+     if(active!==best){if(active)closeCard(active);active=best;openCard(active)}
+   }else if(active){closeCard(active);active=null}
  }
  function schedule(){if(!raf){raf=true;requestAnimationFrame(update)}}
- addEventListener("scroll",schedule,{passive:true});
- addEventListener("resize",schedule);
- update();
+ addEventListener("scroll",schedule,{passive:true});addEventListener("resize",schedule);update();
 })();
 </script>
 </body></html>
