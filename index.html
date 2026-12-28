@@ -3347,6 +3347,43 @@ button,button:hover,
   .hero-links .laser-game-btn{margin-top:0!important}
 }
 
+
+/* Контурное свечение кнопок при наведении, фокусе и касании */
+.build-button,
+.optics-calculator-btn,
+.laser-game-btn{
+  position:relative;
+  isolation:isolate;
+  -webkit-tap-highlight-color:transparent;
+}
+.build-button::after,
+.optics-calculator-btn::after,
+.laser-game-btn::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  border:1.5px solid #8ffff0;
+  border-radius:inherit;
+  pointer-events:none;
+  opacity:0;
+  box-shadow:inset 0 0 10px rgba(0,255,225,.28),0 0 12px rgba(0,255,225,.35),0 0 25px rgba(0,255,225,.2);
+  transition:opacity .22s ease;
+}
+.build-button:hover::after,
+.optics-calculator-btn:hover::after,
+.laser-game-btn:hover::after,
+.build-button:focus-visible::after,
+.optics-calculator-btn:focus-visible::after,
+.laser-game-btn:focus-visible::after,
+.build-button:active::after,
+.optics-calculator-btn:active::after,
+.laser-game-btn:active::after{
+  opacity:1;
+}
+@media(prefers-reduced-motion:reduce){
+  .build-button::after,.optics-calculator-btn::after,.laser-game-btn::after{transition:none}
+}
+
 </style>
 
 <a href="LaserSimulator.html" class="laser-game-btn">
