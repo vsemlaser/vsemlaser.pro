@@ -15,6 +15,8 @@ main{padding:42px 0 70px}.eyebrow{color:var(--cyan);font-size:11px;font-weight:8
 .formulas{margin-top:20px}.formulas summary{cursor:pointer;color:var(--cyan);font-weight:700}.formulas p{color:var(--muted);font-size:13px}.formula{font-family:Consolas,monospace;color:#e3ffff;background:#071923;padding:9px 11px;border-radius:8px;overflow-wrap:anywhere}.notice{font-size:12px;color:#91aeb9;margin-top:12px}.back{display:inline-flex;margin-top:26px;padding:12px 16px;border:1px solid var(--cyan);border-radius:10px}.back:hover{box-shadow:0 0 22px #00e6cc55}
 @media(max-width:850px){.grid{grid-template-columns:1fr}.wrap{width:min(100% - 24px,700px)}main{padding-top:30px}}
 @media(max-width:480px){.panel{padding:16px}.fields{grid-template-columns:1fr}.field.full{grid-column:auto}.types{gap:5px}.type{font-size:12px;padding:10px 4px}.resultgrid{grid-template-columns:1fr 1fr}.metric{padding:11px}.metric strong{font-size:19px}.visual canvas{height:190px}}
+
+.metric-deff strong{font-size:clamp(42px,6vw,78px)!important;line-height:1.05;margin:14px 0!important;letter-spacing:-.04em}.spot-visual{height:150px;display:flex;align-items:center;justify-content:center;position:relative;margin:8px 0}.spot-circle{width:92px;height:92px;border-radius:50%;border:2px solid #67f5ff;background:radial-gradient(circle,#b8ffff 0,#42dfff 15%,#087eaa 43%,#06283c 72%,#04131e 100%);box-shadow:0 0 16px #00dfff88,inset 0 0 20px #00dfff55;display:grid;place-items:center;color:#fff;font-weight:900;text-shadow:0 1px 5px #001}.spot-measure{position:absolute;left:calc(50% + 55px);display:flex;align-items:center;gap:6px;color:#8efaff;font-size:12px}.measure-line{width:45px;height:1px;background:#8efaff;position:relative}.measure-line:before,.measure-line:after{content:"";position:absolute;top:-4px;height:9px;width:1px;background:#8efaff}.measure-line:before{left:0}.measure-line:after{right:0}.lens-info{border:1px solid #247081;border-radius:12px;padding:14px;background:linear-gradient(120deg,#0b3342,#091d2a);display:flex;flex-direction:column;gap:5px}.lens-info strong{font-size:18px;color:#8ffff2}.lens-info span{font-size:14px;color:#e8fbff}.lens-info small{font-size:11px;color:#91aeb9}.lens-info.warning{border-color:#9c7940}.lens-info.warning strong{color:#ffd58b}
 </style></head>
 <body>
 <header><div class="wrap"><a href="../index.html">← Всем Лазер</a></div></header>
@@ -28,14 +30,17 @@ main{padding:42px 0 70px}.eyebrow{color:var(--cyan);font-size:11px;font-weight:8
 <div class="types" role="group" aria-label="Тип лазера">
 <button class="type active" data-wave="1064" type="button">YAG <small>1064 нм</small></button>
 <button class="type" data-wave="10600" type="button">CO₂ <small>10,6 мкм</small></button>
-<button class="type" data-wave="352" type="button">UV <small>352 нм</small></button>
+<button class="type" data-wave="355" type="button">UV <small>355 нм</small></button>
 </div>
 <div class="fields">
 <div class="field"><label for="wavelength">Длина волны λ</label><div class="control"><input id="wavelength" type="number" min="0.001" step="any" value="1064"><select id="waveUnit"><option value="nm">нм</option><option value="um">мкм</option></select></div></div>
 <div class="field"><label for="diameter">Входной диаметр D</label><div class="control"><input id="diameter" type="number" min="0.001" step="any" value="2"><select id="diameterUnit"><option value="mm">мм</option><option value="um">мкм</option></select></div></div>
 <div class="field"><label for="expansion">Расширитель пучка</label><select id="expansion"><option value="1">1× — без расширителя</option><option value="2">2×</option><option value="3">3×</option><option value="4">4×</option><option value="5">5×</option><option value="6">6×</option><option value="8" selected>8×</option><option value="10">10×</option><option value="custom">Другое…</option></select></div>
 <div class="field" id="customExpansionWrap" hidden><label for="customExpansion">Коэффициент расширения</label><input id="customExpansion" class="control" type="number" min=".01" step="any" value="8"></div>
-<div class="field"><label for="focal">Фокусное расстояние f</label><div class="control"><input id="focal" type="number" min="0.001" step="any" value="100"><select id="focalUnit"><option value="mm">мм</option><option value="um">мкм</option></select></div></div>
+<div class="field full"><label for="focal">Фокусное расстояние F-Theta линзы</label><select id="focal" class="control">
+<option value="63">F=63 мм</option><option value="70">F=70 мм</option><option value="100" selected>F=100 мм</option><option value="160">F=160 мм</option><option value="163">F=163 мм</option><option value="210">F=210 мм</option><option value="254">F=254 мм</option><option value="290">F=290 мм</option><option value="330">F=330 мм</option><option value="380">F=380 мм</option><option value="420">F=420 мм</option><option value="500">F=500 мм</option><option value="550">F=550 мм</option><option value="600">F=600 мм</option>
+</select><div class="hint">Выберите линзу — ниже появятся её ориентировочные характеристики.</div></div>
+<div class="field full"><div class="lens-info" id="lensInfo"><strong>F=100 мм</strong><span>Поле сканирования: 70×70 мм · рабочее расстояние около 115 мм</span><small>Типовой ориентир для YAG 1064 нм. Точные значения зависят от производителя и модели линзы.</small></div></div>
 </div>
 <label class="checkline"><input id="useM2" type="checkbox" checked> Учитывать качество пучка M²</label>
 <div class="field full"><label for="m2">Коэффициент качества M²</label><input id="m2" class="control" type="number" min="1" max="100" step=".01" value="1.2"><div class="hint">M² = 1 — идеальный гауссов пучок; реальные значения обычно больше 1.</div></div>
@@ -48,8 +53,8 @@ main{padding:42px 0 70px}.eyebrow{color:var(--cyan);font-size:11px;font-weight:8
 <section class="panel">
 <h2>Результаты расчёта</h2>
 <div class="resultgrid">
-<div class="metric"><div class="name">Эффективный диаметр Dₑff</div><strong id="rDeff">—</strong><em id="rDeffSub">после расширителя</em></div>
-<div class="metric"><div class="name">Диаметр пятна d</div><strong id="rSpot">—</strong><em id="rSpotSub">в фокусе, 1/e²</em></div>
+<div class="metric metric-deff"><div class="name">Эффективный диаметр Dₑff</div><strong id="rDeff">—</strong><em id="rDeffSub">после расширителя</em></div>
+<div class="metric spot-metric"><div class="name">Диаметр пятна d</div><div class="spot-visual"><div class="spot-circle"><span id="spotCircleLabel">d</span></div><div class="spot-measure"><span class="measure-line"></span><b>Ø <span id="spotDiameterLabel">—</span></b></div></div><strong id="rSpot">—</strong><em id="rSpotSub">в фокусе, 1/e²</em></div>
 <div class="metric"><div class="name">Радиус перетяжки w₀</div><strong id="rRadius">—</strong><em>минимальный радиус пучка</em></div>
 <div class="metric"><div class="name">Длина Рэлея zR</div><strong id="rRayleigh">—</strong><em id="rRayleighSub">глубина фокуса ≈ 2zR</em></div>
 <div class="metric"><div class="name">Угол расходимости θ</div><strong id="rDivergence">—</strong><em>полный угол, мрад</em></div>
@@ -79,13 +84,31 @@ main{padding:42px 0 70px}.eyebrow{color:var(--cyan);font-size:11px;font-weight:8
 (()=> {
 const $=id=>document.getElementById(id);
 let selectedWave=1064;
-const presets={1064:{unit:"nm",value:1064},10600:{unit:"um",value:10.6},352:{unit:"nm",value:352}};
+const presets={1064:{unit:"nm",value:1064},10600:{unit:"um",value:10.6},355:{unit:"nm",value:355}};
+const lensSpecs={
+63:{field:"40×40 мм или 50×50 мм (зависит от модели)",wd:"около 59–70 мм",spot:"около 10–16 мкм",desc:"Короткофокусная линза для сверхточной микромаркировки и небольшого рабочего поля."},
+70:{field:"50×50 мм (вариант зависит от производителя)",wd:"ориентировочно 80–90 мм",spot:"зависит от входного пучка и модели",desc:"Компактная короткофокусная оптика для мелких деталей и точной маркировки."},
+100:{field:"70×70 мм",wd:"около 112–120 мм",spot:"примерно 16–23 мкм",desc:"Универсальная линза для ювелирной гравировки, мелких надписей и детальной маркировки."},
+160:{field:"100×100 или 110×110 мм",wd:"около 176–188 мм",spot:"примерно 26–31 мкм",desc:"Популярный базовый формат для стандартных задач маркировки."},
+163:{field:"110×110 или 112×112 мм",wd:"около 185–187 мм",spot:"примерно 17–28 мкм",desc:"Близкая альтернатива F160; поле и пятно зависят от диаметра входного пучка и конструкции."},
+210:{field:"140×140 или 150×150 мм",wd:"около 230–247 мм",spot:"примерно 24–34 мкм",desc:"Универсальный вариант для увеличенного поля маркировки."},
+254:{field:"175×175 мм",wd:"около 257–301 мм",spot:"примерно 31–43 мкм",desc:"Баланс между размером поля и детализацией; распространённый универсальный формат."},
+290:{field:"200×200 мм",wd:"около 300–355 мм",spot:"примерно 31–34 мкм",desc:"Для более крупной маркировки и увеличенного рабочего поля."},
+330:{field:"200×200 или 220×220 мм",wd:"около 346–385 мм",spot:"примерно 35–50 мкм",desc:"Длиннофокусная оптика для крупноформатной маркировки."},
+380:{field:"250×250 мм",wd:"ориентировочно 380–430 мм",spot:"зависит от модели",desc:"Для крупноформатных изделий и раскладок."},
+420:{field:"250×250 или 300×300 мм",wd:"около 430–492 мм",spot:"примерно 50–55 мкм",desc:"Крупноформатная маркировка; требуется достаточная апертура сканатора."},
+500:{field:"350×350 мм (ориентир)",wd:"зависит от модели",spot:"требует паспорта линзы",desc:"Специальные задачи с большим полем; проверьте совместимость со сканатором."},
+550:{field:"400×400 мм (ориентир)",wd:"зависит от модели",spot:"требует паспорта линзы",desc:"Крупное поле, часто требует специальной конфигурации сканатора."},
+600:{field:"400×400 мм и более",wd:"зависит от модели",spot:"требует паспорта линзы",desc:"Специальная длиннофокусная оптика. Поле не следует считать гарантированным без паспорта."}
+};
+function updateLensInfo(){const f=Number($("focal").value),s=lensSpecs[f],uv=selectedWave===355,co2=selectedWave===10600;const box=$("lensInfo");box.classList.toggle("warning",uv||co2);box.innerHTML="<strong>F="+f+" мм · "+(uv?"UV 355 нм":co2?"CO₂ 10,6 мкм":"YAG 1064 нм")+"</strong><span>Поле сканирования: "+s.field+"</span><span>Рабочее расстояние: "+s.wd+"</span><span>Ориентировочный размер пятна: "+s.spot+"</span><small>"+s.desc+(uv?" Для UV необходима линза с покрытием и материалами, рассчитанными на 355 нм; значения поля и WD подтвердите паспортом UV-модели.":co2?" Для CO₂ нужна отдельная линза из материала, прозрачного на 10,6 мкм; таблица типовых YAG-линз не переносится на CO₂.":" Значения — справочные диапазоны по опубликованным спецификациям; паспорт конкретной линзы имеет приоритет.")+"</small>"}
+
 document.querySelectorAll(".type").forEach(btn=>btn.addEventListener("click",()=>{
  document.querySelectorAll(".type").forEach(b=>b.classList.remove("active"));btn.classList.add("active");
- selectedWave=Number(btn.dataset.wave);$("wavelength").value=presets[selectedWave].value;$("waveUnit").value=presets[selectedWave].unit;calculate();
+ selectedWave=Number(btn.dataset.wave);$("wavelength").value=presets[selectedWave].value;$("waveUnit").value=presets[selectedWave].unit;updateLensInfo();calculate();
 }));
 $("expansion").addEventListener("change",()=>{$("customExpansionWrap").hidden=$("expansion").value!=="custom";calculate()});
-["wavelength","waveUnit","diameter","diameterUnit","focal","focalUnit","customExpansion","m2","useM2","model"].forEach(id=>$(id).addEventListener("input",calculate));
+["wavelength","waveUnit","diameter","diameterUnit","focal","customExpansion","m2","useM2","model"].forEach(id=>$(id).addEventListener("input",calculate));$("focal").addEventListener("change",()=>{updateLensInfo();calculate()});
 $("calculate").addEventListener("click",calculate);
 function fmt(v,unit){if(!Number.isFinite(v))return "—";if(v===0)return "0 "+unit;return v.toLocaleString("ru-RU",{maximumSignificantDigits:5})+" "+unit}
 function lengthPair(mm){if(!Number.isFinite(mm))return "—";return mm>=1?fmt(mm,"мм")+" · "+fmt(mm*1000,"мкм"):fmt(mm*1000,"мкм")+" · "+fmt(mm,"мм")}
@@ -95,7 +118,7 @@ function drawProfile(w0){const c=$("profilePlot"),ctx=c.getContext("2d"),w=c.wid
 function calculate(){
  const lam=Number($("wavelength").value)*( $("waveUnit").value==="nm"?1e-6:1e-3);
  const din=Number($("diameter").value)*($("diameterUnit").value==="um" ? 0.001 : 1);
- const focal=Number($("focal").value)*($("focalUnit").value==="um" ? 0.001 : 1);
+ const focal=Number($("focal").value);
  const exp=$("expansion").value==="custom"?Number($("customExpansion").value):Number($("expansion").value);
  const m2=$("useM2").checked?Number($("m2").value):1;
  const valid=[lam,din,focal,exp,m2].every(v=>Number.isFinite(v)&&v>0)&&m2>=1;
@@ -105,12 +128,12 @@ function calculate(){
  const d=C*m2*lam*focal/deff,w0=d/2,zr=Math.PI*w0*w0/(m2*lam);
  const theta=2*m2*lam/(Math.PI*w0),bpp=m2*lam/Math.PI;
  $("rDeff").textContent=lengthPair(deff);$("rDeffSub").textContent="после расширителя";
- $("rSpot").textContent=lengthPair(d);$("rSpotSub").textContent="1/e² · "+fmt(d*1000,"мкм");
+ $("rSpot").textContent=lengthPair(d);$("rSpotSub").textContent="1/e² · "+fmt(d*1000,"мкм");$("spotDiameterLabel").textContent=fmt(d*1000,"мкм");$("spotCircleLabel").textContent="Ø";
  $("rRadius").textContent=lengthPair(w0);$("rRayleigh").textContent=lengthPair(zr);$("rRayleighSub").textContent="2zR ≈ "+lengthPair(2*zr);
  $("rDivergence").textContent=fmt(theta*1000,"мрад");$("rBpp").textContent=fmt(bpp*1000,"мм·мрад");
  drawBeam(zr,w0);drawProfile(w0);
 }
-calculate();
+updateLensInfo();calculate();
 })();
 </script>
 </body></html>
