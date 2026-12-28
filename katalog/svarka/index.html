@@ -63,6 +63,11 @@ footer{border-top:1px solid #294457;padding:24px 0 38px;color:#9eb4c3;font-size:
 @media(max-width:700px){.card .photo-flight{transform:translate3d(0,105px,0) scale(1)}}
 @media(prefers-reduced-motion:reduce){.card,.photo-flight,.preview,.content{transition:none!important;animation:none!important}.card.is-open .photo-flight{transform:translate3d(135px,-165px,0) scale(.38)}.card.is-open .content{visibility:visible;opacity:1;transform:translate3d(0,0,0)}}
 </style>
+<style id="welding-catalog-card-sizes">
+/* Согласованные размеры карточек на пяти страницах каталога сварки */
+.card{box-sizing:border-box!important;height:500px!important;min-height:500px!important;max-height:500px!important}
+@media(max-width:700px){.card{height:481px!important;min-height:481px!important;max-height:481px!important}}
+</style>
 </head>
 <body>
 <header><div class="wrap"><nav><a class="brand" href="/">ВСЕМ <span>ЛАЗЕР</span></a><a href="/#catalog">← Общий каталог</a></nav></div></header>
