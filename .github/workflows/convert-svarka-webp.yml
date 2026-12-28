@@ -6,6 +6,7 @@ name: Convert welding catalog images to WebP
       - main
     paths:
       - ".github/workflows/convert-svarka-webp.yml"
+      - "images/equipment/svarka/**"
   workflow_dispatch:
 
 permissions:
@@ -37,6 +38,8 @@ jobs:
           from PIL import Image
 
           root = Path("images/equipment/svarka")
+          trigger = root / ".webp-conversion-trigger"
+          trigger.unlink(missing_ok=True)
           converted = []
           removed = []
 
