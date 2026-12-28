@@ -532,6 +532,20 @@ h1{
   .card:not(.dynalasers-card),.dynalasers-card{min-height:598px}
 }
 
+
+/* Keep the full animated description accessible inside the 598px card. */
+.card.motion-open .body,
+.card:hover .body{
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  scrollbar-width:thin;
+}
+.dynalasers-card.motion-open .dynalasers-body,
+.dynalasers-card:hover .dynalasers-body{
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  scrollbar-width:thin;
+}
 </style>
 </head>
 <body>
