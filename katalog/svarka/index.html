@@ -756,6 +756,39 @@ h1{
  .card .card-details h2{font-size:19px}
  .card .spec-list p{font-size:11px;padding:4px 0;gap:7px}
 }
+
+/* Compact revealed specifications so every line and the action fit inside the fixed card. */
+.card.motion-open .card-details{gap:5px!important;min-height:0!important;height:100%;overflow:hidden}
+.card.motion-open .card-details h2{
+  color:#f2f8ff!important;font-size:17px!important;line-height:1.08!important;
+  font-weight:800!important;margin:0 31% 2px 0!important;max-width:68%;
+}
+.card.motion-open .spec-list{gap:0!important}
+.card.motion-open .spec-list p{
+  display:grid!important;grid-template-columns:minmax(0,43%) minmax(0,57%)!important;
+  gap:5px!important;align-items:center!important;margin:0!important;
+  padding:3px 0!important;border-bottom:1px solid #ffffff20!important;
+  font-size:10px!important;line-height:1.08!important;min-height:0!important;
+}
+.card.motion-open .spec-list p b{
+  color:#9eb9ca!important;font-size:10px!important;line-height:1.08!important;
+  font-weight:600!important;overflow-wrap:anywhere;
+}
+.card.motion-open .spec-list p span{
+  color:#f2f8ff!important;font-size:10.5px!important;line-height:1.08!important;
+  font-weight:750!important;text-align:right!important;overflow-wrap:anywhere;
+}
+.card.motion-open .card-details .btn{
+  margin-top:auto!important;min-height:32px!important;padding:7px 10px!important;
+  font-size:11px!important;line-height:1!important;flex-shrink:0;
+}
+@media(max-width:700px){
+ .card.motion-open .card-details h2{font-size:15px!important}
+ .card.motion-open .spec-list p{font-size:9px!important;padding:2px 0!important}
+ .card.motion-open .spec-list p b{font-size:9px!important}
+ .card.motion-open .spec-list p span{font-size:9.5px!important}
+ .card.motion-open .card-details .btn{font-size:10px!important;min-height:30px!important}
+}
 </style>
 </head>
 <body>
