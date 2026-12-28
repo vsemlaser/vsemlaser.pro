@@ -548,6 +548,61 @@ h1{
   .card,.card .visual,.card .visual img,.card .body{transition:none!important}
 }
 
+
+/* FAST, STATIC CATALOG MOTION — lightweight photo-to-description reveal */
+.card,
+.card.motion-open,
+.card:hover{
+  transform:none!important;
+  translate:none!important;
+  animation:none!important;
+  transition:border-color .18s ease,box-shadow .18s ease!important;
+}
+.card.motion-open,
+.card:hover{
+  border-color:rgba(86,164,205,.6);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 12px 28px rgba(48,112,150,.13);
+}
+.card .visual{
+  transition:none!important;
+}
+.card .visual img{
+  transition:transform .38s cubic-bezier(.2,.7,.2,1),top .38s cubic-bezier(.2,.7,.2,1),right .38s cubic-bezier(.2,.7,.2,1),width .38s cubic-bezier(.2,.7,.2,1),height .38s cubic-bezier(.2,.7,.2,1),filter .25s ease!important;
+  will-change:transform;
+}
+.card .body{
+  transition:opacity .28s ease,background-color .2s ease!important;
+}
+.card.motion-open .body,
+.card:hover .body{
+  transform:none!important;
+}
+.card.motion-open .visual img,
+.card:hover .visual img{
+  transform:none!important;
+  filter:drop-shadow(0 5px 8px rgba(48,91,117,.16))!important;
+}
+.card .new-badge,
+.card.motion-open .new-badge,
+.card:hover .new-badge{
+  transform:none!important;
+  transition:none!important;
+}
+.card .btn,
+.card.motion-open .btn,
+.card:hover .btn{
+  transform:none!important;
+  transition:filter .18s ease!important;
+}
+.hero .photo,.hero.motion-open .photo,
+.hero>div:nth-child(2),.hero.motion-open>div:nth-child(2){
+  transform:none!important;
+  transition:none!important;
+}
+@media(prefers-reduced-motion:reduce){
+  .card,.card *{transition:none!important}
+}
+
 </style>
 </head>
 <body>
