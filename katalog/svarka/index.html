@@ -322,13 +322,6 @@ footer{border-top:1px solid var(--line);padding:25px 0 40px;color:var(--muted);f
 }
 
 
-/* Финальные габариты карточек главного каталога */
-.grid{grid-template-columns:repeat(2,420px);justify-content:center;gap:24px}
-.grid>.card,.grid>.dynalasers-card{width:420px;height:500px;min-height:500px;max-height:500px}
-@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,420px))}.grid>.card,.grid>.dynalasers-card{width:100%}}
-@media(max-width:700px){.grid{grid-template-columns:minmax(0,420px)}.grid>.card,.grid>.dynalasers-card{width:100%;height:500px;min-height:500px;max-height:500px}}
-
-
 /* Адаптивная сетка главного каталога:
    на широких экранах — четыре карточки, на обычных — две. */
 @media(min-width:1500px){
@@ -389,6 +382,7 @@ footer{border-top:1px solid var(--line);padding:25px 0 40px;color:var(--muted);f
 <div class="dyn-feature"><span>Режимы работы</span><b>Непрерывный, точечный, импульсный, Turbo</b></div>
 <div class="dyn-feature"><span>Сварка стали</span><b>До 7 мм</b></div>
 </div>
+<div class="dynalasers-models"><span>МОДЕЛЬНЫЙ РЯД</span><b>M30</b><b>M50</b><b>M70</b><b>D50</b><b>D70</b></div>
 <span class="btn">Открыть каталог Dynalasers →</span>
 </div>
 </a>
