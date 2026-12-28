@@ -2600,12 +2600,19 @@ dialog::backdrop{
     <a class="build-button" href="./configurator.html">
 
       <span class="build-animation" aria-hidden="true">
-        <span class="build-crate"></span>
-        <span class="build-lid"></span>
+        <span class="build-holo-crate"></span>
+        <span class="build-crate-lid"></span>
         <span class="build-module module-one"></span>
         <span class="build-module module-two"></span>
         <span class="build-module module-three"></span>
-        <span class="build-finished"></span>
+        <span class="build-machine">
+          <span class="machine-bed"></span>
+          <span class="machine-gantry"></span>
+          <span class="machine-head"></span>
+          <span class="machine-leg leg-one"></span>
+          <span class="machine-leg leg-two"></span>
+        </span>
+        <span class="build-scan-beam"></span>
       </span>
 
       <span>
@@ -2738,68 +2745,85 @@ dialog::backdrop{
     100% { left: 150%; }
 }
 
-/* Кинематографичная мини-анимация распаковки и модульной сборки */
+/* DIGITAL PREMIUM: голографическая распаковка, модульная сборка и финальное лазерное сканирование */
 .build-animation{
-  position:relative;
-  display:block;
-  width:42px;
-  height:42px;
-  flex:0 0 42px;
-  perspective:100px;
+  position:relative;display:block;width:68px;height:54px;flex:0 0 68px;
+  perspective:180px;isolation:isolate;
 }
-.build-crate{
-  position:absolute;
-  left:7px; bottom:5px;
-  width:28px; height:23px;
-  border:2px solid currentColor;
-  background:linear-gradient(145deg,#00f5d455,#00bfa855);
-  clip-path:polygon(0 0,50% 25%,100% 0,100% 72%,50% 100%,0 72%);
-  animation:crateBase 5.8s ease-in-out infinite;
+.build-animation::before{
+  content:"";position:absolute;left:5px;right:5px;bottom:2px;height:8px;
+  border-radius:50%;background:#00d9ff55;filter:blur(6px);
+  animation:buildPlatform 6.8s ease-in-out infinite;
 }
-.build-lid{
-  position:absolute;
-  left:7px; top:7px;
-  width:28px; height:13px;
-  border:2px solid currentColor;
-  background:#00cdbb;
-  clip-path:polygon(0 0,50% 45%,100% 0,100% 55%,50% 100%,0 55%);
-  transform-origin:50% 100%;
-  animation:crateLid 5.8s ease-in-out infinite;
+.build-holo-crate{
+  position:absolute;left:16px;top:11px;width:36px;height:31px;
+  border:1.5px solid #6ff8ff;background:linear-gradient(145deg,#1beaff33,#006bba22);
+  clip-path:polygon(0 22%,50% 0,100% 22%,100% 78%,50% 100%,0 78%);
+  box-shadow:0 0 13px #00d9ff99,inset 0 0 12px #00d9ff55;
+  animation:holoCrate 6.8s ease-in-out infinite;
+}
+.build-holo-crate::before,.build-holo-crate::after{
+  content:"";position:absolute;background:#8dfaff88;
+}
+.build-holo-crate::before{left:50%;top:0;width:1px;height:100%}
+.build-holo-crate::after{left:0;top:50%;width:100%;height:1px}
+.build-crate-lid{
+  position:absolute;left:16px;top:4px;width:36px;height:13px;
+  border:1.5px solid #b5ffff;background:#27dfff66;
+  clip-path:polygon(0 45%,50% 0,100% 45%,50% 100%);
+  transform-origin:50% 100%;filter:drop-shadow(0 0 5px #00dfff);
+  animation:holoLid 6.8s ease-in-out infinite;
 }
 .build-module{
-  position:absolute;
-  width:9px; height:9px;
-  border:1.5px solid currentColor;
-  border-radius:2px;
-  background:#d9fff9;
-  opacity:0;
-  box-shadow:0 0 8px #00f5d4;
+  position:absolute;width:12px;height:8px;border:1px solid #a6ffff;
+  border-radius:2px;background:linear-gradient(135deg,#d9ffff,#20bfff);
+  box-shadow:0 0 9px #00dfff;opacity:0;
 }
-.module-one{left:5px;top:17px;animation:moduleOne 5.8s ease-in-out infinite}
-.module-two{right:5px;top:17px;animation:moduleTwo 5.8s ease-in-out infinite}
-.module-three{left:16px;top:2px;animation:moduleThree 5.8s ease-in-out infinite}
-.build-finished{
-  position:absolute;
-  left:9px;top:10px;
-  width:24px;height:26px;
-  border:2px solid #dffffa;
-  border-radius:3px;
-  background:linear-gradient(135deg,#00f5d455,#008eaa55);
-  opacity:0;
-  box-shadow:0 0 12px #00f5d4;
-  animation:finishedMachine 5.8s ease-in-out infinite;
+.module-one{left:4px;top:20px;animation:assembleOne 6.8s ease-in-out infinite}
+.module-two{right:4px;top:20px;animation:assembleTwo 6.8s ease-in-out infinite}
+.module-three{left:28px;top:0;width:12px;height:7px;animation:assembleThree 6.8s ease-in-out infinite}
+.build-machine{
+  position:absolute;left:8px;top:9px;width:52px;height:40px;
+  opacity:0;filter:drop-shadow(0 0 5px #00dfff);
+  animation:machineReveal 6.8s ease-in-out infinite;
 }
-.build-finished::before,.build-finished::after{
-  content:"";position:absolute;background:#dffffa;
+.machine-bed{
+  position:absolute;left:5px;bottom:4px;width:42px;height:5px;
+  border:1.5px solid #b8ffff;background:#0baedc88;transform:skewX(-18deg);
 }
-.build-finished::before{width:14px;height:2px;left:3px;top:7px}
-.build-finished::after{width:2px;height:12px;left:10px;top:12px}
-@keyframes crateBase{0%,30%{opacity:1;transform:translateY(0)}38%,100%{opacity:0;transform:translateY(8px)}}
-@keyframes crateLid{0%,19%{transform:rotateX(0) translateY(0)}32%{transform:rotateX(75deg) translateY(-10px)}42%,100%{opacity:0;transform:rotateX(90deg) translateY(-13px)}}
-@keyframes moduleOne{0%,29%{opacity:0;transform:translate(8px,8px)}42%{opacity:1;transform:translate(-1px,-10px)}68%{opacity:1;transform:translate(5px,0)}78%,100%{opacity:0;transform:translate(5px,0)}}
-@keyframes moduleTwo{0%,32%{opacity:0;transform:translate(-8px,8px)}45%{opacity:1;transform:translate(1px,-10px)}68%{opacity:1;transform:translate(-5px,0)}78%,100%{opacity:0;transform:translate(-5px,0)}}
-@keyframes moduleThree{0%,35%{opacity:0;transform:translateY(8px)}48%{opacity:1;transform:translateY(-8px)}68%{opacity:1;transform:translateY(7px)}78%,100%{opacity:0;transform:translateY(7px)}}
-@keyframes finishedMachine{0%,67%{opacity:0;transform:scale(.65)}80%,94%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.9)}}
+.machine-gantry{
+  position:absolute;left:12px;top:4px;width:29px;height:25px;
+  border:2px solid #9afaff;border-bottom:0;border-radius:3px 3px 0 0;
+  box-shadow:inset 0 0 7px #00cfff66;
+}
+.machine-head{
+  position:absolute;left:24px;top:17px;width:7px;height:11px;
+  border:1px solid #fff;background:#19dfff;box-shadow:0 0 8px #fff;
+}
+.machine-leg{
+  position:absolute;top:27px;width:3px;height:10px;background:#a5ffff;
+}
+.leg-one{left:13px}.leg-two{right:12px}
+.build-scan-beam{
+  position:absolute;left:10px;right:7px;top:7px;height:2px;
+  opacity:0;background:linear-gradient(90deg,transparent,#9ffcff,#fff,#9ffcff,transparent);
+  box-shadow:0 0 7px 3px #30eaff,0 0 17px #00cfff;
+  animation:finalLaserScan 6.8s ease-in-out infinite;
+}
+@keyframes holoCrate{0%,24%{opacity:1;transform:translateY(0) scale(1)}34%,100%{opacity:0;transform:translateY(12px) scale(.7)}}
+@keyframes holoLid{0%,17%{opacity:1;transform:rotateX(0) translateY(0)}30%{opacity:1;transform:rotateX(78deg) translateY(-13px)}36%,100%{opacity:0;transform:translateY(-15px)}}
+@keyframes assembleOne{0%,29%{opacity:0;transform:translate(13px,5px)}42%{opacity:1;transform:translate(0,-5px)}67%{opacity:1;transform:translate(5px,8px)}75%,100%{opacity:0}}
+@keyframes assembleTwo{0%,32%{opacity:0;transform:translate(-13px,5px)}45%{opacity:1;transform:translate(0,-5px)}67%{opacity:1;transform:translate(-5px,8px)}75%,100%{opacity:0}}
+@keyframes assembleThree{0%,35%{opacity:0;transform:translateY(12px)}48%{opacity:1;transform:translateY(0)}67%{opacity:1;transform:translateY(12px)}75%,100%{opacity:0}}
+@keyframes machineReveal{0%,48%{opacity:0;transform:scale(.55) translateY(5px)}63%,91%{opacity:1;transform:scale(1) translateY(0)}100%{opacity:0;transform:scale(.92)}}
+@keyframes finalLaserScan{0%,65%{opacity:0;top:7px}70%{opacity:1}88%{opacity:1;top:43px}94%,100%{opacity:0;top:43px}}
+@keyframes buildPlatform{0%,48%{opacity:.15;transform:scaleX(.5)}66%,92%{opacity:1;transform:scaleX(1)}100%{opacity:.15;transform:scaleX(.5)}}
+@media(prefers-reduced-motion:reduce){
+ .build-animation *,.build-animation::before{animation:none!important}
+ .build-holo-crate,.build-crate-lid,.build-module{display:none}
+ .build-machine{opacity:1}
+ .build-scan-beam{opacity:1;top:25px}
+}
 
 /* Лазер проходит по ржавой поверхности, оставляя зеркальный блеск */
 .laser-clean-animation{
