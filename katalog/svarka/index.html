@@ -789,6 +789,25 @@ h1{
  .card.motion-open .spec-list p span{font-size:9.5px!important}
  .card.motion-open .card-details .btn{font-size:10px!important;min-height:30px!important}
 }
+
+/* FINAL SIZE LOCK: identical outer dimensions in both closed and animated states. */
+.card,.card:not(.dynalasers-card),.dynalasers-card,
+.card.motion-open,.card:hover{
+  box-sizing:border-box!important;
+  height:500px!important;
+  min-height:500px!important;
+  max-height:500px!important;
+  flex:none!important;
+  overflow:hidden!important;
+}
+@media(max-width:700px){
+  .card,.card:not(.dynalasers-card),.dynalasers-card,
+  .card.motion-open,.card:hover{
+    height:481px!important;
+    min-height:481px!important;
+    max-height:481px!important;
+  }
+}
 </style>
 </head>
 <body>
