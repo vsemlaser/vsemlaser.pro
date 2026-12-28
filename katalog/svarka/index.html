@@ -827,6 +827,38 @@ h1{
   .card .source-heading-top{padding:15px 16px 0;font-size:20px}
   .card .visual{margin-top:7px!important}
 }
+
+/* Repair source label and reveal layout: keep the label anchored at the top,
+   independent of the photo/body flow and reserve its space in the reveal. */
+.card{position:relative!important}
+.card .source-heading-top{
+  position:absolute!important;
+  top:14px!important;left:17px!important;right:17px!important;
+  z-index:20!important;
+  display:block!important;
+  padding:0!important;
+  margin:0!important;
+  pointer-events:none!important;
+  color:#68d8f6!important;
+  font-size:clamp(20px,2vw,26px)!important;
+  font-weight:900!important;
+  line-height:1.15!important;
+}
+.card .visual{margin-top:58px!important}
+.card.motion-open .body,.card:hover .body{
+  padding-top:66px!important;
+}
+.card.motion-open .body .card-details,.card:hover .body .card-details{
+  min-height:0!important;
+}
+.card.motion-open .card-details h2,.card:hover .card-details h2{
+  margin-top:0!important;
+}
+@media(max-width:700px){
+ .card .source-heading-top{top:12px!important;left:14px!important;right:14px!important;font-size:20px!important}
+ .card .visual{margin-top:52px!important}
+ .card.motion-open .body,.card:hover .body{padding-top:60px!important}
+}
 </style>
 </head>
 <body>
