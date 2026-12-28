@@ -3055,6 +3055,51 @@ dialog::backdrop{
   .laser-game-btn .laser-clean-sparks i{display:none!important}
   .laser-game-btn::after{clip-path:inset(0)}
 }
+
+/* Кнопка симулятора: статичный стиль как у «Собрать станок», без анимации очистки */
+.laser-game-btn,
+.laser-game-btn:hover{
+  display:flex;
+  align-items:center;
+  gap:18px;
+  position:relative;
+  overflow:hidden;
+  width:100%;
+  max-width:480px;
+  min-height:88px;
+  box-sizing:border-box;
+  margin-top:32px;
+  padding:20px 24px;
+  color:#00251f!important;
+  border:0!important;
+  border-radius:15px;
+  background:linear-gradient(115deg,#00ffda,#00e6c5,#00cbb4)!important;
+  box-shadow:0 0 40px #00f5d430;
+  transition:.3s;
+  isolation:isolate;
+  text-shadow:none!important;
+  transform:none;
+}
+.laser-game-btn:hover{
+  transform:translateY(-4px);
+  box-shadow:0 0 50px #00f5d465;
+}
+.laser-game-btn::before,
+.laser-game-btn::after,
+.laser-game-btn .laser-clean-sparks,
+.laser-game-btn .laser-clean-animation{
+  display:none!important;
+  content:none!important;
+  animation:none!important;
+  box-shadow:none!important;
+}
+.laser-game-btn .laser-game-icon{width:42px;height:42px;flex:0 0 42px;color:#003d36}
+.laser-game-btn .laser-game-text{position:relative;z-index:1;color:#00251f}
+.laser-game-btn .laser-game-title{display:block;font-size:21px;line-height:1.15;font-weight:800;color:#00251f}
+.laser-game-btn .laser-game-subtitle{display:block;margin-top:5px;font-size:14px;font-weight:600;color:#064c43}
+.laser-game-btn .laser-game-new{color:#003d36}
+.laser-game-btn .laser-game-arrow{margin-left:auto;font-size:28px;color:#003d36}
+
 </style>
 
 <a href="LaserSimulator.html" class="laser-game-btn">
