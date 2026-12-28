@@ -4,1245 +4,170 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Каталог лазерной сварки — ВСЕМ ЛАЗЕР</title>
-<meta name="description" content="Общий каталог оборудования для лазерной сварки: Dynalasers, аппараты с воздушным и водяным охлаждением.">
+<meta name="description" content="Каталог оборудования для лазерной сварки Dynalasers, с воздушным и водяным охлаждением.">
 <link rel="canonical" href="https://vsemlaser.pro/katalog/svarka/index.html">
 <style>
-:root{color-scheme:dark;--bg:#05090e;--panel:#0d1b25;--accent:#00f5d4;--muted:#9aafbd;--line:#ffffff20}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% 5%,#003b3c55,transparent 45%),var(--bg);color:#f3f9fc;font:16px/1.5 Arial,sans-serif}
-a{color:inherit;text-decoration:none}.wrap{width:min(1240px,92%);margin:auto}
-header{border-bottom:1px solid var(--line);background:#05090eee;position:sticky;top:0;z-index:5;backdrop-filter:blur(16px)}
-nav{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:20px}nav a:first-child{font-weight:900;letter-spacing:.04em}nav span{color:var(--accent)}
-.breadcrumb{padding:26px 0;color:var(--muted);font-size:13px}.breadcrumb a{color:var(--accent)}
-h1{font-size:clamp(34px,5vw,62px);line-height:1.04;margin:12px 0 16px;text-transform:uppercase;letter-spacing:-.04em}h1 span{color:var(--accent)}
-.lead{max-width:760px;color:var(--muted);margin:0 0 36px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:8px;row-gap:22px;padding-bottom:70px}
-.card{position:relative;display:flex;flex-direction:column;min-width:0;overflow:hidden;background:linear-gradient(145deg,#122532,#09151e);border:1px solid var(--line);border-radius:20px;transition:transform .45s cubic-bezier(.2,.7,.2,1),border-color .45s ease,box-shadow .45s ease}
-.visual{height:auto;aspect-ratio:380/248;margin:16px 16px 0;border-radius:12px;display:grid;place-items:center;position:relative;overflow:hidden;background:#EEF5FA;border:1px solid #DCE8F0;cursor:pointer}
-.visual img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;padding:8px;transition:transform .65s cubic-bezier(.2,.7,.2,1),filter .65s}
-.new-badge{position:absolute;z-index:2;top:18px;left:18px;padding:7px 13px;border-radius:6px;background:#ed2929;color:#fff;font-size:13px;font-weight:900;letter-spacing:.12em;box-shadow:0 5px 16px #0006;transition:transform .45s ease,box-shadow .45s ease}
-.body{padding:22px 25px 25px;display:flex;flex-direction:column;gap:7px;flex:1;position:relative;z-index:1;background:linear-gradient(180deg,#122532 0%,#0b1922 100%);transition:transform .55s cubic-bezier(.2,.7,.2,1),background .45s}
-h2{font-size:clamp(21px,2.4vw,29px);line-height:1.2;margin:0}.body p{margin:0;color:var(--muted)}
-.tag{align-self:flex-start;border:1px solid #00f5d444;background:#00f5d40c;color:var(--accent);padding:6px 10px;border-radius:7px;font-size:11px;text-transform:uppercase;letter-spacing:.08em}
-.btn{display:inline-flex;align-items:center;justify-content:center;align-self:flex-start;margin-top:auto;padding:13px 18px;border-radius:10px;background:linear-gradient(115deg,#00ffda,#00d7bd);color:#002a24;font-weight:800;transition:transform .3s ease,filter .3s ease}
-.btn:hover{filter:brightness(1.08)}
-.card.open{transform:translateY(-5px);border-color:#00f5d488;box-shadow:0 16px 42px #0007,0 0 26px #00f5d414}
-.card.open .visual img{transform:scale(1.09) translateY(-10px);filter:drop-shadow(0 14px 18px #0008)}
-.card.open .new-badge{transform:translateY(-3px) scale(1.04);box-shadow:0 8px 20px #ed292955}
-.card.open .body{transform:translateY(-10px);background:linear-gradient(180deg,#17313e 0%,#0b1922 100%)}
-.card.open .btn{transform:translateX(4px)}
-
-.source-note{margin-top:0!important;color:#ff4545!important;font-weight:800;letter-spacing:.02em}
-footer{border-top:1px solid var(--line);padding:25px 0 40px;color:var(--muted);font-size:13px}
-@media (hover: hover) and (pointer: fine){
-.card:hover{transform:translateY(-5px);border-color:#00f5d488;box-shadow:0 16px 42px #0007,0 0 26px #00f5d414}
-.card:hover .visual img{transform:scale(1.09) translateY(-10px);filter:drop-shadow(0 14px 18px #0008)}
-.card:hover .new-badge{transform:translateY(-3px) scale(1.04);box-shadow:0 8px 20px #ed292955}
-.card:hover .body{transform:translateY(-10px);background:linear-gradient(180deg,#17313e 0%,#0b1922 100%)}
-.card:hover .btn{transform:translateX(4px)}
-}
-@media(max-width:700px){.grid{grid-template-columns:1fr}.visual{aspect-ratio:380/248;margin:12px 12px 0}nav{min-height:60px}}
-@media(prefers-reduced-motion:reduce){.card,.visual img,.body,.new-badge,.btn{transition:none!important}.card:hover,.card:hover .visual img,.card:hover .body,.card:hover .new-badge,.card:hover .btn,.card.open,.card.open .visual img,.card.open .body,.card.open .new-badge,.card.open .btn{transform:none!important}}
-
-/* Unified photo-to-description motion */
-.card,.hero .photo{transition:transform .7s cubic-bezier(.2,.7,.2,1),box-shadow .7s,border-color .7s}
-.card .visual img{transform-origin:center;transition:transform .85s cubic-bezier(.2,.7,.2,1),filter .85s}
-.card .overlay{transition:opacity .65s ease,transform .75s cubic-bezier(.2,.7,.2,1)}
-.card .body{position:relative;z-index:1;transition:transform .75s cubic-bezier(.2,.7,.2,1),background .75s,box-shadow .75s}
-.card.motion-open{transform:translateY(-5px);border-color:#00f5d488;box-shadow:0 18px 48px #0008,0 0 25px #00f5d414}
-.card.motion-open .visual img{transform:translate(78%,-54%) scale(.38);filter:drop-shadow(0 10px 16px #0009)}
-.card.motion-open .overlay{opacity:1;transform:translateY(0)}
-.card.motion-open .body{transform:translateY(-30px);background:linear-gradient(180deg,#17313e 0%,#0b1922 100%);box-shadow:0 -16px 28px #06131e55}
-.card.motion-open .new-badge{transform:translateY(-3px) scale(1.04)}
-@media(hover:hover) and (pointer:fine){
-.card:hover{transform:translateY(-5px);border-color:#00f5d488;box-shadow:0 18px 48px #0008,0 0 25px #00f5d414}
-.card:hover .visual img{transform:translate(78%,-54%) scale(.38);filter:drop-shadow(0 10px 16px #0009)}
-.card:hover .overlay{opacity:1;transform:translateY(0)}
-.card:hover .body{transform:translateY(-30px);background:linear-gradient(180deg,#17313e 0%,#0b1922 100%);box-shadow:0 -16px 28px #06131e55}
-}
-.card:has(.overlay) .overlay{inset:10px;padding:18px;background:linear-gradient(135deg,#07151fee,#0a2029f5);border:1px solid #00f5d433;border-radius:12px;justify-content:center;z-index:2}
-.hero .photo{transform-origin:top right}
-.hero.motion-open .photo{transform:translate(18px,-8px) scale(.88);box-shadow:0 18px 45px #0008}
-.hero.motion-open>div:nth-child(2){transform:translateX(-12px)}
-.hero>div:nth-child(2){transition:transform .7s cubic-bezier(.2,.7,.2,1)}
-@media(max-width:720px){.hero.motion-open .photo{transform:scale(.94)}.hero.motion-open>div:nth-child(2){transform:translateY(-8px)}}
-@media(prefers-reduced-motion:reduce){.card,.card *,.hero .photo,.hero>div:nth-child(2){transition:none!important}}
-
-
-/* Единая светло-голубая анимация карточек категорий */
-.card{min-height:445px;isolation:isolate;background:linear-gradient(145deg,#eaf7ff 0%,#d1eaff 58%,#c5e3f7 100%);border-color:rgba(86,164,205,.38);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 12px 32px rgba(0,0,0,.24);transition:transform 2s cubic-bezier(.16,1,.3,1),box-shadow 2s,border-color 2s}
-.card .visual{background:linear-gradient(145deg,#e9f6ff,#d1eaff 65%,#c3e2f8);transition:height 2s cubic-bezier(.2,.65,.25,1),background 2s ease}
-.card .visual img{filter:drop-shadow(0 16px 18px rgba(0,0,0,.28));transition:width 2s cubic-bezier(.2,.65,.25,1),height 2s cubic-bezier(.2,.65,.25,1),top 2s,right 2s,transform 2s cubic-bezier(.2,.65,.25,1),filter 2s ease}
-.card .body{background:linear-gradient(145deg,#eaf7ff 0%,#d1eaff 58%,#c5e3f7 100%);color:#102c45;transition:opacity 2s,transform 2s,background 2s;gap:12px}
-.card .body h2{color:#102c45}
-.card .body p{color:#294a62;font-size:18px;line-height:1.35;font-weight:600}
-.card .body .tag{color:#087eaa;background:#d8f0ff;border-color:#83c9e8}
-.card .body .source-note{color:#e51b2a!important;font-size:18px;font-weight:900}
-.card .body .btn{color:#032b1b;background:linear-gradient(110deg,#48f18a,#10d968 60%,#23e879);border:1px solid rgba(255,255,255,.65);box-shadow:0 7px 18px rgba(0,190,92,.22)}
-.card.motion-open,.card:hover{transform:translateY(-5px);border-color:rgba(86,164,205,.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 16px 34px rgba(48,112,150,.16)}
-.card.motion-open .visual,.card:hover .visual{position:static;height:0;min-height:0;overflow:visible;background:transparent;border:0;margin:0}
-.card.motion-open .visual img,.card:hover .visual img{position:absolute;top:16px;right:18px;width:29%;height:31%;object-fit:contain;z-index:8;transform:none;filter:drop-shadow(0 10px 14px rgba(48,91,117,.22))}
-.card.motion-open .body,.card:hover .body{position:absolute;inset:0;z-index:6;display:flex;padding:22px 20px 20px;justify-content:flex-start;background:linear-gradient(145deg,#eaf7ff 0%,#d1eaff 58%,#c5e3f7 100%);border:0;transform:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.85)}
-.card.motion-open .body h2,.card:hover .body h2{font-size:25px;line-height:1.2;margin:0 31% 4px 0}
-.card.motion-open .body p,.card:hover .body p{font-size:19px;line-height:1.32;color:#23455e;margin:0;max-width:100%}
-.card.motion-open .body .tag,.card:hover .body .tag{font-size:12px}
-.card.motion-open .body .btn,.card:hover .body .btn{position:relative;z-index:9;margin-top:auto;align-self:stretch;min-height:50px}
-.card.motion-open .new-badge,.card:hover .new-badge{z-index:12;transform:translateY(-3px) scale(1.04)}
-@media(max-width:700px){.card{min-height:420px}.card.motion-open .body,.card:hover .body{padding:18px}.card.motion-open .body h2,.card:hover .body h2{font-size:22px}.card.motion-open .body p,.card:hover .body p{font-size:17px}}
-@media(prefers-reduced-motion:reduce){.card,.card *{transition:none!important}}
-
-
-/* Dynalasers: крупная презентация преимуществ */
-.dynalasers-card{min-height:590px}
-.dynalasers-card .dynalasers-body{gap:10px}
-.dynalasers-summary{display:flex;flex-direction:column;gap:5px;margin:1px 0 2px}
-.dynalasers-summary strong{color:#f04444;font-size:clamp(17px,1.55vw,21px);font-weight:900;line-height:1.15}
-.dynalasers-summary p{color:#234e68;font-size:clamp(15px,1.35vw,18px);font-weight:700;line-height:1.25;margin:0}
-.dynalasers-card .dynalasers-features{display:none}
-.dynalasers-card.motion-open .dynalasers-summary{display:none}
-.dynalasers-card.motion-open .dynalasers-features{display:grid}
-.dynalasers-card .dynalasers-models{display:none}
-.dynalasers-card.motion-open .dynalasers-models{display:flex;grid-column:1/-1}
-.dynalasers-card .dynalasers-body h2{font-size:clamp(25px,2.7vw,34px);line-height:1.08;max-width:72%}
-.dynalasers-features{display:grid;grid-template-columns:1fr 1fr;gap:9px 16px;margin-top:3px}
-.dyn-feature{display:flex;align-items:center;gap:10px;min-width:0;color:#173e58;font-size:clamp(15px,1.35vw,18px);line-height:1.18}
-.dyn-feature b{font-weight:800}
-
-.dynalasers-models{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:3px;color:#234e68}
-.dynalasers-models span{font-size:11px;font-weight:900;letter-spacing:.08em;margin-right:3px}
-.dynalasers-models b{background:#fff;border:1px solid #b8d7e8;border-radius:7px;padding:5px 10px;font-size:14px;color:#145477}
-.dynalasers-card.motion-open .body{padding:17px 18px 16px}
-.dynalasers-card.motion-open .body h2{font-size:clamp(23px,2.3vw,30px);margin:0 29% 0 0}
-.dynalasers-card.motion-open .dynalasers-features{gap:7px 12px}
-.dynalasers-card.motion-open .dyn-feature{font-size:clamp(14px,1.2vw,17px);line-height:1.15}
-
-
-.dynalasers-card.motion-open .dynalasers-models{margin-top:0}
-.dynalasers-card.motion-open .btn{min-height:44px;padding:9px 14px}
-@media(max-width:700px){.dynalasers-card{min-height:680px}.dynalasers-features{grid-template-columns:1fr;gap:8px}.dyn-feature{font-size:17px}.dynalasers-card.motion-open .body{padding:15px}.dynalasers-card.motion-open .body h2{font-size:23px}.dynalasers-card.motion-open .dyn-feature{font-size:16px}}
-
-
-/* Карточки категорий: стиль Dynalasers, размер увеличен примерно на 30% */
-.card:not(.dynalasers-card){min-height:579px;border-radius:23px}
-.card:not(.dynalasers-card) .visual{margin:21px 21px 0;border-radius:16px}
-.card:not(.dynalasers-card) .body{padding:29px 32px 32px;gap:16px}
-.card:not(.dynalasers-card) .body h2{font-size:clamp(27px,3vw,38px);line-height:1.18}
-.card:not(.dynalasers-card) .body p{font-size:clamp(20px,1.8vw,24px);line-height:1.35}
-.card:not(.dynalasers-card) .body .tag{font-size:14px;padding:8px 13px}
-.card:not(.dynalasers-card) .body .btn{min-height:65px;padding:15px 20px;font-size:18px;border-radius:13px}
-.card:not(.dynalasers-card).motion-open .body,
-.card:not(.dynalasers-card):hover .body{padding:28px 26px 26px}
-.card:not(.dynalasers-card).motion-open .body h2,
-.card:not(.dynalasers-card):hover .body h2{font-size:clamp(28px,3.1vw,39px);line-height:1.18;margin:0 31% 8px 0}
-.card:not(.dynalasers-card).motion-open .body p,
-.card:not(.dynalasers-card):hover .body p{font-size:clamp(20px,1.85vw,24px);line-height:1.34}
-@media(max-width:700px){
- .card:not(.dynalasers-card){min-height:546px}
- .card:not(.dynalasers-card) .visual{margin:16px 16px 0}
- .card:not(.dynalasers-card) .body{padding:24px 24px 26px}
- .card:not(.dynalasers-card).motion-open .body,
- .card:not(.dynalasers-card):hover .body{padding:22px}
- .card:not(.dynalasers-card).motion-open .body h2,
- .card:not(.dynalasers-card):hover .body h2{font-size:27px}
- .card:not(.dynalasers-card).motion-open .body p,
- .card:not(.dynalasers-card):hover .body p{font-size:19px}
- .card:not(.dynalasers-card) .body .btn{min-height:58px;font-size:17px}
-}
-
-
-/* Компактные карточки: уменьшение габаритов примерно на 20% */
-.card:not(.dynalasers-card){min-height:463px;border-radius:19px}
-.card:not(.dynalasers-card) .visual{margin:17px 17px 0;border-radius:13px}
-.card:not(.dynalasers-card) .body{padding:23px 26px 26px;gap:13px}
-.card:not(.dynalasers-card) .body h2{font-size:clamp(22px,2.4vw,31px);line-height:1.18}
-.card:not(.dynalasers-card) .body p{font-size:clamp(16px,1.45vw,19px);line-height:1.34}
-.card:not(.dynalasers-card) .body .tag{font-size:11px;padding:6px 10px}
-.card:not(.dynalasers-card) .body .btn{min-height:52px;padding:12px 16px;font-size:15px;border-radius:11px}
-.card:not(.dynalasers-card).motion-open .body,
-.card:not(.dynalasers-card):hover .body{padding:22px 21px 21px}
-.card:not(.dynalasers-card).motion-open .body h2,
-.card:not(.dynalasers-card):hover .body h2{font-size:clamp(22px,2.5vw,31px);line-height:1.18;margin:0 31% 6px 0}
-.card:not(.dynalasers-card).motion-open .body p,
-.card:not(.dynalasers-card):hover .body p{font-size:clamp(16px,1.5vw,19px);line-height:1.32}
-.dynalasers-card{min-height:472px}
-.dynalasers-card .dynalasers-features{grid-template-columns:1fr;gap:5px 0}
-.dynalasers-card.motion-open .dynalasers-features{grid-template-columns:1fr}
-.dynalasers-card.motion-open .dyn-feature{font-size:clamp(13px,1.05vw,15px);line-height:1.12;gap:7px}
-.dynalasers-card.motion-open .body{padding:14px 16px 13px}
-.dynalasers-card.motion-open .body h2{font-size:clamp(20px,2vw,25px);margin:0 29% 0 0}
-.dynalasers-card.motion-open .dynalasers-models b{font-size:12px;padding:4px 8px}
-.dynalasers-card.motion-open .btn{min-height:40px;padding:8px 12px}
-@media(max-width:700px){
- .card:not(.dynalasers-card){min-height:437px}
- .card:not(.dynalasers-card) .visual{margin:13px 13px 0}
- .card:not(.dynalasers-card) .body{padding:19px 19px 21px}
- .card:not(.dynalasers-card).motion-open .body,
- .card:not(.dynalasers-card):hover .body{padding:18px}
- .card:not(.dynalasers-card).motion-open .body h2,
- .card:not(.dynalasers-card):hover .body h2{font-size:22px}
- .card:not(.dynalasers-card).motion-open .body p,
- .card:not(.dynalasers-card):hover .body p{font-size:16px}
- .card:not(.dynalasers-card) .body .btn{min-height:46px;font-size:15px}
- .dynalasers-card{min-height:544px}
- .dynalasers-card.motion-open .body{padding:13px}
- .dynalasers-card.motion-open .body h2{font-size:20px}
- .dynalasers-card.motion-open .dyn-feature{font-size:14px;line-height:1.1}
- .dynalasers-card.motion-open .dynalasers-features{gap:4px 0}
-}
-
-
-/* Карточки главного каталога — визуальный стиль страницы Dynalasers,
-   габариты увеличены примерно на 10%. */
-.grid{grid-template-columns:repeat(2,420px);justify-content:center;column-gap:24px;row-gap:24px}
-.card:not(.dynalasers-card){
- width:420px;
- min-height:500px;
- border-radius:20px;
- border:1px solid rgba(133,215,255,.55);
- box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 14px 34px rgba(0,0,0,.24);
-}
-.card:not(.dynalasers-card) .visual{
- margin:19px 19px 0;
- border-radius:14px;
-}
-.card:not(.dynalasers-card) .visual img{
- padding:10px;
-}
-.card:not(.dynalasers-card) .body{
- padding:25px 28px 28px;
- gap:14px;
-}
-.card:not(.dynalasers-card) .body h2{
- font-size:clamp(24px,2.65vw,34px);
- line-height:1.16;
-}
-.card:not(.dynalasers-card) .body p{
- font-size:clamp(17px,1.55vw,21px);
- line-height:1.34;
-}
-.card:not(.dynalasers-card) .body .tag{
- font-size:12px;
- padding:7px 11px;
-}
-.card:not(.dynalasers-card) .body .btn{
- min-height:57px;
- padding:14px 18px;
- font-size:16px;
- border-radius:11px;
-}
-.card:not(.dynalasers-card).motion-open .body,
-.card:not(.dynalasers-card):hover .body{
- padding:24px 23px 23px;
-}
-.card:not(.dynalasers-card).motion-open .body h2,
-.card:not(.dynalasers-card):hover .body h2{
- font-size:clamp(24px,2.7vw,35px);
- line-height:1.17;
- margin:0 31% 7px 0;
-}
-.card:not(.dynalasers-card).motion-open .body p,
-.card:not(.dynalasers-card):hover .body p{
- font-size:clamp(17px,1.6vw,21px);
- line-height:1.32;
-}
-.card:not(.dynalasers-card).motion-open .visual img,
-.card:not(.dynalasers-card):hover .visual img{
- top:18px;
- right:20px;
- width:30%;
- height:32%;
-}
-.dynalasers-card{
- width:420px;
- min-height:500px;
- border-radius:20px;
-}
-.dynalasers-card .visual{margin:19px 19px 0;border-radius:14px}
-.dynalasers-card .dynalasers-body{padding:25px 28px 28px}
-.dynalasers-card.motion-open .body{padding:16px 18px 15px}
-@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,420px))}.card:not(.dynalasers-card),.dynalasers-card{width:100%}}
-@media(max-width:700px){
- .grid{grid-template-columns:minmax(0,420px);justify-content:center;row-gap:20px}
- .card:not(.dynalasers-card),.dynalasers-card{width:100%;min-height:500px}
- .card:not(.dynalasers-card){min-height:481px}
- .card:not(.dynalasers-card) .visual{margin:15px 15px 0}
- .card:not(.dynalasers-card) .body{padding:21px 21px 23px}
- .card:not(.dynalasers-card).motion-open .body,
- .card:not(.dynalasers-card):hover .body{padding:20px}
- .card:not(.dynalasers-card).motion-open .body h2,
- .card:not(.dynalasers-card):hover .body h2{font-size:24px}
- .card:not(.dynalasers-card).motion-open .body p,
- .card:not(.dynalasers-card):hover .body p{font-size:17px}
- .card:not(.dynalasers-card) .body .btn{min-height:51px;font-size:16px}
- .dynalasers-card{min-height:598px}
- .dynalasers-card .visual{margin:15px 15px 0}
- .dynalasers-card .dynalasers-body{padding:21px}
- .dynalasers-card.motion-open .body{padding:15px}
-}
-
-
-/* Характеристики Dynalasers: две ровные колонки «параметр — значение» */
-.dynalasers-card.motion-open .dynalasers-specs{display:grid;grid-template-columns:1fr;gap:0;margin-top:3px}
-.dynalasers-card.motion-open .dynalasers-specs .dyn-feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:12px;padding:7px 0;border-bottom:1px solid rgba(28,91,125,.18);font-size:clamp(13px,1.05vw,15px);line-height:1.15}
-.dynalasers-card.motion-open .dynalasers-specs .dyn-feature:last-child{border-bottom:0}
-.dynalasers-card.motion-open .dynalasers-specs .dyn-feature span{color:#31566d;font-weight:600}
-.dynalasers-card.motion-open .dynalasers-specs .dyn-feature b{text-align:right;color:#123e5b;font-weight:900}
-@media(max-width:700px){.dynalasers-card.motion-open .dynalasers-specs .dyn-feature{font-size:14px;padding:6px 0;gap:8px}}
-
-/* Утверждённое оформление карточки Dynalasers */
-.dynalasers-card{min-height:500px}
-.dynalasers-card .dyn-professional{
-  align-self:flex-start;
-  color:#e51b2a;
-  font-size:clamp(18px,1.7vw,22px);
-  line-height:1.15;
-  font-weight:900;
-  letter-spacing:.015em;
-  margin:0 0 2px;
-}
-.dynalasers-card .dynalasers-body h2{margin-bottom:30px}
-.dynalasers-card.motion-open .dynalasers-body h2,
-.dynalasers-card:hover .dynalasers-body h2{margin-bottom:30px}
-.dynalasers-card .dynalasers-summary{margin-top:0}
-.dynalasers-card.motion-open .dynalasers-summary{display:none}
-@media(max-width:700px){
-  .dynalasers-card{min-height:690px}
-  .dynalasers-card .dyn-professional{font-size:19px}
-  .dynalasers-card .dynalasers-body h2{margin-bottom:27px}
-  .dynalasers-card.motion-open .dynalasers-body h2{margin-bottom:27px}
-}
-
-
-/* Отступ после бейджа NEW перед надписью «Профессиональная серия» */
-.dynalasers-card .dyn-professional{margin-top:48px}
-.dynalasers-card.motion-open .dyn-professional,
-.dynalasers-card:hover .dyn-professional{margin-top:48px}
-@media(max-width:700px){
-  .dynalasers-card .dyn-professional{margin-top:46px}
-  .dynalasers-card.motion-open .dyn-professional{margin-top:46px}
-}
-
-
-
-/* На широких мониторах используем свободное место, не уменьшая карточки */
-@media(min-width:1900px){
-  .wrap{width:min(1800px,96%)}
-  .grid{
-    grid-template-columns:repeat(4,420px);
-    justify-content:center;
-    column-gap:24px;
-    row-gap:24px;
-  }
-  .card:not(.dynalasers-card),.dynalasers-card{width:420px}
-}
-
-
-/* Короткие подписи количества режимов в заголовках воздушных моделей */
-.card:not(.dynalasers-card) .body h2{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:5px 12px}
-.card:not(.dynalasers-card) .body h2 .mode-count{margin-left:auto;font-size:clamp(12px,1.05vw,15px);line-height:1.2;font-weight:800;color:#31566d;white-space:normal;text-align:right}
-
-
-/* Увеличенная фотозона карточек: фото целиком, без обрезки и без наложения на заголовки */
-.card:not(.dynalasers-card) .visual,
-.dynalasers-card .visual{
-  aspect-ratio: 1.4;
-  margin: 10px 10px 0;
-}
-.card:not(.dynalasers-card) .visual img,
-.dynalasers-card .visual img{
-  padding: 2px;
-  object-fit: contain;
-  object-position: center;
-}
-@media(max-width:700px){
-  .card:not(.dynalasers-card) .visual,
-  .dynalasers-card .visual{margin:10px 10px 0;aspect-ratio:1.4}
-}
-
-
-/* Digital Premium palette — recolor only; preserve card geometry and motion */
-@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
-body{font-family:'Manrope',Arial,sans-serif;background:radial-gradient(ellipse at 82% 0%,#07527c55,transparent 36%),radial-gradient(ellipse at 8% 52%,#07345a35,transparent 42%),linear-gradient(145deg,#040b14,#081a2b 62%,#050e19);color:#f2f8ff}
-header{background:#050e19ed;border-bottom-color:#2b526b}
-nav a:first-child,nav a{color:#e5f4ff}
-nav span,h1 span{color:#39c8f2}
-.breadcrumb{color:#87a9c0}
-.lead{color:#a5bed1}
-.card,.card:not(.dynalasers-card){background:linear-gradient(145deg,#10283a 0%,#0b1c2d 62%,#071523 100%);border-color:#28516b;box-shadow:inset 0 1px 0 #ffffff0b,0 16px 38px #0005}
-.card .visual{background:radial-gradient(ellipse at 50% 45%,#16415a 0%,#0c2437 58%,#081827 100%);border-color:#2b5872}
-.card .body,.card.motion-open .body,.card:hover .body{background:linear-gradient(145deg,#10283a 0%,#0b1c2d 62%,#071523 100%);color:#f2f8ff}
-.card .body h2,.card.motion-open .body h2,.card:hover .body h2{color:#f2f8ff}
-.card .body p,.card.motion-open .body p,.card:hover .body p{color:#a9c3d6}
-.card .body .tag{color:#65d5f5;background:#0d344a;border-color:#287ba0}
-.card .body .source-note,.card.motion-open .body .source-note,.card:hover .body .source-note{color:#55c9ef!important}
-.card .body .mode-count{color:#65d5f5}
-.card .body .btn,.card.motion-open .body .btn,.card:hover .body .btn{color:#032034;background:linear-gradient(110deg,#55d9f7,#20aee5 65%,#168bd0);border:1px solid #8ce7ff;box-shadow:0 7px 22px #08aee533}
-.card:hover,.card.motion-open{border-color:#39bde8;box-shadow:inset 0 1px 0 #ffffff12,0 18px 48px #0008,0 0 24px #16b8e414}
-.card .visual img{filter:drop-shadow(0 16px 18px #0009)}
-.dynalasers-card .dyn-professional{color:#59d1f2}
-.dynalasers-summary strong{color:#5bd2f2}
-.dynalasers-summary p,.dyn-feature,.dynalasers-models{color:#b4ccdc}
-.dynalasers-card.motion-open .dynalasers-specs .dyn-feature{border-bottom-color:#2a536b}
-.dynalasers-card.motion-open .dynalasers-specs .dyn-feature span{color:#9bb8cb}
-.dynalasers-card.motion-open .dynalasers-specs .dyn-feature b{color:#eef8ff}
-.dynalasers-models b{background:#102e43;border-color:#2b607d;color:#8ce2fa}
-footer{border-top-color:#294b61;color:#88a7bb}
-@media(max-width:700px){
- .card .body .tag{color:#65d5f5;background:#0d344a;border-color:#287ba0}
-}
-
-
-/* Digital Premium — выразительная техническая типографика и более крупные фото.
-   Геометрия карточек и сценарии анимации не меняются. */
-h1{
-  font-weight:800;
-  letter-spacing:-.055em;
-  text-shadow:0 0 34px #25bde51c;
-}
-.card .body h2,
-.dynalasers-card .dynalasers-body h2{
-  font-weight:800;
-  letter-spacing:-.035em;
-  text-wrap:balance;
-}
-.card .body .tag{
-  font-weight:800;
-  letter-spacing:.13em;
-}
-.card .body .mode-count{
-  color:#75e3ff!important;
-  font-size:clamp(14px,1.2vw,17px)!important;
-  font-weight:900;
-  letter-spacing:.035em;
-  text-shadow:0 0 15px #35c9f044;
-}
-.card .body .source-note{
-  font-size:clamp(14px,1.15vw,16px);
-  letter-spacing:.045em;
-  font-weight:800;
-}
-.dynalasers-card .dyn-professional{
-  text-transform:uppercase;
-  letter-spacing:.12em;
-  text-shadow:0 0 18px #42c8ee30;
-}
-.dynalasers-card .dynalasers-summary strong{
-  font-size:clamp(19px,1.8vw,24px);
-  font-weight:900;
-  letter-spacing:-.025em;
-}
-.dynalasers-card.motion-open .dynalasers-specs .dyn-feature b{
-  font-size:clamp(15px,1.2vw,17px);
-  letter-spacing:-.015em;
-  text-shadow:0 0 14px #46c9f022;
-}
-.dynalasers-card.motion-open .dynalasers-specs .dyn-feature span{
-  font-size:clamp(13px,1.05vw,15px);
-  letter-spacing:.015em;
-}
-/* Фото увеличено относительно текущего размера на ~15%; анимация сохраняет прежний ход. */
-.card .visual img,
-.dynalasers-card .visual img{
-  transform:scale(1.15);
-}
-.card:hover .visual img,
-.card.motion-open .visual img{
-  transform:scale(1.25) translateY(-10px);
-}
-@media(max-width:700px){
-  .card .visual img,
-  .dynalasers-card .visual img{transform:scale(1.15)}
-  .card.motion-open .visual img,
-  .card:hover .visual img{transform:scale(1.25) translateY(-10px)}
-  .card .body .mode-count{font-size:14px!important}
-}
-
-
-/* GEOMETRY CONTRACT: keep the outer category card and the inner animation viewport independently stable. */
-/* Closed card geometry: 420px wide, 500px minimum height on desktop. */
-:root{
-  --welding-card-width:420px;
-  --welding-card-height:500px;
-  --welding-photo-window-ratio:1.4;
-  --welding-photo-window-inset:10px;
-}
-.card:not(.dynalasers-card),.dynalasers-card{
-  width:var(--welding-card-width);
-  min-height:var(--welding-card-height);
-}
-.card .visual{
-  aspect-ratio:var(--welding-photo-window-ratio);
-  margin:var(--welding-photo-window-inset) var(--welding-photo-window-inset) 0;
-}
-/* The open-state collapse/reposition is the animation itself; do not alter its timing or transforms. */
-@media(max-width:900px){
-  .card:not(.dynalasers-card),.dynalasers-card{width:100%}
-}
-@media(max-width:700px){
-  .grid{grid-template-columns:minmax(0,var(--welding-card-width));justify-content:center}
-  .card:not(.dynalasers-card),.dynalasers-card{width:100%;min-height:500px}
-  .card:not(.dynalasers-card){min-height:481px}
-  .dynalasers-card{min-height:481px}
-  .card .visual{
-    aspect-ratio:var(--welding-photo-window-ratio);
-    margin:var(--welding-photo-window-inset) var(--welding-photo-window-inset) 0;
-  }
-}
-
-
-/* Match air-3-in-1 interaction: smooth photo-to-description reveal and green action buttons.
-   Preserve the catalog card dimensions, photo window geometry and existing content. */
-.card,
-.card .visual,
-.card .visual img,
-.card .body{
-  transition-timing-function:cubic-bezier(.16,1,.3,1);
-}
-.card{transition-duration:.7s}
-.card .visual{transition-duration:.85s}
-.card .visual img{transition-duration:.95s}
-.card .body{transition-duration:.75s}
-.card.motion-open .visual,
-.card:hover .visual{
-  position:static;
-  height:0;
-  min-height:0;
-  overflow:visible;
-  background:transparent;
-  border:0;
-  margin:0;
-}
-.card.motion-open .visual img,
-.card:hover .visual img{
-  position:absolute;
-  top:16px;
-  right:18px;
-  width:29%;
-  height:31%;
-  object-fit:contain;
-  z-index:8;
-  filter:drop-shadow(0 10px 14px rgba(48,91,117,.22));
-}
-.card.motion-open .body,
-.card:hover .body{
-  position:absolute;
-  inset:0;
-  z-index:6;
-  display:flex;
-  justify-content:flex-start;
-  transform:none;
-  box-shadow:inset 0 1px 0 #ffffff18;
-}
-.card .body .btn,
-.card.motion-open .body .btn,
-.card:hover .body .btn{
-  color:#032b1b!important;
-  background:linear-gradient(110deg,#48f18a,#10d968 60%,#23e879)!important;
-  border:1px solid rgba(255,255,255,.65)!important;
-  box-shadow:0 7px 18px rgba(0,190,92,.22)!important;
-}
-@media(max-width:700px){
-  .card.motion-open .visual img{top:14px;right:15px}
-}
-@media(prefers-reduced-motion:reduce){
-  .card,.card .visual,.card .visual img,.card .body{transition:none!important}
-}
-
-
-/* FAST, STATIC CATALOG MOTION — lightweight photo-to-description reveal */
-.card,
-.card.motion-open,
-.card:hover{
-  transform:none!important;
-  translate:none!important;
-  animation:none!important;
-  transition:border-color .18s ease,box-shadow .18s ease!important;
-}
-.card.motion-open,
-.card:hover{
-  border-color:rgba(86,164,205,.6);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 12px 28px rgba(48,112,150,.13);
-}
-.card .visual{
-  transition:none!important;
-}
-.card .visual img{
-  transition:transform .38s cubic-bezier(.2,.7,.2,1),top .38s cubic-bezier(.2,.7,.2,1),right .38s cubic-bezier(.2,.7,.2,1),width .38s cubic-bezier(.2,.7,.2,1),height .38s cubic-bezier(.2,.7,.2,1),filter .25s ease!important;
-  will-change:transform;
-}
-.card .body{
-  transition:opacity .28s ease,background-color .2s ease!important;
-}
-.card.motion-open .body,
-.card:hover .body{
-  transform:none!important;
-}
-.card.motion-open .visual img,
-.card:hover .visual img{
-  transform:none!important;
-  filter:drop-shadow(0 5px 8px rgba(48,91,117,.16))!important;
-}
-.card .new-badge,
-.card.motion-open .new-badge,
-.card:hover .new-badge{
-  transform:none!important;
-  transition:none!important;
-}
-.card .btn,
-.card.motion-open .btn,
-.card:hover .btn{
-  transform:none!important;
-  transition:filter .18s ease!important;
-}
-.hero .photo,.hero.motion-open .photo,
-.hero>div:nth-child(2),.hero.motion-open>div:nth-child(2){
-  transform:none!important;
-  transition:none!important;
-}
-@media(prefers-reduced-motion:reduce){
-  .card,.card *{transition:none!important}
-}
-
-
-/* Selected arc motion: short upper arc, 1.3s; fixed card geometry */
-.card .visual img{
-  transform-origin:top left;
-  will-change:transform,opacity;
-}
-.card.motion-open .visual img{
-  z-index:5!important;
-  opacity:1!important;
-  filter:none!important;
-}
-.card.motion-open .body{
-  z-index:6!important;
-  clip-path:inset(0 0 0 0);
-  background:linear-gradient(145deg,#10283a 0%,#0b1c2d 62%,#071523 100%)!important;
-}
-.card.motion-open .body h2,
-.card.motion-open .body p,
-.card.motion-open .body .tag,
-.card.motion-open .body .dyn-professional,
-.card.motion-open .body .dynalasers-summary,
-.card.motion-open .body .dynalasers-features,
-.card.motion-open .body .btn{
-  color:#f2f8ff;
-}
-.card.motion-open .body .tag{background:rgba(13,52,74,.72)}
-.card.motion-open .body .source-note{color:#65d5f5!important}
-@media(prefers-reduced-motion:reduce){
-  .card .visual img,.card .body{animation:none!important;transition:none!important}
-}
-
-
-/* Invisible photo viewport: preserve its geometry and show only the equipment image. */
-.card .visual,
-.card.motion-open .visual,
-.card:hover .visual{
-  background:transparent!important;
-  border-color:transparent!important;
-  box-shadow:none!important;
-}
-
-/* Remove only animated transitions of card shadow and border; keep the effects themselves. */
-.card,.card:hover,.card.motion-open,.card:focus-visible{
-  transition-property:transform!important;
-  transition-duration:.7s!important;
-  transition-timing-function:cubic-bezier(.2,.7,.2,1)!important;
-}
-
-/* Performance: keep card geometry static and avoid expensive paint effects while moving. */
-.card,.card:hover,.card.motion-open,.card:focus-visible{
-  transition-property:none!important;
-}
-.card .visual img,.card.motion-open .visual img,.card:hover .visual img{
-  transition:none!important;
-  will-change:transform;
-}
-.card .body,.card.motion-open .body,.card:hover .body{
-  transition:none!important;
-  will-change:opacity,clip-path;
-}
-.card.motion-open{transform:none!important}
-
-/* Keep the reduced photo above the description panel and allow WAAPI transform animation. */
-.card.motion-open .visual img,
-.card:hover .visual img{
-  z-index:9!important;
-  opacity:1!important;
-  transform-origin:top left!important;
-  filter:none!important;
-  pointer-events:none;
-}
-.card.motion-open .body,
-.card:hover .body{z-index:6!important}
-
-/* Lightweight open state: no card glow, light-blue description panel. */
-.card:hover,.card.motion-open,.card:focus-visible{
-  box-shadow:none!important;
-  border-color:var(--line)!important;
-  transition:none!important;
-}
-.card .body,.card.motion-open .body,.card:hover .body{
-  background:linear-gradient(145deg,#edf8ff 0%,#dcefff 58%,#cfe8fb 100%)!important;
-  color:#12344d!important;
-  box-shadow:none!important;
-}
-.card.motion-open .body h2,.card:hover .body h2,
-.card.motion-open .body .dynalasers-summary,.card:hover .body .dynalasers-summary{
-  color:#12344d!important;
-}
-.card.motion-open .body p,.card:hover .body p,
-.card.motion-open .body .dyn-feature span,.card:hover .body .dyn-feature span{
-  color:#31566f!important;
-}
-.card.motion-open .body .dyn-feature b,.card:hover .body .dyn-feature b{
-  color:#102f47!important;
-}
-.card.motion-open .body .tag,.card:hover .body .tag{
-  color:#08658b!important;background:#d3edff!important;border-color:#9bcde8!important;
-}
-.card.motion-open .body .source-note,.card:hover .body .source-note{
-  color:#087da8!important;
-}
-.card.motion-open .visual img,.card:hover .visual img{
-  z-index:9!important;opacity:1!important;filter:none!important;
-}
-
-/* Closed cards retain the original dark site background; only the active animation gets the light panel. */
-.card .body{
-  background:linear-gradient(145deg,#10283a 0%,#0b1c2d 62%,#071523 100%)!important;
-  color:#f2f8ff!important;
-  box-shadow:none!important;
-}
-.card .body h2{color:#f2f8ff!important}
-.card .body p{color:#a9c3d6!important}
-.card.motion-open .body{
-  background:linear-gradient(145deg,#edf8ff 0%,#dcefff 58%,#cfe8fb 100%)!important;
-  color:#12344d!important;
-  box-shadow:none!important;
-}
-.card.motion-open .body h2,
-.card.motion-open .body .dynalasers-summary{color:#12344d!important}
-.card.motion-open .body p,
-.card.motion-open .body .dyn-feature span{color:#31566f!important}
-.card.motion-open .body .dyn-feature b{color:#102f47!important}
-.card.motion-open .body .tag{color:#08658b!important;background:#d3edff!important;border-color:#9bcde8!important}
-.card.motion-open .body .source-note{color:#087da8!important}
-.card.motion-open .visual img{z-index:9!important;opacity:1!important;filter:none!important}
-
-/* Approved card content: source type at the top before animation; specifications after reveal. */
-.card .body{background:linear-gradient(145deg,#10283a 0%,#0b1c2d 62%,#071523 100%)!important;color:#f2f8ff!important}
-.card .card-preview{display:flex;flex-direction:column;align-items:flex-start;gap:9px;min-height:100%}
-.card .source-heading{display:block;color:#68d8f6;font-size:clamp(20px,2vw,26px);font-weight:900;line-height:1.15;letter-spacing:-.02em}
-.card .card-preview p{margin:0;color:#c1d7e5;font-size:clamp(15px,1.4vw,18px);line-height:1.3;font-weight:650}
-.card .card-preview .source-note{color:#65d5f5!important}
-.card .card-preview .dyn-professional{color:#e84c58;font-weight:900;font-size:16px}
-.card .card-preview .btn{margin-top:auto}
-.card .card-details{display:none;min-width:0}
-.card.motion-open .card-preview{display:none}
-.card.motion-open .card-details{display:flex;flex-direction:column;gap:8px;min-height:100%}
-.card .card-details h2{color:#f2f8ff;font-size:clamp(20px,2vw,25px);line-height:1.14;margin:0 31% 4px 0}
-.card .spec-list{display:grid;grid-template-columns:1fr;gap:0;min-width:0}
-.card .spec-list p{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:baseline;margin:0;padding:5px 0;border-bottom:1px solid #ffffff20;color:#d4e5ef;font-size:13px;line-height:1.18}
-.card .spec-list p b{font-weight:650;color:#9eb9ca}
-.card .spec-list p span{text-align:right;font-weight:800;color:#f2f8ff}
-.card.motion-open .card-details .btn{margin-top:auto;min-height:40px}
-.card.motion-open .body{background:linear-gradient(145deg,#10283a 0%,#0b1c2d 62%,#071523 100%)!important}
-.card .visual,.card.motion-open .visual,.card:hover .visual{background:transparent!important;border-color:transparent!important;box-shadow:none!important}
-.card .visual img,.card.motion-open .visual img,.card:hover .visual img{filter:none!important;opacity:1!important}
-@media(max-width:700px){
- .card .source-heading{font-size:20px}
- .card .card-preview p{font-size:15px}
- .card .card-details h2{font-size:19px}
- .card .spec-list p{font-size:11px;padding:4px 0;gap:7px}
-}
-
-/* Compact revealed specifications so every line and the action fit inside the fixed card. */
-.card.motion-open .card-details{gap:5px!important;min-height:0!important;height:100%;overflow:hidden}
-.card.motion-open .card-details h2{
-  color:#f2f8ff!important;font-size:17px!important;line-height:1.08!important;
-  font-weight:800!important;margin:0 31% 2px 0!important;max-width:68%;
-}
-.card.motion-open .spec-list{gap:0!important}
-.card.motion-open .spec-list p{
-  display:grid!important;grid-template-columns:minmax(0,43%) minmax(0,57%)!important;
-  gap:5px!important;align-items:center!important;margin:0!important;
-  padding:3px 0!important;border-bottom:1px solid #ffffff20!important;
-  font-size:10px!important;line-height:1.08!important;min-height:0!important;
-}
-.card.motion-open .spec-list p b{
-  color:#9eb9ca!important;font-size:10px!important;line-height:1.08!important;
-  font-weight:600!important;overflow-wrap:anywhere;
-}
-.card.motion-open .spec-list p span{
-  color:#f2f8ff!important;font-size:10.5px!important;line-height:1.08!important;
-  font-weight:750!important;text-align:right!important;overflow-wrap:anywhere;
-}
-.card.motion-open .card-details .btn{
-  margin-top:auto!important;min-height:32px!important;padding:7px 10px!important;
-  font-size:11px!important;line-height:1!important;flex-shrink:0;
-}
-@media(max-width:700px){
- .card.motion-open .card-details h2{font-size:15px!important}
- .card.motion-open .spec-list p{font-size:9px!important;padding:2px 0!important}
- .card.motion-open .spec-list p b{font-size:9px!important}
- .card.motion-open .spec-list p span{font-size:9.5px!important}
- .card.motion-open .card-details .btn{font-size:10px!important;min-height:30px!important}
-}
-
-/* FINAL SIZE LOCK: identical outer dimensions in both closed and animated states. */
-.card,.card:not(.dynalasers-card),.dynalasers-card,
-.card.motion-open,.card:hover{
-  box-sizing:border-box!important;
-  height:500px!important;
-  min-height:500px!important;
-  max-height:500px!important;
-  flex:none!important;
-  overflow:hidden!important;
-}
-@media(max-width:700px){
-  .card,.card:not(.dynalasers-card),.dynalasers-card,
-  .card.motion-open,.card:hover{
-    height:481px!important;
-    min-height:481px!important;
-    max-height:481px!important;
-  }
-}
-
-/* Source type labels belong above the equipment photo on every category card. */
-.card .source-heading-top{
-  position:relative;
-  z-index:10;
-  display:block;
-  flex:0 0 auto;
-  padding:18px 20px 0;
-  color:#68d8f6;
-  font-size:clamp(20px,2vw,26px);
-  font-weight:900;
-  line-height:1.15;
-  letter-spacing:-.02em;
-}
-.card .visual{margin-top:8px!important}
-@media(max-width:700px){
-  .card .source-heading-top{padding:15px 16px 0;font-size:20px}
-  .card .visual{margin-top:7px!important}
-}
-
-/* Repair source label and reveal layout: keep the label anchored at the top,
-   independent of the photo/body flow and reserve its space in the reveal. */
-.card{position:relative!important}
-.card .source-heading-top{
-  position:absolute!important;
-  top:14px!important;left:17px!important;right:17px!important;
-  z-index:20!important;
-  display:block!important;
-  padding:0!important;
-  margin:0!important;
-  pointer-events:none!important;
-  color:#68d8f6!important;
-  font-size:clamp(20px,2vw,26px)!important;
-  font-weight:900!important;
-  line-height:1.15!important;
-}
-.card .visual{margin-top:58px!important}
-.card.motion-open .body,.card:hover .body{
-  padding-top:66px!important;
-}
-.card.motion-open .body .card-details,.card:hover .body .card-details{
-  min-height:0!important;
-}
-.card.motion-open .card-details h2,.card:hover .card-details h2{
-  margin-top:0!important;
-}
-@media(max-width:700px){
- .card .source-heading-top{top:12px!important;left:14px!important;right:14px!important;font-size:20px!important}
- .card .visual{margin-top:52px!important}
- .card.motion-open .body,.card:hover .body{padding-top:60px!important}
-}
-
-/* FINAL REBUILD — fixed four-category cards with photo-to-corner reveal.
-   This block intentionally overrides the legacy experimental card rules above. */
-.grid{
-  display:grid!important;
-  grid-template-columns:repeat(4,minmax(0,1fr))!important;
-  gap:20px!important;
-  align-items:stretch!important;
-  padding-bottom:70px!important;
-}
-.card,.card:not(.dynalasers-card),.dynalasers-card{
-  position:relative!important;
-  display:block!important;
-  width:100%!important;
-  min-width:0!important;
-  height:500px!important;
-  min-height:500px!important;
-  max-height:500px!important;
-  flex:none!important;
-  overflow:hidden!important;
-  border:1px solid #28516b!important;
-  border-radius:18px!important;
-  background:linear-gradient(145deg,#10283a 0%,#0b1c2d 62%,#071523 100%)!important;
-  box-shadow:inset 0 1px 0 #ffffff0b,0 12px 28px #0004!important;
-  transform:none!important;
-  transition:border-color .2s ease!important;
-  isolation:isolate;
-}
-.card .source-heading-top{
-  position:absolute!important;
-  top:15px!important;left:16px!important;right:16px!important;
-  z-index:12!important;
-  display:block!important;
-  margin:0!important;padding:0!important;
-  color:#68d8f6!important;
-  font-size:clamp(17px,1.35vw,22px)!important;
-  font-weight:900!important;line-height:1.12!important;
-  letter-spacing:-.02em!important;
-  pointer-events:none;
-}
-.card .visual,.card.motion-open .visual,.card:hover .visual{
-  position:absolute!important;
-  top:58px!important;left:12px!important;right:12px!important;
-  width:auto!important;height:245px!important;min-height:0!important;
-  margin:0!important;padding:0!important;
-  overflow:visible!important;
-  border:0!important;border-radius:0!important;
-  background:transparent!important;box-shadow:none!important;
-}
-.card .visual img{
-  position:relative!important;
-  display:block!important;
-  width:100%!important;height:100%!important;
-  max-width:none!important;
-  object-fit:contain!important;object-position:center!important;
-  padding:0!important;margin:0!important;
-  opacity:1!important;filter:none!important;
-  transform:none!important;
-  transform-origin:top right!important;
-  transition:transform 1.2s cubic-bezier(.22,.72,.2,1)!important;
-  will-change:transform;
-}
-.card .new-badge{z-index:13!important}
-.card .body,.card.motion-open .body,.card:hover .body{
-  position:absolute!important;
-  left:0!important;right:0!important;top:auto!important;bottom:0!important;
-  width:auto!important;height:132px!important;
-  min-height:0!important;margin:0!important;
-  padding:10px 16px 15px!important;
-  display:flex!important;flex-direction:column!important;
-  overflow:hidden!important;
-  background:transparent!important;
-  border:0!important;box-shadow:none!important;
-  color:#f2f8ff!important;
-  opacity:1!important;clip-path:none;
-  transform:none!important;
-  transition:opacity .28s ease,clip-path .28s ease!important;
-  z-index:6!important;
-}
-.card .card-preview{
-  display:flex!important;flex-direction:column!important;
-  align-items:stretch!important;gap:7px!important;
-  min-height:0!important;height:100%!important;
-}
-.card .card-preview p{
-  margin:0!important;color:#b9d0df!important;
-  font-size:14px!important;line-height:1.25!important;font-weight:650!important;
-}
-.card .card-preview .source-note{color:#65d5f5!important}
-.card .card-preview .dyn-professional{color:#ed5964!important;font-weight:900!important}
-.card .card-preview .btn{
-  margin-top:auto!important;align-self:stretch!important;
-  min-height:42px!important;padding:8px 10px!important;
-  color:#032b1b!important;
-  background:linear-gradient(110deg,#48f18a,#10d968 60%,#23e879)!important;
-  border:1px solid #ffffff88!important;border-radius:10px!important;
-  box-shadow:none!important;font-size:13px!important;
-}
-.card .card-details{display:none!important}
-.card.motion-open .visual,.card:hover .visual{
-  position:static!important;height:0!important;min-height:0!important;
-  margin:0!important;padding:0!important;overflow:visible!important;
-}
-.card.motion-open .visual img,.card:hover .visual img{
-  position:absolute!important;
-  top:66px!important;right:14px!important;left:auto!important;
-  width:31%!important;height:118px!important;
-  object-fit:contain!important;object-position:center!important;
-  z-index:10!important;opacity:1!important;filter:none!important;
-  transform:none!important;
-}
-.card.motion-open .body,.card:hover .body{
-  top:65px!important;bottom:12px!important;left:0!important;right:0!important;
-  width:auto!important;height:auto!important;
-  padding:0 15px 0!important;
-  background:transparent!important;
-  z-index:7!important;
-  opacity:1!important;
-  clip-path:inset(0 0 0 0);
-}
-.card.motion-open .card-preview,.card:hover .card-preview{display:none!important}
-.card.motion-open .card-details,.card:hover .card-details{
-  display:flex!important;flex-direction:column!important;
-  gap:5px!important;width:100%!important;height:100%!important;
-  min-height:0!important;overflow:hidden!important;
-}
-.card.motion-open .card-details h2,.card:hover .card-details h2{
-  display:block!important;flex:0 0 auto!important;
-  width:65%!important;max-width:65%!important;
-  margin:0 0 2px 0!important;padding:0!important;
-  color:#f2f8ff!important;
-  font-size:17px!important;line-height:1.12!important;font-weight:850!important;
-}
-.card.motion-open .spec-list,.card:hover .spec-list{
-  display:grid!important;grid-template-columns:1fr!important;
-  gap:0!important;width:100%!important;min-width:0!important;
-}
-.card.motion-open .spec-list p,.card:hover .spec-list p{
-  display:grid!important;grid-template-columns:minmax(0,43%) minmax(0,57%)!important;
-  align-items:center!important;gap:6px!important;
-  margin:0!important;padding:4px 0!important;
-  border-bottom:1px solid #ffffff20!important;
-  color:#d5e5ee!important;font-size:11px!important;line-height:1.12!important;
-}
-.card.motion-open .spec-list p b,.card:hover .spec-list p b{
-  color:#9eb9ca!important;font-size:11px!important;font-weight:600!important;
-  overflow-wrap:anywhere;
-}
-.card.motion-open .spec-list p span,.card:hover .spec-list p span{
-  color:#f2f8ff!important;font-size:11px!important;font-weight:750!important;
-  text-align:right!important;overflow-wrap:anywhere;
-}
-.card.motion-open .card-details>.btn,.card:hover .card-details>.btn{
-  display:inline-flex!important;flex:0 0 38px!important;
-  min-height:38px!important;height:38px!important;
-  margin-top:auto!important;align-self:stretch!important;
-  padding:7px 10px!important;border-radius:9px!important;
-  color:#032b1b!important;
-  background:linear-gradient(110deg,#48f18a,#10d968 60%,#23e879)!important;
-  border:1px solid #ffffff88!important;box-shadow:none!important;
-  font-size:12px!important;
-}
-.card.motion-open,.card:hover{
-  border-color:#39728f!important;
-  box-shadow:inset 0 1px 0 #ffffff0b,0 12px 28px #0004!important;
-}
-@media(max-width:1250px){
-  .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
-}
-@media(max-width:700px){
-  .grid{grid-template-columns:minmax(0,1fr)!important;gap:16px!important}
-  .card,.card:not(.dynalasers-card),.dynalasers-card,
-  .card.motion-open,.card:hover{
-    width:100%!important;height:481px!important;
-    min-height:481px!important;max-height:481px!important;
-  }
-  .card .source-heading-top{top:13px!important;left:14px!important;right:14px!important;font-size:20px!important}
-  .card .visual,.card.motion-open .visual,.card:hover .visual{
-    top:56px!important;left:10px!important;right:10px!important;height:235px!important;
-  }
-  .card .visual img{width:100%!important;height:100%!important}
-  .card.motion-open .visual,.card:hover .visual{height:0!important}
-  .card.motion-open .visual img,.card:hover .visual img{
-    top:62px!important;right:12px!important;width:32%!important;height:112px!important;
-  }
-  .card .body{height:130px!important;padding:8px 14px 13px!important}
-  .card.motion-open .body,.card:hover .body{
-    top:62px!important;bottom:10px!important;padding:0 13px 0!important;
-  }
-  .card.motion-open .card-details h2,.card:hover .card-details h2{font-size:17px!important}
-  .card.motion-open .spec-list p,.card:hover .spec-list p,
-  .card.motion-open .spec-list p b,.card:hover .spec-list p b,
-  .card.motion-open .spec-list p span,.card:hover .spec-list p span{
-    font-size:11px!important;
-  }
-}
-@media(prefers-reduced-motion:reduce){
-  .card .visual img,.card .body{transition:none!important}
-}
+:root{color-scheme:dark;--bg:#06111c;--panel:#0d2030;--panel2:#102a3e;--cyan:#62d8f6;--red:#ff5965;--muted:#aec4d3;--line:#31556b;--green1:#6bffad;--green2:#00bd69}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 82% 7%,#06314a 0,transparent 38%),linear-gradient(145deg,#050c15,#071827 60%,#06111c);color:#f3f8fc;font:16px/1.45 Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1600px,94%);margin:auto}
+header{position:sticky;top:0;z-index:30;background:#050d16ed;border-bottom:1px solid #294457}
+nav{height:66px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-weight:900;letter-spacing:.04em}.brand span{color:var(--cyan)}
+nav>a:last-child{font-size:14px;color:#d9e8f1}
+.breadcrumb{padding:23px 0 12px;color:#9eb4c3;font-size:13px}.breadcrumb a{color:#4de0ca}
+.eyebrow{margin:8px 0 10px;color:#9dc6d8;font-size:12px;font-weight:900;letter-spacing:.2em;text-transform:uppercase}
+.eyebrow:before{content:"";display:inline-block;width:28px;height:2px;background:var(--red);vertical-align:middle;margin:0 12px 3px 0}
+h1{margin:0 0 14px;font-size:clamp(34px,5vw,66px);line-height:1.02;letter-spacing:-.045em;text-transform:uppercase}
+h1 span{color:#39c8ed}
+.lead{max-width:820px;margin:0 0 34px;color:#b5c9d7;font-size:16px}
+.lead strong{color:var(--red)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,420px));justify-content:center;gap:24px;padding-bottom:72px}
+.card{--card-h:500px;position:relative;display:block;width:100%;height:var(--card-h);min-width:0;overflow:hidden;isolation:isolate;border:1px solid #31566d;border-radius:20px;background:linear-gradient(145deg,#10283a 0%,#0b1c2d 62%,#071523 100%);box-shadow:inset 0 1px 0 #ffffff0b,0 13px 30px #0004}
+.source{position:absolute;z-index:15;top:17px;left:18px;right:18px;margin:0;color:var(--cyan);font-size:clamp(18px,1.8vw,25px);line-height:1.12;font-weight:900;letter-spacing:-.02em;pointer-events:none}
+.source .red{color:var(--red)}
+.photo{position:absolute;z-index:8;top:70px;left:5%;width:90%;height:270px;display:grid;place-items:center;transform-origin:top right;pointer-events:none}
+.photo img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;filter:none;transform:translateZ(0);backface-visibility:hidden}
+.new{position:absolute;z-index:18;top:58px;left:18px;padding:7px 12px;border-radius:6px;background:#ed2929;color:#fff;font-size:12px;font-weight:900;letter-spacing:.1em;box-shadow:0 4px 12px #0005}
+.content{position:absolute;z-index:4;left:0;right:0;top:226px;bottom:0;padding:100px 20px 17px;display:flex;flex-direction:column;gap:9px;opacity:0;clip-path:inset(100% 0 0 0);pointer-events:none}
+.content h2{margin:0 0 3px;font-size:21px;line-height:1.15;font-weight:900;max-width:67%;color:#f5f9fc}
+.preview{position:absolute;z-index:3;left:20px;right:20px;bottom:18px;display:flex;flex-direction:column;gap:6px;pointer-events:none}
+.preview p{margin:0;color:#bdd0dd;font-size:15px;font-weight:700;line-height:1.28}
+.preview .redline{color:var(--red);font-weight:900}
+.specs{display:grid;grid-template-columns:1fr;gap:0;min-height:0}
+.specs p{display:grid;grid-template-columns:minmax(0,44%) minmax(0,56%);gap:8px;align-items:center;margin:0;padding:5px 0;border-bottom:1px solid #ffffff20;font-size:12px;line-height:1.15}
+.specs b{color:#9eb9ca;font-weight:650}
+.specs span{color:#f4f8fc;text-align:right;font-weight:800;overflow-wrap:anywhere}
+.btn{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:auto;padding:10px 13px;border:1px solid #baffd8;border-radius:10px;background:linear-gradient(110deg,var(--green1) 0%,#19db80 48%,var(--green2) 100%);color:#042a1a;font-size:14px;font-weight:900;text-align:center;box-shadow:inset 0 1px 0 #ffffff9c,0 5px 13px #00a95b25;pointer-events:auto}
+.card.is-open .photo img{animation:leap-to-corner 1.2s cubic-bezier(.2,.72,.18,1) both}
+@keyframes leap-to-corner{
+  0%{transform:translate3d(0,0,0) scale(1)}
+  24%{transform:translate3d(0,-37px,0) scale(.94)}
+  49%{transform:translate3d(0,-10px,0) scale(.69)}
+  72%{transform:translate3d(0,-22px,0) scale(.47)}
+  88%{transform:translate3d(0,-12px,0) scale(.36)}
+  100%{transform:translate3d(0,-14px,0) scale(.36)}
+}
+.card.is-open .content{opacity:1;clip-path:inset(0 0 0 0);pointer-events:auto;transition:opacity .32s ease .18s,clip-path .5s cubic-bezier(.2,.7,.2,1) .12s}
+.card.is-open .preview{opacity:0;transition:opacity .18s ease}
+.card.is-open .content h2{max-width:66%}
+.card.is-open .content .btn{flex:0 0 43px}
+.card:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
+footer{border-top:1px solid #294457;padding:24px 0 38px;color:#9eb4c3;font-size:13px}
+@media(min-width:1450px){.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}.card{--card-h:500px}.source{font-size:clamp(17px,1.45vw,22px)}.content{padding-left:16px;padding-right:16px}.preview{left:16px;right:16px}.photo{height:258px}}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,420px));gap:18px}.card{--card-h:500px}}
+@media(max-width:700px){.wrap{width:min(100% - 28px,460px)}nav{height:60px}.breadcrumb{padding-top:17px}h1{font-size:36px}.lead{font-size:14px;margin-bottom:24px}.grid{grid-template-columns:minmax(0,1fr);gap:16px}.card{--card-h:481px;border-radius:17px}.source{top:13px;left:14px;right:14px;font-size:20px}.photo{top:61px;left:4%;width:92%;height:244px}.new{top:51px;left:14px}.preview{left:15px;right:15px;bottom:14px}.preview p{font-size:14px}.content{top:194px;padding:86px 15px 13px}.content h2{font-size:18px}.specs p{font-size:11px;padding:4px 0}.specs b,.specs span{font-size:11px}.btn{min-height:42px;font-size:13px}}
+@media(prefers-reduced-motion:reduce){.card.is-open .photo img{animation:none;transform:translateY(-14px) scale(.36)}.card.is-open .content{transition:none}}
 </style>
 </head>
 <body>
-<header><div class="wrap"><nav><a href="/">ВСЕМ <span>ЛАЗЕР</span></a><a href="/#catalog">← Общий каталог</a></nav></div></header>
+<header><div class="wrap"><nav><a class="brand" href="/">ВСЕМ <span>ЛАЗЕР</span></a><a href="/#catalog">← Общий каталог</a></nav></div></header>
 <main class="wrap">
 <div class="breadcrumb"><a href="/">Главная</a>　/　<a href="/#catalog">Каталог</a>　/　Сварочное оборудование</div>
+<p class="eyebrow">Профессиональное оборудование</p>
 <h1>Каталог <span>лазерной сварки</span></h1>
-<p class="lead">Выберите линейку сварочного оборудования. В каталоге собраны аппараты Dynalasers, а также решения с воздушным и водяным охлаждением.</p>
+<p class="lead">Подберите аппарат под свою задачу: от высокоточной профессиональной серии до универсальных решений с воздушным и водяным охлаждением. <strong>Мощность, надёжность и результат в каждом шве.</strong></p>
 <section class="grid" aria-label="Каталог сварочного оборудования">
-<a class="card dynalasers-card" href="/katalog/svarka/dynalasers.html">
-  <div class="source-heading-top">Одномодовый источник</div>
-  <div class="visual"><img src="/images/equipment/svarka/air_dunalaser.webp" alt="Лазерный сварочный аппарат Dynalasers" loading="lazy"><span class="new-badge">NEW</span></div>
-  <div class="body dynalasers-body">
-    <div class="card-preview">
-      
-      <p>4 функции пистолета</p>
-      <span class="dyn-professional">Профессиональная серия</span>
-      <span class="btn">Открыть каталог Dynalasers →</span>
-    </div>
-    <div class="card-details">
-      <h2>Dynalasers</h2>
-      <div class="spec-list">
-        <p><b>Мощность лазера</b><span>800–3000 Вт</span></p>
-        <p><b>Источник</b><span>Одномодовый</span></p>
-        <p><b>Вес аппарата</b><span>От 37 кг</span></p>
-        <p><b>Габариты (Д×Ш×В)</b><span>От 637×274×574 мм</span></p>
-        <p><b>Охлаждение</b><span>Воздушное / фреонное</span></p>
-        <p><b>Вес сварочного пистолета</b><span>Менее 0,48 кг</span></p>
-        <p><b>Режимы работы</b><span>Непрерывный, точечный, импульсный, Turbo</span></p>
-        <p><b>Сварка стали</b><span>До 7 мм</span></p>
-      </div>
-      <span class="btn">Открыть каталог →</span>
-    </div>
-  </div>
+<a class="card" href="/katalog/svarka/dynalasers.html" aria-label="Открыть каталог Dynalasers">
+  <h2 class="source">Одномодовый <span class="red">источник</span></h2>
+  <span class="new">NEW</span>
+  <div class="photo"><img src="/images/equipment/svarka/air_dunalaser.webp" alt="Сварочный аппарат Dynalasers" loading="eager"></div>
+  <div class="preview"><p>Dynalasers · профессиональная серия</p><p class="redline">Сварка стали до 7 мм · работа 24/7</p></div>
+  <div class="content"><h2>Dynalasers</h2><div class="specs">
+    <p><b>Мощность лазера</b><span>800–3000 Вт</span></p>
+    <p><b>Источник</b><span>Одномодовый</span></p>
+    <p><b>Охлаждение</b><span>Воздушное / фреонное</span></p>
+    <p><b>Вес аппарата</b><span>От 37 кг</span></p>
+    <p><b>Пистолет</b><span>Менее 0,48 кг</span></p>
+    <p><b>Режимы работы</b><span>Непрерывный, точечный, импульсный, Turbo</span></p>
+    <p><b>Сварка стали</b><span>До 7 мм</span></p>
+  </div><span class="btn">Открыть каталог Dynalasers →</span></div>
 </a>
-<a class="card" href="/katalog/svarka/air-3-in-1.html">
-  <div class="source-heading-top">Многомодовый источник</div>
-  <div class="visual"><img src="/images/equipment/svarka/air_3v1.webp" alt="Аппарат лазерной сварки 3в1 с воздушным охлаждением" loading="lazy"></div>
-  <div class="body">
-    <div class="card-preview">
-      
-      <p>4 функции пистолета</p>
-      <p class="source-note">Источники Raycus / BWT</p>
-      <span class="btn">Подробнее в общем каталоге →</span>
-    </div>
-    <div class="card-details">
-      <h2>Воздушная лазерная сварка 3в1</h2>
-      <div class="spec-list">
-        <p><b>Мощность лазера</b><span>1200–2000 Вт</span></p>
-        <p><b>Источник</b><span>Многомодовый</span></p>
-        <p><b>Вес аппарата</b><span>От 37 кг</span></p>
-        <p><b>Габариты (Д×Ш×В)</b><span>От 637×274×574 мм</span></p>
-        <p><b>Охлаждение</b><span>Воздушное</span></p>
-        <p><b>Вес сварочного пистолета</b><span>Менее 1 кг</span></p>
-        <p><b>Режимы работы</b><span>Непрерывный</span></p>
-        <p><b>Сварка стали</b><span>До 5 мм</span></p>
-      </div>
-      <span class="btn">Открыть каталог →</span>
-    </div>
-  </div>
+<a class="card" href="/katalog/svarka/air-3-in-1.html" aria-label="Воздушная лазерная сварка 3 в 1">
+  <h2 class="source">Многомодовый <span class="red">источник</span></h2>
+  <div class="photo"><img src="/images/equipment/svarka/air_3v1.webp" alt="Аппарат воздушной лазерной сварки 3 в 1" loading="eager"></div>
+  <div class="preview"><p>Воздушная лазерная сварка 3в1</p><p class="redline">4 функции пистолета</p><p>Источники Raycus / BWT</p></div>
+  <div class="content"><h2>Воздушная лазерная сварка 3в1</h2><div class="specs">
+    <p><b>Мощность лазера</b><span>1200–2000 Вт</span></p>
+    <p><b>Источник</b><span>Многомодовый</span></p>
+    <p><b>Охлаждение</b><span>Воздушное</span></p>
+    <p><b>Вес аппарата</b><span>От 37 кг</span></p>
+    <p><b>Вес пистолета</b><span>Менее 1 кг</span></p>
+    <p><b>Режим работы</b><span>Непрерывный</span></p>
+    <p><b>Сварка стали</b><span>До 5 мм</span></p>
+    <p><b>Источники</b><span>Raycus / BWT</span></p>
+  </div><span class="btn">Подробнее о модели →</span></div>
 </a>
-<a class="card" href="/katalog/svarka/air-5-in-1.html">
-  <div class="source-heading-top">Многомодовый источник</div>
-  <div class="visual"><img src="/images/equipment/svarka/air_5v1.webp" alt="Аппарат лазерной сварки 5в1 с воздушным охлаждением" loading="lazy"></div>
-  <div class="body">
-    <div class="card-preview">
-      
-      <p>5 функций пистолета</p>
-      <p>9 режимов сварки/чистки</p>
-      <p class="source-note">Источники Raycus / BWT</p>
-      <span class="btn">Подробнее в общем каталоге →</span>
-    </div>
-    <div class="card-details">
-      <h2>Воздушная лазерная сварка 5в1</h2>
-      <div class="spec-list">
-        <p><b>Мощность лазера</b><span>1200–2000 Вт</span></p>
-        <p><b>Источник</b><span>Многомодовый</span></p>
-        <p><b>Вес аппарата</b><span>От 37 кг</span></p>
-        <p><b>Габариты (Д×Ш×В)</b><span>От 637×274×574 мм</span></p>
-        <p><b>Охлаждение</b><span>Воздушное</span></p>
-        <p><b>Вес сварочного пистолета</b><span>Менее 1 кг</span></p>
-        <p><b>Режимы работы</b><span>Непрерывный</span></p>
-        <p><b>Сварка стали</b><span>До 5 мм</span></p>
-      </div>
-      <span class="btn">Открыть каталог →</span>
-    </div>
-  </div>
+<a class="card" href="/katalog/svarka/air-5-in-1.html" aria-label="Воздушная лазерная сварка 5 в 1">
+  <h2 class="source">Многомодовый <span class="red">источник</span></h2>
+  <div class="photo"><img src="/images/equipment/svarka/air_5v1.webp" alt="Аппарат воздушной лазерной сварки 5 в 1" loading="eager"></div>
+  <div class="preview"><p>Воздушная лазерная сварка 5в1</p><p class="redline">5 функций пистолета</p><p>9 режимов сварки и очистки</p></div>
+  <div class="content"><h2>Воздушная лазерная сварка 5в1</h2><div class="specs">
+    <p><b>Мощность лазера</b><span>1200–2000 Вт</span></p>
+    <p><b>Источник</b><span>Многомодовый</span></p>
+    <p><b>Охлаждение</b><span>Воздушное</span></p>
+    <p><b>Вес аппарата</b><span>От 37 кг</span></p>
+    <p><b>Вес пистолета</b><span>Менее 1 кг</span></p>
+    <p><b>Режим работы</b><span>Непрерывный</span></p>
+    <p><b>Сварка стали</b><span>До 5 мм</span></p>
+    <p><b>Источники</b><span>Raycus / BWT</span></p>
+  </div><span class="btn">Подробнее о модели →</span></div>
 </a>
-<a class="card" href="/katalog/svarka/water.html">
-  <div class="source-heading-top">Многомодовый источник</div>
-  <div class="visual"><img src="/images/equipment/svarka/water_welding.webp" alt="Аппарат лазерной сварки с водяным охлаждением" loading="lazy"></div>
-  <div class="body">
-    <div class="card-preview">
-      
-      <p>Пистолеты 3в1 / 4в1 / 5в1</p>
-      <p class="source-note">Источники Raycus / BWT / Maxphotonics</p>
-      <p>Сварочные пистолеты SUP21T / SUP33T</p>
-      <span class="btn">Подробнее в общем каталоге →</span>
-    </div>
-    <div class="card-details">
-      <h2>Лазерная сварка с водяным охлаждением</h2>
-      <div class="spec-list">
-        <p><b>Мощность лазера</b><span>1200–3000 Вт</span></p>
-        <p><b>Источник</b><span>Многомодовый</span></p>
-        <p><b>Вес аппарата</b><span>От 85 кг</span></p>
-        <p><b>Габариты (Д×Ш×В)</b><span>От 1000×900×974 мм</span></p>
-        <p><b>Вес сварочного пистолета</b><span>Менее 1 кг</span></p>
-        <p><b>Режимы работы</b><span>Непрерывный</span></p>
-        <p><b>Сварка стали</b><span>До 10 мм</span></p>
-        <p><b>Пистолеты</b><span>SUP21T / SUP33T</span></p>
-      </div>
-      <span class="btn">Открыть каталог →</span>
-    </div>
-  </div>
+<a class="card" href="/katalog/svarka/water.html" aria-label="Лазерная сварка с водяным охлаждением">
+  <h2 class="source">Многомодовый <span class="red">источник</span></h2>
+  <div class="photo"><img src="/images/equipment/svarka/water_welding.webp" alt="Аппарат лазерной сварки с водяным охлаждением" loading="eager"></div>
+  <div class="preview"><p>Лазерная сварка с водяным охлаждением</p><p class="redline">Пистолеты 3в1 / 4в1 / 5в1</p><p>SUP21T / SUP33T на выбор</p></div>
+  <div class="content"><h2>Лазерная сварка с водяным охлаждением</h2><div class="specs">
+    <p><b>Мощность лазера</b><span>1200–3000 Вт</span></p>
+    <p><b>Источник</b><span>Многомодовый</span></p>
+    <p><b>Охлаждение</b><span>Водяное</span></p>
+    <p><b>Вес аппарата</b><span>От 85 кг</span></p>
+    <p><b>Вес пистолета</b><span>Менее 1 кг</span></p>
+    <p><b>Режим работы</b><span>Непрерывный</span></p>
+    <p><b>Сварка стали</b><span>До 10 мм</span></p>
+    <p><b>Пистолеты</b><span>SUP21T / SUP33T</span></p>
+  </div><span class="btn">Подробнее о модели →</span></div>
 </a>
 </section>
 </main>
-<footer><div class="wrap"><a href="/">ВСЕМ ЛАЗЕР</a> · Каталог сварочного оборудования</div></footer>
+<footer><div class="wrap">ВСЕМ ЛАЗЕР · Каталог сварочного оборудования</div></footer>
 <script>
-(function(){
- const touch=window.matchMedia("(hover:none) and (pointer:coarse)").matches;
+(()=> {
  const cards=[...document.querySelectorAll(".card")];
- const duration=1200;
- const states=new WeakMap();
-
- function openCard(card){
-   const img=card.querySelector(".visual img");
-   const body=card.querySelector(".body");
-   if(!img||!body||card.classList.contains("motion-open"))return;
-
-   /* Measure once, then animate compositor-friendly transforms only. */
-   const from=img.getBoundingClientRect();
-   card.classList.add("motion-open");
-   const to=img.getBoundingClientRect();
-   const dx=from.left-to.left,dy=from.top-to.top;
-   const sx=from.width/Math.max(1,to.width),sy=from.height/Math.max(1,to.height);
-
-   const previousFilter=img.style.filter;
-   img.style.filter="none";
-   const imgAnim=img.animate([
-     {transform:'translate3d('+dx+'px,'+dy+'px,0) scale('+sx+','+sy+')'},
-     {transform:'translate3d(0,0,0) scale(1,1)'}
-   ],{duration,easing:'cubic-bezier(.22,.72,.2,1)',fill:'forwards'});
-
-   const bodyAnim=body.animate([
-     {clipPath:'inset(100% 0 0 0)',opacity:0},
-     {clipPath:'inset(0 0 0 0)',opacity:1}
-   ],{duration:1200,easing:'cubic-bezier(.18,.72,.2,1)',fill:'forwards'});
-
-   imgAnim.onfinish=()=>{img.style.filter=previousFilter};
-   states.set(card,{imgAnim,bodyAnim,img,body,previousFilter});
+ const coarse=matchMedia("(hover:none) and (pointer:coarse)").matches;
+ const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ let active=null,raf=0;
+ function open(card){
+   if(active===card)return;
+   if(active)close(active);
+   active=card;
+   card.classList.remove("is-open");
+   void card.offsetWidth;
+   card.classList.add("is-open");
  }
- function closeCard(card){
-   const state=states.get(card);
-   if(state){
-     state.imgAnim.cancel();state.bodyAnim.cancel();
-     state.img.style.filter=state.previousFilter;
-     state.img.style.transform="";
-     state.body.style.clipPath="";
-     state.body.style.opacity="";
-     states.delete(card);
-   }
-   card.classList.remove("motion-open");
+ function close(card){
+   card.classList.remove("is-open");
+   if(active===card)active=null;
  }
- if(!touch){
+ if(!coarse){
    cards.forEach(card=>{
-     card.addEventListener("mouseenter",()=>openCard(card));
-     card.addEventListener("mouseleave",()=>closeCard(card));
-     card.addEventListener("focusin",()=>openCard(card));
-     card.addEventListener("focusout",e=>{if(!card.contains(e.relatedTarget))closeCard(card)});
+     card.addEventListener("pointerenter",()=>open(card));
+     card.addEventListener("pointerleave",()=>close(card));
+     card.addEventListener("focusin",()=>open(card));
+     card.addEventListener("focusout",e=>{if(!card.contains(e.relatedTarget))close(card)});
    });
-   return;
+ }else{
+   const observer=new IntersectionObserver(entries=>{
+     const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio);
+     if(visible.length)open(visible[0].target);
+     else if(active)close(active);
+   },{threshold:[.35,.55,.72]});
+   cards.forEach(c=>observer.observe(c));
  }
- let active=null,raf=false;
- function update(){
-   raf=false;const mid=innerHeight*.5;let best=null,dist=Infinity;
-   cards.forEach(card=>{const r=card.getBoundingClientRect(),d=Math.abs((r.top+r.bottom)*.5-mid);if(d<dist){dist=d;best=card}});
-   if(best&&dist<innerHeight*.38){
-     if(active!==best){if(active)closeCard(active);active=best;openCard(active)}
-   }else if(active){closeCard(active);active=null}
- }
- function schedule(){if(!raf){raf=true;requestAnimationFrame(update)}}
- addEventListener("scroll",schedule,{passive:true});
- addEventListener("resize",schedule);
- update();
+ if(reduced)cards.forEach(c=>c.classList.add("reduced-motion"));
 })();
 </script>
-</body></html>
+</body>
+</html>
