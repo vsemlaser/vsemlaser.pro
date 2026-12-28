@@ -676,6 +676,38 @@ h1{
 }
 .card.motion-open .body,
 .card:hover .body{z-index:6!important}
+
+/* Lightweight open state: no card glow, light-blue description panel. */
+.card:hover,.card.motion-open,.card:focus-visible{
+  box-shadow:none!important;
+  border-color:var(--line)!important;
+  transition:none!important;
+}
+.card .body,.card.motion-open .body,.card:hover .body{
+  background:linear-gradient(145deg,#edf8ff 0%,#dcefff 58%,#cfe8fb 100%)!important;
+  color:#12344d!important;
+  box-shadow:none!important;
+}
+.card.motion-open .body h2,.card:hover .body h2,
+.card.motion-open .body .dynalasers-summary,.card:hover .body .dynalasers-summary{
+  color:#12344d!important;
+}
+.card.motion-open .body p,.card:hover .body p,
+.card.motion-open .body .dyn-feature span,.card:hover .body .dyn-feature span{
+  color:#31566f!important;
+}
+.card.motion-open .body .dyn-feature b,.card:hover .body .dyn-feature b{
+  color:#102f47!important;
+}
+.card.motion-open .body .tag,.card:hover .body .tag{
+  color:#08658b!important;background:#d3edff!important;border-color:#9bcde8!important;
+}
+.card.motion-open .body .source-note,.card:hover .body .source-note{
+  color:#087da8!important;
+}
+.card.motion-open .visual img,.card:hover .visual img{
+  z-index:9!important;opacity:1!important;filter:none!important;
+}
 </style>
 </head>
 <body>
