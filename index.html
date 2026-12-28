@@ -2442,7 +2442,11 @@ dialog::backdrop{
 #catalogVideo.in-card .catalog-video-note{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:8px;font-size:11px;}
 #catalogVideo.in-card .catalog-video-note[hidden]{display:none;}
 
-/* HOMEPAGE CATALOG PHOTO ZONE — 368 × 365 px including media padding. */
+/* HOMEPAGE CATALOG PHOTO ZONE — fixed 368 × 365 px including media padding. */
+#catalogGrid .card-media{
+  height:365px;
+  flex:0 0 365px;
+}
 #catalogGrid .card-media .machine{
   height:315px;
 }
