@@ -650,6 +650,20 @@ h1{
   transition-duration:.7s!important;
   transition-timing-function:cubic-bezier(.2,.7,.2,1)!important;
 }
+
+/* Performance: keep card geometry static and avoid expensive paint effects while moving. */
+.card,.card:hover,.card.motion-open,.card:focus-visible{
+  transition-property:none!important;
+}
+.card .visual img,.card.motion-open .visual img,.card:hover .visual img{
+  transition:none!important;
+  will-change:transform;
+}
+.card .body,.card.motion-open .body,.card:hover .body{
+  transition:none!important;
+  will-change:opacity,clip-path;
+}
+.card.motion-open{transform:none!important}
 </style>
 </head>
 <body>
@@ -701,35 +715,47 @@ h1{
 (function(){
  const touch=window.matchMedia("(hover:none) and (pointer:coarse)").matches;
  const cards=[...document.querySelectorAll(".card")];
- const duration=1300;
+ const duration=750;
  const states=new WeakMap();
+
  function openCard(card){
    const img=card.querySelector(".visual img");
    const body=card.querySelector(".body");
    if(!img||!body||card.classList.contains("motion-open"))return;
+
+   /* Measure once, then animate compositor-friendly transforms only. */
    const from=img.getBoundingClientRect();
    card.classList.add("motion-open");
    const to=img.getBoundingClientRect();
    const dx=from.left-to.left,dy=from.top-to.top;
    const sx=from.width/Math.max(1,to.width),sy=from.height/Math.max(1,to.height);
+
+   const previousFilter=img.style.filter;
+   img.style.filter="none";
    const imgAnim=img.animate([
-     {transform:'translate('+dx+'px,'+dy+'px) scale('+sx+','+sy+')',opacity:1},
-     {transform:'translate(0,0) scale(1,1)',opacity:.6}
+     {transform:'translate3d('+dx+'px,'+dy+'px,0) scale('+sx+','+sy+')'},
+     {transform:'translate3d(0,0,0) scale(1,1)'}
    ],{duration,easing:'cubic-bezier(.22,.72,.2,1)',fill:'forwards'});
+
    const bodyAnim=body.animate([
-     {clipPath:'inset(100% 0 0 0)',opacity:.98},
+     {clipPath:'inset(100% 0 0 0)',opacity:0},
      {clipPath:'inset(0 0 0 0)',opacity:1}
-   ],{duration,easing:'cubic-bezier(.18,.72,.2,1)',fill:'forwards'});
-   states.set(card,[imgAnim,bodyAnim]);
+   ],{duration:560,easing:'cubic-bezier(.18,.72,.2,1)',fill:'forwards'});
+
+   imgAnim.onfinish=()=>{img.style.filter=previousFilter};
+   states.set(card,{imgAnim,bodyAnim,img,body,previousFilter});
  }
  function closeCard(card){
-   const anims=states.get(card)||[];
-   anims.forEach(a=>a.cancel());
-   states.delete(card);
+   const state=states.get(card);
+   if(state){
+     state.imgAnim.cancel();state.bodyAnim.cancel();
+     state.img.style.filter=state.previousFilter;
+     state.img.style.transform="";
+     state.body.style.clipPath="";
+     state.body.style.opacity="";
+     states.delete(card);
+   }
    card.classList.remove("motion-open");
-   const img=card.querySelector(".visual img"),body=card.querySelector(".body");
-   if(img){img.getAnimations().forEach(a=>a.cancel());img.style.transform="";img.style.opacity=""}
-   if(body){body.getAnimations().forEach(a=>a.cancel());body.style.clipPath="";body.style.opacity=""}
  }
  if(!touch){
    cards.forEach(card=>{
@@ -742,19 +768,16 @@ h1{
  }
  let active=null,raf=false;
  function update(){
-   raf=false;
-   const mid=innerHeight*.5;
-   let best=null,dist=Infinity;
-   cards.forEach(card=>{
-     const r=card.getBoundingClientRect(),d=Math.abs((r.top+r.bottom)*.5-mid);
-     if(d<dist){dist=d;best=card}
-   });
+   raf=false;const mid=innerHeight*.5;let best=null,dist=Infinity;
+   cards.forEach(card=>{const r=card.getBoundingClientRect(),d=Math.abs((r.top+r.bottom)*.5-mid);if(d<dist){dist=d;best=card}});
    if(best&&dist<innerHeight*.38){
      if(active!==best){if(active)closeCard(active);active=best;openCard(active)}
    }else if(active){closeCard(active);active=null}
  }
  function schedule(){if(!raf){raf=true;requestAnimationFrame(update)}}
- addEventListener("scroll",schedule,{passive:true});addEventListener("resize",schedule);update();
+ addEventListener("scroll",schedule,{passive:true});
+ addEventListener("resize",schedule);
+ update();
 })();
 </script>
 </body></html>
