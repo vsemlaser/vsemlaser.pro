@@ -289,6 +289,39 @@ body{
 .card.motion-open .overlay p,.card:hover .overlay p{
  font-size:19px;line-height:1.32;font-weight:700;color:#23455e;
 }
+
+/* Match the welding category cards to the dark Digital Premium palette on svarka/index.html.
+   Background colors only; keep card geometry, content layout and animation unchanged. */
+.card,
+.card.motion-open,
+.card:hover{
+  background:linear-gradient(145deg,#10283a 0%,#0b1c2d 62%,#071523 100%)!important;
+  border-color:#28516b;
+}
+.card .visual{
+  background:radial-gradient(ellipse at 50% 45%,#16415a 0%,#0c2437 58%,#081827 100%)!important;
+  border-color:#2b5872;
+}
+.card .body,
+.card .overlay,
+.card.motion-open .body,
+.card:hover .body,
+.card.motion-open .overlay,
+.card:hover .overlay{
+  background:linear-gradient(145deg,#10283a 0%,#0b1c2d 62%,#071523 100%)!important;
+  color:#f2f8ff;
+}
+.card .overlay h3,
+.card.motion-open .overlay h3,
+.card:hover .overlay h3{
+  color:#f2f8ff!important;
+}
+.card .overlay p,
+.card.motion-open .overlay p,
+.card:hover .overlay p{
+  color:#a9c3d6!important;
+}
+
 </style></head><body>
 <header><nav class="wrap"><a href="/">ВСЕМ <span>ЛАЗЕР</span></a><a href="/">← На главную</a></nav></header>
 <main class="wrap"><div class="breadcrumb"><a href="/">Главная</a>　/　<a href="/#catalog">Каталог</a>　/　<a href="/katalog/svarka/index.html">Сварочное оборудование</a>　/　Сварочные аппараты Dynalasers</div>
