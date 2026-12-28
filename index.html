@@ -3100,6 +3100,33 @@ dialog::backdrop{
 .laser-game-btn .laser-game-new{color:#003d36}
 .laser-game-btn .laser-game-arrow{margin-left:auto;font-size:28px;color:#003d36}
 
+
+/* Единое правило: все кнопки и кнопки-ссылки неподвижны */
+button,
+button:hover,
+button:focus,
+button:active,
+a.build-button,
+a.build-button:hover,
+a.laser-game-btn,
+a.laser-game-btn:hover,
+a.primary,
+a.secondary,
+.primary,
+.secondary,
+.btn,
+.btn:hover,
+.button,
+.button:hover{
+  transform:none!important;
+  transition:none!important;
+  animation:none!important;
+}
+button::before,button::after,
+a.build-button::before,a.build-button::after,
+a.laser-game-btn::before,a.laser-game-btn::after{
+  animation:none!important;
+}
 </style>
 
 <a href="LaserSimulator.html" class="laser-game-btn">
