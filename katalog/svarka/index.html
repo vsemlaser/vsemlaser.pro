@@ -533,18 +533,40 @@ h1{
 }
 
 
-/* Keep the full animated description accessible inside the 598px card. */
+/* Fit the expanded description inside the card without inner scrolling. */
 .card.motion-open .body,
-.card:hover .body{
-  overflow-y:auto;
-  overscroll-behavior:contain;
-  scrollbar-width:thin;
-}
+.card:hover .body,
 .dynalasers-card.motion-open .dynalasers-body,
 .dynalasers-card:hover .dynalasers-body{
-  overflow-y:auto;
-  overscroll-behavior:contain;
-  scrollbar-width:thin;
+  overflow:visible;
+}
+@media(max-width:700px){
+  .dynalasers-card.motion-open .dynalasers-body,
+  .dynalasers-card:hover .dynalasers-body{
+    gap:5px;
+    padding:12px 15px 12px;
+  }
+  .dynalasers-card.motion-open .dyn-professional,
+  .dynalasers-card:hover .dyn-professional{
+    margin-top:12px;
+  }
+  .dynalasers-card.motion-open .dynalasers-body h2,
+  .dynalasers-card:hover .dynalasers-body h2{
+    margin:0 29% 8px 0;
+    font-size:21px;
+    line-height:1.12;
+  }
+  .dynalasers-card.motion-open .dynalasers-specs .dyn-feature,
+  .dynalasers-card:hover .dynalasers-specs .dyn-feature{
+    padding:4px 0;
+    font-size:13px;
+    line-height:1.1;
+  }
+  .dynalasers-card.motion-open .btn,
+  .dynalasers-card:hover .btn{
+    min-height:38px;
+    padding:7px 10px;
+  }
 }
 </style>
 </head>
