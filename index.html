@@ -3185,6 +3185,37 @@ button,button:hover,
   transition:none!important;
 }
 
+
+/* FINAL OVERRIDE: кнопки и их содержимое не смещаются ни в одном состоянии */
+:is(a,button,[role="button"]).build-button,
+:is(a,button,[role="button"]).laser-game-btn,
+:is(a,button,[role="button"]).primary,
+:is(a,button,[role="button"]).secondary,
+:is(a,button,[role="button"]).btn,
+:is(a,button,[role="button"]).button,
+:is(a,button,[role="button"]):hover,
+:is(a,button,[role="button"]):focus,
+:is(a,button,[role="button"]):focus-visible,
+:is(a,button,[role="button"]):active{
+  transform:translate(0,0) scale(1)!important;
+  translate:0 0!important;
+  rotate:0deg!important;
+  animation:none!important;
+  transition-property:box-shadow,border-color,background-color,color!important;
+}
+:is(a,button,[role="button"]):hover > *,
+:is(a,button,[role="button"]):focus > *,
+:is(a,button,[role="button"]):active > *{
+  transform:none!important;
+  translate:0 0!important;
+  animation:none!important;
+  transition:none!important;
+}
+.build-button:hover,.laser-game-btn:hover,.primary:hover,.secondary:hover{
+  transform:none!important;
+  translate:0 0!important;
+}
+
 </style>
 
 <a href="LaserSimulator.html" class="laser-game-btn">
