@@ -3152,6 +3152,39 @@ a.laser-game-btn::before,a.laser-game-btn::after{
   border-color:var(--border)!important;
 }
 
+
+/* Возвращаем световые эффекты карточек и кнопок, сохраняя неподвижность */
+.card,
+.card:hover{
+  transform:none!important;
+  transition:border-color .25s,box-shadow .25s!important;
+}
+.card:hover{
+  border-color:#00f5d480!important;
+  box-shadow:0 15px 45px #0006,0 0 32px #00f5d410!important;
+}
+button,button:hover,
+.primary,.primary:hover,
+.secondary,.secondary:hover,
+.btn,.btn:hover,
+.button,.button:hover,
+.build-button,.build-button:hover,
+.laser-game-btn,.laser-game-btn:hover{
+  transform:none!important;
+  transition:box-shadow .25s,border-color .25s,background-color .25s!important;
+}
+.primary:hover{box-shadow:0 10px 40px #00f5d450!important}
+.build-button:hover,.laser-game-btn:hover{
+  box-shadow:0 0 50px #00f5d465!important;
+}
+.card-media .machine,
+.card:hover .card-media .machine,
+.project-photo img,
+.card:hover .project-photo img{
+  transform:none!important;
+  transition:none!important;
+}
+
 </style>
 
 <a href="LaserSimulator.html" class="laser-game-btn">
