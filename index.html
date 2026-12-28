@@ -9262,16 +9262,18 @@ if(session){
 </script>
 
 <script>
-/* Каждый новый проход лазерной очистки меняет угол на 17 градусов */
+/* Надёжная смена угла перед каждым новым 7-секундным циклом лазерной очистки */
 (function(){
   const button=document.querySelector(".laser-game-btn");
   if(!button)return;
   let angle=0;
-  button.addEventListener("animationiteration",function(event){
-    if(event.animationName!=="wholeButtonLaser")return;
+  button.style.setProperty("--clean-angle","0deg");
+  // CSS-проход wholeButtonLaser длится ровно 7 секунд.
+  // Интервал не зависит от всплытия animationiteration от псевдоэлемента.
+  window.setInterval(function(){
     angle=(angle+17)%360;
     button.style.setProperty("--clean-angle",angle+"deg");
-  });
+  },7000);
 })();
 </script>
 </body>
