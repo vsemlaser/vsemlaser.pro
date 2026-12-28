@@ -23,7 +23,7 @@ h1{margin:0 0 14px;font-size:clamp(34px,5vw,66px);line-height:1.02;letter-spacin
 .card{position:relative;display:block;box-sizing:border-box;width:420px;min-width:420px;max-width:420px;height:600px;min-height:600px;max-height:600px;flex:0 0 600px;overflow:hidden;isolation:isolate;border:1px solid #31566d;border-radius:20px;background:linear-gradient(145deg,#10283a 0%,#0b1c2d 62%,#071523 100%);box-shadow:inset 0 1px 0 #ffffff0b,0 13px 30px #0004;transition:border-color .12s}
 .source{position:absolute;z-index:8;top:17px;left:18px;right:18px;margin:0;color:var(--cyan);font-size:clamp(18px,1.8vw,25px);line-height:1.12;font-weight:900;letter-spacing:-.02em;pointer-events:none}.source .red{color:var(--red)}
 .photo{position:absolute;z-index:4;top:70px;left:5%;width:90%;height:270px;display:grid;place-items:center;overflow:visible;pointer-events:none}
-.photo-flight{position:absolute;inset:0;display:grid;place-items:center;transform:translate3d(0,0,0) scale(1);transform-origin:center center;backface-visibility:hidden}
+.photo-flight{position:absolute;inset:0;display:grid;place-items:center;transform:translate3d(0,0,0) scale(1);transform-origin:center center;backface-visibility:hidden;transition:transform .38s cubic-bezier(.2,.72,.25,1)}
 .photo img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;backface-visibility:hidden}
 .new{position:absolute;z-index:10;top:58px;left:18px;padding:7px 12px;border-radius:6px;background:#ed2929;color:#fff;font-size:12px;font-weight:900;letter-spacing:.1em;box-shadow:0 4px 12px #0005}
 .preview{position:absolute;z-index:3;left:19px;right:19px;bottom:17px;display:flex;flex-direction:column;gap:6px;transition:opacity .2s}
@@ -35,15 +35,11 @@ h1{margin:0 0 14px;font-size:clamp(34px,5vw,66px);line-height:1.02;letter-spacin
 .specs b{color:#9eb9ca;font-weight:650}.specs span{color:#f4f8fc;text-align:right;font-weight:800;overflow-wrap:anywhere}
 .btn{display:flex;align-items:center;justify-content:center;min-height:43px;margin-top:auto;padding:9px 12px;border:1px solid #baffd8;border-radius:10px;background:linear-gradient(110deg,#6bffad 0%,#19db80 48%,var(--green) 100%);color:#042a1a;font-size:13px;font-weight:900;text-align:center;box-shadow:inset 0 1px 0 #ffffff9c,0 5px 13px #00a95b25}
 .card:is(:hover,:focus-within,.is-open){border-color:#4b91b2}
-.card:is(:hover,:focus-within,.is-open) .photo-flight{animation:machine-drop .38s cubic-bezier(.2,.72,.25,1) both}
+.card:is(:hover,:focus-within,.is-open) .photo-flight{transform:translate3d(24px,-142px,0) scale(.44)}
 .card:is(:hover,:focus-within,.is-open) .preview{visibility:hidden}
 .card:is(:hover,:focus-within,.is-open) .content{visibility:visible;transform:translate3d(0,0,0);transition:transform .38s cubic-bezier(.2,.72,.25,1),visibility 0s}
 .card:is(:hover,:focus-within,.is-open) .content h2{max-width:66%}
-@keyframes machine-drop{
-  0%{transform:translate3d(0,0,0) scale(1)}
-  60%{transform:translate3d(18px,82px,0) scale(.68)}
-  100%{transform:translate3d(24px,142px,0) scale(.44)}
-}
+
 .card:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
 footer{border-top:1px solid #294457;padding:24px 0 38px;color:#9eb4c3;font-size:13px}
 @media(min-width:1800px){.grid{grid-template-columns:repeat(4,420px);gap:20px}}
@@ -62,7 +58,7 @@ footer{border-top:1px solid #294457;padding:24px 0 38px;color:#9eb4c3;font-size:
  .content h2{font-size:18px}.specs p{font-size:11px;padding:4px 0}.specs b,.specs span{font-size:11px}
  .btn{min-height:41px;font-size:12px}
 }
-@media(prefers-reduced-motion:reduce){.card,.photo-flight,.preview,.content{transition:none!important;animation:none!important}.card:is(:hover,:focus-within,.is-open) .photo-flight{transform:translate3d(24px,142px,0) scale(.44)}.card:is(:hover,:focus-within,.is-open) .content{visibility:visible;transform:translate3d(0,0,0)}}
+@media(prefers-reduced-motion:reduce){.card,.photo-flight,.preview,.content{transition:none!important;animation:none!important}.card:is(:hover,:focus-within,.is-open) .photo-flight{transform:translate3d(24px,-142px,0) scale(.44)}.card:is(:hover,:focus-within,.is-open) .content{visibility:visible;transform:translate3d(0,0,0)}}
 </style>
 </head>
 <body>
