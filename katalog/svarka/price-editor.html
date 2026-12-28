@@ -37,11 +37,11 @@ main{padding:30px 0 70px}h1{font-size:clamp(30px,5vw,48px);line-height:1.08;marg
 <script>
 const groups=[
 {title:"Воздушная лазерная сварка 3в1",items:[
-["3в1 · Raycus · 1500 Вт","1500 Вт · SUP","/images/equipment/svarka/air_3v1.jpg",286000],
-["3в1 · Raycus · 2000 Вт","2000 Вт · SUP","/images/equipment/svarka/air_3v1.jpg",385000]]},
+["3в1 · Raycus · 1500 Вт","1500 Вт · SUP","/images/equipment/svarka/air_3v1.jpg",260000],
+["3в1 · Raycus · 2000 Вт","2000 Вт · SUP","/images/equipment/svarka/air_3v1.jpg",350000]]},
 {title:"Воздушная лазерная сварка 5в1",items:[
-["5в1 · Raycus · 1500 Вт","1500 Вт · воздушное охлаждение","/images/equipment/svarka/air_5v1.jpg",396000],
-["5в1 · Raycus · 2000 Вт","2000 Вт · воздушное охлаждение","/images/equipment/svarka/air_5v1.jpg",495000]]},
+["5в1 · Raycus · 1500 Вт","1500 Вт · воздушное охлаждение","/images/equipment/svarka/air_5v1.jpg",360000],
+["5в1 · Raycus · 2000 Вт","2000 Вт · воздушное охлаждение","/images/equipment/svarka/air_5v1.jpg",450000]]},
 {title:"Сварка с водяным охлаждением",items:[
 ["BFL-CW15","1500 Вт · водяное охлаждение","/images/equipment/svarka/water_welding.jpg",131472],
 ["BFL-CW20","2000 Вт · водяное охлаждение","/images/equipment/svarka/water_welding.jpg",269280],
@@ -57,13 +57,13 @@ const groups=[
 ["Raycus + Relfar 5в1 · 2000 Вт · чиллер 16 л","2000 Вт · Relfar 5в1 · 16 л","/images/equipment/svarka/water_welding.jpg",467280],
 ["Raycus + Relfar 5в1 · 3000 Вт · чиллер 16 л","3000 Вт · Relfar 5в1 · 16 л","/images/equipment/svarka/water_welding.jpg",554400]]},
 {title:"Dynalasers",items:[
-["Dynalasers M30","800 Вт","/images/equipment/svarka-dynalasers/m30/m30.webp",396000],
+["Dynalasers M30","800 Вт","/images/equipment/svarka-dynalasers/m30/m30.webp",360000],
 ["Dynalasers M50","1200 Вт","/images/equipment/svarka-dynalasers/m50/m50.webp",506000],
 ["Dynalasers M70","1800 Вт","/images/equipment/svarka-dynalasers/m70/m70.webp",880000],
 ["Dynalasers D50","1200 Вт","/images/equipment/svarka-dynalasers/d50/d50.webp",539000],
 ["Dynalasers D70","1800 Вт","/images/equipment/svarka-dynalasers/d70/d70.webp",715000]]}
 ];
-const key="vsemlaser-welding-price-editor-v1";
+const key="vsemlaser-welding-price-editor-v2";
 const defaults={};groups.forEach((g,gi)=>g.items.forEach((x,i)=>defaults[gi+"-"+i]=x[3]));
 let prices={...defaults};try{const saved=JSON.parse(localStorage.getItem(key)||"{}");prices={...prices,...saved}}catch(e){}
 const root=document.getElementById("catalog");
