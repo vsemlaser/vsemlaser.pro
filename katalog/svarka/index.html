@@ -456,6 +456,38 @@ h1{
   .card .body .mode-count{font-size:14px!important}
 }
 
+
+/* GEOMETRY CONTRACT: keep the outer category card and the inner animation viewport independently stable. */
+/* Closed card geometry: 420px wide, 500px minimum height on desktop. */
+:root{
+  --welding-card-width:420px;
+  --welding-card-height:500px;
+  --welding-photo-window-ratio:1.4;
+  --welding-photo-window-inset:10px;
+}
+.card:not(.dynalasers-card),.dynalasers-card{
+  width:var(--welding-card-width);
+  min-height:var(--welding-card-height);
+}
+.card .visual{
+  aspect-ratio:var(--welding-photo-window-ratio);
+  margin:var(--welding-photo-window-inset) var(--welding-photo-window-inset) 0;
+}
+/* The open-state collapse/reposition is the animation itself; do not alter its timing or transforms. */
+@media(max-width:900px){
+  .card:not(.dynalasers-card),.dynalasers-card{width:100%}
+}
+@media(max-width:700px){
+  .grid{grid-template-columns:minmax(0,var(--welding-card-width));justify-content:center}
+  .card:not(.dynalasers-card),.dynalasers-card{width:100%;min-height:500px}
+  .card:not(.dynalasers-card){min-height:481px}
+  .dynalasers-card{min-height:690px}
+  .card .visual{
+    aspect-ratio:var(--welding-photo-window-ratio);
+    margin:var(--welding-photo-window-inset) var(--welding-photo-window-inset) 0;
+  }
+}
+
 </style>
 </head>
 <body>
