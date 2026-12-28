@@ -808,6 +808,25 @@ h1{
     max-height:481px!important;
   }
 }
+
+/* Source type labels belong above the equipment photo on every category card. */
+.card .source-heading-top{
+  position:relative;
+  z-index:10;
+  display:block;
+  flex:0 0 auto;
+  padding:18px 20px 0;
+  color:#68d8f6;
+  font-size:clamp(20px,2vw,26px);
+  font-weight:900;
+  line-height:1.15;
+  letter-spacing:-.02em;
+}
+.card .visual{margin-top:8px!important}
+@media(max-width:700px){
+  .card .source-heading-top{padding:15px 16px 0;font-size:20px}
+  .card .visual{margin-top:7px!important}
+}
 </style>
 </head>
 <body>
@@ -818,10 +837,11 @@ h1{
 <p class="lead">Выберите линейку сварочного оборудования. В каталоге собраны аппараты Dynalasers, а также решения с воздушным и водяным охлаждением.</p>
 <section class="grid" aria-label="Каталог сварочного оборудования">
 <a class="card dynalasers-card" href="/katalog/svarka/dynalasers.html">
+  <div class="source-heading-top">Одномодовый источник</div>
   <div class="visual"><img src="/images/equipment/svarka/air_dunalaser.webp" alt="Лазерный сварочный аппарат Dynalasers" loading="lazy"><span class="new-badge">NEW</span></div>
   <div class="body dynalasers-body">
     <div class="card-preview">
-      <strong class="source-heading">Одномодовый источник</strong>
+      
       <p>4 функции пистолета</p>
       <span class="dyn-professional">Профессиональная серия</span>
       <span class="btn">Открыть каталог Dynalasers →</span>
@@ -843,10 +863,11 @@ h1{
   </div>
 </a>
 <a class="card" href="/katalog/svarka/air-3-in-1.html">
+  <div class="source-heading-top">Многомодовый источник</div>
   <div class="visual"><img src="/images/equipment/svarka/air_3v1.webp" alt="Аппарат лазерной сварки 3в1 с воздушным охлаждением" loading="lazy"></div>
   <div class="body">
     <div class="card-preview">
-      <strong class="source-heading">Многомодовый источник</strong>
+      
       <p>4 функции пистолета</p>
       <p class="source-note">Источники Raycus / BWT</p>
       <span class="btn">Подробнее в общем каталоге →</span>
@@ -868,10 +889,11 @@ h1{
   </div>
 </a>
 <a class="card" href="/katalog/svarka/air-5-in-1.html">
+  <div class="source-heading-top">Многомодовый источник</div>
   <div class="visual"><img src="/images/equipment/svarka/air_5v1.webp" alt="Аппарат лазерной сварки 5в1 с воздушным охлаждением" loading="lazy"></div>
   <div class="body">
     <div class="card-preview">
-      <strong class="source-heading">Многомодовый источник</strong>
+      
       <p>5 функций пистолета</p>
       <p>9 режимов сварки/чистки</p>
       <p class="source-note">Источники Raycus / BWT</p>
@@ -894,10 +916,11 @@ h1{
   </div>
 </a>
 <a class="card" href="/katalog/svarka/water.html">
+  <div class="source-heading-top">Многомодовый источник</div>
   <div class="visual"><img src="/images/equipment/svarka/water_welding.webp" alt="Аппарат лазерной сварки с водяным охлаждением" loading="lazy"></div>
   <div class="body">
     <div class="card-preview">
-      <strong class="source-heading">Многомодовый источник</strong>
+      
       <p>Пистолеты 3в1 / 4в1 / 5в1</p>
       <p class="source-note">Источники Raycus / BWT / Maxphotonics</p>
       <p>Сварочные пистолеты SUP21T / SUP33T</p>
