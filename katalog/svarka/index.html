@@ -188,6 +188,93 @@ footer{border-top:1px solid var(--line);padding:25px 0 40px;color:var(--muted);f
  .dynalasers-card.motion-open .dyn-feature{font-size:14px;line-height:1.1}
  .dynalasers-card.motion-open .dynalasers-features{gap:4px 0}
 }
+
+
+/* Карточки главного каталога — визуальный стиль страницы Dynalasers,
+   габариты увеличены примерно на 10%. */
+.grid{column-gap:20px;row-gap:24px}
+.card:not(.dynalasers-card){
+ min-height:510px;
+ border-radius:20px;
+ border:1px solid rgba(133,215,255,.55);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 14px 34px rgba(0,0,0,.24);
+}
+.card:not(.dynalasers-card) .visual{
+ margin:19px 19px 0;
+ border-radius:14px;
+}
+.card:not(.dynalasers-card) .visual img{
+ padding:10px;
+}
+.card:not(.dynalasers-card) .body{
+ padding:25px 28px 28px;
+ gap:14px;
+}
+.card:not(.dynalasers-card) .body h2{
+ font-size:clamp(24px,2.65vw,34px);
+ line-height:1.16;
+}
+.card:not(.dynalasers-card) .body p{
+ font-size:clamp(17px,1.55vw,21px);
+ line-height:1.34;
+}
+.card:not(.dynalasers-card) .body .tag{
+ font-size:12px;
+ padding:7px 11px;
+}
+.card:not(.dynalasers-card) .body .btn{
+ min-height:57px;
+ padding:14px 18px;
+ font-size:16px;
+ border-radius:11px;
+}
+.card:not(.dynalasers-card).motion-open .body,
+.card:not(.dynalasers-card):hover .body{
+ padding:24px 23px 23px;
+}
+.card:not(.dynalasers-card).motion-open .body h2,
+.card:not(.dynalasers-card):hover .body h2{
+ font-size:clamp(24px,2.7vw,35px);
+ line-height:1.17;
+ margin:0 31% 7px 0;
+}
+.card:not(.dynalasers-card).motion-open .body p,
+.card:not(.dynalasers-card):hover .body p{
+ font-size:clamp(17px,1.6vw,21px);
+ line-height:1.32;
+}
+.card:not(.dynalasers-card).motion-open .visual img,
+.card:not(.dynalasers-card):hover .visual img{
+ top:18px;
+ right:20px;
+ width:30%;
+ height:32%;
+}
+.dynalasers-card{
+ min-height:520px;
+ border-radius:20px;
+}
+.dynalasers-card .visual{margin:19px 19px 0;border-radius:14px}
+.dynalasers-card .dynalasers-body{padding:25px 28px 28px}
+.dynalasers-card.motion-open .body{padding:16px 18px 15px}
+@media(max-width:700px){
+ .grid{row-gap:20px}
+ .card:not(.dynalasers-card){min-height:481px}
+ .card:not(.dynalasers-card) .visual{margin:15px 15px 0}
+ .card:not(.dynalasers-card) .body{padding:21px 21px 23px}
+ .card:not(.dynalasers-card).motion-open .body,
+ .card:not(.dynalasers-card):hover .body{padding:20px}
+ .card:not(.dynalasers-card).motion-open .body h2,
+ .card:not(.dynalasers-card):hover .body h2{font-size:24px}
+ .card:not(.dynalasers-card).motion-open .body p,
+ .card:not(.dynalasers-card):hover .body p{font-size:17px}
+ .card:not(.dynalasers-card) .body .btn{min-height:51px;font-size:16px}
+ .dynalasers-card{min-height:598px}
+ .dynalasers-card .visual{margin:15px 15px 0}
+ .dynalasers-card .dynalasers-body{padding:21px}
+ .dynalasers-card.motion-open .body{padding:15px}
+}
+
 </style>
 </head>
 <body>
