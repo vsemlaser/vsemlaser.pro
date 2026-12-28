@@ -3216,6 +3216,18 @@ button,button:hover,
   translate:0 0!important;
 }
 
+
+/* Сохраняем статичное положение кнопки, но возвращаем внутреннюю анимацию сборки */
+.build-animation{transform:none!important}
+.build-animation::before{animation:buildPlatform 6.8s ease-in-out infinite!important}
+.build-holo-crate{display:block!important;animation:holoCrate 6.8s ease-in-out infinite!important}
+.build-crate-lid{display:block!important;animation:holoLid 6.8s ease-in-out infinite!important}
+.build-module.module-one{display:block!important;animation:assembleOne 6.8s ease-in-out infinite!important}
+.build-module.module-two{display:block!important;animation:assembleTwo 6.8s ease-in-out infinite!important}
+.build-module.module-three{display:block!important;animation:assembleThree 6.8s ease-in-out infinite!important}
+.build-machine{animation:machineReveal 6.8s ease-in-out infinite!important}
+.build-scan-beam{animation:finalLaserScan 6.8s ease-in-out infinite!important}
+
 </style>
 
 <a href="LaserSimulator.html" class="laser-game-btn">
