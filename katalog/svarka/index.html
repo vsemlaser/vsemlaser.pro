@@ -40,14 +40,13 @@ h1{margin:0 0 14px;font-size:clamp(34px,5vw,66px);line-height:1.02;letter-spacin
 .card:is(:hover,:focus-within,.is-open) .content{clip-path:inset(0 0 0 0);transition:clip-path 1.2s cubic-bezier(.2,.72,.18,1) 0s}
 .card:is(:hover,:focus-within,.is-open) .content h2{max-width:66%}
 @keyframes frog-leap{
-  0%{transform:translate3d(0,0,0) scale(1)}
-  12%{transform:translate3d(0,13px,0) scale(1.035,.94)}
-  22%{transform:translate3d(0,8px,0) scale(.96,1.04)}
-  43%{transform:translate3d(42px,-92px,0) scale(.78)}
-  70%{transform:translate3d(112px,-128px,0) scale(.48)}
-  88%{transform:translate3d(139px,-94px,0) scale(.34)}
-  94%{transform:translate3d(126px,-104px,0) scale(.37)}
-  100%{transform:translate3d(132px,-104px,0) scale(.36)}
+  0%{transform:translate3d(0,0,0)}
+  14%{transform:translate3d(0,12px,0)}
+  25%{transform:translate3d(0,4px,0)}
+  52%{transform:translate3d(48px,-96px,0)}
+  78%{transform:translate3d(112px,-124px,0)}
+  92%{transform:translate3d(132px,-98px,0)}
+  100%{transform:translate3d(132px,-104px,0)}
 }
 .card:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
 footer{border-top:1px solid #294457;padding:24px 0 38px;color:#9eb4c3;font-size:13px}
@@ -67,7 +66,7 @@ footer{border-top:1px solid #294457;padding:24px 0 38px;color:#9eb4c3;font-size:
  .content h2{font-size:18px}.specs p{font-size:11px;padding:4px 0}.specs b,.specs span{font-size:11px}
  .btn{min-height:41px;font-size:12px}
 }
-@media(prefers-reduced-motion:reduce){.card,.photo-flight,.preview,.content{transition:none!important}.card:is(:hover,:focus-within,.is-open) .photo-flight{transform:translate3d(132px,-104px,0) scale(.36)}}
+@media(prefers-reduced-motion:reduce){.card,.photo-flight,.preview,.content{transition:none!important}.card:is(:hover,:focus-within,.is-open) .photo-flight{transform:translate3d(132px,-104px,0)}}
 </style>
 </head>
 <body>
