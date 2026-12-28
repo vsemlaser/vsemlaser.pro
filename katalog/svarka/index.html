@@ -273,7 +273,7 @@ footer{border-top:1px solid var(--line);padding:25px 0 40px;color:var(--muted);f
  .card:not(.dynalasers-card).motion-open .body p,
  .card:not(.dynalasers-card):hover .body p{font-size:17px}
  .card:not(.dynalasers-card) .body .btn{min-height:51px;font-size:16px}
- .dynalasers-card{min-height:610px}
+ .dynalasers-card{min-height:598px}
  .dynalasers-card .visual{margin:15px 15px 0}
  .dynalasers-card .dynalasers-body{padding:21px}
  .dynalasers-card.motion-open .body{padding:15px}
@@ -488,91 +488,6 @@ h1{
   }
 }
 
-
-/* Typography refinement — preserve card dimensions and animation geometry. */
-.dynalasers-card .dyn-professional,
-.dynalasers-card.motion-open .dyn-professional,
-.dynalasers-card:hover .dyn-professional{
-  color:#ed2929!important;
-}
-.dynalasers-card .dynalasers-summary strong,
-.dynalasers-card.motion-open .dynalasers-specs .dyn-feature b strong{
-  color:#ed2929!important;
-}
-.dynalasers-card .dynalasers-body h2,
-.dynalasers-card.motion-open .dynalasers-body h2,
-.dynalasers-card:hover .dynalasers-body h2{
-  font-size:clamp(20px,2vw,24px);
-  line-height:1.16;
-  letter-spacing:-.025em;
-}
-.card:not(.dynalasers-card) .body h2,
-.card:not(.dynalasers-card).motion-open .body h2,
-.card:not(.dynalasers-card):hover .body h2{
-  font-size:clamp(20px,2vw,24px);
-  line-height:1.16;
-  letter-spacing:-.025em;
-  justify-content:flex-start;
-  text-align:left;
-}
-.card:not(.dynalasers-card) .body h2 .mode-count,
-.card:not(.dynalasers-card).motion-open .body h2 .mode-count,
-.card:not(.dynalasers-card):hover .body h2 .mode-count{
-  margin-left:0;
-  text-align:left;
-  align-self:flex-start;
-  font-size:14px!important;
-  line-height:1.2;
-}
-
-
-/* Keep every welding catalog card tall enough for all characteristics. */
-.card:not(.dynalasers-card),.dynalasers-card{min-height:610px}
-@media(max-width:700px){
-  .card:not(.dynalasers-card),.dynalasers-card{min-height:610px}
-}
-
-
-/* Let the animated product image travel beyond the photo window into the card corner. */
-.card.motion-open .visual,
-.card:hover .visual{
-  overflow:visible;
-}
-/* Fit the expanded description inside the card without inner scrolling. */
-.card.motion-open .body,
-.card:hover .body,
-.dynalasers-card.motion-open .dynalasers-body,
-.dynalasers-card:hover .dynalasers-body{
-  overflow:visible;
-}
-@media(max-width:700px){
-  .dynalasers-card.motion-open .dynalasers-body,
-  .dynalasers-card:hover .dynalasers-body{
-    gap:5px;
-    padding:12px 15px 12px;
-  }
-  .dynalasers-card.motion-open .dyn-professional,
-  .dynalasers-card:hover .dyn-professional{
-    margin-top:12px;
-  }
-  .dynalasers-card.motion-open .dynalasers-body h2,
-  .dynalasers-card:hover .dynalasers-body h2{
-    margin:0 29% 8px 0;
-    font-size:21px;
-    line-height:1.12;
-  }
-  .dynalasers-card.motion-open .dynalasers-specs .dyn-feature,
-  .dynalasers-card:hover .dynalasers-specs .dyn-feature{
-    padding:4px 0;
-    font-size:13px;
-    line-height:1.1;
-  }
-  .dynalasers-card.motion-open .btn,
-  .dynalasers-card:hover .btn{
-    min-height:38px;
-    padding:7px 10px;
-  }
-}
 </style>
 </head>
 <body>
