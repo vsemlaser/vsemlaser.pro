@@ -634,6 +634,15 @@ h1{
   .card .visual img,.card .body{animation:none!important;transition:none!important}
 }
 
+
+/* Invisible photo viewport: preserve its geometry and show only the equipment image. */
+.card .visual,
+.card.motion-open .visual,
+.card:hover .visual{
+  background:transparent!important;
+  border-color:transparent!important;
+  box-shadow:none!important;
+}
 </style>
 </head>
 <body>
