@@ -3127,6 +3127,31 @@ a.build-button::before,a.build-button::after,
 a.laser-game-btn::before,a.laser-game-btn::after{
   animation:none!important;
 }
+
+/* Статичные карточки: без подъёма, увеличения изображений и hover-анимаций */
+.card,
+.card:hover,
+.project-photo,
+.project-photo:hover,
+.cert-card,
+.cert-card:hover{
+  transform:none!important;
+  transition:none!important;
+  box-shadow:none!important;
+}
+.card-media .machine,
+.card:hover .card-media .machine,
+.project-photo img,
+.card:hover .project-photo img{
+  transform:none!important;
+  transition:none!important;
+}
+.card:hover,
+.project-photo:hover,
+.cert-card:hover{
+  border-color:var(--border)!important;
+}
+
 </style>
 
 <a href="LaserSimulator.html" class="laser-game-btn">
