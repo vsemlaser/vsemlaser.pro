@@ -390,6 +390,72 @@ footer{border-top-color:#294b61;color:#88a7bb}
  .card .body .tag{color:#65d5f5;background:#0d344a;border-color:#287ba0}
 }
 
+
+/* Digital Premium — выразительная техническая типографика и более крупные фото.
+   Геометрия карточек и сценарии анимации не меняются. */
+h1{
+  font-weight:800;
+  letter-spacing:-.055em;
+  text-shadow:0 0 34px #25bde51c;
+}
+.card .body h2,
+.dynalasers-card .dynalasers-body h2{
+  font-weight:800;
+  letter-spacing:-.035em;
+  text-wrap:balance;
+}
+.card .body .tag{
+  font-weight:800;
+  letter-spacing:.13em;
+}
+.card .body .mode-count{
+  color:#75e3ff!important;
+  font-size:clamp(14px,1.2vw,17px)!important;
+  font-weight:900;
+  letter-spacing:.035em;
+  text-shadow:0 0 15px #35c9f044;
+}
+.card .body .source-note{
+  font-size:clamp(14px,1.15vw,16px);
+  letter-spacing:.045em;
+  font-weight:800;
+}
+.dynalasers-card .dyn-professional{
+  text-transform:uppercase;
+  letter-spacing:.12em;
+  text-shadow:0 0 18px #42c8ee30;
+}
+.dynalasers-card .dynalasers-summary strong{
+  font-size:clamp(19px,1.8vw,24px);
+  font-weight:900;
+  letter-spacing:-.025em;
+}
+.dynalasers-card.motion-open .dynalasers-specs .dyn-feature b{
+  font-size:clamp(15px,1.2vw,17px);
+  letter-spacing:-.015em;
+  text-shadow:0 0 14px #46c9f022;
+}
+.dynalasers-card.motion-open .dynalasers-specs .dyn-feature span{
+  font-size:clamp(13px,1.05vw,15px);
+  letter-spacing:.015em;
+}
+/* Фото увеличено относительно текущего размера на ~15%; анимация сохраняет прежний ход. */
+.card .visual img,
+.dynalasers-card .visual img{
+  transform:scale(1.15);
+}
+.card:hover .visual img,
+.card.motion-open .visual img{
+  transform:scale(1.25) translateY(-10px);
+}
+@media(max-width:700px){
+  .card .visual img,
+  .dynalasers-card .visual img{transform:scale(1.15)}
+  .card.motion-open .visual img,
+  .card:hover .visual img{transform:scale(1.25) translateY(-10px)}
+  .card .body .mode-count{font-size:14px!important}
+}
+
 </style>
 </head>
 <body>
