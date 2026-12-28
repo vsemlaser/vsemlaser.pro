@@ -2985,6 +2985,26 @@ dialog::backdrop{
   pointer-events:none;
   animation:wholeButtonLaser 7s ease-in-out infinite;
 }
+/* FIX: искры должны быть выше слоёв фона и металлического покрытия всей кнопки */
+.laser-game-btn .laser-clean-sparks{
+  z-index:3!important;
+  display:block!important;
+  opacity:1!important;
+  mix-blend-mode:screen;
+}
+.laser-game-btn .laser-clean-sparks i{
+  z-index:4;
+  width:6px;
+  height:6px;
+  background:#fff!important;
+  box-shadow:0 0 5px 3px #fff,0 0 13px 6px #fff2a8,0 0 23px 9px #ff8a32!important;
+}
+.laser-game-btn .laser-clean-sparks::before{z-index:2}
+.laser-game-btn .laser-clean-sparks::after{z-index:1}
+.laser-game-btn .laser-game-text,
+.laser-game-btn .laser-game-new,
+.laser-game-btn .laser-game-arrow,
+.laser-game-btn .laser-clean-animation{z-index:4!important}
 /* Яркая точка контакта и искры синхронно с проходом лазера */
 .laser-clean-sparks{
   position:absolute;
