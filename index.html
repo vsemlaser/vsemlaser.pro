@@ -3926,93 +3926,81 @@ findPicture("./images/logo/favicon").then(image=>{
 });
 
 /* ==================================================
-   ФОН С ЧАСТИЦАМИ
+   ПАДАЮЩИЕ ЗВЁЗДЫ НА ГЛАВНОЙ
 ================================================== */
 
 (function(){
 
   const canvas=$("particles");
-
+  if(!canvas) return;
   const ctx=canvas.getContext("2d");
-
   if(!ctx) return;
 
-  let width=0;
-  let height=0;
-  let points=[];
-  let frame=0;
+  let width=0,height=0,stars=[],frame=0,ratio=1;
+
+  function createStar(randomY=true){
+    return {
+      x:Math.random()*width,
+      y:randomY?Math.random()*height:-20-Math.random()*height*.25,
+      length:10+Math.random()*25,
+      speed:.65+Math.random()*1.45,
+      drift:.12+Math.random()*.42,
+      alpha:.28+Math.random()*.58,
+      size:.7+Math.random()*1.15
+    };
+  }
 
   function resize(){
-
     width=innerWidth;
-
     height=innerHeight;
-
-    const ratio=Math.min(devicePixelRatio||1,1.6);
-
-    canvas.width=width*ratio;
-
-    canvas.height=height*ratio;
-
+    ratio=Math.min(devicePixelRatio||1,1.6);
+    canvas.width=Math.round(width*ratio);
+    canvas.height=Math.round(height*ratio);
     ctx.setTransform(ratio,0,0,ratio,0,0);
-
-    points=Array.from(
-      {length:Math.min(100,Math.floor(width/13))},
-      ()=>({
-        x:Math.random()*width,
-        y:Math.random()*height,
-        size:.4+Math.random()*1.6,
-        speed:.1+Math.random()*.35,
-        alpha:.15+Math.random()*.5
-      })
-    );
-
+    const count=Math.max(14,Math.min(42,Math.floor(width/32)));
+    stars=Array.from({length:count},()=>createStar(true));
     draw();
-
   }
 
   function draw(){
-
     cancelAnimationFrame(frame);
-
     ctx.clearRect(0,0,width,height);
-
-    for(const point of points){
-
+    for(const star of stars){
+      const tailX=star.x-star.length*.38;
+      const tailY=star.y-star.length;
+      const trail=ctx.createLinearGradient(tailX,tailY,star.x,star.y);
+      trail.addColorStop(0,"rgba(0,191,255,0)");
+      trail.addColorStop(.72,"rgba(0,191,255,"+(star.alpha*.28)+")");
+      trail.addColorStop(1,"rgba(220,250,255,"+star.alpha+")");
       ctx.beginPath();
-
-      ctx.arc(point.x,point.y,point.size,0,Math.PI*2);
-
-      ctx.fillStyle=`rgba(0,245,212,${point.alpha})`;
-
+      ctx.moveTo(tailX,tailY);
+      ctx.lineTo(star.x,star.y);
+      ctx.strokeStyle=trail;
+      ctx.lineWidth=star.size;
+      ctx.lineCap="round";
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(star.x,star.y,star.size*1.35,0,Math.PI*2);
+      ctx.fillStyle="rgba(235,252,255,"+star.alpha+")";
+      ctx.shadowColor="#75eaff";
+      ctx.shadowBlur=8;
       ctx.fill();
-
-      point.y-=point.speed;
-
-      if(point.y<0){
-
-        point.y=height;
-
-        point.x=Math.random()*width;
-
+      ctx.shadowBlur=0;
+      star.x+=star.drift;
+      star.y+=star.speed;
+      if(star.y>height+star.length||star.x>width+30){
+        Object.assign(star,createStar(false));
+        if(Math.random()>.5) star.x=Math.random()*width;
       }
-
     }
-
     if(!document.hidden&&!reducedMotion.matches){
-
       frame=requestAnimationFrame(draw);
-
     }
-
   }
 
   addEventListener("resize",resize);
-
   document.addEventListener("visibilitychange",draw);
-
   reducedMotion.addEventListener("change",draw);
-
   resize();
 
 })();
