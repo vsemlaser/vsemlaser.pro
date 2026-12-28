@@ -28,24 +28,20 @@ h1{margin:0 0 14px;font-size:clamp(34px,5vw,66px);line-height:1.02;letter-spacin
 .new{position:absolute;z-index:10;top:58px;left:18px;padding:7px 12px;border-radius:6px;background:#ed2929;color:#fff;font-size:12px;font-weight:900;letter-spacing:.1em;box-shadow:0 4px 12px #0005}
 .preview{position:absolute;z-index:3;left:19px;right:19px;bottom:17px;display:flex;flex-direction:column;gap:6px;transition:opacity .2s}
 .preview p{margin:0;color:#bdd0dd;font-size:15px;font-weight:700;line-height:1.28}.preview .redline{color:var(--red);font-weight:900}
-.content{position:absolute;z-index:6;left:0;right:0;top:166px;bottom:10px;padding:8px 17px 0;display:flex;flex-direction:column;gap:7px;opacity:0;visibility:hidden;transform:translate3d(0,30px,0);will-change:opacity,transform;transition:opacity 0.55s cubic-bezier(.16,1,.3,1),transform 0.55s cubic-bezier(.16,1,.3,1),visibility 0s linear 1.32s;}
+.content{position:absolute;z-index:6;left:0;right:0;top:166px;bottom:10px;padding:8px 17px 0;display:flex;flex-direction:column;gap:7px;visibility:hidden;transform:translate3d(0,112px,0);will-change:transform;transition:transform .48s cubic-bezier(.22,.7,.25,1),visibility 0s linear .48s;}
 .content h2{margin:0 0 1px;font-size:21px;line-height:1.15;font-weight:900;max-width:67%;color:#f5f9fc}
 .specs{display:grid;grid-template-columns:1fr;gap:0;min-height:0}
 .specs p{display:grid;grid-template-columns:minmax(0,44%) minmax(0,56%);gap:8px;align-items:center;margin:0;padding:5px 0;border-bottom:1px solid #ffffff20;font-size:12px;line-height:1.15}
 .specs b{color:#9eb9ca;font-weight:650}.specs span{color:#f4f8fc;text-align:right;font-weight:800;overflow-wrap:anywhere}
 .btn{display:flex;align-items:center;justify-content:center;min-height:43px;margin-top:auto;padding:9px 12px;border:1px solid #baffd8;border-radius:10px;background:linear-gradient(110deg,#6bffad 0%,#19db80 48%,var(--green) 100%);color:#042a1a;font-size:13px;font-weight:900;text-align:center;box-shadow:inset 0 1px 0 #ffffff9c,0 5px 13px #00a95b25}
 .card:is(:hover,:focus-within,.is-open){border-color:#4b91b2;box-shadow:inset 0 1px 0 #ffffff12,0 16px 36px #0006,0 0 20px #36c7f01a}
-.card:is(:hover,:focus-within,.is-open) .photo-flight{animation:frog-leap 0.55s cubic-bezier(.16,1,.3,1) both}
-.card:is(:hover,:focus-within,.is-open) .preview{opacity:0;transition:opacity .35s ease 0s}
-.card:is(:hover,:focus-within,.is-open) .content{opacity:1;visibility:visible;transform:translate3d(0,0,0);transition:opacity 0.55s cubic-bezier(.16,1,.3,1),transform 0.55s cubic-bezier(.16,1,.3,1),visibility 0s}
+.card:is(:hover,:focus-within,.is-open) .photo-flight{animation:machine-arc .48s cubic-bezier(.22,.7,.25,1) both}
+.card:is(:hover,:focus-within,.is-open) .preview{visibility:hidden}
+.card:is(:hover,:focus-within,.is-open) .content{visibility:visible;transform:translate3d(0,0,0);transition:transform .48s cubic-bezier(.22,.7,.25,1),visibility 0s}
 .card:is(:hover,:focus-within,.is-open) .content h2{max-width:66%}
-@keyframes frog-leap{
+@keyframes machine-arc{
   0%{transform:translate3d(0,0,0) scale(1)}
-  14%{transform:translate3d(0,12px,0) scale(1.025,.97)}
-  25%{transform:translate3d(0,4px,0) scale(.96,1.04)}
-  52%{transform:translate3d(48px,-96px,0) scale(.78)}
-  78%{transform:translate3d(112px,-124px,0) scale(.52)}
-  92%{transform:translate3d(132px,-98px,0) scale(.38)}
+  55%{transform:translate3d(68px,-92px,0) scale(.66)}
   100%{transform:translate3d(132px,-104px,0) scale(.36)}
 }
 .card:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
@@ -66,7 +62,7 @@ footer{border-top:1px solid #294457;padding:24px 0 38px;color:#9eb4c3;font-size:
  .content h2{font-size:18px}.specs p{font-size:11px;padding:4px 0}.specs b,.specs span{font-size:11px}
  .btn{min-height:41px;font-size:12px}
 }
-@media(prefers-reduced-motion:reduce){.card,.photo-flight,.preview,.content{transition:none!important}.card:is(:hover,:focus-within,.is-open) .photo-flight{transform:translate3d(132px,-104px,0) scale(.36)}}
+@media(prefers-reduced-motion:reduce){.card,.photo-flight,.preview,.content{transition:none!important;animation:none!important}.card:is(:hover,:focus-within,.is-open) .photo-flight{transform:translate3d(132px,-104px,0) scale(.36)}.card:is(:hover,:focus-within,.is-open) .content{visibility:visible;transform:translate3d(0,0,0)}.card:is(:hover,:focus-within,.is-open) .photo-flight{transform:translate3d(132px,-104px,0) scale(.36)}}
 </style>
 </head>
 <body>
