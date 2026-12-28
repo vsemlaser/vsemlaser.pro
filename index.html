@@ -2761,6 +2761,28 @@ dialog::backdrop{
         animation: none;
     }
 }
+
+/* HOMEPAGE CATALOG CARD SIZE — equal dimensions on desktop and mobile. */
+#catalogGrid{
+  grid-template-columns:repeat(auto-fit,420px);
+  justify-content:center;
+}
+#catalogGrid .card{
+  width:420px;
+  height:500px;
+  min-height:500px;
+  box-sizing:border-box;
+}
+@media(max-width:600px){
+  #catalogGrid{
+    grid-template-columns:minmax(0,1fr);
+  }
+  #catalogGrid .card{
+    width:100%;
+    height:500px;
+    min-height:500px;
+  }
+}
 </style>
 
 <a href="LaserSimulator.html" class="laser-game-btn">
