@@ -287,6 +287,30 @@ footer{border-top:1px solid var(--line);padding:25px 0 40px;color:var(--muted);f
 .dynalasers-card.motion-open .dynalasers-specs .dyn-feature span{color:#31566d;font-weight:600}
 .dynalasers-card.motion-open .dynalasers-specs .dyn-feature b{text-align:right;color:#123e5b;font-weight:900}
 @media(max-width:700px){.dynalasers-card.motion-open .dynalasers-specs .dyn-feature{font-size:14px;padding:6px 0;gap:8px}}
+
+/* Утверждённое оформление карточки Dynalasers */
+.dynalasers-card{min-height:610px}
+.dynalasers-card .dyn-professional{
+  align-self:flex-start;
+  color:#e51b2a;
+  font-size:clamp(18px,1.7vw,22px);
+  line-height:1.15;
+  font-weight:900;
+  letter-spacing:.015em;
+  margin:0 0 2px;
+}
+.dynalasers-card .dynalasers-body h2{margin-bottom:30px}
+.dynalasers-card.motion-open .dynalasers-body h2,
+.dynalasers-card:hover .dynalasers-body h2{margin-bottom:30px}
+.dynalasers-card .dynalasers-summary{margin-top:0}
+.dynalasers-card.motion-open .dynalasers-summary{display:none}
+@media(max-width:700px){
+  .dynalasers-card{min-height:690px}
+  .dynalasers-card .dyn-professional{font-size:19px}
+  .dynalasers-card .dynalasers-body h2{margin-bottom:27px}
+  .dynalasers-card.motion-open .dynalasers-body h2{margin-bottom:27px}
+}
+
 </style>
 </head>
 <body>
@@ -299,7 +323,7 @@ footer{border-top:1px solid var(--line);padding:25px 0 40px;color:var(--muted);f
 <a class="card dynalasers-card" href="/katalog/svarka/dynalasers.html">
 <div class="visual"><img src="/images/equipment/svarka/air_dunalaser.jpg" alt="Лазерный сварочный аппарат Dynalasers" loading="lazy"><span class="new-badge">NEW</span></div>
 <div class="body dynalasers-body">
-<span class="tag">Пять моделей · профессиональная серия</span>
+<div class="dyn-professional">Профессиональная серия</div>
 <h2>Сварочные аппараты Dynalasers</h2>
 <div class="dynalasers-summary">
 <strong>Одномодовый источник</strong>
