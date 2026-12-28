@@ -3228,6 +3228,25 @@ button,button:hover,
 .build-machine{animation:machineReveal 6.8s ease-in-out infinite!important}
 .build-scan-beam{animation:finalLaserScan 6.8s ease-in-out infinite!important}
 
+
+/* Исправляем зазор: не сбрасываем масштаб иконки сборки при наведении */
+@media(max-width:760px),(max-height:550px){
+  .build-button:hover > .build-animation,
+  .build-button:focus > .build-animation,
+  .build-button:active > .build-animation{
+    transform:scale(.72)!important;
+    transform-origin:left center!important;
+  }
+}
+/* Анимация распаковки и сборки работает независимо от hover-кнопки */
+.build-button:hover .build-holo-crate,
+.build-button:hover .build-crate-lid,
+.build-button:hover .build-module,
+.build-button:hover .build-machine,
+.build-button:hover .build-scan-beam{
+  animation-play-state:running!important;
+}
+
 </style>
 
 <a href="LaserSimulator.html" class="laser-game-btn">
