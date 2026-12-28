@@ -520,7 +520,6 @@ h1{
   height:31%;
   object-fit:contain;
   z-index:8;
-  transform:none!important;
   filter:drop-shadow(0 10px 14px rgba(48,91,117,.22));
 }
 .card.motion-open .body,
@@ -708,6 +707,28 @@ h1{
 .card.motion-open .visual img,.card:hover .visual img{
   z-index:9!important;opacity:1!important;filter:none!important;
 }
+
+/* Closed cards retain the original dark site background; only the active animation gets the light panel. */
+.card .body{
+  background:linear-gradient(145deg,#10283a 0%,#0b1c2d 62%,#071523 100%)!important;
+  color:#f2f8ff!important;
+  box-shadow:none!important;
+}
+.card .body h2{color:#f2f8ff!important}
+.card .body p{color:#a9c3d6!important}
+.card.motion-open .body{
+  background:linear-gradient(145deg,#edf8ff 0%,#dcefff 58%,#cfe8fb 100%)!important;
+  color:#12344d!important;
+  box-shadow:none!important;
+}
+.card.motion-open .body h2,
+.card.motion-open .body .dynalasers-summary{color:#12344d!important}
+.card.motion-open .body p,
+.card.motion-open .body .dyn-feature span{color:#31566f!important}
+.card.motion-open .body .dyn-feature b{color:#102f47!important}
+.card.motion-open .body .tag{color:#08658b!important;background:#d3edff!important;border-color:#9bcde8!important}
+.card.motion-open .body .source-note{color:#087da8!important}
+.card.motion-open .visual img{z-index:9!important;opacity:1!important;filter:none!important}
 </style>
 </head>
 <body>
@@ -759,7 +780,7 @@ h1{
 (function(){
  const touch=window.matchMedia("(hover:none) and (pointer:coarse)").matches;
  const cards=[...document.querySelectorAll(".card")];
- const duration=750;
+ const duration=1200;
  const states=new WeakMap();
 
  function openCard(card){
@@ -784,7 +805,7 @@ h1{
    const bodyAnim=body.animate([
      {clipPath:'inset(100% 0 0 0)',opacity:0},
      {clipPath:'inset(0 0 0 0)',opacity:1}
-   ],{duration:560,easing:'cubic-bezier(.18,.72,.2,1)',fill:'forwards'});
+   ],{duration:1200,easing:'cubic-bezier(.18,.72,.2,1)',fill:'forwards'});
 
    imgAnim.onfinish=()=>{img.style.filter=previousFilter};
    states.set(card,{imgAnim,bodyAnim,img,body,previousFilter});
