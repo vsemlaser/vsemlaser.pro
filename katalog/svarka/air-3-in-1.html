@@ -83,19 +83,19 @@
 }
 
 </style><style id="welding-card-motion">
-.card{position:relative!important;overflow:hidden!important;isolation:isolate}
-.card .visual{position:static!important;height:0!important;min-height:0!important;overflow:visible!important;background:transparent!important;transition:none!important}
-.card .visual img{position:absolute!important;left:50%!important;top:14px!important;width:88%!important;height:250px!important;max-width:88%!important;object-fit:contain!important;z-index:5!important;transform:translate3d(-50%,0,0) scale(1)!important;transform-origin:center center!important;filter:none!important;transition:none!important;will-change:transform}
-.card .visual .placeholder{display:none!important}
-.card .overlay{position:absolute!important;inset:0!important;z-index:4!important;display:flex!important;flex-direction:column!important;justify-content:flex-start!important;gap:10px!important;padding:22px 20px!important;margin:0!important;opacity:0!important;visibility:hidden!important;transform:translate3d(0,34px,0)!important;transition:none!important;backdrop-filter:none!important;overflow:hidden!important}
-.card .body{position:relative;z-index:1;transition:none!important}
-.card.is-open{transform:none!important}
-.card.is-open .visual img{z-index:7!important}
-.card.is-open .overlay{opacity:1!important;visibility:visible!important;transform:translate3d(0,0,0)!important}
-.card.is-open .body{visibility:hidden!important}
+/* Анимация сварки — совместимая с Web Animations API, без !important на transform/opacity */
+.card{position:relative;overflow:hidden;isolation:isolate}
+.card .visual{position:static;height:0;min-height:0;overflow:visible;background:transparent;transition:none}
+.card .visual img{position:absolute;left:50%;top:14px;width:88%;height:250px;max-width:88%;object-fit:contain;z-index:5;transform:translate3d(-50%,0,0) scale(1);transform-origin:center center;filter:none;transition:none;will-change:transform}
+.card .visual .placeholder{display:none}
+.card .overlay{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;justify-content:flex-start;gap:10px;padding:22px 20px;margin:0;opacity:0;visibility:hidden;transform:translate3d(0,34px,0);transition:none;background:linear-gradient(145deg,#10283a 0%,#0b1c2d 62%,#071523 100%);color:#f2f8ff;backdrop-filter:none;overflow:hidden}
+.card .body{position:relative;z-index:1;transition:none}
+.card.is-open .visual img{z-index:7}
+.card.is-open .overlay{visibility:visible}
+.card.is-open .body{visibility:hidden}
 .card.is-open .overlay .btn{position:relative;z-index:9;margin-top:auto;flex-shrink:0}
-@media(max-width:700px){.card .visual img{top:12px!important;height:210px!important;width:90%!important;max-width:90%!important}.card .overlay{padding:18px!important}}
-@media(prefers-reduced-motion:reduce){.card .visual img,.card .overlay{will-change:auto!important}}
+@media(max-width:700px){.card .visual img{top:12px;height:210px;width:90%;max-width:90%}.card .overlay{padding:18px}}
+@media(prefers-reduced-motion:reduce){.card .visual img,.card .overlay{will-change:auto}}
 </style>
 <style id="welding-catalog-card-theme">
 /* Един стиль карточек, как на главной странице каталога сварки */
