@@ -340,6 +340,24 @@ footer{border-top:1px solid var(--line);padding:25px 0 40px;color:var(--muted);f
 .card:not(.dynalasers-card) .body h2{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:5px 12px}
 .card:not(.dynalasers-card) .body h2 .mode-count{margin-left:auto;font-size:clamp(12px,1.05vw,15px);line-height:1.2;font-weight:800;color:#31566d;white-space:normal;text-align:right}
 
+
+/* Увеличенная фотозона карточек: фото целиком, без обрезки и без наложения на заголовки */
+.card:not(.dynalasers-card) .visual,
+.dynalasers-card .visual{
+  aspect-ratio: 1.4;
+  margin: 10px 10px 0;
+}
+.card:not(.dynalasers-card) .visual img,
+.dynalasers-card .visual img{
+  padding: 2px;
+  object-fit: contain;
+  object-position: center;
+}
+@media(max-width:700px){
+  .card:not(.dynalasers-card) .visual,
+  .dynalasers-card .visual{margin:10px 10px 0;aspect-ratio:1.4}
+}
+
 </style>
 </head>
 <body>
