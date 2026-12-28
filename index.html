@@ -2979,7 +2979,7 @@ dialog::backdrop{
   pointer-events:none;
   animation:wholeButtonLaser 7s ease-in-out infinite;
 }
-/* Мелкие горячие искры у линии лазерной очистки */
+/* Яркая белая вспышка и хорошо заметные искры в точке лазерной очистки */
 .laser-clean-sparks{
   position:absolute;
   z-index:2;
@@ -2988,39 +2988,78 @@ dialog::backdrop{
   border-radius:inherit;
   pointer-events:none;
 }
+.laser-clean-sparks::before{
+  content:"";
+  position:absolute;
+  top:-20%;
+  bottom:-20%;
+  left:-8%;
+  width:7px;
+  opacity:0;
+  background:#fff;
+  box-shadow:0 0 7px 4px #fff,0 0 18px 9px #bafaff,0 0 34px 14px #36dfff;
+  transform:skewX(-18deg);
+  animation:cleaningWhiteFlash 7s ease-in-out infinite;
+}
+.laser-clean-sparks::after{
+  content:"";
+  position:absolute;
+  top:0;
+  bottom:0;
+  left:-10%;
+  width:36px;
+  opacity:0;
+  background:radial-gradient(ellipse at center, #fff 0%, #fff9 12%, #8df5ff88 32%, transparent 72%);
+  filter:blur(2px);
+  animation:cleaningImpactGlow 7s ease-in-out infinite;
+}
 .laser-clean-sparks i{
   position:absolute;
-  left:-5%;
+  left:var(--spark-x,20%);
   top:var(--spark-y,50%);
-  width:3px;height:3px;
+  width:4px;
+  height:4px;
   border-radius:50%;
   opacity:0;
-  background:#fff4b0;
-  box-shadow:0 0 4px 2px #ff9a32,0 0 9px 3px #ff5b18;
-  animation:cleaningSpark 7s linear infinite;
-  animation-delay:var(--spark-delay,0s);
+  background:#fff;
+  box-shadow:0 0 5px 2px #fff,0 0 11px 4px #ffcf69,0 0 19px 5px #ff6a20;
+  animation:cleaningSparkBurst 7s linear infinite;
+  animation-delay:var(--spark-delay,1.3s);
 }
-.laser-clean-sparks i:nth-child(2n){width:2px;height:5px;border-radius:2px}
-.laser-clean-sparks i:nth-child(3n){background:#fff;box-shadow:0 0 5px 2px #ffd36b,0 0 10px 3px #ff6a24}
-.laser-clean-sparks i:nth-child(1){--spark-y:16%;--spark-delay:1.28s}
-.laser-clean-sparks i:nth-child(2){--spark-y:27%;--spark-delay:1.48s}
-.laser-clean-sparks i:nth-child(3){--spark-y:39%;--spark-delay:1.36s}
-.laser-clean-sparks i:nth-child(4){--spark-y:51%;--spark-delay:1.62s}
-.laser-clean-sparks i:nth-child(5){--spark-y:63%;--spark-delay:1.43s}
-.laser-clean-sparks i:nth-child(6){--spark-y:75%;--spark-delay:1.72s}
-.laser-clean-sparks i:nth-child(7){--spark-y:84%;--spark-delay:1.55s}
-.laser-clean-sparks i:nth-child(8){--spark-y:31%;--spark-delay:1.83s}
-.laser-clean-sparks i:nth-child(9){--spark-y:58%;--spark-delay:1.92s}
-.laser-clean-sparks i:nth-child(10){--spark-y:91%;--spark-delay:1.68s}
-@keyframes cleaningSpark{
-  0%,17%{left:-5%;opacity:0;transform:translate(0,0) scale(.3)}
-  20%{opacity:1;transform:translate(0,0) scale(1)}
-  23%{opacity:.95;transform:translate(10px,-9px) scale(.8)}
-  26%{opacity:0;transform:translate(18px,7px) scale(.2)}
-  100%{left:120%;opacity:0}
+.laser-clean-sparks i:nth-child(2n){width:3px;height:7px;border-radius:2px}
+.laser-clean-sparks i:nth-child(3n){background:#fff;box-shadow:0 0 6px 3px #fff,0 0 14px 5px #ffe7a0,0 0 22px 6px #ff7b28}
+.laser-clean-sparks i:nth-child(1){--spark-x:17%;--spark-y:18%;--spark-delay:1.28s}
+.laser-clean-sparks i:nth-child(2){--spark-x:25%;--spark-y:34%;--spark-delay:1.48s}
+.laser-clean-sparks i:nth-child(3){--spark-x:34%;--spark-y:68%;--spark-delay:1.36s}
+.laser-clean-sparks i:nth-child(4){--spark-x:43%;--spark-y:24%;--spark-delay:1.62s}
+.laser-clean-sparks i:nth-child(5){--spark-x:52%;--spark-y:78%;--spark-delay:1.43s}
+.laser-clean-sparks i:nth-child(6){--spark-x:61%;--spark-y:43%;--spark-delay:1.72s}
+.laser-clean-sparks i:nth-child(7){--spark-x:70%;--spark-y:84%;--spark-delay:1.55s}
+.laser-clean-sparks i:nth-child(8){--spark-x:79%;--spark-y:30%;--spark-delay:1.83s}
+.laser-clean-sparks i:nth-child(9){--spark-x:88%;--spark-y:59%;--spark-delay:1.92s}
+.laser-clean-sparks i:nth-child(10){--spark-x:96%;--spark-y:91%;--spark-delay:1.68s}
+@keyframes cleaningWhiteFlash{
+  0%,16%{left:-8%;opacity:0}
+  18%{opacity:1}
+  22%{opacity:1}
+  58%{left:108%;opacity:.95}
+  63%,100%{left:108%;opacity:0}
+}
+@keyframes cleaningImpactGlow{
+  0%,16%{left:-10%;opacity:0}
+  19%{opacity:1}
+  58%{left:105%;opacity:.85}
+  63%,100%{left:105%;opacity:0}
+}
+@keyframes cleaningSparkBurst{
+  0%,18%{opacity:0;transform:translate(0,0) scale(.15)}
+  19%{opacity:1;transform:translate(0,0) scale(1.7)}
+  21%{opacity:1;transform:translate(8px,-11px) scale(1.2)}
+  24%{opacity:.9;transform:translate(-5px,12px) scale(.8)}
+  28%,100%{opacity:0;transform:translate(15px,-5px) scale(.1)}
 }
 @media(prefers-reduced-motion:reduce){
-  .laser-clean-sparks i{animation:none!important;display:none}
+  .laser-clean-sparks::before,.laser-clean-sparks::after,.laser-clean-sparks i{animation:none!important;display:none}
 }
 
 .laser-game-btn::after{
