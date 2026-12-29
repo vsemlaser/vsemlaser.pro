@@ -108,6 +108,30 @@
  .card .details a.model-link{left:18px;right:18px;bottom:18px}
 }
 
+
+/* На телефонах кнопка строго закреплена по центру карточки.
+   Отключаем любые смещения/масштабирование кнопки при нажатии и focus/hover. */
+@media(max-width:700px){
+ .card .details a.model-link,
+ .card .details a.model-link:hover,
+ .card .details a.model-link:focus,
+ .card .details a.model-link:focus-visible,
+ .card .details a.model-link:active{
+  position:absolute!important;
+  left:18px!important;
+  right:18px!important;
+  bottom:18px!important;
+  width:auto!important;
+  max-width:none!important;
+  min-height:50px!important;
+  margin:0!important;
+  box-sizing:border-box!important;
+  transform:none!important;
+  translate:none!important;
+  transition:filter .2s ease,box-shadow .2s ease!important;
+ }
+}
+
 </style><style id="welding-card-motion">
 /* Анимация сварки — совместимая с Web Animations API, без !important на transform/opacity */
 .card{position:relative;overflow:hidden;isolation:isolate}
