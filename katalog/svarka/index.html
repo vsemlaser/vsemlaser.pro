@@ -180,24 +180,23 @@ footer{border-top:1px solid #294457;padding:24px 0 38px;color:#9eb4c3;font-size:
  function chooseCard(){
    framePending=false;
    const viewportCenter=window.innerHeight/2;
-   const minVisible=0.35;
    let best=null;
    let bestScore=Infinity;
    cards.forEach(card=>{
      const rect=card.getBoundingClientRect();
-     const visibleTop=Math.max(0,rect.top);
-     const visibleBottom=Math.min(window.innerHeight,rect.bottom);
-     const visibleHeight=Math.max(0,visibleBottom-visibleTop);
-     const ratio=visibleHeight/Math.max(1,rect.height);
-     if(ratio<minVisible)return;
-     const cardCenter=(visibleTop+visibleBottom)/2;
-     const score=Math.abs(cardCenter-viewportCenter);
-     if(score<bestScore){best=card;bestScore=score}
+     const cardCenter=(rect.top+rect.bottom)/2;
+     const distance=Math.abs(cardCenter-viewportCenter);
+     // Карточка активируется только когда её собственный центр
+     // входит в центральную зону экрана.
+     const centerZone=Math.max(80,rect.height*0.42);
+     if(distance>centerZone)return;
+     if(distance<bestScore){best=card;bestScore=distance}
    });
    if(best===current)return;
    cards.forEach(card=>{if(card!==best)closeCard(card)});
    current=best;
    if(best)openCard(best);
+   else cards.forEach(closeCard);
  }
  function scheduleChoice(){
    if(!scrollStarted||framePending)return;
@@ -212,7 +211,6 @@ footer{border-top:1px solid #294457;padding:24px 0 38px;color:#9eb4c3;font-size:
  },{passive:true});
  window.addEventListener("resize",scheduleChoice,{passive:true});
  // При загрузке все карточки остаются закрытыми.
- cards.forEach(closeCard);
-})();
+ cards.forEach(closeCard);})();
 </script>
 </body></html>
