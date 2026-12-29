@@ -99,7 +99,32 @@ cards.forEach(card=>{
    if(target)window.location.href=target.href;
  });
 });
-let current=null;const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting&&(!current||e.intersectionRatio>=.45)){if(current&&current!==e.target)close(current);current=e.target;open(current)}else if(e.target===current){close(current);current=null}},{threshold:[.25,.45,.65]});cards.forEach(c=>io.observe(c))
+let scrollStarted=false,framePending=false,current=null,lastY=window.scrollY;
+function chooseCard(){
+ framePending=false;
+ const viewportCenter=window.innerHeight/2;
+ let best=null,bestScore=Infinity;
+ cards.forEach(card=>{
+  const rect=card.getBoundingClientRect();
+  const cardCenter=(rect.top+rect.bottom)/2;
+  const distance=Math.abs(cardCenter-viewportCenter);
+  const centerZone=Math.max(80,rect.height*0.42);
+  if(distance>centerZone)return;
+  if(distance<bestScore){best=card;bestScore=distance}
+ });
+ if(best===current)return;
+ cards.forEach(card=>{if(card!==best)close(card)});
+ current=best;
+ if(best)open(best);else cards.forEach(close);
+}
+function scheduleChoice(){if(!scrollStarted||framePending)return;framePending=true;requestAnimationFrame(chooseCard)}
+window.addEventListener('scroll',()=>{
+ const y=window.scrollY;
+ if(Math.abs(y-lastY)>2)scrollStarted=true;
+ lastY=y;scheduleChoice();
+},{passive:true});
+window.addEventListener('resize',scheduleChoice,{passive:true});
+cards.forEach(close);
 })();
 </script>
 </body></html>
