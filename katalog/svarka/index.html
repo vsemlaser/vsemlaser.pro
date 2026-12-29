@@ -23,7 +23,7 @@ h1{margin:0 0 14px;font-size:clamp(34px,5vw,66px);line-height:1.02;letter-spacin
 .card{position:relative;display:block;box-sizing:border-box;width:100%;min-width:0;max-width:none;height:600px;min-height:600px;max-height:600px;overflow:hidden;isolation:isolate;border:1px solid #31566d;border-radius:20px;background:linear-gradient(145deg,#10283a 0%,#0b1c2d 62%,#071523 100%);box-shadow:inset 0 1px 0 #ffffff0b,0 13px 30px #0004;transition:border-color .12s}
 .source{position:absolute;z-index:8;top:17px;left:18px;right:18px;margin:0;color:var(--cyan);font-size:clamp(17px,1.35vw,22px);line-height:1.12;font-weight:900;letter-spacing:-.02em;pointer-events:none}.source .red{color:var(--red)}
 .photo{position:absolute;z-index:4;top:110px;left:5%;width:90%;height:340px;display:grid;place-items:center;overflow:visible;pointer-events:none}
-.photo-flight{position:absolute;inset:0;display:grid;place-items:center;transform:translate3d(0,110px,0) scale(1);transform-origin:center center;backface-visibility:hidden;will-change:transform;contain:layout}
+.photo-flight{position:absolute;inset:0;display:grid;place-items:center;transform:translate3d(0,75px,0) scale(1);transform-origin:center center;backface-visibility:hidden;will-change:transform;contain:layout}
 .photo img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;backface-visibility:hidden}
 .new{position:absolute;z-index:10;top:18px;right:-29px;left:auto;width:112px;padding:7px 0;background:#ed2929;color:#fff;text-align:center;font-size:12px;font-weight:900;letter-spacing:.1em;box-shadow:0 4px 12px #0005;transform:rotate(45deg);transform-origin:center;pointer-events:none}
 .preview{position:absolute;z-index:5;left:18px;right:18px;top:62px;display:flex;flex-direction:column;gap:6px;transition:visibility 0s}
@@ -38,7 +38,7 @@ h1{margin:0 0 14px;font-size:clamp(34px,5vw,66px);line-height:1.02;letter-spacin
 .card.is-open .preview{visibility:hidden}
 .card.is-open .content{visibility:visible;transform:translate3d(0,0,0);opacity:1}
 .card.is-open .content h2{max-width:100%}
-.card .photo-flight{transform:translate3d(0,110px,0) scale(1);transform-origin:center center;will-change:transform}
+.card .photo-flight{transform:translate3d(0,75px,0) scale(1);transform-origin:center center;will-change:transform}
 .card .content{opacity:0;transform:translate3d(0,34px,0);transition:none;will-change:transform,opacity}
 .card.is-open .content{opacity:1;transform:translate3d(0,0,0)}
 
@@ -53,14 +53,14 @@ footer{border-top:1px solid #294457;padding:24px 0 38px;color:#9eb4c3;font-size:
  .card{box-sizing:border-box;width:100%;min-width:0;max-width:100%;height:600px;min-height:600px;max-height:600px;border-radius:17px}
  .source{top:13px;left:14px;right:14px;font-size:20px}
  .photo{top:110px;left:4%;width:92%;height:340px}
- .photo-flight{transform:translate3d(0,105px,0) scale(1)}
+ .photo-flight{transform:translate3d(0,70px,0) scale(1)}
  .new{top:17px;right:-31px;left:auto;width:112px;padding:6px 0}
  .preview{left:14px;right:14px;top:58px}.preview p{font-size:14px}
  .content{top:260px;bottom:10px;padding:8px 14px 0;gap:6px}
  .content h2{font-size:18px}.specs p{font-size:11px;padding:4px 0}.specs b,.specs span{font-size:11px}
  .btn{min-height:41px;font-size:12px}
 }
-@media(max-width:700px){.card .photo-flight{transform:translate3d(0,105px,0) scale(1)}}
+@media(max-width:700px){.card .photo-flight{transform:translate3d(0,70px,0) scale(1)}}
 @media(prefers-reduced-motion:reduce){.card,.photo-flight,.preview,.content{transition:none!important;animation:none!important}.card.is-open .photo-flight{transform:translate3d(135px,-165px,0) scale(.38)}.card.is-open .content{visibility:visible;opacity:1;transform:translate3d(0,0,0)}}
 </style>
 <style id="welding-catalog-card-sizes">
@@ -137,7 +137,7 @@ footer{border-top:1px solid #294457;padding:24px 0 38px;color:#9eb4c3;font-size:
    if(!photo||!content)return;
    card.classList.add("is-open");
    const photoFrames=[
-     {transform:touch?"translate3d(0,105px,0) scale(1)":"translate3d(0,110px,0) scale(1)"},
+     {transform:touch?"translate3d(0,70px,0) scale(1)":"translate3d(0,75px,0) scale(1)"},
      {transform:touch?"translate3d(0,-95px,0) scale(.68)":"translate3d(0,-105px,0) scale(.68)",offset:.52},
      {transform:touch?"translate3d(112px,-150px,0) scale(.38)":"translate3d(135px,-165px,0) scale(.38)"}
    ];
