@@ -68,6 +68,17 @@ footer{border-top:1px solid #294457;padding:24px 0 38px;color:#9eb4c3;font-size:
 .card{box-sizing:border-box!important;height:500px!important;min-height:500px!important;max-height:500px!important}
 @media(max-width:700px){.card{height:481px!important;min-height:481px!important;max-height:481px!important}}
 </style>
+
+<style id="welding-faq-styles">
+.faq{margin:8px 0 64px;padding:28px 30px;border:1px solid #294d63;border-radius:18px;background:linear-gradient(145deg,#10283a 0%,#091a29 100%)}
+.faq h2{margin:0 0 18px;color:#62d8f6;font-size:clamp(22px,3vw,30px);line-height:1.2}
+.faq details{border-top:1px solid #ffffff20;padding:15px 0}
+.faq summary{cursor:pointer;color:#f3f8fc;font-size:17px;font-weight:800;line-height:1.35}
+.faq summary::marker{color:#62d8f6}
+.faq details p{max-width:1050px;margin:12px 0 0;color:#b5c9d7;font-size:15px;line-height:1.65}
+@media(max-width:700px){.faq{margin:0 0 42px;padding:20px 16px}.faq summary{font-size:15px}.faq details p{font-size:14px}}
+</style>
+
 </head>
 <body>
 <header><div class="wrap"><nav><a class="brand" href="/">ВСЕМ <span>ЛАЗЕР</span></a><a href="/#catalog">← Общий каталог</a></nav></div></header>
@@ -110,6 +121,30 @@ footer{border-top:1px solid #294457;padding:24px 0 38px;color:#9eb4c3;font-size:
  </div><span class="btn">Подробнее о модели →</span></div>
 </a>
 </section>
+
+<section class="faq" id="welding-faq" aria-labelledby="welding-faq-title">
+ <h2 id="welding-faq-title">Часто задаваемые вопросы о лазерной сварке</h2>
+ <details><summary>Какую толщину металла можно сваривать лазерным аппаратом?</summary>
+  <p>Максимальная толщина зависит от модели, мощности и типа лазерного источника. Аппараты Dynalasers позволяют сваривать сталь толщиной до 7 мм. Для отдельных многомодовых аппаратов с водяным охлаждением доступны решения для сварки стали толщиной до 10 мм.</p>
+ </details>
+ <details><summary>Какие типы охлаждения используются в лазерных сварочных аппаратах?</summary>
+  <p>В каталоге представлены аппараты с воздушным и водяным охлаждением. Аппараты Dynalasers оснащаются воздушно-фреоновым охлаждением.</p>
+ </details>
+ <details><summary>Какие производители лазерных источников представлены в каталоге?</summary>
+  <p>В каталоге представлены аппараты Dynalasers, а также оборудование с лазерными источниками Raycus, BWT и Maxphotonics.</p>
+ </details>
+</section>
+<script type="application/ld+json">
+{
+ "@context":"https://schema.org",
+ "@type":"FAQPage",
+ "mainEntity":[
+  {"@type":"Question","name":"Какую толщину металла можно сваривать лазерным аппаратом?","acceptedAnswer":{"@type":"Answer","text":"Максимальная толщина зависит от модели, мощности и типа лазерного источника. Аппараты Dynalasers позволяют сваривать сталь толщиной до 7 мм. Для отдельных многомодовых аппаратов с водяным охлаждением доступны решения для сварки стали толщиной до 10 мм."}},
+  {"@type":"Question","name":"Какие типы охлаждения используются в лазерных сварочных аппаратах?","acceptedAnswer":{"@type":"Answer","text":"В каталоге представлены аппараты с воздушным и водяным охлаждением. Аппараты Dynalasers оснащаются воздушно-фреоновым охлаждением."}},
+  {"@type":"Question","name":"Какие производители лазерных источников представлены в каталоге?","acceptedAnswer":{"@type":"Answer","text":"В каталоге представлены аппараты Dynalasers, а также оборудование с лазерными источниками Raycus, BWT и Maxphotonics."}}
+ ]
+}
+</script>
 </main>
 <footer><div class="wrap">ВСЕМ ЛАЗЕР · Каталог сварочного оборудования</div></footer>
 <script>
