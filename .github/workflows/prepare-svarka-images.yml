@@ -1,0 +1,71 @@
+name: Prepare welding images preview
+
+on:
+  push:
+    branches:
+      - image-optimization-preview
+    paths:
+      - ".github/workflows/prepare-svarka-images.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: image-optimization-preview
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install image tools
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install "rembg[cpu]" pillow
+      - name: Remove backgrounds and optimize images
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from PIL import Image
+          from rembg import remove, new_session
+          import io, json
+
+          roots = [Path("images/equipment/svarka"), Path("images/equipment/svarka-dynalasers")]
+          out = Path("optimized-preview")
+          out.mkdir(exist_ok=True)
+          session = new_session("u2net")
+          report = []
+          skip_tokens = ("relfar-scan-modes", "komplektaciya")
+          for root in roots:
+              if not root.exists():
+                  continue
+              for src in sorted(root.rglob("*")):
+                  if not src.is_file() or src.suffix.lower() not in (".webp", ".png", ".jpg", ".jpeg"):
+                      continue
+                  rel = src.relative_to("images/equipment")
+                  if any(token in src.name.lower() for token in skip_tokens):
+                      target = out / rel.with_suffix(".webp")
+                      target.parent.mkdir(parents=True, exist_ok=True)
+                      with Image.open(src) as im:
+                          im.convert("RGBA" if "A" in im.getbands() else "RGB").save(target, "WEBP", quality=88, method=6)
+                      report.append({"source":str(src),"output":str(target),"background_removed":False,"reason":"diagram_or_kit_image"})
+                      continue
+                  raw = src.read_bytes()
+                  cut = remove(raw, session=session)
+                  im = Image.open(io.BytesIO(cut)).convert("RGBA")
+                  target = out / rel.with_suffix(".webp")
+                  target.parent.mkdir(parents=True, exist_ok=True)
+                  im.save(target, "WEBP", quality=88, method=6)
+                  report.append({"source":str(src),"output":str(target),"background_removed":True,"size_bytes":target.stat().st_size,"width":im.width,"height":im.height})
+          (out / "processing-report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+          print(f"Prepared {len(report)} images")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: welding-images-optimized-preview
+          path: optimized-preview/
+          if-no-files-found: error
+          retention-days: 7
