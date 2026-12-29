@@ -173,13 +173,46 @@ footer{border-top:1px solid #294457;padding:24px 0 38px;color:#9eb4c3;font-size:
    });
    return;
  }
- const observer=new IntersectionObserver(entries=>{
-   const visible=entries.filter(entry=>entry.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio);
-   const next=visible.length?visible[0].target:null;
-   cards.forEach(card=>{if(card!==next&&active.has(card))closeCard(card)});
-   if(next)openCard(next);
- },{threshold:[.45,.65]});
- cards.forEach(card=>observer.observe(card));
+ let scrollStarted=false;
+ let framePending=false;
+ let current=null;
+ let lastY=window.scrollY;
+ function chooseCard(){
+   framePending=false;
+   const viewportCenter=window.innerHeight/2;
+   const minVisible=0.35;
+   let best=null;
+   let bestScore=Infinity;
+   cards.forEach(card=>{
+     const rect=card.getBoundingClientRect();
+     const visibleTop=Math.max(0,rect.top);
+     const visibleBottom=Math.min(window.innerHeight,rect.bottom);
+     const visibleHeight=Math.max(0,visibleBottom-visibleTop);
+     const ratio=visibleHeight/Math.max(1,rect.height);
+     if(ratio<minVisible)return;
+     const cardCenter=(visibleTop+visibleBottom)/2;
+     const score=Math.abs(cardCenter-viewportCenter);
+     if(score<bestScore){best=card;bestScore=score}
+   });
+   if(best===current)return;
+   cards.forEach(card=>{if(card!==best)closeCard(card)});
+   current=best;
+   if(best)openCard(best);
+ }
+ function scheduleChoice(){
+   if(!scrollStarted||framePending)return;
+   framePending=true;
+   requestAnimationFrame(chooseCard);
+ }
+ window.addEventListener("scroll",()=>{
+   const y=window.scrollY;
+   if(Math.abs(y-lastY)>2)scrollStarted=true;
+   lastY=y;
+   scheduleChoice();
+ },{passive:true});
+ window.addEventListener("resize",scheduleChoice,{passive:true});
+ // При загрузке все карточки остаются закрытыми.
+ cards.forEach(closeCard);
 })();
 </script>
 </body></html>
