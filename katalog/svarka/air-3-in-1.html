@@ -19,6 +19,79 @@
 @media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.grid{grid-template-columns:1fr}.card{height:481px;min-height:481px;max-height:481px}.photo img{top:128px;height:280px;width:90%}.details{padding:18px}.details h3{font-size:22px}.details p{font-size:16px}}
 @media(prefers-reduced-motion:reduce){.photo img,.details{will-change:auto}}
+
+/* Interactive affordance: clickable cards and buttons */
+.card{
+ cursor:pointer;
+ transition:border-color .25s ease, box-shadow .25s ease, transform .25s ease;
+}
+@media (hover:hover) and (pointer:fine){
+ .card:hover{
+  border-color:#55dcff;
+  transform:translateY(-5px);
+  box-shadow:inset 0 1px 0 #ffffff20,0 0 0 1px #42cfff55,0 0 18px #25bfff55,0 18px 38px #0008;
+ }
+}
+.card:focus-visible{
+ outline:2px solid #62d8f6;
+ outline-offset:4px;
+ border-color:#62d8f6;
+ box-shadow:0 0 0 3px #62d8f633,0 0 22px #25bfff66;
+}
+.details a{
+ position:relative;
+ overflow:hidden;
+ isolation:isolate;
+ cursor:pointer;
+ transition:transform .2s ease,filter .2s ease,box-shadow .2s ease;
+ animation:button-attention 2.8s ease-in-out infinite;
+}
+.details a::after{
+ content:"";
+ position:absolute;
+ top:-45%;
+ left:-65%;
+ width:38%;
+ height:190%;
+ transform:skewX(-22deg);
+ background:linear-gradient(90deg,transparent,#ffffffb8,transparent);
+ animation:button-shine 3.6s ease-in-out infinite;
+ pointer-events:none;
+}
+.details a:hover,.details a:focus-visible{
+ transform:translateY(-2px) scale(1.015);
+ filter:brightness(1.12);
+ box-shadow:inset 0 1px 0 #ffffffd8,0 0 12px #19db80d0,0 0 27px #19db8080,0 8px 18px #0007;
+ outline:2px solid #baffd8;
+ outline-offset:3px;
+}
+.details a:active{transform:translateY(1px) scale(.985);filter:brightness(.98)}
+@keyframes button-shine{
+ 0%,48%{left:-65%;opacity:0}
+ 58%{opacity:1}
+ 82%,100%{left:135%;opacity:0}
+}
+@keyframes button-attention{
+ 0%,100%{box-shadow:inset 0 1px 0 #ffffff9c,0 5px 13px #00a95b25,0 0 0 #19db8000}
+ 50%{box-shadow:inset 0 1px 0 #ffffffb8,0 5px 15px #00a95b55,0 0 12px #19db8040}
+}
+/* Touch screens have no hover: keep a restrained animated cue visible. */
+@media (hover:none), (pointer:coarse){
+ .card{
+  border-color:#3b7895;
+  animation:card-touch-glow 3.2s ease-in-out infinite;
+ }
+ .details a{animation:button-attention 2.4s ease-in-out infinite,button-shine 3.6s ease-in-out infinite}
+ .details a:active{transform:scale(.97);filter:brightness(1.18);box-shadow:0 0 0 3px #19db8055,0 0 24px #19db80a0}
+}
+@keyframes card-touch-glow{
+ 0%,100%{border-color:#31566d;box-shadow:inset 0 1px 0 #ffffff0b,0 13px 30px #0004}
+ 50%{border-color:#4bbfe8;box-shadow:inset 0 1px 0 #ffffff18,0 0 0 1px #36bde755,0 0 17px #25bfff45,0 13px 30px #0005}
+}
+@media(prefers-reduced-motion:reduce){
+ .card,.details a,.details a::after{animation:none!important;transition:none!important}
+}
+
 </style><style id="welding-card-motion">
 /* Анимация сварки — совместимая с Web Animations API, без !important на transform/opacity */
 .card{position:relative;overflow:hidden;isolation:isolate}
