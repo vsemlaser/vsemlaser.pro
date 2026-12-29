@@ -14,6 +14,22 @@ h2{font-size:25px;margin:28px 0 12px}.product-story{margin:34px 0 42px}.story-st
 @media(max-width:850px){.layout{grid-template-columns:1fr;gap:22px}.description{padding:8px 0}.stage{width:min(100%,520px)}.story-pair,.story-feature,.story-wide{grid-template-columns:1fr}.story-pair.reverse .story-photo,.story-pair.reverse .story-copy{order:initial}.story-photo img{height:300px}.story-wide{padding:14px}}
 @keyframes buyGlow{0%,100%{box-shadow:0 0 0 1px #ff596855,0 0 10px #ff354844,0 0 18px #19db8044}50%{box-shadow:0 0 0 2px #ff5968bb,0 0 19px #ff354899,0 0 32px #19db8099}}\n@media(max-width:600px){.wrap{width:94%}.thumbs{gap:7px}.thumb img{height:75px}.thumb span{font-size:10px}.strip{padding:0 32px}.specs{gap:7px}.spec{padding:9px}.spec strong{font-size:18px}.actions{grid-template-columns:1fr}.btn{font-size:18px;min-height:54px}.story-stats{grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:28px}.story-stat{padding:13px 8px}.story-stat span{font-size:11px}.story-photo img{height:240px}.story-copy p{font-size:13px}.details{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Unified interactive glow for the welding catalog */
+.card{cursor:pointer;transition:border-color .25s ease,box-shadow .25s ease}
+@media (hover:hover) and (pointer:fine){.card:hover{border-color:#55dcff!important;box-shadow:inset 0 1px 0 #ffffff20,0 0 0 1px #42cfff55,0 0 18px #25bfff55,0 16px 34px #0008!important}}
+.card:focus-visible{outline:2px solid #62d8f6!important;outline-offset:4px;border-color:#62d8f6!important;box-shadow:0 0 0 3px #62d8f633,0 0 22px #25bfff66!important}
+a.btn,button.btn,.btn,.model-link,.gallery-arrow,.thumb-arrow,.arrow{position:relative;overflow:hidden;isolation:isolate;cursor:pointer;touch-action:manipulation;transition:transform .2s ease,filter .2s ease,box-shadow .2s ease,border-color .2s ease}
+a.btn::after,button.btn::after,.btn::after,.model-link::after,.gallery-arrow::after,.thumb-arrow::after,.arrow::after{content:"";position:absolute;top:-45%;left:-65%;width:38%;height:190%;transform:skewX(-22deg);background:linear-gradient(90deg,transparent,#ffffffb8,transparent);animation:weld-button-shine 3.6s ease-in-out infinite;pointer-events:none}
+a.btn,button.btn,.btn,.model-link{animation:weld-button-pulse 2.8s ease-in-out infinite}
+a.btn:hover,button.btn:hover,.btn:hover,.model-link:hover,.gallery-arrow:hover,.thumb-arrow:hover,.arrow:hover,a.btn:focus-visible,button.btn:focus-visible,.btn:focus-visible,.model-link:focus-visible,.gallery-arrow:focus-visible,.thumb-arrow:focus-visible,.arrow:focus-visible{transform:translateY(-2px) scale(1.015);filter:brightness(1.12);box-shadow:0 0 12px #19db80b0,0 0 24px #19db8055,0 7px 16px #0006!important;outline:2px solid #baffd8;outline-offset:3px}
+a.btn:active,button.btn:active,.btn:active,.model-link:active,.gallery-arrow:active,.thumb-arrow:active,.arrow:active{transform:translateY(1px) scale(.97);filter:brightness(1.08)}
+@keyframes weld-button-shine{0%,48%{left:-65%;opacity:0}58%{opacity:1}82%,100%{left:135%;opacity:0}}
+@keyframes weld-button-pulse{0%,100%{filter:brightness(1);box-shadow:0 4px 12px #00a95b25}50%{filter:brightness(1.06);box-shadow:0 0 12px #19db8050,0 5px 15px #00a95b40}}
+@media (hover:none),(pointer:coarse){.card{animation:weld-card-touch-glow 3.2s ease-in-out infinite}a.btn,button.btn,.btn,.model-link{animation:weld-button-pulse 2.4s ease-in-out infinite}a.btn:active,button.btn:active,.btn:active,.model-link:active{box-shadow:0 0 0 3px #19db8055,0 0 24px #19db80a0!important}}
+@keyframes weld-card-touch-glow{0%,100%{border-color:#31566d;box-shadow:0 10px 24px #0003}50%{border-color:#4bbfe8;box-shadow:0 0 0 1px #36bde755,0 0 17px #25bfff45,0 12px 28px #0005}}
+@media(prefers-reduced-motion:reduce){.card,a.btn,button.btn,.btn,.model-link,.gallery-arrow,.thumb-arrow,.arrow,a.btn::after,button.btn::after,.btn::after,.model-link::after,.gallery-arrow::after,.thumb-arrow::after,.arrow::after{animation:none!important;transition:none!important}}
+
 </style></head>
 <body>
 <header><nav class="wrap"><div class="brand">ВСЕМ <span>ЛАЗЕР</span></div><a href="./dynalasers.html">← Все модели Dynalasers</a></nav></header>
