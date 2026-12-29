@@ -53,6 +53,39 @@ a.btn:active,button.btn:active,.btn:active,.model-link:active,.gallery-arrow:act
 @keyframes weld-card-touch-glow{0%,100%{border-color:#31566d;box-shadow:0 10px 24px #0003}50%{border-color:#4bbfe8;box-shadow:0 0 0 1px #36bde755,0 0 17px #25bfff45,0 12px 28px #0005}}
 @media(prefers-reduced-motion:reduce){.card,a.btn,button.btn,.btn,.model-link,.gallery-arrow,.thumb-arrow,.arrow,a.btn::after,button.btn::after,.btn::after,.model-link::after,.gallery-arrow::after,.thumb-arrow::after,.arrow::after{animation:none!important;transition:none!important}}
 
+
+/* SUP33T — manufacturer-accurate feature infographic */
+.functions-photos{grid-template-columns:minmax(0,1fr);max-width:820px;margin:12px auto 28px}
+.functions-photos figure.pistol-focus{padding:18px 22px;border-color:#34718c;background:radial-gradient(ellipse at 50% 40%,#1b4058,#0a1c2b 72%);box-shadow:0 12px 32px #0005,inset 0 1px 0 #ffffff12}
+.functions-photos figure.pistol-focus img{height:clamp(300px,38vw,470px);max-width:100%;object-fit:contain;background:#fff;border-radius:10px}
+.functions-photos figure.pistol-focus figcaption{font-size:14px;text-align:center;padding:12px 4px 2px;color:#c5dbe8}
+.functions-photos figure.pistol-focus figcaption strong{color:#62d8f6;font-size:18px}
+.sup33t-section{margin-top:42px}
+.sup33t-operations{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:22px 0 30px}
+.sup33t-operation{min-width:0;padding:17px 15px;border:1px solid #31566d;border-radius:14px;background:linear-gradient(145deg,#15364d,#0a1d2c 80%);box-shadow:0 10px 24px #0003;transition:transform .25s,border-color .25s,box-shadow .25s}
+.sup33t-operation:hover{transform:translateY(-4px);border-color:#62d8f6;box-shadow:0 0 18px #25bfff35,0 14px 28px #0005}
+.sup33t-icon{height:95px;display:grid;place-items:center;margin-bottom:8px;border-radius:10px;background:radial-gradient(ellipse,#1b455d,#0b2030)}
+.sup33t-icon svg{width:100%;height:78px}
+.sup33t-operation h3{margin:0 0 8px;color:#62d8f6;font-size:16px}
+.sup33t-operation p{margin:0;font-size:13px;line-height:1.65;color:#c4d5df}
+.sup33t-operation strong,.sup33t-notes strong{color:#35ed91}
+.sup33t-subtitle{margin-top:32px!important}
+.sup33t-control{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+.sup33t-presets,.sup33t-settings{padding:20px;border:1px solid #31566d;border-radius:14px;background:linear-gradient(145deg,#102d43,#0a1c2b)}
+.sup33t-control-label{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:#62d8f6;margin-bottom:13px}
+.sup33t-preset-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.sup33t-preset-row span{padding:14px 5px;text-align:center;border:1px solid #1cae79;border-radius:9px;background:linear-gradient(145deg,#075b46,#0b332f);color:#72f5b5;font-size:12px;font-weight:900;box-shadow:inset 0 1px 0 #ffffff20}
+.sup33t-presets p{font-size:13px;line-height:1.7;color:#c4d5df;margin:13px 0 0}
+.sup33t-presets p strong{color:#35ed91}
+.sup33t-setting{display:grid;grid-template-columns:90px 1fr;gap:12px;padding:10px 0;border-top:1px solid #294b61}
+.sup33t-setting b{color:#35ed91}.sup33t-setting span{font-size:13px;line-height:1.55;color:#c4d5df}
+.sup33t-notes{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:14px 0}
+.sup33t-notes>div{padding:16px 18px;border-left:3px solid #62d8f6;border-radius:0 10px 10px 0;background:#10283a}
+.sup33t-notes strong{font-size:15px}.sup33t-notes p{margin:7px 0 0;font-size:13px}
+.sup33t-footnote{font-size:12px;border-top:1px solid #294b61;padding-top:14px}
+@media(max-width:1000px){.sup33t-operations{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.sup33t-control,.sup33t-notes{grid-template-columns:1fr}.sup33t-operations{gap:9px}.sup33t-operation{padding:13px 11px}.sup33t-operation h3{font-size:14px}.sup33t-operation p{font-size:12px}.functions-photos figure.pistol-focus img{height:320px}}
+@media(max-width:390px){.sup33t-operations{grid-template-columns:1fr}.sup33t-setting{grid-template-columns:75px 1fr}}
 </style>
 </head>
 <body><header><nav class="wrap"><div class="brand">ВСЕМ <span>ЛАЗЕР</span></div><a href="./air-5-in-1.html">← Воздушная сварка 3в1</a></nav></header>
@@ -82,8 +115,7 @@ a.btn:active,button.btn:active,.btn:active,.model-link:active,.gallery-arrow:act
 <article class="feature"><h3>3. Лазерная резка</h3><p>Разделение металлических заготовок при использовании соответствующей насадки, защитного газа и настроек контроллера. Допустимая толщина, скорость и качество кромки определяются материалом и фактической конфигурацией аппарата.</p></article>
 </div>
 <div class="functions-photos">
-<figure><img src="/images/equipment/svarka/air-3-in-1-2000/apparat-01.webp" alt="Аппарат воздушной лазерной сварки 3в1 2000 Вт"><figcaption>Аппарат 3в1 с воздушным охлаждением</figcaption></figure>
-<figure><img src="/images/equipment/svarka/air-3-in-1-2000/pistolet.webp" alt="Ручной лазерный пистолет SUP33T"><figcaption>Ручной пистолет SUP33T</figcaption></figure>
+<figure class="pistol-focus"><img src="/images/equipment/svarka/air-3-in-1-2000/pistolet.webp" alt="Ручной лазерный пистолет SUP33T — крупный план"><figcaption><strong>SUP33T</strong> · ручная лазерная головка с цифровым приводом и кнопкой переключения предустановленных процессов</figcaption></figure>
 </div><h2>Лазерный источник Raycus 2000 Вт</h2>
 <p>В аппарате установлен волоконный источник Raycus номинальной мощностью 2000 Вт. Источник формирует лазерное излучение, которое по оптоволоконному кабелю поступает в ручную головку. Непрерывный режим работы предназначен для выполнения сварочных операций с постоянным перемещением пистолета.</p>
 <p>При выборе режима учитывают теплопроводность и отражательную способность металла, толщину деталей, форму соединения и требуемую глубину проплавления. Для стабильного результата важно соблюдать рекомендации изготовителей источника и головки, а также требования лазерной безопасности.</p>
@@ -95,16 +127,23 @@ a.btn:active,button.btn:active,.btn:active,.model-link:active,.gallery-arrow:act
 <p>В комплектацию аппарата входит ручной лазерный пистолет <strong class="model-highlight">SUP33T</strong>. Он служит рабочей головкой для направления лазерного излучения на обрабатываемую поверхность и ручного ведения операции. В зависимости от установленной насадки и поддерживаемой программы аппарат применяется для сварки, очистки и резки металла.</p>
 <p>Эргономичная рукоятка помогает оператору вести головку вдоль соединения или участка обработки. Перед началом работы следует проверить крепление насадки, состояние защитных элементов, целостность кабелей и соответствие программы выбранной операции. Сменные насадки применяются только в конфигурациях, предусмотренных изготовителем.</p>
 <p>Для стабильного результата подбирают фокусировку, мощность, скорость перемещения и ширину сканирования под конкретный материал. Сначала выполняют пробную обработку на образце, затем используют проверенные параметры на основной детали.</p>
-<section class="scan-section"><h2>Режимы сканирования пистолета SUP33T</h2>
-<p class="scan-intro">Сканирование изменяет траекторию движения лазерного пятна и помогает настроить ширину зоны воздействия. На иллюстрациях представлены распространённые варианты рисунка сканирования. Набор программ и диапазон регулировок зависят от контроллера и комплектации пистолета.</p>
-<div class="scan-grid">
-<article class="scan-card"><div class="scan-visual" style="background-position:0 0%" role="img" aria-label="Схема режима Линия"></div><h3>Линия</h3><p>Для прямолинейных соединений и узкой зоны воздействия.</p></article>
-<article class="scan-card"><div class="scan-visual" style="background-position:0 20%" role="img" aria-label="Схема режима Круг"></div><h3>Круг</h3><p>Для расширения зоны обработки вокруг линии стыка.</p></article>
-<article class="scan-card"><div class="scan-visual" style="background-position:0 40%" role="img" aria-label="Схема режима Восьмёрка"></div><h3>Восьмёрка</h3><p>Для распределения воздействия по ширине шва.</p></article>
-<article class="scan-card"><div class="scan-visual" style="background-position:0 60%" role="img" aria-label="Схема режима Песочные часы"></div><h3>Песочные часы</h3><p>Для траектории с попеременным расширением и сужением.</p></article>
-<article class="scan-card"><div class="scan-visual" style="background-position:0 80%" role="img" aria-label="Схема режима Двойной круг"></div><h3>Двойной круг</h3><p>Для обработки более широкой кольцевой зоны.</p></article>
-<article class="scan-card"><div class="scan-visual" style="background-position:0 100%" role="img" aria-label="Схема режима Треугольник"></div><h3>Треугольник</h3><p>Для формирования расширенной траектории сканирования.</p></article>
-</div><p class="scan-intro">Термин <strong class="model-highlight">Wobble</strong> обозначает колебательное сканирование луча. Конкретный рисунок, ширину и частоту выбирают по инструкции к установленному контроллеру.</p></section>
+<section class="scan-section sup33t-section">
+<h2>Функции и управление пистолетом <span class="model-highlight">SUP33T</span></h2>
+<p class="scan-intro">SUP33T — многофункциональная ручная головка. Производитель указывает четыре операции: <strong>сварка, резка, очистка поверхности и очистка сварного шва</strong>. Это не набор геометрических рисунков сканирования: доступная операция выбирается через систему и соответствующую оснастку.</p>
+<div class="sup33t-operations">
+<article class="sup33t-operation"><div class="sup33t-icon"><svg viewBox="0 0 100 72" aria-hidden="true"><path d="M12 52h76M23 44l12-18 8 13 9-22 8 27 9-13 9 13" fill="none" stroke="#62d8f6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 8v-5M38 12l-4-5M62 12l4-5" stroke="#ff5968" stroke-width="2"/></svg></div><h3>01 · Сварка</h3><p>Непрерывное ведение шва или точечная сварка. Для точечного режима контроллер использует заданные параметры импульсной работы.</p></article>
+<article class="sup33t-operation"><div class="sup33t-icon"><svg viewBox="0 0 100 72" aria-hidden="true"><path d="M12 48h76M18 42l10-8 10 8 10-8 10 8 10-8 10 8" fill="none" stroke="#62d8f6" stroke-width="3" stroke-linecap="round"/><path d="M24 18l8 8m-8 0 8-8M48 14l8 8m-8 0 8-8M72 18l8 8m-8 0 8-8" stroke="#35ed91" stroke-width="2"/></svg></div><h3>02 · Очистка поверхности</h3><p>Удаление загрязнений и оксидного слоя при выборе системы очистки и подходящих параметров обработки.</p></article>
+<article class="sup33t-operation"><div class="sup33t-icon"><svg viewBox="0 0 100 72" aria-hidden="true"><path d="M12 52h76M22 18l20 34 15-24 21 24" fill="none" stroke="#62d8f6" stroke-width="3" stroke-linejoin="round"/><path d="M54 15l-5 10 9-2-5 10" fill="none" stroke="#ff5968" stroke-width="3" stroke-linecap="round"/></svg></div><h3>03 · Резка</h3><p>Для резки производитель предписывает установить ширину сканирования <strong>0</strong> и заменить сопло на специальное режущее.</p></article>
+<article class="sup33t-operation"><div class="sup33t-icon"><svg viewBox="0 0 100 72" aria-hidden="true"><path d="M12 47h76M20 40h60" stroke="#62d8f6" stroke-width="4" stroke-linecap="round"/><path d="M28 17l8 8m-8 0 8-8M48 12l8 8m-8 0 8-8M68 17l8 8m-8 0 8-8" stroke="#35ed91" stroke-width="2"/></svg></div><h3>04 · Очистка шва</h3><p>Для обработки сварного шва выбирают режим сварочной системы, задают ширину сканирования немного больше ширины шва и устанавливают сопло <strong>AS-20D</strong>.</p></article>
+</div>
+<h2 class="sup33t-subtitle">Настройки и переключение процессов</h2>
+<div class="sup33t-control">
+<div class="sup33t-presets"><div class="sup33t-control-label">Быстрый выбор на рукоятке</div><div class="sup33t-preset-row"><span>ПРОЦЕСС 1</span><span>ПРОЦЕСС 2</span><span>ПРОЦЕСС 3</span></div><p>Кнопка на корпусе переключает три заранее сохранённые группы параметров. Это <strong>три пользовательские предустановки</strong>, а не три фиксированные формы луча.</p></div>
+<div class="sup33t-settings"><div class="sup33t-control-label">Параметры сканирования</div><div class="sup33t-setting"><b>Ширина</b><span>Задаёт ширину зоны воздействия и подбирается под шов.</span></div><div class="sup33t-setting"><b>Частота</b><span>Определяет число циклов колебания луча в секунду.</span></div><div class="sup33t-setting"><b>Скорость</b><span>Влияет на движение фокусированного пятна и качество обработки.</span></div></div>
+</div>
+<div class="sup33t-notes"><div><strong>Точечная / непрерывная сварка</strong><p>На главном экране выбирается точечный или непрерывный режим. Непрерывный обычно применяется для стандартного ведения шва; точечный — для прерывистой подачи излучения.</p></div><div><strong>Система сварки / система очистки</strong><p>Переключение выполняется через интерфейс контроллера. Конкретный набор пунктов и доступность функций зависят от версии контроллера и комплектации.</p></div></div>
+<p class="scan-intro sup33t-footnote">Важно: иллюстрации выше объясняют назначение функций и органов управления, а не изображают неподтверждённые траектории сканирования. Рабочие параметры и совместимость насадок проверяйте по инструкции именно к установленной версии SUP33T.</p>
+</section>
 <section class="scan-section"><h2>Практика работы с SUP33T</h2><div class="tech-infographic">
 <article class="tech-panel"><h3>Сварка</h3><p>Ведите головку вдоль подготовленного стыка с постоянной скоростью и удерживайте рабочее расстояние. Мощность и параметры сканирования подбираются по пробному шву.</p></article>
 <article class="tech-panel"><h3>Очистка и резка</h3><p>Для этих операций устанавливают совместимую насадку и выбирают соответствующую программу. Требования к расходным материалам и вспомогательному газу зависят от конкретной задачи.</p></article>
