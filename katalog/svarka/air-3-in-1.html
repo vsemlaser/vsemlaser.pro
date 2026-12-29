@@ -14,93 +14,29 @@
 .details{position:absolute;inset:0;z-index:4;padding:22px 20px;display:flex;flex-direction:column;gap:10px;background:linear-gradient(145deg,var(--a),var(--b) 62%,var(--c));opacity:0;visibility:hidden;transform:translate3d(0,34px,0);pointer-events:none}
 .details h3{margin:0 34% 3px 0;font-size:25px;line-height:1.2}.details .source{color:var(--cyan);font-weight:900;font-size:18px}.details .source + p{margin-top:32px}.details p{margin:0;color:var(--muted);font-size:17px;line-height:1.3}.details .price{font-size:27px;margin-top:4px}
 .details a{margin-top:auto;min-height:50px;display:flex;align-items:center;justify-content:center;text-decoration:none;color:#042a1a;font-weight:900;border-radius:10px;background:linear-gradient(110deg,#6bffad,#19db80 48%,#00bd69);border:1px solid #baffd8;box-shadow:inset 0 1px 0 #ffffff9c,0 5px 13px #00a95b25}
+.details a.model-link{position:absolute;left:20px;right:20px;bottom:20px;margin-top:0}
 .card.open .details{visibility:visible;pointer-events:auto}.card.open .base{visibility:hidden}.card.open .photo{z-index:6}
 .note{color:#a9c5d9;font-size:13px;padding:0 0 50px}
 @media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.grid{grid-template-columns:1fr}.card{height:481px;min-height:481px;max-height:481px}.photo img{top:128px;height:280px;width:90%}.details{padding:18px}.details h3{font-size:22px}.details p{font-size:16px}}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.card{height:481px;min-height:481px;max-height:481px}.photo img{top:128px;height:280px;width:90%}.details{padding:18px}.details h3{font-size:22px}.details p{font-size:16px}.details a.model-link{left:18px;right:18px;bottom:18px}}
 @media(prefers-reduced-motion:reduce){.photo img,.details{will-change:auto}}
 
-/* Interactive affordance: clickable cards and buttons */
-.card{
- cursor:pointer;
- transition:border-color .25s ease, box-shadow .25s ease, transform .25s ease;
-}
-@media (hover:hover) and (pointer:fine){
- .card:hover{
-  border-color:#55dcff;
-  transform:translateY(-5px);
-  box-shadow:inset 0 1px 0 #ffffff20,0 0 0 1px #42cfff55,0 0 18px #25bfff55,0 18px 38px #0008;
- }
-}
-.card:focus-visible{
- outline:2px solid #62d8f6;
- outline-offset:4px;
- border-color:#62d8f6;
- box-shadow:0 0 0 3px #62d8f633,0 0 22px #25bfff66;
-}
-.details a{
- position:relative;
- overflow:hidden;
- isolation:isolate;
- cursor:pointer;
- transition:transform .2s ease,filter .2s ease,box-shadow .2s ease;
- animation:button-attention 2.8s ease-in-out infinite;
-}
-.details a::after{
- content:"";
- position:absolute;
- top:-45%;
- left:-65%;
- width:38%;
- height:190%;
- transform:skewX(-22deg);
- background:linear-gradient(90deg,transparent,#ffffffb8,transparent);
- animation:button-shine 3.6s ease-in-out infinite;
- pointer-events:none;
-}
-.details a:hover,.details a:focus-visible{
- transform:translateY(-2px) scale(1.015);
- filter:brightness(1.12);
- box-shadow:inset 0 1px 0 #ffffffd8,0 0 12px #19db80d0,0 0 27px #19db8080,0 8px 18px #0007;
- outline:2px solid #baffd8;
- outline-offset:3px;
-}
-.details a:active{transform:translateY(1px) scale(.985);filter:brightness(.98)}
-@keyframes button-shine{
- 0%,48%{left:-65%;opacity:0}
- 58%{opacity:1}
- 82%,100%{left:135%;opacity:0}
-}
-@keyframes button-attention{
- 0%,100%{box-shadow:inset 0 1px 0 #ffffff9c,0 5px 13px #00a95b25,0 0 0 #19db8000}
- 50%{box-shadow:inset 0 1px 0 #ffffffb8,0 5px 15px #00a95b55,0 0 12px #19db8040}
-}
-/* Touch screens have no hover: keep a restrained animated cue visible. */
-@media (hover:none), (pointer:coarse){
- .card{
-  border-color:#3b7895;
-  animation:card-touch-glow 3.2s ease-in-out infinite;
- }
- .details a{animation:button-attention 2.4s ease-in-out infinite,button-shine 3.6s ease-in-out infinite}
- .details a:active{transform:scale(.97);filter:brightness(1.18);box-shadow:0 0 0 3px #19db8055,0 0 24px #19db80a0}
-}
-@keyframes card-touch-glow{
- 0%,100%{border-color:#31566d;box-shadow:inset 0 1px 0 #ffffff0b,0 13px 30px #0004}
- 50%{border-color:#4bbfe8;box-shadow:inset 0 1px 0 #ffffff18,0 0 0 1px #36bde755,0 0 17px #25bfff45,0 13px 30px #0005}
-}
-@media(prefers-reduced-motion:reduce){
- .card,.details a,.details a::after{animation:none!important;transition:none!important}
-}
+/* Unified interactive glow for the welding catalog */
+.card{cursor:pointer;transition:border-color .25s ease,box-shadow .25s ease}
+@media (hover:hover) and (pointer:fine){.card:hover{border-color:#55dcff!important;box-shadow:inset 0 1px 0 #ffffff20,0 0 0 1px #42cfff55,0 0 18px #25bfff55,0 16px 34px #0008!important}}
+.card:focus-visible{outline:2px solid #62d8f6!important;outline-offset:4px;border-color:#62d8f6!important;box-shadow:0 0 0 3px #62d8f633,0 0 22px #25bfff66!important}
+a.btn,button.btn,.btn,.model-link,.gallery-arrow,.thumb-arrow,.arrow{position:relative;overflow:hidden;isolation:isolate;cursor:pointer;touch-action:manipulation;transition:transform .2s ease,filter .2s ease,box-shadow .2s ease,border-color .2s ease}
+a.btn::after,button.btn::after,.btn::after,.model-link::after,.gallery-arrow::after,.thumb-arrow::after,.arrow::after{content:"";position:absolute;top:-45%;left:-65%;width:38%;height:190%;transform:skewX(-22deg);background:linear-gradient(90deg,transparent,#ffffffb8,transparent);animation:weld-button-shine 3.6s ease-in-out infinite;pointer-events:none}
+a.btn,button.btn,.btn,.model-link{animation:weld-button-pulse 2.8s ease-in-out infinite}
+a.btn:hover,button.btn:hover,.btn:hover,.model-link:hover,.gallery-arrow:hover,.thumb-arrow:hover,.arrow:hover,a.btn:focus-visible,button.btn:focus-visible,.btn:focus-visible,.model-link:focus-visible,.gallery-arrow:focus-visible,.thumb-arrow:focus-visible,.arrow:focus-visible{transform:translateY(-2px) scale(1.015);filter:brightness(1.12);box-shadow:0 0 12px #19db80b0,0 0 24px #19db8055,0 7px 16px #0006!important;outline:2px solid #baffd8;outline-offset:3px}
+a.btn:active,button.btn:active,.btn:active,.model-link:active,.gallery-arrow:active,.thumb-arrow:active,.arrow:active{transform:translateY(1px) scale(.97);filter:brightness(1.08)}
+@keyframes weld-button-shine{0%,48%{left:-65%;opacity:0}58%{opacity:1}82%,100%{left:135%;opacity:0}}
+@keyframes weld-button-pulse{0%,100%{filter:brightness(1);box-shadow:0 4px 12px #00a95b25}50%{filter:brightness(1.06);box-shadow:0 0 12px #19db8050,0 5px 15px #00a95b40}}
+@media (hover:none),(pointer:coarse){.card{animation:weld-card-touch-glow 3.2s ease-in-out infinite}a.btn,button.btn,.btn,.model-link{animation:weld-button-pulse 2.4s ease-in-out infinite}a.btn:active,button.btn:active,.btn:active,.model-link:active{box-shadow:0 0 0 3px #19db8055,0 0 24px #19db80a0!important}}
+@keyframes weld-card-touch-glow{0%,100%{border-color:#31566d;box-shadow:0 10px 24px #0003}50%{border-color:#4bbfe8;box-shadow:0 0 0 1px #36bde755,0 0 17px #25bfff45,0 12px 28px #0005}}
+@media(prefers-reduced-motion:reduce){.card,a.btn,button.btn,.btn,.model-link,.gallery-arrow,.thumb-arrow,.arrow,a.btn::after,button.btn::after,.btn::after,.model-link::after,.gallery-arrow::after,.thumb-arrow::after,.arrow::after{animation:none!important;transition:none!important}}
 
-
-/* Кнопка модели — точное позиционирование как на странице 5в1 */
-.details a.model-link{position:absolute;left:20px;right:20px;bottom:20px;margin-top:0}
-@media(max-width:600px){
- .details a.model-link{left:18px;right:18px;bottom:18px}
-}
-
-
-
+</style><style id="welding-card-motion">
 /* Анимация сварки — совместимая с Web Animations API, без !important на transform/opacity */
 .card{position:relative;overflow:hidden;isolation:isolate}
 .card .visual{position:static;height:0;min-height:0;overflow:visible;background:transparent;transition:none}
@@ -148,6 +84,7 @@
  box-shadow:inset 0 1px 0 #ffffff9c,0 5px 13px #00a95b25!important;
 }
 .card .source,.card .source-note{color:#62d8f6!important}
+.card .wifi-tag strong{color:#35ed91!important;font-weight:900!important;text-shadow:0 0 10px #19db8066!important}
 .card .new-badge,.card .corner-ribbon{background:#ed2929!important;color:#fff!important}
 .card:focus-visible{outline:2px solid #62d8f6!important;outline-offset:4px}
 </style>
@@ -159,6 +96,12 @@
 <style id="welding-overlay-text-offset">
 /* Text position: start technical copy slightly lower, matching Dynalasers */
 .card .overlay h3 + p{margin-top:12px!important}
+</style>
+
+<style id="five-in-one-detail-links">
+.card{cursor:pointer}
+.card .details .model-link{margin-top:4px;min-height:42px;display:flex;align-items:center;justify-content:center;border:1px solid #62d8f6;border-radius:9px;color:#62d8f6;background:#0a2030;font-weight:800;text-decoration:none}
+.card .details .model-link:hover{background:#12354a}
 </style>
 
 <style id="welding-glossy-buttons">
@@ -180,8 +123,8 @@
 }
 </style>
 
-</head><body><header><nav class="wrap"><a href="/">ВСЕМ <span>ЛАЗЕР</span></a><a href="/katalog/svarka/index.html">← Все сварочное оборудование</a></nav></header><main class="wrap"><div class="crumb"><a href="/">Главная</a>　/　<a href="/katalog/svarka/index.html">Сварочное оборудование</a>　/　Воздушная лазерная сварка 3в1</div><h1>Воздушная лазерная сварка 3в1</h1><p class="lead">Два аппарата для ручной лазерной сварки с воздушным охлаждением. Источник Raycus, сварочный пистолет SUP, мощности 1500 и 2000 Вт.</p><section class="grid" aria-label="Воздушная лазерная сварка 3в1"><article class="card" tabindex="0" data-detail="/katalog/svarka/air-3-in-1-1500.html"><div class="base"><h2>Лазерный сварочный аппарат 3 в 1 · 1500 W</h2><p>1500 Вт · Raycus · Воздушное охлаждение · Пистолет SUP33T</p><div class="price">260 000 ₽</div></div><div class="photo"><img src="/images/equipment/svarka/air_3v1.webp" alt="Лазерный сварочный аппарат 3 в 1 · 1500 W" loading="lazy"></div><div class="details"><h3>Лазерный сварочный аппарат 3 в 1 · 1500 W</h3><p class="source">Источник Raycus</p><p>1500 Вт</p><p>Воздушное охлаждение</p><p>Сварочный пистолет SUP33T</p><p>Многофункциональный аппарат 3 в 1</p><div class="price">260 000 ₽</div><a class="model-link" href="/katalog/svarka/air-3-in-1-1500.html">Подробнее о модели →</a></div></article>
-<article class="card" tabindex="0" data-detail="/katalog/svarka/air-3-in-1-2000.html"><div class="base"><h2>Лазерный сварочный аппарат 3 в 1 · 2000 W</h2><p>2000 Вт · Raycus · Воздушное охлаждение · Пистолет SUP33T</p><div class="price">350 000 ₽</div></div><div class="photo"><img src="/images/equipment/svarka/air_3v1.webp" alt="Лазерный сварочный аппарат 3 в 1 · 2000 W" loading="lazy"></div><div class="details"><h3>Лазерный сварочный аппарат 3 в 1 · 2000 W</h3><p class="source">Источник Raycus</p><p>2000 Вт</p><p>Воздушное охлаждение</p><p>Сварочный пистолет SUP33T</p><p>Многофункциональный аппарат 3 в 1</p><div class="price">350 000 ₽</div><a class="model-link" href="/katalog/svarka/air-3-in-1-2000.html">Подробнее о модели →</a></div></article></section><p class="source-note">Источник Raycus · сварочный пистолет SUP</p><p class="note">Цены указаны в рублях и являются предварительными. Перед заказом подтвердите актуальную стоимость, комплектацию и доступность модели у менеджера. Фотография носит иллюстративный характер: отдельные изображения конкретных модификаций будут добавлены позднее.</p></main><script>
+</head><body><header><nav class="wrap"><a href="/">ВСЕМ <span>ЛАЗЕР</span></a><a href="/katalog/svarka/index.html">← Все сварочное оборудование</a></nav></header><main class="wrap"><div class="crumb"><a href="/">Главная</a>　/　<a href="/katalog/svarka/index.html">Сварочное оборудование</a>　/　Воздушная лазерная сварка 3в1</div><h1>Воздушная лазерная сварка 3в1</h1><p class="lead">Два аппарата для ручной лазерной сварки с воздушным охлаждением. Источник Raycus, сварочный пистолет SUP, мощности 1500 и 2000 Вт.</p><section class="grid" aria-label="Воздушная лазерная сварка 3в1"><article class="card" tabindex="0" data-detail="/katalog/svarka/air-3-in-1-1500.html"><div class="base"><h2>Лазерный сварочный аппарат 3 в 1 · 1500 W</h2><p>1500 Вт · Raycus · Воздушное охлаждение · Пистолет SUP33T · воздушное охлаждение</p><span class="wifi-tag"><strong>WIFI</strong> · управление через приложение</span><div class="price">260 000 ₽</div></div><div class="photo"><img src="/images/equipment/svarka/air_3v1.webp" alt="Лазерный сварочный аппарат 3 в 1 · 1500 W" loading="lazy"></div><div class="details"><h3>Лазерный сварочный аппарат 3 в 1 · 1500 W</h3><p class="source">Источник Raycus</p><p>1500 Вт</p><p>Воздушное охлаждение</p><p>Пистолет SUP33T · воздушное охлаждение</p><span class="wifi-tag"><strong>WIFI</strong> · RDWelder</span><div class="price">260 000 ₽</div><a class="model-link" href="/katalog/svarka/air-3-in-1-1500.html">Подробнее о модели →</a></div></article>
+<article class="card" tabindex="0" data-detail="/katalog/svarka/air-3-in-1-2000.html"><div class="base"><h2>Лазерный сварочный аппарат 3 в 1 · 2000 W</h2><p>2000 Вт · Raycus · Воздушное охлаждение · Пистолет SUP33T · воздушное охлаждение</p><span class="wifi-tag"><strong>WIFI</strong> · управление через приложение</span><div class="price">350 000 ₽</div></div><div class="photo"><img src="/images/equipment/svarka/air_3v1.webp" alt="Лазерный сварочный аппарат 3 в 1 · 2000 W" loading="lazy"></div><div class="details"><h3>Лазерный сварочный аппарат 3 в 1 · 2000 W</h3><p class="source">Источник Raycus</p><p>2000 Вт</p><p>Воздушное охлаждение</p><p>Пистолет SUP33T · воздушное охлаждение</p><span class="wifi-tag"><strong>WIFI</strong> · RDWelder</span><div class="price">350 000 ₽</div><a class="model-link" href="/katalog/svarka/air-3-in-1-2000.html">Подробнее о модели →</a></div></article></section><p class="source-note">Источник Raycus · сварочный пистолет SUP</p><p class="note">Цены указаны в рублях и являются предварительными. Перед заказом подтвердите актуальную стоимость, комплектацию и доступность модели у менеджера. Фотография носит иллюстративный характер: отдельные изображения конкретных модификаций будут добавлены позднее.</p></main><script>
 (()=>{const cards=[...document.querySelectorAll('.card')],touch=matchMedia('(hover:none) and (pointer:coarse)').matches,reduced=matchMedia('(prefers-reduced-motion:reduce)').matches,active=new WeakMap(),duration=420,easing='cubic-bezier(.22,.72,.24,1)';
 function open(c){if(reduced){c.classList.add('open');return}const s=active.get(c);if(s){if(s.closing){s.closing=false;s.photo.onfinish=null;s.photo.reverse();s.text.reverse()}return}const img=c.querySelector('.photo img'),txt=c.querySelector('.details');if(!img||!txt)return;c.classList.add('open');const p=img.animate([{transform:'translate3d(-50%,0,0) scale(1)'},{transform:touch?'translate3d(-50%,-88px,0) scale(.68)':'translate3d(-50%,-102px,0) scale(.68)',offset:.52},{transform:touch?'translate3d(calc(-50% + 92px),-142px,0) scale(.38)':'translate3d(calc(-50% + 118px),-164px,0) scale(.38)'}],{duration,easing,fill:'forwards'});const t=txt.animate([{transform:'translate3d(0,34px,0)',opacity:0},{transform:'translate3d(0,0,0)',opacity:1}],{duration,easing,fill:'forwards'});active.set(c,{photo:p,text:t,closing:false})}
 function close(c){if(reduced){c.classList.remove('open');return}const s=active.get(c);if(!s){c.classList.remove('open');return}if(s.closing)return;s.closing=true;s.photo.onfinish=()=>{if(!s.closing)return;s.photo.cancel();s.text.cancel();c.classList.remove('open');active.delete(c)};s.photo.reverse();s.text.reverse()}
